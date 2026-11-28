@@ -3,7 +3,8 @@
 #
 # Usage: tools/libspec.sh LIB [LIB...]        (LIB = a dir under ruby/spec/library)
 #
-# Reuses spinel's own ruby/spec harness (vendor/spinel/tools/rubyspec):
+# Reuses spinel's own ruby/spec harness (vendor/spinel/tools/rubyspec), after
+# tools/expand_shared.rb inlines the shared examples it would drop:
 # extract.rb splits each spec file into one program per `it`, run.sh compiles
 # and runs each under spinel and classifies it (PASS / FAIL / REJECT / ERROR /
 # HARNESS-SKEW = CRuby itself fails the extracted form).
@@ -35,7 +36,10 @@ for lib in "$@"; do
   [ -d "$src" ] || { echo "libspec: no such library spec dir: $src" >&2; continue; }
   ex="$WORK/ex-$lib"
   rm -rf "$ex"
-  "$REF_RUBY" "$SP/tools/rubyspec/extract.rb" "$src" "$ex" >/dev/null 2>"$WORK/extract-$lib.err" ||
+  # shared examples (it_behaves_like) inlined first: extract.rb has no notion of them
+  "$REF_RUBY" "$ROOT/tools/expand_shared.rb" "$src" "$WORK/src-$lib" >/dev/null 2>"$WORK/expand-$lib.err" ||
+    { echo "libspec[$lib]: shared-example expansion failed (see $WORK/expand-$lib.err)"; continue; }
+  "$REF_RUBY" "$SP/tools/rubyspec/extract.rb" "$WORK/src-$lib" "$ex" >/dev/null 2>"$WORK/extract-$lib.err" ||
     { echo "libspec[$lib]: extraction failed (see $WORK/extract-$lib.err)"; continue; }
   # the library's own requires: plain `require 'x'` at column 0, not the spec helper
   reqs=$(grep -rhE "^require ['\"][^'\"]+['\"]" "$src" --include='*.rb' |
