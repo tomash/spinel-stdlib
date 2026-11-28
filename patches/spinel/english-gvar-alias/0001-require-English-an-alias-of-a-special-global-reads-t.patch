@@ -1,8 +1,8 @@
-From e80231f893b885f35e97318e3bd3978855eee127 Mon Sep 17 00:00:00 2001
+From 142aa591bc8f70e734ee764e23b07486259ac442 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 17:50:34 +0100
-Subject: [PATCH] require "English": an alias of a special global reads that
- global
+Subject: [PATCH 1/2] require "English": an alias of a special global reads
+ that global
 
 `alias $ERROR_INFO $!` compiled, and $ERROR_INFO read nil: the gvar alias
 table (register_globals_consts) maps one storage slot onto another and
@@ -27,12 +27,12 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  packages/English/BSDL                         |  22 +++
  packages/English/COPYING                      |  56 ++++++
  packages/English/English.rb                   | 164 ++++++++++++++++++
- packages/English/README.md                    |  14 ++
+ packages/English/README.md                    |  20 +++
  packages/English/spin.toml                    |   4 +
  packages/English/test/english_aliases.rb      |  26 +++
- .../English/test/english_aliases.rb.expected  |  23 +++
+ .../English/test/english_aliases.rb.expected  |  21 +++
  src/spinel_parse.c                            | 120 ++++++++++++-
- 8 files changed, 423 insertions(+), 6 deletions(-)
+ 8 files changed, 427 insertions(+), 6 deletions(-)
  create mode 100644 packages/English/BSDL
  create mode 100644 packages/English/COPYING
  create mode 100644 packages/English/English.rb
@@ -303,10 +303,10 @@ index 000000000..bf7896dcd
 +alias $LAST_PAREN_MATCH        $+
 diff --git a/packages/English/README.md b/packages/English/README.md
 new file mode 100644
-index 000000000..e111b85a4
+index 000000000..08e262fff
 --- /dev/null
 +++ b/packages/English/README.md
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,20 @@
 +# English
 +
 +`require "English"`: readable names for the special globals (`$ERROR_INFO`
@@ -321,6 +321,12 @@ index 000000000..e111b85a4
 +The file is only `alias $NEW $special` lines. The front end resolves an alias
 +of a special global at parse time (`sp_gvar_alias_collect`,
 +src/spinel_parse.c): a read of `$NEW` is the node `$special` would have been.
++
++Spinel refuses to read `$@`, `$\`, `$.`, `$>`, `$<` and `$*` today, so
++their English names (`$ERROR_POSITION`, `$ORS` / `$OUTPUT_RECORD_SEPARATOR`,
++`$NR` / `$INPUT_LINE_NUMBER`, `$DEFAULT_OUTPUT`, `$DEFAULT_INPUT`, `$ARGV`)
++are refused at the read the same way. They are not a silent nil.
++
 diff --git a/packages/English/spin.toml b/packages/English/spin.toml
 new file mode 100644
 index 000000000..fedcde279
@@ -333,19 +339,20 @@ index 000000000..fedcde279
 +# Pre-installed spin package: ships with the compiler, versioned with it.
 diff --git a/packages/English/test/english_aliases.rb b/packages/English/test/english_aliases.rb
 new file mode 100644
-index 000000000..a228e7310
+index 000000000..f7a15cb35
 --- /dev/null
 +++ b/packages/English/test/english_aliases.rb
 @@ -0,0 +1,26 @@
-+# Each English name reads the special global it aliases: errinfo, match
-+# globals, separators, the process id and status, the last read line.
++# Each English name reads the special global it aliases: errinfo, the match
++# globals, the separators, the process id and status. (The English names of
++# the specials Spinel refuses to read today -- $@, $\, $., $>, $<, $* -- are
++# refused the same way, at the read.)
 +require "English"
 +
 +begin
 +  raise ArgumentError, "boom"
 +rescue
 +  p $ERROR_INFO.class, $ERROR_INFO.message
-+  p $ERROR_POSITION.is_a?(Array)
 +end
 +p $ERROR_INFO
 +
@@ -353,25 +360,23 @@ index 000000000..a228e7310
 +  p $MATCH, $PREMATCH, $POSTMATCH, $LAST_PAREN_MATCH
 +  p $LAST_MATCH_INFO.class, $LAST_MATCH_INFO[1]
 +end
++"zzz" =~ /q/
++p $MATCH, $LAST_MATCH_INFO
 +
 +p $PID == Process.pid, $PROCESS_ID == $$
 +system("exit 3")
 +p $CHILD_STATUS.exitstatus
-+p $FS.inspect, $FIELD_SEPARATOR.inspect, $OFS.inspect
-+p $RS, $INPUT_RECORD_SEPARATOR, $ORS.inspect
-+p $DEFAULT_OUTPUT == $stdout, $DEFAULT_INPUT == $stdin
-+p $ARGV
-+$OUTPUT_FIELD_SEPARATOR = nil
++p $FS.inspect, $FIELD_SEPARATOR.inspect, $OFS.inspect, $OUTPUT_FIELD_SEPARATOR.inspect
++p $RS, $INPUT_RECORD_SEPARATOR
 +puts "#{$ERROR_INFO.inspect} #$PID".start_with?("nil ")
 diff --git a/packages/English/test/english_aliases.rb.expected b/packages/English/test/english_aliases.rb.expected
 new file mode 100644
-index 000000000..d4d9ceeb5
+index 000000000..43e3e3dce
 --- /dev/null
 +++ b/packages/English/test/english_aliases.rb.expected
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,21 @@
 +ArgumentError
 +"boom"
-+true
 +nil
 +"o wor"
 +"hell"
@@ -379,18 +384,17 @@ index 000000000..d4d9ceeb5
 +"w"
 +MatchData
 +"w"
++nil
++nil
 +true
 +true
 +3
 +"nil"
 +"nil"
 +"nil"
-+"\n"
-+"\n"
 +"nil"
-+true
-+false
-+[]
++"\n"
++"\n"
 +true
 diff --git a/src/spinel_parse.c b/src/spinel_parse.c
 index 4df8efef4..02ae1607c 100644

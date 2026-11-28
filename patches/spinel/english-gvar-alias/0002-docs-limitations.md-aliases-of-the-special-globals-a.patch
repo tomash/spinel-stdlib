@@ -1,0 +1,61 @@
+From a0f81827aec0617f063d5ab52d29a93be31dfeca Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 22:15:12 +0100
+Subject: [PATCH 2/2] docs/limitations.md: aliases of the special globals are
+ resolved now
+
+The section said such an alias is rejected at compile time and that
+require "English" does not compile; the refusal it quoted was gone, and the
+alias read nil. It now describes the parse-time resolution.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/limitations.md | 32 +++++++++++++++-----------------
+ 1 file changed, 15 insertions(+), 17 deletions(-)
+
+diff --git a/docs/limitations.md b/docs/limitations.md
+index 497f7865b..90dd85ce7 100644
+--- a/docs/limitations.md
++++ b/docs/limitations.md
+@@ -2190,23 +2190,21 @@ machine word: `int64` on a 64-bit target, 32 bits on a 32-bit target) raises
+ `Integer` or a `Float` raise `RangeError` (`time out of range`) past the
+ `int64` range.
+ 
+-#### Aliasing the regexp match globals
+-
+-CRuby's `English` library aliases the punctuation match globals to readable
+-names (`alias $MATCH $&`, etc.). In Spinel the match globals (`$&`, `` $` ``,
+-`$'`, `$+`, `$~`) are not ordinary global-variable storage: a direct read lowers
+-to a special regexp runtime accessor. Supporting `alias $name $&` would require a
+-separate special-global alias mechanism plus broader `MatchData` compatibility,
+-outside the intended AOT subset. Aliasing one of these globals is rejected at
+-compile time rather than falling through to an undefined generated symbol:
+-
+-```
+-$ spinel uses_english.rb
+-Error: global aliasing of regexp special globals is not supported (alias $MATCH $&)
+-```
+-
+-Direct reads of the match globals work as usual; only aliasing them is
+-unsupported, so `require "English"` does not compile.
++#### Aliasing the special globals
++
++CRuby's `English` library gives the punctuation globals readable names
++(`alias $ERROR_INFO $!`, `alias $MATCH $&`, ...). The special globals aren't
++ordinary global-variable storage: codegen reads each by its node kind and
++name. So the front end resolves an alias of one before the node table
++(`sp_gvar_alias_collect`, src/spinel_parse.c). Every file's `alias $NEW
++$special` is collected first, and a read of `$NEW` anywhere in the program is
++then a read of `$special` (a write of `$NEW`, a write of `$special`).
++`require "English"` works this way.
++
++The specials Spinel refuses to read today (`$@`, `$\`, `$.`, `$>`, `$<`, `$*`)
++are refused under their English names too (`$ERROR_POSITION`, `$ORS`, `$NR`,
++`$DEFAULT_OUTPUT`, `$DEFAULT_INPUT`, `$ARGV`). An alias between two ordinary
++globals still shares one storage slot (`register_globals_consts`).
+ 
+ #### Block returns in required files
+ 
+-- 
+2.43.0
+
