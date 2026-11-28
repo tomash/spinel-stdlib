@@ -1,0 +1,7 @@
+#!/bin/bash
+# spinel with this repo's packages on the require path (-I packages/<name>
+# for each), so `require "prime"` finds packages/prime/prime.rb.
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+args=()
+for p in "$ROOT"/packages/*/; do args+=(-I "${p%/}"); done
+exec "$ROOT/vendor/spinel/bin/spinel" "${args[@]}" "$@"

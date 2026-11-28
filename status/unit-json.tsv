@@ -1,0 +1,171 @@
+json_coder_test__test_depth	ERROR	rc=1 uninitialized constant Coder (NameError)
+json_coder_test__test_json_coder_dump_NaN_or_Infinity	ERROR	rc=1 uninitialized constant Coder (NameError)
+json_coder_test__test_json_coder_dump_NaN_or_Infinity_loop	ERROR	rc=1 uninitialized constant Coder (NameError)
+json_coder_test__test_json_coder_hash_key	ERROR	rc=1 uninitialized constant Coder (NameError)
+json_coder_test__test_json_coder_load	ERROR	rc=1 uninitialized constant Coder (NameError)
+json_coder_test__test_json_coder_load_options	ERROR	rc=1 uninitialized constant Coder (NameError)
+json_coder_test__test_json_coder_options	ERROR	rc=1 uninitialized constant Coder (NameError)
+json_coder_test__test_json_coder_string_invalid_encoding	ERROR	rc=1 uninitialized constant Coder (NameError)
+json_coder_test__test_json_coder_with_proc	ERROR	rc=1 uninitialized constant Coder (NameError)
+json_coder_test__test_json_coder_with_proc_with_unsupported_value	ERROR	rc=1 uninitialized constant Coder (NameError)
+json_coder_test__test_nesting_recovery	ERROR	rc=1 uninitialized constant Coder (NameError)
+json_common_interface_test__test_create_id	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_deprecated_dump_default_options	HARNESS-SKEW	crash
+json_common_interface_test__test_dump	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+json_common_interface_test__test_dump_in_io	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_dump_should_modify_defaults	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_fast_generate	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_generate	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_generator	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_index	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_JSON	REJECT	unsupported call `JSON`
+json_common_interface_test__test_load	HARNESS-SKEW	crash
+json_common_interface_test__test_load_file	HARNESS-SKEW	crash
+json_common_interface_test__test_load_file_21	HARNESS-SKEW	crash
+json_common_interface_test__test_load_file_with_bad_default_external_encoding	HARNESS-SKEW	crash
+json_common_interface_test__test_load_file_with_option	HARNESS-SKEW	crash
+json_common_interface_test__test_load_file_with_option_21	HARNESS-SKEW	crash
+json_common_interface_test__test_load_file_with_option_shared	HARNESS-SKEW	crash
+json_common_interface_test__test_load_null	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_load_shared	HARNESS-SKEW	crash
+json_common_interface_test__test_load_with_options	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_load_with_proc	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_parse	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_parse_bang	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_parser	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_pretty_generate	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_state	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_unsafe_load	HARNESS-SKEW	crash
+json_common_interface_test__test_unsafe_load_default_options	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_unsafe_load_null	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_unsafe_load_with_options	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_unsafe_load_with_proc	REJECT	Object#extend is not supported by AOT compilation
+json_encoding_test__test_chars	REJECT	unsupported call `parse`
+json_encoding_test__test_control_character_handling	REJECT	unsupported Integer#chr with a non-constant or unsupported encoding
+json_encoding_test__test_deeply_nested_structures	REJECT	unsupported call `generate`
+json_encoding_test__test_empty_objects_and_arrays	REJECT	unsupported call `parse`
+json_encoding_test__test_generate	ERROR	rc=1 String#encode from UTF-8 to UTF-16BE: spinel has UTF-8, ASCII-8BIT and US-ASCII only (NotImplementedError)
+json_encoding_test__test_generate_shared_string	ERROR	rc=1 String#encode from UTF-8 to UTF-16BE: spinel has UTF-8, ASCII-8BIT and US-ASCII only (NotImplementedError)
+json_encoding_test__test_invalid_utf8_sequences	REJECT	unsupported call `generate`
+json_encoding_test__test_json_escaping_edge_cases	REJECT	unsupported call `parse`
+json_encoding_test__test_null_character_handling	REJECT	unsupported call `parse`
+json_encoding_test__test_parse	ERROR	rc=1 String#encode from UTF-8 to UTF-16BE: spinel has UTF-8, ASCII-8BIT and US-ASCII only (NotImplementedError)
+json_encoding_test__test_surrogate_pair_handling	REJECT	unsupported call `parse`
+json_encoding_test__test_unicode	REJECT	unsupported call `parse`
+json_encoding_test__test_very_large_json_strings	REJECT	unsupported call `generate`
+json_encoding_test__test_whitespace_handling	REJECT	unsupported call `parse`
+json_ext_parser_test__test_allocate	ERROR	rc=1 uninitialized constant Parser (NameError)
+json_ext_parser_test__test_error_messages	ERROR	rc=1 uninitialized constant JSONExtParserTest::ParserError (NameError)
+json_ext_parser_test__test_gc_stress	REJECT	undefined method 'stress' for a Class
+json_ext_parser_test__test_gc_stress_parser_new	REJECT	undefined method 'stress' for a Class
+json_generator_test__test_allow_nan	HARNESS-SKEW	crash
+json_generator_test__test_array_subclass_with_to_json	FAIL	MSPEC-DONE pass=1 fail=1
+json_generator_test__test_array_subclass_with_to_s	FAIL	MSPEC-DONE pass=1 fail=1
+json_generator_test__test_as_json_nan_does_not_call_to_json	REJECT	cannot trace to one 
+json_generator_test__test_backslash	REJECT	unsupported call `generate`
+json_generator_test__test_broken_bignum	REJECT	unsupported call `fork`
+json_generator_test__test_buffer_initial_length	REJECT	undefined method 'state' for a Class
+json_generator_test__test_configure_hash_conversion	REJECT	undefined method 'state' for a Class
+json_generator_test__test_configure_using_configure_and_merge	REJECT	undefined method 'state' for a Class
+json_generator_test__test_custom_object_as_keys	FAIL	MSPEC-DONE pass=0 fail=2
+json_generator_test__test_depth	REJECT	undefined method 'state' for a Class
+json_generator_test__test_depth_exception_calling_to_json	REJECT	cannot trace to one 
+json_generator_test__test_depth_nesting_error	REJECT	unsupported call `generate`
+json_generator_test__test_depth_nesting_error_generate	REJECT	undefined method 'state' for a Class
+json_generator_test__test_depth_nesting_error_Hash_to_json	REJECT	undefined method 'state' for a Class
+json_generator_test__test_depth_nesting_error_to_json	REJECT	undefined method 'state' for a Class
+json_generator_test__test_depth_restored_bad_to_json	REJECT	unsupported call operator write (unsupported receiver/attr)
+json_generator_test__test_depth_restored_bad_to_json_in_Array	REJECT	unsupported call operator write (unsupported receiver/attr)
+json_generator_test__test_depth_restored_bad_to_json_in_Hash	REJECT	unsupported call operator write (unsupported receiver/attr)
+json_generator_test__test_dump_strict	REJECT	unsupported call `dump`
+json_generator_test__test_dump_unenclosed_hash	REJECT	unsupported call `dump`
+json_generator_test__test_falsy_state	PASS	MSPEC-DONE pass=1 fail=0
+json_generator_test__test_fast_generate	HARNESS-SKEW	crash
+json_generator_test__test_fragment	ERROR	rc=1 uninitialized constant Fragment (NameError)
+json_generator_test__test_frozen	ERROR	rc=1 uninitialized constant State (NameError)
+json_generator_test__test_gc	REJECT	unsupported call `fork`
+json_generator_test__test_generate	REJECT	unsupported call `generate`
+json_generator_test__test_generate_custom	REJECT	unsupported call `generate`
+json_generator_test__test_generate_duplicate_keys_allowed	PASS	MSPEC-DONE pass=1 fail=0
+json_generator_test__test_generate_duplicate_keys_deprecated	HARNESS-SKEW	crash
+json_generator_test__test_generate_duplicate_keys_disallowed	FAIL	MSPEC-DONE pass=0 fail=2
+json_generator_test__test_generate_pretty	REJECT	unsupported call `pretty_generate`
+json_generator_test__test_generate_pretty_custom	REJECT	unsupported call `pretty_generate`
+json_generator_test__test_hash_likeness_set_string	HARNESS-SKEW	crash
+json_generator_test__test_hash_likeness_set_symbol	HARNESS-SKEW	crash
+json_generator_test__test_hash_subclass_with_to_json	FAIL	MSPEC-DONE pass=1 fail=1
+json_generator_test__test_hash_subclass_with_to_s	FAIL	MSPEC-DONE pass=1 fail=1
+json_generator_test__test_invalid_encoding_string	REJECT	unsupported call `invalid_object`
+json_generator_test__test_json_generate	REJECT	unsupported call `generate`
+json_generator_test__test_json_generate_as_json_convert_to_proc	ERROR	rc=1 unsupported JSON.generate option: strict (ArgumentError)
+json_generator_test__test_json_generate_error_detailed_message	REJECT	unsupported call `generate`
+json_generator_test__test_json_generate_float	PASS	MSPEC-DONE pass=18 fail=0
+json_generator_test__test_json_generate_unsupported_types	REJECT	unsupported call `generate`
+json_generator_test__test_json_state_to_h_roundtrip	REJECT	undefined method 'state' for a Class
+json_generator_test__test_nesting	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+json_generator_test__test_nesting_recovery	ERROR	rc=1 uninitialized constant State (NameError)
+json_generator_test__test_nonutf8_encoding	ERROR	rc=1 source sequence is illegal/malformed utf-8 (JSON::GeneratorError)
+json_generator_test__test_numbers_of_various_sizes	PASS	MSPEC-DONE pass=23 fail=0
+json_generator_test__test_own_state	REJECT	unsupported call `generate`
+json_generator_test__test_state_defaults	ERROR	rc=1 uninitialized constant State (NameError)
+json_generator_test__test_state_depth_to_json	ERROR	rc=1 MSPEC-FAIL: expected "[{\"depth\":2}]", got "[{\"depth\":\"#<Object:0x0000760e99838030>\"}]"
+json_generator_test__test_state_depth_to_json_recursive	ERROR	rc=1 uninitialized constant JSONGeneratorTest::NestingError (NameError)
+json_generator_test__test_states	HARNESS-SKEW	crash
+json_generator_test__test_string_ext_included_calls_super	ERROR	rc=1 undefined method 'test_string_ext_included_calls_super' for an instance of JSONGeneratorTest (NoMethodError)
+json_generator_test__test_string_subclass	ERROR	rc=1 undefined method 'new' for class JSONGeneratorTest::SpinelAnonClass1 (NoMethodError)
+json_generator_test__test_string_subclass_as_keys	FAIL	MSPEC-DONE pass=0 fail=1
+json_generator_test__test_string_subclass_with_broken_to_s	ERROR	rc=1 undefined method 'new' for class JSONGeneratorTest::SpinelAnonClass1 (NoMethodError)
+json_generator_test__test_string_subclass_with_to_json	PASS	MSPEC-DONE pass=2 fail=0
+json_generator_test__test_string_subclass_with_to_s	FAIL	MSPEC-DONE pass=1 fail=1
+json_generator_test__test_to_json_called_with_state_object	REJECT	Object#singleton_class is not supported by AOT compilation
+json_generator_test__test_utf8_multibyte	PASS	MSPEC-DONE pass=3 fail=0
+json_generator_test__test_valid_utf8_in_different_encoding	HARNESS-SKEW	crash
+json_parser_test__test_argument_encoding_for_binary_unmodified	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_argument_encoding_unmodified	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_backslash	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_construction	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_error_message_encoding	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_freeze	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_frozen	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_generate_core_subclasses_with_default_to_json	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_generate_core_subclasses_with_new_to_json	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_generate_of_core_subclasses	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_invalid_surogates	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_invalid_unicode_escape	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_nesting	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_allowed_control_chars_in_string	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_array_custom_array_derived_class	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_array_custom_non_array_derived_class	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_arrays	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_arrays_with_allow_trailing_comma	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_bigdecimals	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_big_integers	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_bignum	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_broken_string	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_comments	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_complex_objects	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_control_chars_in_string	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_duplicate_key	HARNESS-SKEW	crash
+json_parser_test__test_parse_error_incomplete_hash	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_error_message_length	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_error_snippet	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_escaped_key	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_json_primitive_values	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_leading_slash	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_more_complex_arrays	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_numbers	HARNESS-SKEW	crash
+json_parser_test__test_parse_object	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_object_custom_hash_derived_class	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_object_with_allow_trailing_comma	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parser_reset	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_simple_arrays	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_simple_objects	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_some_strings	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_string_mixed_unicode	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_values	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parse_whitespace_after_newline	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parsing	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_parsing_frozen_ascii8bit_string	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_some_wrong_inputs	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_symbolize_names	REJECT	class SubOpenStruct < OpenStruct
+json_parser_test__test_unicode_followed_by_newline	REJECT	class SubOpenStruct < OpenStruct
