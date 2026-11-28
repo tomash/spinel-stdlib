@@ -1,0 +1,148 @@
+From bb68822a7aad3fcf077cccf30396875b8069fd8b Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 22:43:42 +0100
+Subject: [PATCH] logger: sev_threshold, with_level; securerandom: rand,
+ gen_random
+
+Logger#sev_threshold / #sev_threshold= are #level / #level=, and
+#with_level(severity) { } runs the block at that level and puts the level
+back afterwards, a raise included (CRuby's override is per Fiber; this one
+is the logger's, for the block's extent).
+
+SecureRandom.rand is random_number (an Integer bound; the Float forms stay
+unmodelled, as for random_number) and SecureRandom.gen_random is
+random_bytes: Random::Formatter's other names.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/logger/logger.rb                     | 18 +++++++++++++++
+ packages/logger/test/logger_with_level.rb     | 23 +++++++++++++++++++
+ .../logger/test/logger_with_level.rb.expected |  6 +++++
+ packages/securerandom/securerandom.rb         | 11 +++++++++
+ .../securerandom/test/securerandom_rand.rb    |  8 +++++++
+ .../test/securerandom_rand.rb.expected        |  4 ++++
+ 6 files changed, 70 insertions(+)
+ create mode 100644 packages/logger/test/logger_with_level.rb
+ create mode 100644 packages/logger/test/logger_with_level.rb.expected
+ create mode 100644 packages/securerandom/test/securerandom_rand.rb
+ create mode 100644 packages/securerandom/test/securerandom_rand.rb.expected
+
+diff --git a/packages/logger/logger.rb b/packages/logger/logger.rb
+index 28ff508a8..fc57fd9d7 100644
+--- a/packages/logger/logger.rb
++++ b/packages/logger/logger.rb
+@@ -72,6 +72,24 @@ class Logger
+   def level=(sev)
+     @level = Logger.coerce_level(sev)
+   end
++  alias sev_threshold level
++  alias sev_threshold= level=
++
++  # The block runs with the level set to severity, and the level is put back
++  # after it. CRuby's override is per Fiber; this one is the logger's for
++  # the block's extent. The block's value is carried in a local, not left as
++  # the value of begin/ensure (see zlib.rb's GzipReader.open).
++  def with_level(severity)
++    prev = @level
++    @level = Logger.coerce_level(severity)
++    result = nil
++    begin
++      result = yield
++    ensure
++      @level = prev
++    end
++    result
++  end
+ 
+   def self.coerce_level(sev)
+     return sev if sev.is_a?(Integer)
+diff --git a/packages/logger/test/logger_with_level.rb b/packages/logger/test/logger_with_level.rb
+new file mode 100644
+index 000000000..8a02954c5
+--- /dev/null
++++ b/packages/logger/test/logger_with_level.rb
+@@ -0,0 +1,23 @@
++# Logger#sev_threshold / #sev_threshold= are #level / #level=; #with_level
++# runs a block at another level and puts the level back, also on a raise.
++require "logger"
++require "stringio"
++
++io = StringIO.new
++log = Logger.new(io)
++log.formatter = proc { |sev, _t, _p, msg| "#{sev}: #{msg}\n" }
++log.sev_threshold = Logger::WARN
++p log.level, log.sev_threshold
++log.info("hidden")
++r = log.with_level(:debug) do
++  log.debug("shown inside")
++  :done
++end
++p r, log.level
++log.debug("hidden again")
++begin
++  log.with_level(Logger::ERROR) { raise "boom" }
++rescue RuntimeError
++end
++p log.level
++print io.string
+diff --git a/packages/logger/test/logger_with_level.rb.expected b/packages/logger/test/logger_with_level.rb.expected
+new file mode 100644
+index 000000000..ac688c351
+--- /dev/null
++++ b/packages/logger/test/logger_with_level.rb.expected
+@@ -0,0 +1,6 @@
++2
++2
++:done
++2
++2
++DEBUG: shown inside
+diff --git a/packages/securerandom/securerandom.rb b/packages/securerandom/securerandom.rb
+index 3e06aec85..dda2d81ef 100644
+--- a/packages/securerandom/securerandom.rb
++++ b/packages/securerandom/securerandom.rb
+@@ -230,6 +230,17 @@ module SecureRandom
+     end
+   end
+ 
++  # Random::Formatter's other names: rand is random_number (an Integer bound;
++  # the Float forms are not modelled, as for random_number), gen_random is
++  # random_bytes
++  def self.rand(n = 0)
++    random_number(n)
++  end
++
++  def self.gen_random(n)
++    random_bytes(n)
++  end
++
+   # Base64 over an explicit alphabet, so the standard and URL-safe forms are
+   # one implementation. Written out rather than delegating to the `base64`
+   # package: that would make this package's entropy depend on another
+diff --git a/packages/securerandom/test/securerandom_rand.rb b/packages/securerandom/test/securerandom_rand.rb
+new file mode 100644
+index 000000000..9b6fde8c1
+--- /dev/null
++++ b/packages/securerandom/test/securerandom_rand.rb
+@@ -0,0 +1,8 @@
++# SecureRandom.rand is random_number for an Integer bound, gen_random is
++# random_bytes.
++require "securerandom"
++
++v = SecureRandom.rand(10)
++p v.is_a?(Integer), v >= 0 && v < 10
++p Array.new(200) { SecureRandom.rand(3) }.uniq.sort
++p SecureRandom.gen_random(16).bytesize
+diff --git a/packages/securerandom/test/securerandom_rand.rb.expected b/packages/securerandom/test/securerandom_rand.rb.expected
+new file mode 100644
+index 000000000..0985179fb
+--- /dev/null
++++ b/packages/securerandom/test/securerandom_rand.rb.expected
+@@ -0,0 +1,4 @@
++true
++true
++[0, 1, 2]
++16
+-- 
+2.43.0
+

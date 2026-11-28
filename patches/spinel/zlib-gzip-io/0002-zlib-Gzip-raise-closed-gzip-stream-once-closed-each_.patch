@@ -1,0 +1,144 @@
+From af26d473d1b748b9dda9f2bc689ad628efbc269f Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 22:44:46 +0100
+Subject: [PATCH 2/2] zlib: Gzip* raise "closed gzip stream" once closed;
+ each_byte/each_char/each answer an Enumerator without a block
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/zlib/test/zlib_gzip_io.rb          | 13 +++++++++++++
+ packages/zlib/test/zlib_gzip_io.rb.expected |  5 +++++
+ packages/zlib/zlib.rb                       | 18 +++++++++++++++++-
+ 3 files changed, 35 insertions(+), 1 deletion(-)
+
+diff --git a/packages/zlib/test/zlib_gzip_io.rb b/packages/zlib/test/zlib_gzip_io.rb
+index 8a24e7246..de013358e 100644
+--- a/packages/zlib/test/zlib_gzip_io.rb
++++ b/packages/zlib/test/zlib_gzip_io.rb
+@@ -53,3 +53,16 @@ rescue EOFError
+   puts "EOFError"
+ end
+ p r.finish.class
++
++# without a block, an Enumerator; after close, the stream's fields raise
++r2 = Zlib::GzipReader.new(StringIO.new(bytes))
++p r2.each_byte.first(3), r2.each_char.first(2), r2.each.first(1)
++w2 = Zlib::GzipWriter.new(StringIO.new(+""))
++w2.comment = "c"
++w2.close
++begin
++  w2.comment
++rescue Zlib::GzipFile::Error => e
++  puts "GzipFile::Error: #{e.message}"
++end
++p w2.closed?
+diff --git a/packages/zlib/test/zlib_gzip_io.rb.expected b/packages/zlib/test/zlib_gzip_io.rb.expected
+index 1ac693759..301dce45e 100644
+--- a/packages/zlib/test/zlib_gzip_io.rb.expected
++++ b/packages/zlib/test/zlib_gzip_io.rb.expected
+@@ -37,3 +37,8 @@ true
+ FIRST LINE
+ EOFError
+ StringIO
++[102, 105, 114]
++["s", "t"]
++[" line\n"]
++GzipFile::Error: closed gzip stream
++true
+diff --git a/packages/zlib/zlib.rb b/packages/zlib/zlib.rb
+index f5feed4e6..e0d55e3c0 100644
+--- a/packages/zlib/zlib.rb
++++ b/packages/zlib/zlib.rb
+@@ -554,6 +554,7 @@ module Zlib
+     end
+ 
+     def data
++      raise Zlib::GzipFile::Error, "closed gzip stream" if @closed
+       @inflated ||= Zlib.raw_inflate(__raw, Zlib::MAX_WBITS + 16)
+       @data ||= @inflated
+     end
+@@ -647,6 +648,7 @@ module Zlib
+     end
+ 
+     def each_byte
++      return enum_for(:each_byte) unless block_given?
+       while (b = getbyte)
+         yield b
+       end
+@@ -654,6 +656,7 @@ module Zlib
+     end
+ 
+     def each_char
++      return enum_for(:each_char) unless block_given?
+       while (c = getc)
+         yield c
+       end
+@@ -696,6 +699,7 @@ module Zlib
+     end
+ 
+     def each(sep = $/, limit = nil, chomp: false)
++      return enum_for(:each) unless block_given?   # (enum_for with arguments is refused: the Enumerator uses the defaults)
+       while (l = gets(sep, limit, chomp: chomp))
+         yield l
+       end
+@@ -755,6 +759,7 @@ module Zlib
+     end
+ 
+     def __hbyte(i)
++      raise Zlib::GzipFile::Error, "closed gzip stream" if @closed
+       __raw.getbyte(i) || 0
+     end
+ 
+@@ -862,37 +867,48 @@ module Zlib
+     end
+ 
+     def mtime
++      __open_check
+       Time.at(@mtime || 0)
+     end
+ 
+     def orig_name
++      __open_check
+       @orig_name
+     end
+ 
+     def comment
++      __open_check
+       @comment
+     end
+ 
+     def level
++      __open_check
+       @level
+     end
+ 
+     def os_code
++      __open_check
+       Zlib::OS_CODE
+     end
+ 
+     # the CRC-32 and the length of what was written so far
+     def crc
++      __open_check
+       @crc
+     end
+ 
+     def pos
++      __open_check
+       @size
+     end
+     alias tell pos
+ 
+-    def __before_header
++    def __open_check
+       raise Zlib::GzipFile::Error, "closed gzip stream" if @closed
++    end
++
++    def __before_header
++      __open_check
+       raise Zlib::GzipFile::Error, "header is already written" if @header
+     end
+ 
+-- 
+2.43.0
+

@@ -1,4 +1,4 @@
-From 3c40a9630341b07b22ceb5948ce2607a335b1f08 Mon Sep 17 00:00:00 2001
+From 44cbee6f3a59493d5f6524f514b0d52e708702c0 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:17:55 +0100
 Subject: [PATCH] stringio: reopen
@@ -69,7 +69,7 @@ index fd3b7cc47..5afbccc44 100644
  sp_int sp_StringIO_truncate(sp_StringIO *s, sp_int l);
  void sp_StringIO_close(sp_StringIO *s);
 diff --git a/packages/stringio/stringio.rb b/packages/stringio/stringio.rb
-index 02dad0c9a..aacf78f80 100644
+index 78ff1a8c8..53afa6ec0 100644
 --- a/packages/stringio/stringio.rb
 +++ b/packages/stringio/stringio.rb
 @@ -100,6 +100,9 @@ module StringIOPackage
@@ -82,7 +82,7 @@ index 02dad0c9a..aacf78f80 100644
    native_method :sync,     [], :bool,    "sp_StringIO_sync"
    native_method :isatty,   [], :bool,    "sp_StringIO_isatty"
    native_method :tty?,     [], :bool,    "sp_StringIO_isatty"
-@@ -300,4 +303,37 @@ class StringIO
+@@ -304,4 +307,37 @@ class StringIO
        Encoding::UTF_8
      end
    end

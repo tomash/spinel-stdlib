@@ -1,0 +1,304 @@
+From 3e848349d01e1361e3d7ec97ac8e7dcd68bb005b Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 22:42:43 +0100
+Subject: [PATCH] pathname: the FileTest predicates, chmod/chown/utime and
+ links, fnmatch, each_entry, opendir, mountpoint?, sub, ===
+
+Pathname lacked 35 of CRuby's methods, most of them File's or Dir's answer
+for the path, which Spinel's File and Dir already give: the rest of
+FileTest (blockdev? chardev? executable_real? grpowned? owned? pipe?
+readable_real? setgid? setuid? size? socket? sticky? world_readable?
+world_writable? writable_real?), birthtime, readlink, chmod / lchmod,
+chown / lchown, utime / lutime, truncate, make_link / make_symlink,
+fnmatch / fnmatch?, each_entry and opendir; and mountpoint? (CRuby's: on
+another device than its parent, or its own parent), sub and ===. The
+header's "not modelled" list shrinks to #sysopen and Pathname.mktmpdir.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/pathname/pathname.rb                 | 148 +++++++++++++++++-
+ packages/pathname/test/pathname_file_ops.rb   |  45 ++++++
+ .../test/pathname_file_ops.rb.expected        |  39 +++++
+ 3 files changed, 227 insertions(+), 5 deletions(-)
+ create mode 100644 packages/pathname/test/pathname_file_ops.rb
+ create mode 100644 packages/pathname/test/pathname_file_ops.rb.expected
+
+diff --git a/packages/pathname/pathname.rb b/packages/pathname/pathname.rb
+index 97958d513..851bf4f15 100644
+--- a/packages/pathname/pathname.rb
++++ b/packages/pathname/pathname.rb
+@@ -10,11 +10,9 @@
+ # touches the disk, so it answers for paths that do not exist. The rest
+ # delegates to File and Dir with the receiver as the path argument.
+ #
+-# This covers the surface a program actually reaches for rather than every
+-# CRuby corner. Not modelled: the Find/FileUtils-backed corners (#find is here
+-# but #each_entry, #chown, #lchmod are not), #opendir, #sysopen, #make_link /
+-# #make_symlink and #birthtime. Kernel#Pathname() is the toplevel method at
+-# the end of this file, spelled the way BigDecimal() and URI() are.
++# Not modelled: #sysopen and Pathname.mktmpdir. Kernel#Pathname() is the
++# toplevel method at the end of this file, spelled the way BigDecimal() and
++# URI() are.
+ 
+ class Pathname
+   include Comparable
+@@ -78,6 +76,14 @@ class Pathname
+     self == other
+   end
+ 
++  alias === ==
++
++  # the path with String#sub applied, as a Pathname
++  def sub(pattern, replacement = nil)
++    return Pathname.new(@path.sub(pattern, replacement)) if replacement
++    Pathname.new(@path.sub(pattern) { |m| yield m })
++  end
++
+   def hash
+     @path.hash
+   end
+@@ -303,6 +309,128 @@ class Pathname
+     Pathname.new(File.realdirpath(@path))
+   end
+ 
++  # the rest of FileTest, as File answers it for the path
++  def blockdev?
++    File.blockdev?(@path)
++  end
++
++  def chardev?
++    File.chardev?(@path)
++  end
++
++  def executable_real?
++    File.executable_real?(@path)
++  end
++
++  def grpowned?
++    File.grpowned?(@path)
++  end
++
++  def owned?
++    File.owned?(@path)
++  end
++
++  def pipe?
++    File.pipe?(@path)
++  end
++
++  def readable_real?
++    File.readable_real?(@path)
++  end
++
++  def setgid?
++    File.setgid?(@path)
++  end
++
++  def setuid?
++    File.setuid?(@path)
++  end
++
++  def size?
++    File.size?(@path)
++  end
++
++  def socket?
++    File.socket?(@path)
++  end
++
++  def sticky?
++    File.sticky?(@path)
++  end
++
++  def world_readable?
++    File.world_readable?(@path)
++  end
++
++  def world_writable?
++    File.world_writable?(@path)
++  end
++
++  def writable_real?
++    File.writable_real?(@path)
++  end
++
++  def birthtime
++    File.birthtime(@path)
++  end
++
++  def readlink
++    Pathname.new(File.readlink(@path))
++  end
++
++  # A mount point: on another device than its parent, or its own parent ("/")
++  def mountpoint?
++    st = lstat
++    up = parent.lstat
++    st.dev != up.dev || st.ino == up.ino
++  rescue Errno::ENOENT
++    false
++  end
++
++  # ---- changing the file ----
++
++  def chmod(mode)
++    File.chmod(mode, @path)
++  end
++
++  def lchmod(mode)
++    File.lchmod(mode, @path)
++  end
++
++  def chown(owner, group)
++    File.chown(owner, group, @path)
++  end
++
++  def lchown(owner, group)
++    File.lchown(owner, group, @path)
++  end
++
++  def utime(atime, mtime)
++    File.utime(atime, mtime, @path)
++  end
++
++  def lutime(atime, mtime)
++    File.lutime(atime, mtime, @path)
++  end
++
++  def truncate(length)
++    File.truncate(@path, length)
++  end
++
++  # this path as a hard link / a symbolic link to old
++  def make_link(old)
++    File.link(old, @path)
++  end
++
++  def make_symlink(old)
++    File.symlink(old, @path)
++  end
++
++  def fnmatch(pattern, flags = 0)
++    File.fnmatch(pattern, @path, flags)
++  end
++  alias fnmatch? fnmatch
++
+   # ---- reading and writing ----
+ 
+   def read
+@@ -344,6 +472,16 @@ class Pathname
+     Dir.entries(@path).map { |x| Pathname.new(x) }
+   end
+ 
++  # each entry's name, "." and ".." included, as a Pathname
++  def each_entry
++    Dir.foreach(@path) { |x| yield Pathname.new(x) }
++    nil
++  end
++
++  def opendir
++    Dir.open(@path) { |dir| yield dir }
++  end
++
+   # The children without "." and "..": full paths by default, bare names
+   # with `with_directory` false (CRuby's argument of the same name).
+   def children(with_directory = true)
+diff --git a/packages/pathname/test/pathname_file_ops.rb b/packages/pathname/test/pathname_file_ops.rb
+new file mode 100644
+index 000000000..26d43cb17
+--- /dev/null
++++ b/packages/pathname/test/pathname_file_ops.rb
+@@ -0,0 +1,45 @@
++# The FileTest predicates, link and mode changes, fnmatch, each_entry,
++# opendir, mountpoint?, sub and === -- each File's / Dir's answer for the path.
++require "pathname"
++
++root = Pathname.new("/tmp/spinel_pn_ops_#{Process.pid}")
++root.rmtree if root.exist?
++root.mkpath
++f = root + "data.txt"
++f.write("hello world\n")
++
++p f.size?, (root + "none").size?, f.owned?, f.grpowned?
++p f.pipe?, f.socket?, f.blockdev?, f.chardev?, Pathname.new("/dev/null").chardev?
++p f.setuid?, f.setgid?, f.sticky?
++f.chmod(0644)
++p f.stat.mode & 0777, f.world_readable?, f.world_writable?
++p f.readable_real?, f.writable_real?, f.executable_real?
++f.chmod(0600)
++p f.world_readable?
++p f.birthtime.is_a?(Time) rescue p NotImplementedError
++
++f.truncate(5)
++p f.read
++t = Time.at(1_000_000_000)
++f.utime(t, t)
++p f.mtime.to_i
++
++ln = root + "hard.txt"
++ln.make_link(f)
++p ln.read, ln.stat.nlink
++sl = root + "soft.txt"
++sl.make_symlink(f)
++p sl.symlink?, sl.readlink.to_s == f.to_s, sl.readlink.class
++
++p f.fnmatch("*.txt"), f.fnmatch?("*.rb"), Pathname.new("a/b").fnmatch("a/*")
++names = []
++root.each_entry { |e| names << e.to_s }
++p names.sort
++p root.opendir { |d| d.children.sort }
++
++p Pathname.new("/").mountpoint?, root.mountpoint?
++p f.sub(/data/, "info").basename.to_s, f.sub(/\.txt\z/) { |m| m.upcase }.basename.to_s
++p Pathname.new("x") === Pathname.new("x"), Pathname.new("x") === "x"
++
++root.rmtree
++p root.exist?
+diff --git a/packages/pathname/test/pathname_file_ops.rb.expected b/packages/pathname/test/pathname_file_ops.rb.expected
+new file mode 100644
+index 000000000..b9e3fe64f
+--- /dev/null
++++ b/packages/pathname/test/pathname_file_ops.rb.expected
+@@ -0,0 +1,39 @@
++12
++nil
++true
++true
++false
++false
++false
++false
++true
++false
++false
++false
++420
++420
++nil
++true
++true
++false
++nil
++true
++"hello"
++1000000000
++"hello"
++2
++true
++true
++Pathname
++true
++false
++true
++[".", "..", "data.txt", "hard.txt", "soft.txt"]
++["data.txt", "hard.txt", "soft.txt"]
++true
++false
++"info.txt"
++"data.TXT"
++true
++false
++false
+-- 
+2.43.0
+
