@@ -3,10 +3,14 @@
 Compiler bugs and gaps hit on the way, each with the smallest repro found.
 Spinel `862f66d19` (2026-11-28) unless noted.
 
-Upstream so far: StringIO gaps, draft PR matz/spinel#12831 (patch 0001);
-shared examples in the rubyspec harness, matz/spinel#12832 (#15 below).
+Upstream so far: StringIO gaps, PR matz/spinel#12831 (patches 0001-0002);
+shared examples in the rubyspec harness, matz/spinel#12832 (#15). Filed with
+a re-verified repro: #1 → matz/spinel#12855, #2 → #12856, #5 → #12854,
+#10 → #12853, #12 → #12857, #14 → #12858. Not filed: #3, #6, #7, #8 (no
+standalone repro yet: they need prime.rb's full context), #9/#11 (gaps,
+not bugs), #4 (a PR instead), #13 (unreduced).
 
-## 1. A raising base-class stub + an Integer override → C that doesn't compile
+## 1. A raising base-class stub + an Integer override → C that doesn't compile — matz/spinel#12855
 
 ```ruby
 class Base
@@ -49,7 +53,7 @@ shape compiled but segfaulted in `sp_raise_cls` (`strcmp` on NULL) at
 `loop do yield succ end`. **Workaround in packages/prime**: the abstract
 stubs (`PseudoPrimeGenerator#succ/next/rewind`) are left out.
 
-## 2. `private_constant` on a builtin class, read from its own reopened method
+## 2. `private_constant` on a builtin class, read from its own reopened method — matz/spinel#12856
 
 ```ruby
 class Integer
@@ -104,7 +108,7 @@ across the spliced files. Then emit each read of `$NEW` as the node
 for the four match globals), and each write as a write of `$special`
 (CRuby refuses writes to the match globals the same way).
 
-## 5. Forwarding a block through `method_missing` is refused as recursion
+## 5. Forwarding a block through `method_missing` is refused as recursion — matz/spinel#12854
 
 ```ruby
 class Delegator < BasicObject
@@ -175,7 +179,7 @@ slice)`. `Prime.each(n) { |x| primes << x }` called directly is fine.
 but `#size` of an Enumerator whose size is `Float::INFINITY` raises
 NotImplementedError ("Infinity on a boxed Enumerator is not an Integer").
 
-## 10. A block forwarded through `method_missing` → C that doesn't compile
+## 10. A block forwarded through `method_missing` → C that doesn't compile — matz/spinel#12853
 
 ```ruby
 class Delegator < BasicObject
@@ -214,7 +218,7 @@ better, one forwarder per public instance method of `Const`, which the
 compiler knows). Tempfile (`class Tempfile < DelegateClass(File)`) and
 WeakRef need it.
 
-## 12. `NativeStructClass.allocate` → `sp_<Class>_pool_head` undeclared
+## 12. `NativeStructClass.allocate` → `sp_<Class>_pool_head` undeclared — matz/spinel#12857
 
 ```ruby
 require "stringio"
@@ -234,7 +238,7 @@ front end (no cc) after 7 minutes on one 1.8 GHz core, and I stopped it. Not
 reduced yet. It may be the analysis fixpoint over Matrix's numeric unions
 (Integer/Rational/Float/Complex elements).
 
-## 14. A poly call of an IO method name that a StringIO Ruby method also answers is mistyped
+## 14. A poly call of an IO method name that a StringIO Ruby method also answers is mistyped — matz/spinel#12858
 
 ```ruby
 require "stringio"
