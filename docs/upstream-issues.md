@@ -1,7 +1,10 @@
 # Upstream issues found while porting
 
 Compiler bugs and gaps hit on the way, each with the smallest repro found.
-Spinel `862f66d19` (2026-11-28) unless noted. None filed yet.
+Spinel `862f66d19` (2026-11-28) unless noted.
+
+Upstream so far: StringIO gaps, draft PR matz/spinel#12831 (patch 0001);
+shared examples in the rubyspec harness, matz/spinel#12832 (#15 below).
 
 ## 1. A raising base-class stub + an Integer override → C that doesn't compile
 
@@ -230,6 +233,33 @@ cc: `error: 'sp_StringIO_pool_head' undeclared`: `allocate` on a
 front end (no cc) after 7 minutes on one 1.8 GHz core, and I stopped it. Not
 reduced yet. It may be the analysis fixpoint over Matrix's numeric unions
 (Integer/Rational/Float/Complex elements).
+
+## 14. A poly call of an IO method name that a StringIO Ruby method also answers is mistyped
+
+```ruby
+require "stringio"
+class StringIO
+  def binmode = self
+end
+[0, 1].each do |i|
+  x = [STDOUT, StringIO.new][i]
+  p x.binmode.class      # CRuby: IO, StringIO
+end
+```
+
+The call is typed by the IO arm (`sp_File *`), and the StringIO arm's
+`sp_StringIO *` is assigned to it: `error: assignment to 'sp_File *' from
+incompatible pointer type 'sp_StringIO *'`. The corpus test
+`nonblock_io_no_args_on_mixed_value` hits it as soon as StringIO gets a
+`binmode` (its computed `method(n)` over [Res, StringIO] wraps every zero-arg
+method). A `native_method ... :self` (as `#flush`) is not affected, so
+patch 0001's `#binmode` is one.
+
+## 15. The rubyspec harness never extracts shared examples (filed: matz/spinel#12832)
+
+`it_behaves_like` lines are dropped, and `shared/*.rb` is never globbed.
+Inlining them (`tools/expand_shared.rb`) takes the 21 measured core suites
+from 6,992 to 11,561 examples, and library/stringio from 353 to 522.
 
 ## Test-harness observations (not bugs)
 
