@@ -11,6 +11,7 @@ fails the extracted program) is left out. Regenerate the table with
 | suite | scored | pass | fail | reject | error | skew | pass % |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | stringio.before | 319 | 141 | 32 | 27 | 119 | 34 | 44% |
+| stringio.only | 79 | 56 | 14 | 0 | 9 | 1 | 71% |
 | unit-json | 152 | 6 | 8 | 111 | 27 | 19 | 4% |
 
 <details><summary><b>stringio.before</b>: top reasons</summary>
@@ -27,6 +28,14 @@ fails the extracted program) is left out. Regenerate the table with
 - 7 × `ERROR: undefined method 'each_codepoint' for an instance of StringIO (NoMethodError)`
 - 6 × `ERROR: undefined method 'external_encoding' for an instance of StringIO (NoMethodError)`
 - 5 × `ERROR: no block given (yield) (LocalJumpError)`
+
+</details>
+
+<details><summary><b>stringio.only</b>: top reasons</summary>
+
+- 14 × `FAIL: assertion failed`
+- 7 × `ERROR: no block given (yield) (LocalJumpError)`
+- 2 × `ERROR: not modifiable string (IOError)`
 
 </details>
 
@@ -52,8 +61,12 @@ fails the extracted program) is left out. Regenerate the table with
 * **stringio.before**: the full ruby/spec `library/stringio` against
   upstream's StringIO. Of the 119 errors, most are NoMethodErrors for
   methods StringIO doesn't have. **stringio.only** is the 80 examples of
-  the methods `patches/spinel/0001` adds, re-run with the patch applied.
-  Before the patch the same 80 were 5 pass, 2 fail, 72 error, 1 skew.
+  the methods `patches/spinel/0001` adds, re-run with the patch's first
+  commit applied: 56 pass, 14 fail, 9 error (before: 5 pass, 2 fail, 72
+  error). Upstream as matz/spinel#12831.
+* These runs predate `tools/expand_shared.rb`: without it the shared
+  examples were never extracted (library/stringio has 522 examples with
+  them, 353 without). Re-runs will count them.
 * **unit-json**: ruby/json 2.18.0's own suite through `tools/unit_lite`.
   This run used the extractor before it pruned guarded fixture classes (the
   47 `SubOpenStruct` rejects). Re-running it is on the list. The remaining

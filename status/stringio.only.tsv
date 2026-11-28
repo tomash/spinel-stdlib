@@ -1,0 +1,80 @@
+binmode_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+binmode_spec__002	FAIL	MSPEC-DONE pass=1 fail=1
+binmode_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+closed_read_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+closed_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+closed_write_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+close_read_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+close_read_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+close_read_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+close_read_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+close_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+close_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+close_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+close_write_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+close_write_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+close_write_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+close_write_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+each_codepoint_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_codepoint_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_codepoint_spec__003	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_codepoint_spec__004	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_codepoint_spec__005	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_codepoint_spec__006	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_codepoint_spec__007	ERROR	rc=1 no block given (yield) (LocalJumpError)
+external_encoding_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+external_encoding_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+external_encoding_spec__003	FAIL	MSPEC-DONE pass=1 fail=1
+internal_encoding_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+lineno_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+lineno_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+printf_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+printf_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+printf_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__010	PASS	MSPEC-DONE pass=2 fail=0
+set_encoding_by_bom_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+set_encoding_by_bom_spec__002	FAIL	MSPEC-DONE pass=4 fail=2
+set_encoding_by_bom_spec__003	FAIL	MSPEC-DONE pass=0 fail=6
+set_encoding_by_bom_spec__004	FAIL	MSPEC-DONE pass=0 fail=6
+set_encoding_by_bom_spec__005	FAIL	MSPEC-DONE pass=0 fail=6
+set_encoding_by_bom_spec__006	FAIL	MSPEC-DONE pass=0 fail=6
+set_encoding_by_bom_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+set_encoding_by_bom_spec__008	PASS	MSPEC-DONE pass=12 fail=0
+set_encoding_by_bom_spec__009	PASS	MSPEC-DONE pass=6 fail=0
+set_encoding_by_bom_spec__010	PASS	MSPEC-DONE pass=6 fail=0
+set_encoding_by_bom_spec__011	FAIL	MSPEC-DONE pass=0 fail=9
+set_encoding_by_bom_spec__012	PASS	MSPEC-DONE pass=18 fail=0
+set_encoding_by_bom_spec__013	PASS	MSPEC-DONE pass=3 fail=0
+set_encoding_by_bom_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+set_encoding_by_bom_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+set_encoding_by_bom_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+set_encoding_by_bom_spec__017	FAIL	MSPEC-DONE pass=0 fail=1
+set_encoding_by_bom_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+set_encoding_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+set_encoding_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+set_encoding_spec__003	FAIL	MSPEC-DONE pass=0 fail=2
+sync_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sync_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+ungetbyte_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+ungetbyte_spec__002	ERROR	rc=1 not modifiable string (IOError)
+ungetbyte_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+ungetbyte_spec__004	ERROR	rc=1 not modifiable string (IOError)
+ungetc_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+ungetc_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+ungetc_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+ungetc_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+ungetc_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+ungetc_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+ungetc_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+ungetc_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+ungetc_spec__009	PASS	MSPEC-DONE pass=2 fail=0
+ungetc_spec__010	HARNESS-SKEW	crash
+ungetc_spec__011	FAIL	MSPEC-DONE pass=0 fail=1
+ungetc_spec__012	PASS	MSPEC-DONE pass=2 fail=0
+write_nonblock_spec__001	PASS	MSPEC-DONE pass=1 fail=0
