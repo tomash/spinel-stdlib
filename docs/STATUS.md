@@ -10,9 +10,18 @@ fails the extracted program) is left out. Regenerate the table with
 <!-- generated: ruby tools/status.rb -->
 | suite | scored | pass | fail | reject | error | skew | pass % |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| prime | 64 | 50 | 1 | 0 | 13 | 4 | 78% |
 | stringio.before | 319 | 141 | 32 | 27 | 119 | 34 | 44% |
 | stringio.only | 79 | 56 | 14 | 0 | 9 | 1 | 71% |
+| stringscanner | 143 | 113 | 6 | 11 | 13 | 127 | 79% |
 | unit-json | 152 | 6 | 8 | 111 | 27 | 19 | 4% |
+
+<details><summary><b>prime</b>: top reasons</summary>
+
+- 13 × `ERROR: undefined method 'each' for class Prime (NoMethodError)`
+- 1 × `FAIL: assertion failed`
+
+</details>
 
 <details><summary><b>stringio.before</b>: top reasons</summary>
 
@@ -36,6 +45,20 @@ fails the extracted program) is left out. Regenerate the table with
 - 14 × `FAIL: assertion failed`
 - 7 × `ERROR: no block given (yield) (LocalJumpError)`
 - 2 × `ERROR: not modifiable string (IOError)`
+
+</details>
+
+<details><summary><b>stringscanner</b>: top reasons</summary>
+
+- 6 × `FAIL: assertion failed`
+- 5 × `ERROR: undefined method 'search_full' for an instance of StringScanner (NoMethodError)`
+- 5 × `REJECT: Class.new(String) without a block is not supported yet (the call makes its class at run ti`
+- 4 × `ERROR: undefined method 'scan_full' for an instance of StringScanner (NoMethodError)`
+- 4 × `REJECT: unsupported call 'instance_method'`
+- 2 × `ERROR: undefined method 'beginning_of_line?' for an instance of StringScanner (NoMethodError)`
+- 2 × `ERROR: undefined method 'size' for an instance of StringScanner (NoMethodError)`
+- 1 × `REJECT: undefined method 'must_C_version' for a Class`
+- 1 × `REJECT: unsupported native method 'sp_StringScanner_concat' argument N (declared  '<<'`
 
 </details>
 
@@ -73,7 +96,12 @@ fails the extracted program) is left out. Regenerate the table with
   rejects: test setup that calls `obj.extend` (refused by design) and the
   JSON surface that is codegen in spinel (`JSON::State`, `JSON::Parser`,
   `JSON::Coder`, generate/parse options).
-* **prime**: ruby/spec `library/prime` against `packages/prime`.
+* **prime**: ruby/spec `library/prime` against `packages/prime` (shared examples
+  inlined): 50 pass, 1 fail, 13 error. All 13 errors are matz/spinel#12861, and
+  the package now works around it.
+* **stringscanner**: upstream's strscan, before matz/spinel#12860, and before the
+  chained-predicate rewrite (hence 127 skew): 113 of 143. All 13 errors are
+  the methods #12860 adds.
 
 ## Not measured yet
 
