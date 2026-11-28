@@ -92,6 +92,15 @@ such aliases). Fix direction: resolve the special names in the same alias
 table (they are compile-time names), or refuse the alias rather than
 reading nil.
 
+The special globals are recognised by node name all over codegen
+(`codegen_expr.c` checks `"$~"`, `"$$"`; `` $& ``/`` $` ``/`$'`/`$+` are
+`BackReferenceReadNode`s). So the least invasive fix is a parse-time
+rewrite in `spinel_parse.c`. First collect every `alias $NEW $special`
+across the spliced files. Then emit each read of `$NEW` as the node
+`$special` would have been (same type and name; a `BackReferenceReadNode`
+for the four match globals), and each write as a write of `$special`
+(CRuby refuses writes to the match globals the same way).
+
 ## 5. Forwarding a block through `method_missing` is refused as recursion
 
 ```ruby
@@ -162,6 +171,65 @@ slice)`. `Prime.each(n) { |x| primes << x }` called directly is fine.
 `Enumerator.new(size) { |y| m(arg) { |*v| y.yield(*v) } }` compiles,
 but `#size` of an Enumerator whose size is `Float::INFINITY` raises
 NotImplementedError ("Infinity on a boxed Enumerator is not an Integer").
+
+## 10. A block forwarded through `method_missing` → C that doesn't compile
+
+```ruby
+class Delegator < BasicObject
+  def initialize(obj) = __setobj__(obj)
+  def method_missing(m, *args, &block)
+    __getobj__.__send__(m, *args, &block)
+  end
+  def respond_to_missing?(m, priv) = __getobj__.respond_to?(m, priv)
+end
+class SimpleDelegator < Delegator
+  def __getobj__ = @delegate_sd_obj
+  def __setobj__(obj)
+    @delegate_sd_obj = obj
+  end
+end
+s = SimpleDelegator.new([3, 1, 2])
+s.each { |x| print x }
+p s.map { |x| x * 2 }
+```
+
+The front end accepts it (unlike #5, no method of a subclass calls a missing
+method), and cc fails: `_proc_main_7: error: cannot convert to a pointer
+type`. With #5, this is what keeps `delegate` out: SimpleDelegator works
+only for calls that take no block.
+
+## 11. `class X < DelegateClass(Y)` (feature)
+
+`unsupported superclass expression (a call other than Struct.new,
+Data.define, a Struct subclass's new or a blockless Class.new(Constant))`.
+`DelegateClass(Const)` builds its methods by `class_eval` of a string made
+from `superclass.public_instance_methods`, which is runtime reflection.
+For spinel, the superclass position would take `DelegateClass(Const)` the
+way it takes `Struct.new`: a Delegator subclass with `__getobj__` /
+`__setobj__` over `@delegate_dc_obj`, forwarding by `method_missing` (or,
+better, one forwarder per public instance method of `Const`, which the
+compiler knows). Tempfile (`class Tempfile < DelegateClass(File)`) and
+WeakRef need it.
+
+## 12. `NativeStructClass.allocate` → `sp_<Class>_pool_head` undeclared
+
+```ruby
+require "stringio"
+io = StringIO.allocate
+io.send(:initialize, +"example", "r")
+```
+
+cc: `error: 'sp_StringIO_pool_head' undeclared`: `allocate` on a
+`native_struct` class takes the user-class pool path. 14 of ruby/spec's
+`StringIO#initialize` examples are written this way.
+
+## 13. Analysis of unmodified `matrix` 0.4.3 doesn't finish
+
+`spinel -I .../matrix-0.4.3/lib mx.rb -c` (a 16-line program using
+`Matrix[]`, `*`, `determinant`, `inverse`, `eigen`, `lup`) was still in the
+front end (no cc) after 7 minutes on one 1.8 GHz core, and I stopped it. Not
+reduced yet. It may be the analysis fixpoint over Matrix's numeric unions
+(Integer/Rational/Float/Complex elements).
 
 ## Test-harness observations (not bugs)
 

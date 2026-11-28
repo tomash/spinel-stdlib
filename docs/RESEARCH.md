@@ -122,3 +122,34 @@ upstream spinel does for its bundled packages.
 3. Write packages in upstream's exact format (`packages/<name>/spin.toml`,
    README with source/commit/licence/changes, `test/*.rb` + `.expected`), so
    each can go upstream as a PR when ready.
+
+## 5. What the first day of doing it showed
+
+* **StringIO: the gaps were missing methods.** ruby/spec `library/stringio`
+  scored 141 of 319. Most of the 119 errors were NoMethodErrors (`ungetc`,
+  `close_read`, `set_encoding_by_bom`, `reopen`, `printf`, …). That is the
+  case Ruby-written stdlib fills well: the missing surface sits on top of a
+  few primitives. Spinel's StringIO is a C struct with a Ruby layer, so the
+  fix (patches/spinel/0001) is a few C entry points that need struct state
+  (`ungetc` following CRuby's `strio_unget_bytes`, the read/write-closed
+  bits, `lineno=`) plus Ruby for the rest. I implemented them from CRuby's
+  C semantics rather than porting rubysl-stringio, because CRuby is the
+  oracle the tests compare against.
+* **JSON is a compiler intrinsic.** `JSON.generate`/`parse` and their
+  options are recognised in codegen (`codegen_call_class.c`), and
+  `packages/json/json.rb` is 35 lines of `native_func`. The gaps the json
+  suite shows (`JSON::State`, `JSON::Parser`, `JSON::Coder`, generate/parse
+  options) are compiler work, not a package.
+* **CRuby's pure-Ruby gems port with source rewrites.** prime 0.1.4 needed
+  eight local rewrites (packages/prime/README.md), and five of them work
+  around compiler bugs rather than language limits. Porting a library
+  works as a bug finder: 13 issues in docs/upstream-issues.md, most with a
+  repro of 30 lines or fewer.
+* **Some basics are blocked on the compiler, not on code:** `English` (an
+  alias of a special global reads nil), `delegate` (a block forwarded
+  through `method_missing` miscompiles; `DelegateClass(X)` as a superclass
+  isn't accepted), `matrix` (the front end doesn't finish).
+* **Measuring is slow on a small machine:** about 18 s of `cc` per
+  extracted example (each translation unit carries about 1,900 static
+  functions of program-specific dispatch). A full library pass is hours on
+  2 cores.

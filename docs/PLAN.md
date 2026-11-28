@@ -41,7 +41,10 @@ a parallel core.
 - [x] `tools/unit_lite`: test-unit/minitest files → one program per test,
       pruned so one bad test doesn't sink its neighbours
 - [x] `tools/spinel`: spinel with this repo's `packages/*` on `-I`
-- [ ] `docs/STATUS.md`: the scoreboard (Extensions tier first)
+- [x] `tools/status.rb` → `docs/STATUS.md`: the scoreboard (Extensions tier first)
+- [x] `patches/spinel/`: changes to bundled packages/the compiler, as
+      format-patch files on the pinned submodule (pushing to a spinel fork
+      is left to the user)
 
 ### Tier 1 — the basics (what higher-level libraries stand on)
 
@@ -50,12 +53,16 @@ json, psych/yaml, date, digest, zlib, openssl, stringio, strscan, etc,
 bigdecimal. Fixes go upstream (many are compiler intrinsics: JSON's
 generate/parse options are codegen, not Ruby).
 
+- [x] stringio: 141/319 → patch 0001 adds the 14 missing methods (re-measured in STATUS.md)
+- [ ] stringio: `reopen`, `set_encoding` that re-tags, `StringIO.allocate` (#12)
+- [ ] json: re-run with the fixed extractor; State/Parser/Coder are codegen work
+
 Missing basics, as new packages:
 
 | package | source | size | notes |
 |---|---|---|---|
-| `prime` | prime 0.1.4 | 580 | first package: `method_added` forwarding written out; found 2 compiler bugs |
-| `delegate` | delegate 0.6.1 | 460 | SimpleDelegator works over `method_missing`; `DelegateClass` needs the method list at compile time (unroll from `core_class_methods.inc`/the program's classes) |
+| `prime` | prime 0.1.4 | 580 | **done**: 3 snapshot tests pass; 8 rewrites (README); 7 compiler bugs found |
+| `delegate` | delegate 0.6.1 | 460 | **blocked on compiler**: block forwarding through `method_missing` miscompiles (#5, #10); `DelegateClass(X)` superclass not accepted (#11) |
 | `mutex_m` | mutex_m 0.3.0 | 120 | `extend Mutex_m` on objects is by-design out; `include` form |
 | `fcntl` | fcntl 1.3.0 (C) | — | constants only: generate from `<fcntl.h>` |
 | `io/nonblock` | io-nonblock 0.3.2 (C) | — | `IO#nonblock?`/`nonblock=` over `fcntl` |
