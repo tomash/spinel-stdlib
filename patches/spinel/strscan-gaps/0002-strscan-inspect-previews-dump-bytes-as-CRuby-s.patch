@@ -1,0 +1,50 @@
+From 0291ca2bf588b82ab0f3c9565ce04dd92254d360 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 22:51:51 +0100
+Subject: [PATCH 2/2] strscan: #inspect previews dump bytes, as CRuby's
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/strscan/strscan.rb                    | 2 +-
+ packages/strscan/test/strscan_gaps.rb          | 4 ++++
+ packages/strscan/test/strscan_gaps.rb.expected | 2 ++
+ 3 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/packages/strscan/strscan.rb b/packages/strscan/strscan.rb
+index d98290669..9e6cdc086 100644
+--- a/packages/strscan/strscan.rb
++++ b/packages/strscan/strscan.rb
+@@ -113,7 +113,7 @@ class StringScanner
+   # CRuby's form: position/size, up to five bytes either side, "fin" at the end
+   def inspect
+     return "#<StringScanner fin>" if eos?
+-    str = string
++    str = string.b   # the previews dump bytes ("\xC3\xA9"), as CRuby's do
+     len = str.bytesize
+     after = len - pos > 5 ? str.byteslice(pos, 5) + "..." : str.byteslice(pos, len - pos)
+     if pos == 0
+diff --git a/packages/strscan/test/strscan_gaps.rb b/packages/strscan/test/strscan_gaps.rb
+index e76645467..dc3d2c338 100644
+--- a/packages/strscan/test/strscan_gaps.rb
++++ b/packages/strscan/test/strscan_gaps.rb
+@@ -33,3 +33,7 @@ t.scan(/x/)
+ p t.size
+ t.terminate
+ p t.inspect
++u = StringScanner.new("héllo wörld")
++p u.inspect
++u.scan(/h./)
++p u.inspect
+diff --git a/packages/strscan/test/strscan_gaps.rb.expected b/packages/strscan/test/strscan_gaps.rb.expected
+index eadc5a43f..40cf23602 100644
+--- a/packages/strscan/test/strscan_gaps.rb.expected
++++ b/packages/strscan/test/strscan_gaps.rb.expected
+@@ -27,3 +27,5 @@ false
+ 3
+ nil
+ "#<StringScanner fin>"
++"#<StringScanner 0/13 @ \"h\\xC3\\xA9ll...\">"
++"#<StringScanner 3/13 \"h\\xC3\\xA9\" @ \"llo w...\">"
+-- 
+2.43.0
+

@@ -1,0 +1,388 @@
+From 69347ad9b3508b71d27f13022ee9818ee1addb4a Mon Sep 17 00:00:00 2001
+From: "William T. Nelson" <35801+wtn@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 07:42:10 -0600
+Subject: [PATCH 49/65] Word a private method's error from method_missing super
+
+A super in method_missing that reaches BasicObject#method_missing now
+raises "private method 'q' called for an instance of K" when the called
+name is private and "protected method ..." when it is protected, chosen
+at run time.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/analyze.h                                 |   3 +
+ src/analyze_desugar.c                         |  87 +++++++++---
+ src/analyze_elab.c                            |  15 +++
+ src/analyze_infer.c                           |   3 +
+ src/call_plan.c                               |   3 +-
+ ...method_missing_super_visibility_message.rb | 127 ++++++++++++++++++
+ ...ssing_super_visibility_message.rb.expected |  36 +++++
+ 7 files changed, 256 insertions(+), 18 deletions(-)
+ create mode 100644 test/method_missing_super_visibility_message.rb
+ create mode 100644 test/method_missing_super_visibility_message.rb.expected
+
+diff --git a/src/analyze.h b/src/analyze.h
+index 1593dad25..9c9eefa33 100644
+--- a/src/analyze.h
++++ b/src/analyze.h
+@@ -634,6 +634,9 @@ int elab_word_singleton(Compiler *c, int id, int *levels);
+    load: does one of its histories hold a protected def, alias or visibility
+    word of it? 1 where the load is not recorded. */
+ int elab_method_may_be_protected(Compiler *c, const char *name);
++/* does the load record hold a private or protected instance version recorded under a run-time condition (may) on class
++   cls's line (cls, a superclass or a subclass)? 0 where nothing is recorded */
++int elab_hidden_may_not_run(Compiler *c, int cls);
+ /* Does the subtree at id write the variable nm of kind (a local, or a constant)? (codegen_stmt.c) */
+ enum { VW_LOCAL, VW_CONST };
+ int subtree_writes_var(Compiler *c, int id, const char *nm, int kind);
+diff --git a/src/analyze_desugar.c b/src/analyze_desugar.c
+index 03e386200..0369e5897 100644
+--- a/src/analyze_desugar.c
++++ b/src/analyze_desugar.c
+@@ -30713,6 +30713,26 @@ static int mms_symbol_guard(Compiler *c, NodeTable *nt, int like, int raise, int
+    super`). The def is marked (mm_super_raise): the message is a method
+    call's, so a variable-like call, whose error is NameError's, is not
+    split to it. */
++/* "#{head}#{name}#{mid}#{self.class}" */
++static int mms_message(NodeTable *nt, int sp, int nmsg, const char *head, const char *mid, int kernel_class) {
++  int em = fwd_new_node_like(nt, sp, "InterpolatedStringNode");
++  int h1 = fwd_new_node_like(nt, sp, "StringNode"), h2 = fwd_new_node_like(nt, sp, "StringNode");
++  nt_node_set_str(nt, h1, "unescaped", head);
++  nt_node_set_str(nt, h1, "content", head);
++  nt_node_set_str(nt, h2, "unescaped", mid);
++  nt_node_set_str(nt, h2, "content", mid);
++  int e1 = fwd_new_node_like(nt, sp, "EmbeddedStatementsNode"), e2 = fwd_new_node_like(nt, sp, "EmbeddedStatementsNode");
++  nt_node_set_ref(nt, e1, "statements", cdef_stmts(nt, nmsg));
++  int who = fwd_new_call(nt, fwd_new_node_like(nt, sp, "SelfNode"), "class", -1);
++  /* (Kernel#class, the class the object is: for a blank slate, which has
++     none, or past a program's own `class`; not for a subclass of a builtin
++     such as Hash, whose builtin `class` would name Hash) */
++  if (kernel_class) nt_mark_builtin_call(nt, who);
++  nt_node_set_ref(nt, e2, "statements", cdef_stmts(nt, who));
++  int parts[4] = { h1, e1, h2, e2 };
++  nt_node_set_arr(nt, em, "parts", parts, 4);
++  return em;
++}
+ static int mms_rewrite(Compiler *c, int def) {
+   NodeTable *nt = (NodeTable *)c->nt;
+   int changed = 0, *parent = NULL;
+@@ -30762,6 +30782,25 @@ static int mms_rewrite(Compiler *c, int def) {
+     /* (a super among the arguments: `super(:a, super(:b))`, whose inner raise comes first) */
+     if (mm_has_super(nt, a)) return 0;
+   }
++  /* (the wording is the called name's, as received: CRuby's reason for the miss. A body that writes the first
++     parameter has it read at entry into a local of its own) */
++  const char *recv_nm = rn > 0 && nt_kind(nt, req[0]) == NK_RequiredParameterNode ? nt_str(nt, req[0], "name") : NULL;
++  /* (a private or protected def under a run-time condition: reflection answers as if it ran, so the plain message) */
++  if (recv_nm && elab_hidden_may_not_run(c, s->class_id)) recv_nm = NULL;
++  int body = nt_ref(nt, def, "body"), entry = -1;
++  char entry_nm[32] = "";
++  if (recv_nm && subtree_writes_var(c, body, recv_nm, VW_LOCAL)) {
++    int bn = 0; const int *bs = body >= 0 && nt_kind(nt, body) == NK_StatementsNode ? nt_arr(nt, body, "body", &bn) : NULL;
++    if (bn > 0 && bn < 4096) {
++      snprintf(entry_nm, sizeof entry_nm, "__mms_n%d", def);
++      scope_local_intern(s, entry_nm);
++      entry = fwd_new_node_like(nt, bs[0], "LocalVariableWriteNode");
++      nt_node_set_str(nt, entry, "name", entry_nm);
++      nt_node_set_int(nt, entry, "depth", 0);
++      nt_node_set_ref(nt, entry, "value", mms_local(nt, bs[0], recv_nm, 0));
++    } else recv_nm = NULL;
++  }
++  int entry_end = nt->count;
+   int mark = nt->count;
+   parent = an_parent_map(nt);
+   if (!parent) return 0;
+@@ -30801,23 +30840,24 @@ static int mms_rewrite(Compiler *c, int def) {
+       nt_node_set_ref(nt, hold, "value", list);
+       list = mms_local(nt, sp, held, 0);
+     }
+-    /* "undefined method '#{name}' for an instance of #{self.class}" */
+-    int em = fwd_new_node_like(nt, sp, "InterpolatedStringNode");
+-    int h1 = fwd_new_node_like(nt, sp, "StringNode"), h2 = fwd_new_node_like(nt, sp, "StringNode");
+-    nt_node_set_str(nt, h1, "unescaped", "undefined method '");
+-    nt_node_set_str(nt, h1, "content", "undefined method '");
+-    nt_node_set_str(nt, h2, "unescaped", "' for an instance of ");
+-    nt_node_set_str(nt, h2, "content", "' for an instance of ");
+-    int e1 = fwd_new_node_like(nt, sp, "EmbeddedStatementsNode"), e2 = fwd_new_node_like(nt, sp, "EmbeddedStatementsNode");
+-    nt_node_set_ref(nt, e1, "statements", cdef_stmts(nt, nmsg));
+-    int who = fwd_new_call(nt, fwd_new_node_like(nt, sp, "SelfNode"), "class", -1);
+-    /* (Kernel#class, the class the object is: for a blank slate, which has
+-       none, or past a program's own `class`; not for a subclass of a builtin
+-       such as Hash, whose builtin `class` would name Hash) */
+-    if (blank || own_class) nt_mark_builtin_call(nt, who);
+-    nt_node_set_ref(nt, e2, "statements", cdef_stmts(nt, who));
+-    int parts[4] = { h1, e1, h2, e2 };
+-    nt_node_set_arr(nt, em, "parts", parts, 4);
++    /* "undefined method '#{name}' for an instance of #{self.class}", or
++       "private method '#{name}' called for ..." when the name method_missing received is private or protected */
++    int em = mms_message(nt, sp, nt_clone_subtree(nt, nmsg), "undefined method '", "' for an instance of ", blank || own_class);
++    const char *vis[2][2] = { { "protected_method_defined?", "protected method '" }, { "private_method_defined?", "private method '" } };
++    for (int v = 0; v < 2 && recv_nm; v++) {
++      int k = fwd_new_call(nt, fwd_new_node_like(nt, sp, "SelfNode"), "class", -1);
++      if (blank || own_class) nt_mark_builtin_call(nt, k);
++      int ifn = fwd_new_node_like(nt, sp, "IfNode"), el = fwd_new_node_like(nt, sp, "ElseNode");
++      int q = fwd_new_call(nt, k, vis[v][0], entry >= 0 ? mms_local(nt, sp, entry_nm, dep[i]) : mms_local(nt, sp, recv_nm, dep[i]));
++      /* (Module's own query: a class's override of it does not run for the message) */
++      nt_mark_builtin_call(nt, q);
++      nt_node_set_int(nt, q, "mm_vis_query", 1);
++      nt_node_set_ref(nt, ifn, "predicate", q);
++      nt_node_set_ref(nt, ifn, "statements", cdef_stmts(nt, mms_message(nt, sp, nt_clone_subtree(nt, nmsg), vis[v][1], "' called for an instance of ", blank || own_class)));
++      nt_node_set_ref(nt, el, "statements", cdef_stmts(nt, em));
++      nt_node_set_ref(nt, ifn, "subsequent", el);
++      em = ifn;
++    }
+     int raise = disp_raise_parts_named(c, NULL, name, em, -1, list, 0, 0);
+     if (guarded) raise = mms_symbol_guard(c, nt, sp, raise, nt_clone_subtree(nt, name), dep[i]);
+     if (hold >= 0) raise = disp_ahead(nt, &hold, 1, raise);
+@@ -30835,6 +30875,19 @@ static int mms_rewrite(Compiler *c, int def) {
+     c->nscope[j] = c->nscope[sup[0]];
+     if (c->node_cbody && j < c->node_cap && sup[0] < c->node_cap) c->node_cbody[j] = c->node_cbody[sup[0]];
+   }
++  if (entry >= 0) {
++    int bn = 0; const int *bs = nt_arr(nt, body, "body", &bn);
++    for (int j = entry_end - 2; j < entry_end; j++) {
++      c->nscope[j] = c->nscope[bs[0]];
++      if (c->node_cbody && j < c->node_cap && bs[0] < c->node_cap) c->node_cbody[j] = c->node_cbody[bs[0]];
++    }
++    int *nb = malloc(sizeof(int) * (size_t)(bn + 1));
++    if (!nb) { fprintf(stderr, "spinel: out of memory\n"); exit(1); }
++    nb[0] = entry;
++    memcpy(nb + 1, bs, sizeof(int) * (size_t)bn);
++    nt_node_set_arr(nt, body, "body", nb, bn + 1);
++    free(nb);
++  }
+   return 1;
+ }
+ int desugar_method_missing_super(Compiler *c) {
+diff --git a/src/analyze_elab.c b/src/analyze_elab.c
+index af7d440f4..a857aaf15 100644
+--- a/src/analyze_elab.c
++++ b/src/analyze_elab.c
+@@ -7046,6 +7046,21 @@ int elab_method_may_be_protected(Compiler *c, const char *name) {
+   return 0;
+ }
+ 
++/* See analyze.h. */
++int elab_hidden_may_not_run(Compiler *c, int cls) {
++  LoadRecord *r = c->lrec;
++  if (!r || !r->recorded) return 0;
++  for (int i = 0; i < r->nhist; i++) {
++    int a = r->hist[i].a;
++    if (r->hist[i].b || a < 0 || a >= c->nclasses || (a != cls && !is_descendant(c, a, cls) && !is_descendant(c, cls, a))) continue;
++    for (int j = 0; j < r->hist[i].n; j++) {
++      const LrDef *v = &r->hist[i].v[j];
++      if (v->kind != LR_UNDEF && v->kind != LR_REMOVE && v->vis != SP_VIS_PUBLIC && v->may) return 1;
++    }
++  }
++  return 0;
++}
++
+ const char *elab_version_name(Compiler *c, int i) {
+   LoadRecord *r = c->lrec;
+   if (!r || !r->recorded) return NULL;
+diff --git a/src/analyze_infer.c b/src/analyze_infer.c
+index 30354900e..4edaaad1f 100644
+--- a/src/analyze_infer.c
++++ b/src/analyze_infer.c
+@@ -6602,6 +6602,9 @@ static int infer_class_module_call(Compiler *c, int id, const NodeTable *nt, con
+   if (cplan_cv_ctor(c, id) == CVC_AREF) { *out = TY_POLY; return 1; }
+ 
+   if (recv >= 0 && rt == TY_CLASS && !sp_streq(name, "new")) {
++    /* (a desugar's own Module query, nt_mark_builtin_call: the builtin's Boolean, past a class's own method) */
++    if (cplan_builtin_call(c, id) && (sp_streq(name, "private_method_defined?") || sp_streq(name, "protected_method_defined?")))
++      { *out = TY_BOOL; return 1; }
+     /* Module#name / to_s / inspect, unless the class answers with a class
+        method of its own (`def self.name = Thread.current[:name]`), whose
+        dispatch below types the call. A class known only at run time may be
+diff --git a/src/call_plan.c b/src/call_plan.c
+index f52c11884..eed5f4e67 100644
+--- a/src/call_plan.c
++++ b/src/call_plan.c
+@@ -10305,7 +10305,8 @@ static const char *feature_limit(Compiler *c, int id, int *stop, int *lx, char *
+   if (is_raise_alias(name) && nt_int(nt, id, "cond_def_override", 0) && cplan_reachable(c, id))
+     return cond_def_override_why(0);
+   int pq = is_method_presence_query(name);
+-  if ((nt_int(nt, id, "cond_def_reflect", 0) || (pq == 1 && ver_refl_named(c, id)) ||
++  /* (not mms_rewrite's visibility check, which only words the error) */
++  if (!nt_int(nt, id, "mm_vis_query", 0) && (nt_int(nt, id, "cond_def_reflect", 0) || (pq == 1 && ver_refl_named(c, id)) ||
+        ((pq == 2 ? c->nver_refl || c->ncond_lone_disp || (c->ncond_disp && ver_list_held(c, id)) : pq == 3 && ver_list_held(c, id)) && !cplan_recv_own_member(c, id, name))) &&
+       cplan_reachable(c, id))
+     return "a method defined under a condition only the run time decides is not answered for by "
+diff --git a/test/method_missing_super_visibility_message.rb b/test/method_missing_super_visibility_message.rb
+new file mode 100644
+index 000000000..daed0b4ec
+--- /dev/null
++++ b/test/method_missing_super_visibility_message.rb
+@@ -0,0 +1,127 @@
++# A super in method_missing that reaches BasicObject#method_missing words
++# the error for a private or protected method as CRuby does.
++class K
++  def method_missing(n, *a) = n == :zz ? :mm : super
++  def pub = :pub
++  private def q = :q
++  protected def r = :r
++end
++
++class L < K
++end
++
++[K, L].each do |c|
++  o = [c, c][ARGV.size].new
++  p o.zz
++  p o.pub
++  [:q, :r, :nope].each do |m|
++    begin
++      o.public_send(m)
++    rescue NoMethodError => e
++      p e.message, e.name
++    end
++  end
++  begin
++    o.q
++  rescue NoMethodError => e
++    p e.message
++  end
++  begin
++    o.r
++  rescue NoMethodError => e
++    p e.message
++  end
++  begin
++    o.nope(1)
++  rescue NoMethodError => e
++    p e.message, e.args
++  end
++end
++
++# a class's own private_method_defined? does not run for the message
++class Kq
++  def self.private_method_defined?(*) = raise("own")
++  def self.protected_method_defined?(*) = raise("own")
++  def method_missing(n, *a) = super
++  private def q = :q
++end
++begin
++  [Kq, Kq][ARGV.size].new.q
++rescue NoMethodError => e
++  p e.message
++end
++
++# the wording follows the name method_missing received: a forwarded other
++# name keeps "undefined method"
++class Kn
++  def method_missing(n, *a) = n == :absent ? super(:hidden) : super(n, *a)
++  private def hidden = 1
++end
++class Kb
++  def method_missing(n, *a) = super
++  private def hidden = 1
++end
++[[Kn, :absent], [Kn, :hidden], [Kb, :hidden]].each do |c, m|
++  begin
++    [c, c][ARGV.size].new.public_send(m)
++  rescue NoMethodError => e
++    p e.message
++  end
++end
++begin
++  [Kb, Kb][ARGV.size].new.send(:method_missing, :hidden)
++rescue NoMethodError => e
++  p e.message
++end
++
++# a body that rewrites the name forwards another one: the plain message
++class Kr
++  def method_missing(n, *a)
++    n = :hidden if n == :absent
++    super(n, *a)
++  end
++  private def hidden = 1
++end
++class Kb2
++  def method_missing(n, *a)
++    [1].each { n = :hidden } if n == :absent
++    super
++  end
++  private def hidden = 1
++end
++[Kr, Kb2].each do |c|
++  begin
++    [c, c][ARGV.size].new.absent
++  rescue NoMethodError => e
++    p e.message
++  end
++end
++
++# the wording is the called name's, and the message names the forwarded one
++class Kd
++  def method_missing(n, *a) = super(:other)
++  private def hidden = 1
++  protected def prot = 1
++end
++kd = [Kd, Kd][ARGV.size].new
++begin; kd.hidden; rescue NoMethodError => e; p e.message; end
++begin; kd.prot; rescue NoMethodError => e; p e.message; end
++begin; kd.absent; rescue NoMethodError => e; p e.message; end
++begin
++  [Kr, Kr][ARGV.size].new.public_send(:hidden)
++rescue NoMethodError => e
++  p e.message
++end
++
++# a private def under a run-time condition that did not run: the plain message
++class Kc
++  def method_missing(n, *a) = super
++  if ARGV.size > 5
++    private def hidden = 1
++  end
++end
++begin
++  [Kc, Kc][ARGV.size].new.hidden
++rescue NoMethodError => e
++  p e.message
++end
+diff --git a/test/method_missing_super_visibility_message.rb.expected b/test/method_missing_super_visibility_message.rb.expected
+new file mode 100644
+index 000000000..0d1315209
+--- /dev/null
++++ b/test/method_missing_super_visibility_message.rb.expected
+@@ -0,0 +1,36 @@
++:mm
++:pub
++"private method 'q' called for an instance of K"
++:q
++"protected method 'r' called for an instance of K"
++:r
++"undefined method 'nope' for an instance of K"
++:nope
++"private method 'q' called for an instance of K"
++"protected method 'r' called for an instance of K"
++"undefined method 'nope' for an instance of K"
++[1]
++:mm
++:pub
++"private method 'q' called for an instance of L"
++:q
++"protected method 'r' called for an instance of L"
++:r
++"undefined method 'nope' for an instance of L"
++:nope
++"private method 'q' called for an instance of L"
++"protected method 'r' called for an instance of L"
++"undefined method 'nope' for an instance of L"
++[1]
++"private method 'q' called for an instance of Kq"
++"undefined method 'hidden' for an instance of Kn"
++"private method 'hidden' called for an instance of Kn"
++"private method 'hidden' called for an instance of Kb"
++"private method 'hidden' called for an instance of Kb"
++"undefined method 'hidden' for an instance of Kr"
++"undefined method 'hidden' for an instance of Kb2"
++"private method 'other' called for an instance of Kd"
++"protected method 'other' called for an instance of Kd"
++"undefined method 'other' for an instance of Kd"
++"private method 'hidden' called for an instance of Kr"
++"undefined method 'hidden' for an instance of Kc"
+-- 
+2.43.0
+

@@ -1,0 +1,194 @@
+From edf2a7342709d9559b0ca56df4cf1338b253572f Mon Sep 17 00:00:00 2001
+From: "William T. Nelson" <35801+wtn@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 13:52:12 -0600
+Subject: [PATCH 08/65] Fix is_a? of a class that includes IO::WaitReadable
+
+is_a?, kind_of? and case/when folded to false, and === returned false,
+for a class that includes a builtin module by path. The folds and
+sp_class_kind_of_name now check those modules with
+comp_chain_includes_core.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen.c                               | 27 +++++++++++++
+ src/codegen_call_recv.c                     | 17 ++++++++
+ src/codegen_stmt.c                          | 16 ++++++++
+ test/isa_builtin_module_by_path.rb          | 44 +++++++++++++++++++++
+ test/isa_builtin_module_by_path.rb.expected | 21 ++++++++++
+ 5 files changed, 125 insertions(+)
+ create mode 100644 test/isa_builtin_module_by_path.rb
+ create mode 100644 test/isa_builtin_module_by_path.rb.expected
+
+diff --git a/src/codegen.c b/src/codegen.c
+index 2f94b12b6..33cc7f04a 100644
+--- a/src/codegen.c
++++ b/src/codegen.c
+@@ -23432,6 +23432,33 @@ static void emit_class_machinery(const NodeTable *nt, Compiler *c, Buf *b, char
+        compare, a Struct.new class one. (A name-to-id table scan would cost
+        eighty per call, on every poly is_a? a user object fails.) */
+     buf_puts(b, "static int sp_class_kind_of_name(int cls, const char *cn){\n");
++    /* a builtin module the class has by name (`include IO::WaitReadable`),
++       its own include, a superclass's or a program module's */
++    { int nnm = 0, any_nm = 0;
++      const char **nms = NULL;
++      for (int j = 0; j < c->nclasses; j++)
++        for (int m = 0; m < c->classes[j].nincluded_mod_names; m++) {
++          const char *mn = c->classes[j].included_mod_names[m];
++          int q = 0;
++          while (q < nnm && !sp_streq(nms[q], mn)) q++;
++          if (q < nnm) continue;
++          nms = realloc(nms, sizeof(char *) * (size_t)(nnm + 1));
++          if (!nms) { fprintf(stderr, "spinel: out of memory\n"); exit(1); }
++          nms[nnm++] = mn;
++        }
++      for (int k = 0; k < c->nclasses; k++) {
++        int first = 1;
++        for (int q = 0; q < nnm; q++) {
++          if (!comp_chain_includes_core(c, k, nms[q])) continue;
++          if (!any_nm) { buf_puts(b, "  switch(cls){\n"); any_nm = 1; }
++          buf_printf(b, first ? "  case %d: if(" : "||", k);
++          buf_printf(b, "!strcmp(cn,\"%s\")", nms[q]);
++          first = 0;
++        }
++        if (!first) buf_puts(b, ")return 1; break;\n");
++      }
++      if (any_nm) buf_puts(b, "  default: break;\n  }\n");
++      free(nms); }
+     buf_puts(b, "  sp_Class cur = {cls, NULL};\n");
+     buf_printf(b, "  for(int _i=0;_i<%d;_i++){\n", depth);
+     buf_puts(b, "    sp_Class next=cur.cls_id>=0?sp_class_superclass(cur):sp_builtin_superclass(cur);\n");
+diff --git a/src/codegen_call_recv.c b/src/codegen_call_recv.c
+index 68bf72198..155516e5e 100644
+--- a/src/codegen_call_recv.c
++++ b/src/codegen_call_recv.c
+@@ -13274,6 +13274,23 @@ int emit_object_call(Compiler *c, int id, Buf *b) {
+           buf_printf(b, ",((sp_Class){%d}))", bid);
+           return 1;
+         }
++        /* a builtin module the class has by name (`include IO::WaitReadable`):
++           the class, or a subclass whose instance the receiver may hold */
++        char qb[192];
++        const char *qn = isa_const_qualname(nt, argv[0], qb, sizeof qb);
++        if (!uni && !sp_streq(name, "instance_of?") && qn && cid >= 0 && cid < c->nclasses) {
++          if (comp_chain_includes_core(c, cid, qn)) uni = 1;
++          else if (!c->classes[cid].is_value_type) {
++            int t9 = 0;
++            for (int k = 0; k < c->nclasses; k++) {
++              if (k == cid || !is_descendant(c, k, cid) || !comp_chain_includes_core(c, k, qn)) continue;
++              if (!t9) { t9 = ++g_tmp; buf_printf(b, "({ sp_int _t%d = (", t9); emit_expr(c, recv, b); buf_puts(b, ")->cls_id; "); }
++              else buf_puts(b, " || ");
++              buf_printf(b, "_t%d == %d", t9, k);
++            }
++            if (t9) { buf_puts(b, "; })"); return 1; }
++          }
++        }
+         buf_puts(b, "(("); emit_expr_for_effect(c, recv, b); buf_printf(b, "), %d)", uni);
+         return 1;
+       }
+diff --git a/src/codegen_stmt.c b/src/codegen_stmt.c
+index f38aaa13a..21a7e9571 100644
+--- a/src/codegen_stmt.c
++++ b/src/codegen_stmt.c
+@@ -7787,6 +7787,22 @@ static int emit_obj_class_when(Compiler *c, TyKind pt, const char *cn, int pat,
+       if (builtin_class_mixes_module(p, cn)) { emit_obj_live(c, pt, t, b); return 1; }
+     }
+   }
++  /* a builtin module the class has by name (`include IO::WaitReadable`):
++     the class, or a subclass whose instance the subject may hold */
++  char qb[192];
++  const char *qn = tcid < 0 ? isa_const_qualname(c->nt, pat, qb, sizeof qb) : NULL;
++  if (qn && comp_chain_includes_core(c, cid, qn)) { emit_obj_live(c, pt, t, b); return 1; }
++  if (qn && !comp_ty_value_obj(c, pt)) {
++    int first = 1;
++    for (int k = 0; k < c->nclasses; k++) {
++      if (k == cid || !is_descendant(c, k, cid) || !comp_chain_includes_core(c, k, qn)) continue;
++      if (first) buf_printf(b, obj_subject_nilable(c, pt) ? "(_t%d != NULL && (" : "((", t);
++      else buf_puts(b, " || ");
++      buf_printf(b, "_t%d->cls_id == %d", t, k);
++      first = 0;
++    }
++    if (!first) { buf_puts(b, "))"); return 1; }
++  }
+   /* a builtin exception above the class table: the runtime chain answers,
+      asked of a live object only (sp_exc_is_a reads the NULL otherwise) */
+   Buf eb; memset(&eb, 0, sizeof eb);
+diff --git a/test/isa_builtin_module_by_path.rb b/test/isa_builtin_module_by_path.rb
+new file mode 100644
+index 000000000..90f796ad0
+--- /dev/null
++++ b/test/isa_builtin_module_by_path.rb
+@@ -0,0 +1,44 @@
++# is_a?, kind_of?, === and case/when on an instance of a class that includes
++# IO::WaitReadable or IO::WaitWritable by path, directly or through a module.
++class P; include IO::WaitReadable; end
++x = P.new
++p x.is_a?(IO::WaitReadable)
++p x.kind_of?(IO::WaitReadable)
++p IO::WaitReadable === x
++p [x, 1].map { |v| v.is_a?(IO::WaitReadable) }
++case x
++when IO::WaitReadable then p :yes
++else p :no
++end
++class Q; include Math; end
++p Q.new.is_a?(Math)
++class R; include Comparable; def <=>(o) = 0; end
++p R.new.is_a?(Comparable)
++class Sub < P; end
++module Wrap; include IO::WaitWritable; end
++class W; include Wrap; end
++class Base; end
++class Kid < Base; include IO::WaitReadable; end
++class Plain; end
++p Sub.new.is_a?(IO::WaitReadable)
++p W.new.is_a?(IO::WaitWritable)
++p W.new.is_a?(IO::WaitReadable)
++p IO::WaitWritable === W.new
++b = [Base.new, Kid.new].map { |o| o.is_a?(IO::WaitReadable) }
++p b
++def check(o) = o.is_a?(IO::WaitReadable)
++p check(Kid.new)
++p check(Base.new)
++p Plain.new.is_a?(IO::WaitReadable)
++x = [Base.new, Kid.new][1]
++p x.is_a?(IO::WaitReadable)
++y = [Base.new, Kid.new][0]
++p y.is_a?(IO::WaitReadable)
++n = [P.new, nil][1]
++p n.is_a?(IO::WaitReadable)
++[Kid.new, Base.new, 3].each do |v|
++  case v
++  when IO::WaitReadable then p :r
++  else p :other
++  end
++end
+diff --git a/test/isa_builtin_module_by_path.rb.expected b/test/isa_builtin_module_by_path.rb.expected
+new file mode 100644
+index 000000000..16ff26a75
+--- /dev/null
++++ b/test/isa_builtin_module_by_path.rb.expected
+@@ -0,0 +1,21 @@
++true
++true
++true
++[true, false]
++:yes
++true
++true
++true
++true
++false
++true
++[false, true]
++true
++false
++false
++true
++false
++false
++:r
++:other
++:other
+-- 
+2.43.0
+

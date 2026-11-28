@@ -1,0 +1,206 @@
+From 73b4595068ed90080a2b8ff4f70c16bc83cfd9a3 Mon Sep 17 00:00:00 2001
+From: Tagami Daiki <toda0310@gmail.com>
+Date: Sun, 29 Nov 2026 02:41:55 +0900
+Subject: [PATCH 46/65] ruby/st.h: CRuby's st_hash and its integer mixers,
+ reached from ruby.h as CRuby's is
+
+jaro_winkler buckets its adjacency matrix by st_hash and compares bucket
+indexes, so its answer depends on CRuby's exact hash values. The header ports
+st.c's st_hash, st_hash_uint32, st_hash_uint, st_hash_end and st_hash_start
+(public domain) as static inline functions for a 64-bit st_index_t; no
+st_table API is declared, so a call to one still fails the build naming it.
+ruby.h includes it, as CRuby's ruby.h does through intern.h.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ include/ruby.h                           |  2 +
+ include/ruby/st.h                        | 62 ++++++++++++++++++++++++
+ test/cext/compiler-test.rb               |  1 +
+ test/cext/compiler/st_hashes.c           | 27 +++++++++++
+ test/cext/compiler/st_hashes.rb          |  5 ++
+ test/cext/compiler/st_hashes.rb.expected | 35 +++++++++++++
+ 6 files changed, 132 insertions(+)
+ create mode 100644 include/ruby/st.h
+ create mode 100644 test/cext/compiler/st_hashes.c
+ create mode 100644 test/cext/compiler/st_hashes.rb
+ create mode 100644 test/cext/compiler/st_hashes.rb.expected
+
+diff --git a/include/ruby.h b/include/ruby.h
+index 50c61dc41..63bfc381d 100644
+--- a/include/ruby.h
++++ b/include/ruby.h
+@@ -288,6 +288,8 @@ void *sp_cext_no_layout(VALUE) SP_CEXT_REFUSED("CRuby object layout is not provi
+ #else
+ VALUE rb_eval_string(const char *) SP_CEXT_REFUSED("Ruby eval requires the C extension literal scanner");
+ #endif
++/* as CRuby's ruby.h reaches it through intern.h: jaro_winkler calls st_hash with ruby.h alone */
++#include "ruby/st.h"
+ 
+ #ifdef __cplusplus
+ }
+diff --git a/include/ruby/st.h b/include/ruby/st.h
+new file mode 100644
+index 000000000..5f49e9d5c
+--- /dev/null
++++ b/include/ruby/st.h
+@@ -0,0 +1,62 @@
++#ifndef SPINEL_RUBY_ST_H
++#define SPINEL_RUBY_ST_H
++#include <ruby.h>
++#include <string.h>
++/* CRuby's st hash functions, not its tables: an extension that buckets by
++ * st_hash (jaro_winkler's adjacency matrix) gets CRuby's values, so its
++ * collisions, and what it answers, are the same. Ported from CRuby's st.c
++ * (public domain; Peter Moore, Vladimir Makarov) for a 64-bit st_index_t,
++ * reading words in the host's byte order as CRuby does. No st_table API is
++ * provided: a call to it fails the build and names it. */
++typedef uintptr_t st_data_t;
++typedef st_data_t st_index_t;
++
++#define SP_ST_C1 (((st_index_t)0x87c37b91 << 32) | (st_index_t)0x114253d5)
++#define SP_ST_C2 (((st_index_t)0x4cf5ad43 << 32) | (st_index_t)0x2745937f)
++#define SP_ST_ROTL(x, n) ((x) << (n) | (x) >> (64 - (n)))
++
++static inline st_index_t sp_st_murmur_step(st_index_t h, st_index_t k) {
++    k *= SP_ST_C1;
++    h ^= SP_ST_ROTL(k, 33);
++    h *= SP_ST_C2;
++    return SP_ST_ROTL(h, 24);
++}
++static inline st_index_t sp_st_murmur_finish(st_index_t h) {
++    h ^= h >> 30;
++    h *= ((st_index_t)0xbf58476d << 32) | (st_index_t)0x1ce4e5b9;
++    h ^= h >> 27;
++    h *= ((st_index_t)0x94d049bb << 32) | (st_index_t)0x133111eb;
++    h ^= h >> 31;
++    return h;
++}
++static inline st_index_t st_hash(const void *ptr, size_t len, st_index_t h) {
++    const unsigned char *data = (const unsigned char *)ptr;
++    size_t l = len;
++    while (len >= sizeof(st_index_t)) {
++        st_index_t w;
++        memcpy(&w, data, sizeof w);
++        h = sp_st_murmur_step(h, w);
++        data += sizeof(st_index_t);
++        len -= sizeof(st_index_t);
++    }
++    if (len) {
++        st_index_t t = 0;
++        if (len >= 4) {
++            uint32_t w;
++            memcpy(&w, data, sizeof w);
++            t = w;
++            for (size_t i = 4; i < len; i++) t |= (st_index_t)data[i] << (8 * i);
++        }
++        else for (size_t i = 0; i < len; i++) t |= (st_index_t)data[i] << (8 * i);
++        h ^= t;
++        h -= SP_ST_ROTL(t, 7);
++        h *= SP_ST_C2;
++    }
++    h ^= l;
++    return sp_st_murmur_finish(h);
++}
++static inline st_index_t st_hash_uint32(st_index_t h, uint32_t i) { return sp_st_murmur_step(h, i); }
++static inline st_index_t st_hash_uint(st_index_t h, st_index_t i) { return sp_st_murmur_step(h, i + h); }
++static inline st_index_t st_hash_end(st_index_t h) { return sp_st_murmur_finish(h); }
++#define st_hash_start(h) ((st_index_t)(h))
++#endif
+diff --git a/test/cext/compiler-test.rb b/test/cext/compiler-test.rb
+index 8fce8d8cc..3659f3f46 100644
+--- a/test/cext/compiler-test.rb
++++ b/test/cext/compiler-test.rb
+@@ -123,4 +123,5 @@ cruby_oracle('spread_sends')
+ cruby_oracle('callback_versions')
+ cruby_oracle('string_returns')
+ cruby_oracle('yield_next_result')
++cruby_oracle('st_hashes')
+ puts 'C extension compiler bridge: CRuby oracle and GC modes passed'
+diff --git a/test/cext/compiler/st_hashes.c b/test/cext/compiler/st_hashes.c
+new file mode 100644
+index 000000000..4f35224d6
+--- /dev/null
++++ b/test/cext/compiler/st_hashes.c
+@@ -0,0 +1,27 @@
++#include <ruby.h>
++#include <ruby/st.h>
++
++/* st_hash over every length the word loop and the tail take, at an odd
++   offset too, and the integer mixers: CRuby's values */
++static VALUE hashes(VALUE self, VALUE bytes, VALUE seed) {
++    (void)self;
++    VALUE out = rb_ary_new();
++    const char *p = RSTRING_PTR(bytes);
++    long n = RSTRING_LEN(bytes);
++    for (long len = 0; len <= n; len++) {
++        rb_ary_push(out, ULL2NUM((unsigned long long)st_hash(p, (size_t)len, (st_index_t)NUM2ULONG(seed))));
++    }
++    if (n > 1) {
++        rb_ary_push(out, ULL2NUM((unsigned long long)st_hash(p + 1, (size_t)(n - 1), 7)));
++    }
++    st_index_t h = st_hash_start(42);
++    h = st_hash_uint32(h, 0xdeadbeefu);
++    h = st_hash_uint(h, (st_index_t)n);
++    rb_ary_push(out, ULL2NUM((unsigned long long)st_hash_end(h)));
++    return out;
++}
++
++void Init_st_hashes(void) {
++    VALUE mod = rb_define_module("StHashes");
++    rb_define_module_function(mod, "hashes", hashes, 2);
++}
+diff --git a/test/cext/compiler/st_hashes.rb b/test/cext/compiler/st_hashes.rb
+new file mode 100644
+index 000000000..4f088ee47
+--- /dev/null
++++ b/test/cext/compiler/st_hashes.rb
+@@ -0,0 +1,5 @@
++# frozen_string_literal: true
++require_relative 'st_hashes'
++
++StHashes.hashes("roundhouse spinel!".b, 0).each { |h| puts format("%016x", h) }
++StHashes.hashes("\xff\x00\x80abcdefgh".b, 0x1e3779b97f4a7c15).each { |h| puts format("%016x", h) }
+diff --git a/test/cext/compiler/st_hashes.rb.expected b/test/cext/compiler/st_hashes.rb.expected
+new file mode 100644
+index 000000000..54c696f79
+--- /dev/null
++++ b/test/cext/compiler/st_hashes.rb.expected
+@@ -0,0 +1,35 @@
++0000000000000000
++c6881e83d879d974
++3d3e61a745fc862f
++e4454e2c25f4d9fd
++16386ffb5a160ad6
++c24b6f6705bee744
++47d154f6e740dad0
++6d87918a8610fab5
++72fcd8972c905c5c
++a90f6a46800ef363
++45521d411f28484b
++f1e1dbfa9afe48a9
++31aeb4a499f9b440
++eb62d713302c3321
++c631215ab978de18
++0809c18cd4f85dce
++32bde023ed651ed7
++f2dab6dba4ef849d
++435883a3962717c1
++436d44682154b39c
++39ad8687a1e98fbf
++481ec0a212a9f3db
++543d4f30fdf72443
++60bde1d87f17d959
++51f8e7862231f9c6
++a8b331e58b70b078
++efbbb4b1f43afbd0
++13665e9eb305361a
++90493df66fb5e324
++d1c3cd16f18bf7d7
++1a46925a656dd7d8
++60d803d61dc37efb
++fe39f5a1362a2773
++3ffd8487bf2f141b
++af6ce753c9c7f9bb
+-- 
+2.43.0
+

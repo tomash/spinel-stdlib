@@ -1,7 +1,7 @@
 From 7c68d3b66c5b913bf66d10e30b0dad1b7cfdbe98 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:07:49 +0100
-Subject: [PATCH] strscan: pointer, bol?, size, scan_full, search_full,
+Subject: [PATCH 1/2] strscan: pointer, bol?, size, scan_full, search_full,
  scan_integer, fixed_anchor?, inspect
 
 StringScanner had no #pointer / #pointer= (CRuby's names for #pos / #pos=),

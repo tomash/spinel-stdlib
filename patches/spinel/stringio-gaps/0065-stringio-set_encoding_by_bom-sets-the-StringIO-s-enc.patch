@@ -1,7 +1,7 @@
 From 826b524b2701e08042ea2e984aca061af1186397 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:28:53 +0100
-Subject: [PATCH 3/3] stringio: set_encoding_by_bom sets the StringIO's
+Subject: [PATCH 65/65] stringio: set_encoding_by_bom sets the StringIO's
  encoding, nil when unreadable
 
 It returned UTF-8 for a BOM but left #external_encoding as it was; it now

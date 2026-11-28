@@ -1,0 +1,77 @@
+From 2fe3c5edfa77bd26f4fe9697107803005ace560a Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 02:17:59 +0900
+Subject: [PATCH 54/65] A then block's parameter is looked up by its own name
+ in an inlined method
+
+`b.call&.then { |y| y }` in a method with a `&b` block, inlined at its
+call site with its locals renamed: the then emitter looked the block's
+parameter up by the renamed name, found no slot, and bound the receiver
+plain where the parameter's slot holds its nil, so the C did not build
+for a block answering an Integer or a Float. The lookup takes the
+parameter's own name, as the tap arm does.
+
+Fixes #12815
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen_iter.c                              |  5 ++++-
+ test/block_call_safe_nav_then_integer.rb        | 17 +++++++++++++++++
+ ...block_call_safe_nav_then_integer.rb.expected |  5 +++++
+ 3 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 test/block_call_safe_nav_then_integer.rb
+ create mode 100644 test/block_call_safe_nav_then_integer.rb.expected
+
+diff --git a/src/codegen_iter.c b/src/codegen_iter.c
+index 2a7e234b1..e4632f810 100644
+--- a/src/codegen_iter.c
++++ b/src/codegen_iter.c
+@@ -4393,7 +4393,10 @@ int emit_tap_then_expr(Compiler *c, int id, Buf *b) {
+ 
+   /* pin the block param to the receiver type if inference widened it */
+   Scope *tsc = p0 ? comp_scope_of(c, block) : NULL;
+-  LocalVar *tlv0 = (tsc && p0) ? scope_local(tsc, p0) : NULL;
++  /* (by the parameter's own name: inside an inlined method p0 is the
++     renamed one, and the lookup by it found no slot, so a parameter whose
++     slot holds its nil was bound plain and the C did not build) */
++  LocalVar *tlv0 = (tsc && p0) ? scope_local(tsc, block_param_name(c, block, 0)) : NULL;
+   TyKind tsaved0 = tlv0 ? tlv0->type : TY_UNKNOWN;
+   int use_shadow = tlv0 && tlv0->type != et && et != TY_UNKNOWN;
+   /* A boxed receiver over a SCALAR block parameter keeps the parameter typed
+diff --git a/test/block_call_safe_nav_then_integer.rb b/test/block_call_safe_nav_then_integer.rb
+new file mode 100644
+index 000000000..5768e5c07
+--- /dev/null
++++ b/test/block_call_safe_nav_then_integer.rb
+@@ -0,0 +1,17 @@
++# `b.call&.then { |y| }` in a method with a `&b` block whose block answers an
++# Integer or a Float, also through a local: the then block's parameter is
++# looked up by its own name inside the inlined method, so its nil-holding
++# slot is bound as one. The C assigned the plain value and did not build.
++def g(&b)
++  b.call&.then { |y| y }
++end
++p g { 1 }
++def h(&b)
++  x = b.call
++  x&.then { |y| y * 2 }
++end
++p h { 2.5 }
++def k(n) = n > 0 ? g { n } : g { nil }
++p k(1)
++p k(0)
++p g { 1 }
+diff --git a/test/block_call_safe_nav_then_integer.rb.expected b/test/block_call_safe_nav_then_integer.rb.expected
+new file mode 100644
+index 000000000..6e0557474
+--- /dev/null
++++ b/test/block_call_safe_nav_then_integer.rb.expected
+@@ -0,0 +1,5 @@
++1
++5.0
++1
++nil
++1
+-- 
+2.43.0
+

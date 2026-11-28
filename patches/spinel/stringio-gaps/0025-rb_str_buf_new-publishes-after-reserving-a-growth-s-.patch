@@ -1,0 +1,81 @@
+From 27ddb7314ac878b0d5764c074349830f18fdc597 Mon Sep 17 00:00:00 2001
+From: Tagami Daiki <toda0310@gmail.com>
+Date: Sun, 29 Nov 2026 01:01:35 +0900
+Subject: [PATCH 25/65] rb_str_buf_new publishes after reserving: a growth's
+ fresh payload header loses the ASCII-8BIT mark
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ lib/sp_cext_bridge.c                          | 4 +++-
+ test/cext/compiler/string_buffers.c           | 7 +++++++
+ test/cext/compiler/string_buffers.rb          | 1 +
+ test/cext/compiler/string_buffers.rb.expected | 1 +
+ 4 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/lib/sp_cext_bridge.c b/lib/sp_cext_bridge.c
+index c86a89d3b..956925d50 100644
+--- a/lib/sp_cext_bridge.c
++++ b/lib/sp_cext_bridge.c
+@@ -665,7 +665,9 @@ void rb_str_set_len(VALUE v,long len) {
+ VALUE rb_str_buf_new(long capacity) {
+     if(capacity<0)rb_raise(rb_eArgError,"negative string size (or size too big)");
+     VALUE v=rb_str_new("",0);
+-    string_room(string(v),capacity);
++    sp_String *s=string(v);
++    /* a growth lays out a fresh payload header, which loses the ASCII-8BIT mark until it is published */
++    string_room(s,capacity);sp_fd_publish(s);
+     return v;
+ }
+ static sp_PolyArray *array(VALUE value) {
+diff --git a/test/cext/compiler/string_buffers.c b/test/cext/compiler/string_buffers.c
+index 9f708e13e..ea5ad4744 100644
+--- a/test/cext/compiler/string_buffers.c
++++ b/test/cext/compiler/string_buffers.c
+@@ -30,6 +30,12 @@ static VALUE xor_in_place(VALUE self, VALUE text, VALUE key) {
+     return text;
+ }
+ 
++static VALUE reserved(VALUE self) {
++    (void)self;
++    VALUE out = rb_str_buf_new(64);
++    return rb_ary_new_from_args(2, rb_funcall(rb_funcall(out, rb_intern("encoding"), 0), rb_intern("to_s"), 0), LONG2NUM(RSTRING_LEN(out)));
++}
++
+ static VALUE buffered(VALUE self) {
+     (void)self;
+     VALUE out = rb_str_buf_new(64);
+@@ -51,6 +57,7 @@ void Init_string_buffers(void) {
+     rb_define_module_function(mod, "grow", grow, 1);
+     rb_define_module_function(mod, "xor_in_place", xor_in_place, 2);
+     rb_define_module_function(mod, "buffered", buffered, 0);
++    rb_define_module_function(mod, "reserved", reserved, 0);
+     rb_define_module_function(mod, "uint", to_uint, 1);
+     rb_define_module_function(mod, "ushort", to_ushort, 1);
+     rb_define_module_function(mod, "sshort", to_short, 1);
+diff --git a/test/cext/compiler/string_buffers.rb b/test/cext/compiler/string_buffers.rb
+index 090a3a641..f2d7690c5 100644
+--- a/test/cext/compiler/string_buffers.rb
++++ b/test/cext/compiler/string_buffers.rb
+@@ -18,6 +18,7 @@ rescue FrozenError => e
+   p e.class
+ end
+ p Buffers.buffered
++p Buffers.reserved
+ p Buffers.uint(4_294_967_295)
+ p Buffers.uint(-1)
+ [4_294_967_296, -2_147_483_649].each do |n|
+diff --git a/test/cext/compiler/string_buffers.rb.expected b/test/cext/compiler/string_buffers.rb.expected
+index 9af4d82aa..3aa6bbe7c 100644
+--- a/test/cext/compiler/string_buffers.rb.expected
++++ b/test/cext/compiler/string_buffers.rb.expected
+@@ -6,6 +6,7 @@
+ "hello"
+ FrozenError
+ ["buffered", 8]
++["ASCII-8BIT", 0]
+ 4294967295
+ 4294967295
+ "integer 4294967296 too big to convert to 'unsigned int'"
+-- 
+2.43.0
+

@@ -1,0 +1,185 @@
+From d54e9db9620e5a5cbffde9c81a6e317d01731a84 Mon Sep 17 00:00:00 2001
+From: Francesco Kirchhoff <mail@frances.co>
+Date: Sat, 28 Nov 2026 15:29:32 +0000
+Subject: [PATCH 19/65] A block that ends in break gives an Integer value slot
+ its nil
+
+A block spliced where its value is wanted as an Integer that may be nil
+(`[b.call, :after]` over `m { 4 }` and `m { break 3 }`) took the oint form
+of its tail, and a `break` there has none, so the compile stopped with
+"unsupported expression: BreakNode". The fix is in the block splice
+(emit_block_invoke): a tail that jumps leaves the oint form to the general
+splice, which runs the jump and gives the slot its nil, now the oint's nil
+where the slot is an oint. Which nodes are jumps is one predicate,
+nt_is_jump, which the five places that spelled the same five kinds out
+now ask.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/analyze_desugar.c                         |  2 +-
+ src/analyze_elab.c                            |  2 +-
+ src/analyze_infer_recv.c                      |  3 +--
+ src/codegen_iter.c                            | 11 ++++----
+ src/codegen_stmt.c                            |  3 +--
+ src/node_table.h                              |  6 +++++
+ test/block_break_tail_integer_value.rb        | 26 +++++++++++++++++++
+ ...block_break_tail_integer_value.rb.expected | 13 ++++++++++
+ 8 files changed, 54 insertions(+), 12 deletions(-)
+ create mode 100644 test/block_break_tail_integer_value.rb
+ create mode 100644 test/block_break_tail_integer_value.rb.expected
+
+diff --git a/src/analyze_desugar.c b/src/analyze_desugar.c
+index 03e386200..f44129690 100644
+--- a/src/analyze_desugar.c
++++ b/src/analyze_desugar.c
+@@ -4577,7 +4577,7 @@ static int mrv_jumps(const NodeTable *nt, int v) {
+     const int *bb = b >= 0 && nt_kind(nt, b) == NK_StatementsNode ? nt_arr(nt, b, "body", &bn) : NULL;
+     return bn > 0 && mrv_jumps(nt, bb[bn - 1]);
+   }
+-  return k == NK_ReturnNode || k == NK_BreakNode || k == NK_NextNode || k == NK_RedoNode || k == NK_RetryNode;
++  return nt_is_jump(nt, v);
+ }
+ /* Does the subtree under `root` write a variable -- any, or the one named
+    `vn` when it is given? Past the depth it follows, it answers that it may. */
+diff --git a/src/analyze_elab.c b/src/analyze_elab.c
+index af7d440f4..76acd8767 100644
+--- a/src/analyze_elab.c
++++ b/src/analyze_elab.c
+@@ -550,7 +550,7 @@ static int elab_builtin_reopen(Compiler *c, int p) {
+ static int lr_stmt_leaves(Compiler *c, int st) {
+   const NodeTable *nt = c->nt;
+   NodeKind k = nt_kind(nt, st);
+-  if (k == NK_BreakNode || k == NK_NextNode || k == NK_RedoNode || k == NK_RetryNode || k == NK_ReturnNode) return 1;
++  if (nt_is_jump(nt, st)) return 1;
+   const char *nm = k == NK_CallNode && nt_ref(nt, st, "receiver") < 0 ? nt_str(nt, st, "name") : NULL;
+   return nm && is_diverging_call(nm) && !lr_named(c, nm);
+ }
+diff --git a/src/analyze_infer_recv.c b/src/analyze_infer_recv.c
+index 51262c362..249b12f34 100644
+--- a/src/analyze_infer_recv.c
++++ b/src/analyze_infer_recv.c
+@@ -826,8 +826,7 @@ static int res_body_ok(Compiler *c, int n, int parent, int top, const char *p0,
+   const NodeTable *nt = c->nt;
+   if (n < 0 || n >= cap) return 1;
+   NodeKind k = nt_kind(nt, n);
+-  if (k == NK_NextNode || k == NK_BreakNode || k == NK_RedoNode || k == NK_RetryNode || k == NK_ReturnNode)
+-    return 0;
++  if (nt_is_jump(nt, n)) return 0;
+   if ((k == NK_LocalVariableWriteNode || k == NK_LocalVariableOperatorWriteNode ||
+        k == NK_LocalVariableOrWriteNode || k == NK_LocalVariableAndWriteNode ||
+        k == NK_LocalVariableTargetNode) && sp_streq(nt_str(nt, n, "name"), p0))
+diff --git a/src/codegen_iter.c b/src/codegen_iter.c
+index 0874e1cff..ea8068c52 100644
+--- a/src/codegen_iter.c
++++ b/src/codegen_iter.c
+@@ -3211,9 +3211,9 @@ void emit_block_invoke(Compiler *c, int site, Buf *b, int indent, int as_expr,
+       free(tb.p); }
+     buf_puts(b, "; ");
+   }
+-  else if (as_expr && !nx_own && bn3 > 0 && ywo && !nx_tail_stmt &&
+-           nt_kind(nt, bd3[bn3 - 1]) != NK_ReturnNode && nt_kind(nt, bd3[bn3 - 1]) != NK_NextNode) {
+-    /* a bare tail wanted as the yield's oint: its oint form is the value */
++  else if (as_expr && !nx_own && bn3 > 0 && ywo && !nx_tail_stmt && !nt_is_jump(nt, bd3[bn3 - 1])) {
++    /* a bare tail wanted as the yield's oint: its oint form is the value (a
++       jump has none: the splice below runs it and gives the slot its nil) */
+     if (block_of_body(c, bbody) >= 0) emit_block_locals_reset(c, block_of_body(c, bbody), b, 0);
+     for (int k3 = 0; k3 < bn3 - 1; k3++) {
+       if (rd_lbl && k3 == rd_head) buf_printf(b, "_redo_%d: ; ", rd_lbl);
+@@ -3289,10 +3289,9 @@ void emit_block_invoke(Compiler *c, int site, Buf *b, int indent, int as_expr,
+       /* a tail that jumps (`helper { break :x }`) leaves the statement
+          expression without a value: give it the slot's nil, never reached,
+          or the expression was void where the yield's value was read (#8215) */
+-      int tk4 = (bd4 && bn4 > 0) ? (int)nt_kind(c->nt, bd4[bn4 - 1]) : -1;
+-      if (rr4 < 0 && (tk4 == NK_BreakNode || tk4 == NK_NextNode || tk4 == NK_ReturnNode ||
+-                      tk4 == NK_RedoNode || tk4 == NK_RetryNode)) {
++      if (rr4 < 0 && bd4 && bn4 > 0 && nt_is_jump(c->nt, bd4[bn4 - 1])) {
+         if (want_poly || want_ty == TY_POLY || want_ty == TY_UNKNOWN) buf_puts(b, "sp_box_nil(); ");
++        else if (ywo) buf_printf(b, "%s; ", oint_nil(want_ty));
+         else if (want_ty != TY_VOID) buf_printf(b, "%s; ", default_value_from_compiler(c, want_ty));
+       }
+       else if (bd4 && bn4 > 0 && (want_poly || (want_ty != TY_UNKNOWN && want_ty != TY_VOID && want_ty != TY_NIL)) &&
+diff --git a/src/codegen_stmt.c b/src/codegen_stmt.c
+index f38aaa13a..bcc1ada54 100644
+--- a/src/codegen_stmt.c
++++ b/src/codegen_stmt.c
+@@ -23299,8 +23299,7 @@ static void emit_stmt_node(Compiler *c, int id, Buf *b, int indent) {
+   if (ty_k == NK_ParenthesesNode) {
+     int pb = nt_ref(nt, id, "body"), pn = 0;
+     const int *ps = pb >= 0 && nt_kind(nt, pb) == NK_StatementsNode ? nt_arr(nt, pb, "body", &pn) : NULL;
+-    NodeKind lk = pn > 0 ? nt_kind(nt, ps[pn - 1]) : NK_NilNode;
+-    if (lk == NK_ReturnNode || lk == NK_BreakNode || lk == NK_NextNode || lk == NK_RedoNode || lk == NK_RetryNode) {
++    if (pn > 0 && nt_is_jump(nt, ps[pn - 1])) {
+       for (int i = 0; i < pn; i++) emit_stmt(c, ps[i], b, indent);
+       return;
+     }
+diff --git a/src/node_table.h b/src/node_table.h
+index 4cd9c7cc2..661094df9 100644
+--- a/src/node_table.h
++++ b/src/node_table.h
+@@ -281,6 +281,12 @@ static inline NodeKind nt_kind(const NodeTable *nt, int id) {
+   int k = nt->nodes[id].kind;
+   return k ? (NodeKind)(k - 1) : nt_kind_resolve(nt, id);
+ }
++/* Is `id` a jump: `break`, `next`, `redo`, `retry` or `return`? (One that
++   ends a block's body leaves the block with no value of the body's own.) */
++static inline int nt_is_jump(const NodeTable *nt, int id) {
++  NodeKind k = nt_kind(nt, id);
++  return k == NK_BreakNode || k == NK_NextNode || k == NK_RedoNode || k == NK_RetryNode || k == NK_ReturnNode;
++}
+ 
+ /* Node ids of a given kind, in ascending id order (the table's kind index).
+    Lets a pass iterate only the nodes it cares about instead of scanning the
+diff --git a/test/block_break_tail_integer_value.rb b/test/block_break_tail_integer_value.rb
+new file mode 100644
+index 000000000..7bc047290
+--- /dev/null
++++ b/test/block_break_tail_integer_value.rb
+@@ -0,0 +1,26 @@
++# A block that ends in `break`, run where its call's value is an Integer
++# that may be nil, leaves the call with the break's value.
++
++def m(&b) = [b.call, :after]
++p m { 4 }
++p m { break 3 }
++p m { break }
++
++def n(&b)
++  r = b.call
++  [r, :after]
++end
++p n { 5 }, n { break 6 }
++
++def y(x) = [yield(x), :y]
++p y(1) { |v| v + 1 }
++p y(2) { |v| break v * 10 }
++p y(3) { |v| break if v > 2; v }
++
++def z = [(yield if block_given?), :z]
++p z { 7 }, z { break 8 }, z
++
++$c = true
++p m { break 9 if $c; 1 }
++$c = false
++p m { break 9 if $c; 1 }
+diff --git a/test/block_break_tail_integer_value.rb.expected b/test/block_break_tail_integer_value.rb.expected
+new file mode 100644
+index 000000000..045e76bde
+--- /dev/null
++++ b/test/block_break_tail_integer_value.rb.expected
+@@ -0,0 +1,13 @@
++[4, :after]
++3
++nil
++[5, :after]
++6
++[2, :y]
++20
++nil
++[7, :z]
++8
++[nil, :z]
++9
++[1, :after]
+-- 
+2.43.0
+

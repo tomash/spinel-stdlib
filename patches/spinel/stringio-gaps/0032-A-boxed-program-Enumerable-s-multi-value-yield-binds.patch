@@ -1,0 +1,179 @@
+From 28fd70796ea3307e82e6692fac973d4a2ae5e14e Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 01:07:36 +0900
+Subject: [PATCH 32/65] A boxed program Enumerable's multi-value yield binds a
+ lone parameter its first
+
+`q.map { |x| x }` with q a Pairs whose each yields two values, held in a
+local the program also writes a String (q boxed): the walk packs each
+yield into an Array (sp_obj_each_a), and the boxed map's lone parameter
+took the packed pair, where the typed receiver's takes the first value
+(desugar_multi_yield_map_param) as CRuby does. The runtime's pair test
+(sp_poly_yields_pair) asks the program whether an object's class yields
+several values a step (sp_obj_yields_pair, one switch over the classes
+whose each does), as it reads an Enumerator's flag.
+
+Fixes #12797
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ lib/sp_gc.c                                   |  1 +
+ lib/sp_gc.h                                   |  1 +
+ lib/spinel_rt.h                               |  3 ++
+ src/codegen.c                                 | 31 +++++++++++++++++++
+ test/boxed_enumerable_multi_yield_map.rb      | 23 ++++++++++++++
+ ...xed_enumerable_multi_yield_map.rb.expected | 11 +++++++
+ 6 files changed, 70 insertions(+)
+ create mode 100644 test/boxed_enumerable_multi_yield_map.rb
+ create mode 100644 test/boxed_enumerable_multi_yield_map.rb.expected
+
+diff --git a/lib/sp_gc.c b/lib/sp_gc.c
+index 11e35ca92..57eed2c6e 100644
+--- a/lib/sp_gc.c
++++ b/lib/sp_gc.c
+@@ -82,6 +82,7 @@ const char *const *sp_poly_root_lacks_names = NULL;
+ const char *const *sp_poly_enum_lacks_names = NULL;
+ sp_RbVal (*sp_obj_to_a_fn)(sp_RbVal) = NULL;
+ sp_RbVal (*sp_obj_each_a_fn)(sp_RbVal) = NULL;
++int (*sp_obj_yields_pair_fn)(sp_RbVal) = NULL;
+ sp_RbVal (*sp_obj_to_ary_fn)(sp_RbVal) = NULL;
+ sp_RbVal (*sp_obj_deconstruct_fn)(sp_RbVal) = NULL;
+ int (*sp_obj_is_data_fn)(int) = NULL;
+diff --git a/lib/sp_gc.h b/lib/sp_gc.h
+index 0808fe7cc..164f64bae 100644
+--- a/lib/sp_gc.h
++++ b/lib/sp_gc.h
+@@ -734,6 +734,7 @@ extern sp_RbVal (*sp_obj_to_a_fn)(sp_RbVal);
+    answers: installed when any instantiated class with an #each reaches
+    Enumerable */
+ extern sp_RbVal (*sp_obj_each_a_fn)(sp_RbVal);
++extern int (*sp_obj_yields_pair_fn)(sp_RbVal);   /* a program Enumerable whose each yields several values a step */
+ /* #to_ary, the CONVERSION protocol -- distinct from to_a, the enumeration
+    one: Kernel#Array asks to_ary first, and only a class that defines it
+    answers here (#4187). */
+diff --git a/lib/spinel_rt.h b/lib/spinel_rt.h
+index 9965a9aed..54c90e229 100644
+--- a/lib/spinel_rt.h
++++ b/lib/spinel_rt.h
+@@ -21993,6 +21993,9 @@ static sp_PolyArray *sp_yielded_args(int pair, sp_RbVal v) {
+ }
+ static int sp_poly_yields_pair(sp_RbVal v) SP_UNUSED;
+ static int sp_poly_yields_pair(sp_RbVal v) {
++  /* a program Enumerable whose each yields several values a step: its walk
++     (sp_obj_each_a) packs them, as an Enumerator's does */
++  if (sp_poly_is_user_obj(v) && v.v.p && sp_obj_yields_pair_fn) return sp_obj_yields_pair_fn(v);
+   return (v.tag == SP_TAG_OBJ && v.cls_id == SP_BUILTIN_ENUMERATOR && v.v.p)
+          ? ((sp_Enumerator *)v.v.p)->yields_pair : 0;
+ }
+diff --git a/src/codegen.c b/src/codegen.c
+index 2f94b12b6..03b3ddd6e 100644
+--- a/src/codegen.c
++++ b/src/codegen.c
+@@ -15157,6 +15157,32 @@ static void emit_obj_each_a_dispatch(Compiler *c, Buf *b) {
+   buf_puts(b, "    default: return sp_box_nil();\n  }\n}\n");
+ }
+ 
++/* Does the walk of class i's objects (sp_obj_each_a) pack several yielded
++   values into one element: its #each yields several at every site? */
++static int obj_each_yields_pair(Compiler *c, int i) {
++  ClassInfo *ci = &c->classes[i];
++  char elems[320];
++  if (ci->is_native_class || !ci->instantiated || comp_class_is_module(c, ci)) return 0;
++  if (!comp_enum_reaches(c, i) || !obj_each_elems_text(c, i, "v", elems, sizeof elems)) return 0;
++  return ci->enum_yield_arity > 1 && !ci->enum_yield_packed;
++}
++static int obj_yields_pair_any(Compiler *c) {
++  for (int i = 0; i < c->nclasses; i++) if (obj_each_yields_pair(c, i)) return 1;
++  return 0;
++}
++/* sp_obj_yields_pair, installed as sp_obj_yields_pair_fn: whether a boxed
++   program Enumerable's walked element is a packed step of several values,
++   which a block of one parameter takes the first of (sp_yielded_first), as
++   a typed receiver's lone parameter does (desugar_multi_yield_map_param).
++   Without it the boxed `q.map { |x| x }` answered the packed pairs. */
++static void emit_obj_yields_pair_dispatch(Compiler *c, Buf *b) {
++  if (!obj_yields_pair_any(c)) return;
++  buf_puts(b, "static int sp_obj_yields_pair(sp_RbVal v) {\n  switch (v.cls_id) {\n");
++  for (int i = 0; i < c->nclasses; i++)
++    if (obj_each_yields_pair(c, i)) buf_printf(b, "    case %d: return 1;\n", i);
++  buf_puts(b, "    default: return 0;\n  }\n}\n");
++}
++
+ /* User-object #to_ary, installed as sp_obj_to_ary_fn: the CONVERSION protocol
+    Kernel#Array asks first, distinct from to_a (enumeration). Only classes that
+    define a no-arg to_ary get a case; sp_kernel_array falls to the to_a hook
+@@ -19950,6 +19976,8 @@ void emit_regex_section(Compiler *c, Buf *b) {
+     buf_puts(b, "static sp_RbVal sp_obj_to_a(sp_RbVal v);\n");
+   if (obj_each_a_any(c))
+     buf_puts(b, "static sp_RbVal sp_obj_each_a(sp_RbVal v);\n");
++  if (obj_yields_pair_any(c))
++    buf_puts(b, "static int sp_obj_yields_pair(sp_RbVal v);\n");
+   if (obj_to_ary_any(c))
+     buf_puts(b, "static sp_RbVal sp_obj_to_ary(sp_RbVal v);\n");
+   if (obj_deconstruct_any(c)) {
+@@ -20169,6 +20197,8 @@ void emit_regex_section(Compiler *c, Buf *b) {
+     buf_puts(b, "  sp_obj_to_a_fn = sp_obj_to_a;\n");
+   if (obj_each_a_any(c))
+     buf_puts(b, "  sp_obj_each_a_fn = sp_obj_each_a;\n");
++  if (obj_yields_pair_any(c))
++    buf_puts(b, "  sp_obj_yields_pair_fn = sp_obj_yields_pair;\n");
+   if (obj_to_ary_any(c))
+     buf_puts(b, "  sp_obj_to_ary_fn = sp_obj_to_ary;\n");
+   if (obj_deconstruct_any(c)) {
+@@ -25385,6 +25415,7 @@ static void emit_obj_dispatchers(Compiler *c, Buf *body) {
+   emit_obj_is_data(c, body);
+   emit_obj_to_a_dispatch(c, body);
+   emit_obj_each_a_dispatch(c, body);
++  emit_obj_yields_pair_dispatch(c, body);
+   emit_obj_to_ary_dispatch(c, body);
+   emit_obj_with_dispatch(c, body);
+ }
+diff --git a/test/boxed_enumerable_multi_yield_map.rb b/test/boxed_enumerable_multi_yield_map.rb
+new file mode 100644
+index 000000000..2efb01f5a
+--- /dev/null
++++ b/test/boxed_enumerable_multi_yield_map.rb
+@@ -0,0 +1,23 @@
++# map, each and flat_map with a block of one parameter over a program's
++# Enumerable whose each yields two values, the object held in a local the
++# program also writes a String (so boxed): the parameter takes the first value,
++# as on the typed object; select and to_a keep the pair. The boxed walk packed
++# every yield into an Array.
++class Pairs
++  include Enumerable
++  def each
++    yield 1, 2
++    yield 3, 4
++  end
++end
++q = Pairs.new
++q = "s" if ARGV.size > 99
++p q.map { |x| x }
++p q.map { |x, y| x + y }
++p q.to_a
++p q.select { |x| x }
++p q.map { |*a| a }
++p q.each_with_index.map { |x, i| [x, i] }
++q.each { |x| p x }
++q.each { |x, y| p [x, y] }
++p q.flat_map { |x| [x] }
+diff --git a/test/boxed_enumerable_multi_yield_map.rb.expected b/test/boxed_enumerable_multi_yield_map.rb.expected
+new file mode 100644
+index 000000000..6b0a4b8f6
+--- /dev/null
++++ b/test/boxed_enumerable_multi_yield_map.rb.expected
+@@ -0,0 +1,11 @@
++[1, 3]
++[3, 7]
++[[1, 2], [3, 4]]
++[[1, 2], [3, 4]]
++[[1, 2], [3, 4]]
++[[[1, 2], 0], [[3, 4], 1]]
++1
++3
++[1, 2]
++[3, 4]
++[1, 3]
+-- 
+2.43.0
+

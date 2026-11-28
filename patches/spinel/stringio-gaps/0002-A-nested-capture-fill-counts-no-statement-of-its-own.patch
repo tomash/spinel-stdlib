@@ -1,0 +1,65 @@
+From 224db3d6db55704575ece6bf0b5081bb9faae9d9 Mon Sep 17 00:00:00 2001
+From: SaekiMototsune <saeki.mototsune@gmail.com>
+Date: Sat, 28 Nov 2026 10:18:37 +0900
+Subject: [PATCH 02/65] A nested capture fill counts no statement of its own
+
+The fill scan counted a statement for every fill it skipped, but a fill
+inside parentheses (a `({ ... })` arm) ends with a `;` the scan counts
+none for. A use of the cell after such a fill in the same C statement
+then read as another statement, and the check that keeps the entry
+allocation for it let it through.
+
+The closure test's loop now makes its closure twice, so a later fill
+over the cell the first one made is tested too.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/codegen.c                             | 2 +-
+ test/closure_cells_at_capture.rb          | 2 +-
+ test/closure_cells_at_capture.rb.expected | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/src/codegen.c b/src/codegen.c
+index 2f94b12b6..ba779edd8 100644
+--- a/src/codegen.c
++++ b/src/codegen.c
+@@ -4395,7 +4395,7 @@ static void cdefer_finish(Buf *b, size_t from) {
+         }
+         if (s0 == (size_t)-1) { bad = 1; continue; }
+         u.s0 = s0; u.s1 = at + tn + 1; u.ar = q - 2; u.is_fill = 1;
+-        stmt++;   /* (its `;`, skipped with it) */
++        if (!pd) stmt++;   /* (its `;`, skipped with it; one inside parentheses counts none) */
+         i = at + tn;
+       }
+       if (nuse == capuse) { capuse = capuse ? capuse * 2 : 8; use = (Use *)realloc(use, sizeof *use * (size_t)capuse); }
+diff --git a/test/closure_cells_at_capture.rb b/test/closure_cells_at_capture.rb
+index 6e3f391e0..dda9d6f89 100644
+--- a/test/closure_cells_at_capture.rb
++++ b/test/closure_cells_at_capture.rb
+@@ -54,7 +54,7 @@ end
+ def loops(xs)
+   seen = 0
+   i = 0
+-  while i < 3
++  while i < 4
+     xs.each { |x| seen += x + i } if i.odd?
+     i += 1
+   end
+diff --git a/test/closure_cells_at_capture.rb.expected b/test/closure_cells_at_capture.rb.expected
+index e418bcb55..f2057bfb1 100644
+--- a/test/closure_cells_at_capture.rb.expected
++++ b/test/closure_cells_at_capture.rb.expected
+@@ -7,8 +7,8 @@
+ [17, 105]
+ [11, 102]
+ [2, 102]
+-5
+-11
++14
++24
+ 6
+ 3
+ 5
+-- 
+2.43.0
+

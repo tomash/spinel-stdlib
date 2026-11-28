@@ -1,0 +1,291 @@
+From 8f3a71ac3853f34bfaeeb2b76712b93d0f2a1a98 Mon Sep 17 00:00:00 2001
+From: "William T. Nelson" <35801+wtn@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 10:10:05 -0600
+Subject: [PATCH 07/65] Fix ancestors and include? of IO::WaitReadable
+
+IO::WaitReadable and IO::WaitWritable are modules now, and the ancestors
+walk steps through a builtin module that a class includes or prepends by
+path. Module#include? compares the two classes with sp_class_eq.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ lib/sp_builtin_classes.h                      |  4 +-
+ src/analyze_scope.c                           | 55 ++++++++++---------
+ src/builtin_ops.c                             |  2 +-
+ src/codegen.c                                 | 43 ++++++++++++---
+ test/ancestors_builtin_module_by_path.rb      | 37 +++++++++++++
+ ...cestors_builtin_module_by_path.rb.expected | 20 +++++++
+ 6 files changed, 124 insertions(+), 37 deletions(-)
+ create mode 100644 test/ancestors_builtin_module_by_path.rb
+ create mode 100644 test/ancestors_builtin_module_by_path.rb.expected
+
+diff --git a/lib/sp_builtin_classes.h b/lib/sp_builtin_classes.h
+index 410dd1c10..17b3b35e4 100644
+--- a/lib/sp_builtin_classes.h
++++ b/lib/sp_builtin_classes.h
+@@ -120,8 +120,8 @@
+   X(IO_EINPROGRESSWAITWRITABLE, "IO::EINPROGRESSWaitWritable", 0, BC_EXCEPTION) \
+   X(IO_EWOULDBLOCKWAITREADABLE, "IO::EWOULDBLOCKWaitReadable", 0, BC_EXCEPTION) \
+   X(IO_EWOULDBLOCKWAITWRITABLE, "IO::EWOULDBLOCKWaitWritable", 0, BC_EXCEPTION) \
+-  X(IO_WAITREADABLE, "IO::WaitReadable", 0, BC_EXCEPTION) \
+-  X(IO_WAITWRITABLE, "IO::WaitWritable", 0, BC_EXCEPTION) \
++  X(IO_WAITREADABLE, "IO::WaitReadable", 0, BC_EXCEPTION | BC_MODULE) \
++  X(IO_WAITWRITABLE, "IO::WaitWritable", 0, BC_EXCEPTION | BC_MODULE) \
+   X(LOADERROR, "LoadError", 0, BC_EXCEPTION) \
+   X(MARSHAL, "Marshal", 0, BC_CLASS | BC_MODULE | BC_SG_BOOT) \
+   X(METHOD, "Method", 0, BC_CLASS) \
+diff --git a/src/analyze_scope.c b/src/analyze_scope.c
+index a764355a1..4f255479d 100644
+--- a/src/analyze_scope.c
++++ b/src/analyze_scope.c
+@@ -9559,6 +9559,34 @@ static void class_note_mod_name(ClassInfo *ci, const char *name) {
+   }
+   ci->included_mod_names[ci->nincluded_mod_names++] = strdup(name);
+ }
++/* class_note_mod_name for the module path `arg` (leaf mname), by its
++   qualified name. */
++static void class_note_path_mod_name(Compiler *c, int ci, int arg, const char *mname) {
++  const NodeTable *nt = c->nt;
++  char segs[8][64]; int nseg = 0;
++  int qpar = nt_ref(nt, arg, "parent");
++  while (qpar >= 0 && nseg < 8) {
++    NodeKind pk = nt_kind(nt, qpar);
++    const char *pn = nt_str(nt, qpar, "name");
++    if (pk == NK_ConstantReadNode && pn) {
++      snprintf(segs[nseg++], sizeof segs[0], "%s", pn);
++      break;
++    }
++    if (pk == NK_ConstantPathNode) {
++      if (pn) snprintf(segs[nseg++], sizeof segs[0], "%s", pn);
++      qpar = nt_ref(nt, qpar, "parent");
++      continue;
++    }
++    break;
++  }
++  char qual[256]; qual[0] = 0;
++  for (int q = nseg - 1; q >= 0; q--) {
++    strncat(qual, segs[q], sizeof qual - strlen(qual) - 1);
++    strncat(qual, "::", sizeof qual - strlen(qual) - 1);
++  }
++  strncat(qual, mname, sizeof qual - strlen(qual) - 1);
++  class_note_mod_name(&c->classes[ci], qual);
++}
+ /* Does the builtin root of class ci's chain have builtin module `mod` among its ancestors already (Kernel, under
+    Object)? CRuby's include of it is then a no-op, and the class's own ancestry does not gain it. */
+ static int mod_in_root_ancestors(Compiler *c, int ci, const char *mod) {
+@@ -9594,6 +9622,7 @@ void process_include_body(Compiler *c, int ci, int body_node) {
+         c->classes[ci].cmp_prepended = 2;
+       if (is_enumerable_module_name(mname)) c->classes[ci].enum_prepended = 1;
+       if (mod_id >= 0) class_note_prepended_mod(c, ci, mod_id);
++      else if (ak == NK_ConstantPathNode && mname) class_note_path_mod_name(c, ci, arg, mname);
+       continue;
+     }
+     if (is_comparable_module_name(mname) && !c->classes[ci].cmp_inc_at)
+@@ -9609,31 +9638,7 @@ void process_include_body(Compiler *c, int ci, int body_node) {
+          what `rescue IO::WaitReadable` compares against, since the module
+          match is by name. Silently dropping these left the include with no
+          effect at all (#1054, read_nonblock). */
+-      if (ak == NK_ConstantPathNode && mname) {
+-        char segs[8][64]; int nseg = 0;
+-        int qpar = nt_ref(nt, arg, "parent");
+-        while (qpar >= 0 && nseg < 8) {
+-          NodeKind pk = nt_kind(nt, qpar);
+-          const char *pn = nt_str(nt, qpar, "name");
+-          if (pk == NK_ConstantReadNode && pn) {
+-            snprintf(segs[nseg++], sizeof segs[0], "%s", pn);
+-            break;
+-          }
+-          if (pk == NK_ConstantPathNode) {
+-            if (pn) snprintf(segs[nseg++], sizeof segs[0], "%s", pn);
+-            qpar = nt_ref(nt, qpar, "parent");
+-            continue;
+-          }
+-          break;
+-        }
+-        char qual[256]; qual[0] = 0;
+-        for (int q = nseg - 1; q >= 0; q--) {
+-          strncat(qual, segs[q], sizeof qual - strlen(qual) - 1);
+-          strncat(qual, "::", sizeof qual - strlen(qual) - 1);
+-        }
+-        strncat(qual, mname, sizeof qual - strlen(qual) - 1);
+-        class_note_mod_name(&c->classes[ci], qual);
+-      }
++      if (ak == NK_ConstantPathNode && mname) class_note_path_mod_name(c, ci, arg, mname);
+       /* (a builtin module named bare, `include Math`: the class's fact as the path form is, unless its builtin root has it
+          among its ancestors already, where CRuby's include is a no-op (`include Kernel`); Comparable and Enumerable
+          have their own flags above) */
+diff --git a/src/builtin_ops.c b/src/builtin_ops.c
+index 5e3b6dbc3..97302d06a 100644
+--- a/src/builtin_ops.c
++++ b/src/builtin_ops.c
+@@ -2097,7 +2097,7 @@ static const BuiltinOp bop_rows[] = {
+      $T is the receiver's temp, taken by the family (or the boxed dispatch)
+      before its arms. Any other argument is answered elsewhere, still a
+      bool. */
+-  { TY_CLASS, "include?",        1,   1, BF_ANY,      TY_BOOL,       BOPE_TEMPLATE, "({ sp_Class _cl$T = $r; sp_Class _cl$t = $e0; if (!sp_class_is_module_val(_cl$t)) sp_raise_cls(\"TypeError\", \"wrong argument type Class (expected Module)\"); _cl$T.cls_id != _cl$t.cls_id && sp_class_le(_cl$T, _cl$t); })", BOP_K(TY_CLASS) },
++  { TY_CLASS, "include?",        1,   1, BF_ANY,      TY_BOOL,       BOPE_TEMPLATE, "({ sp_Class _cl$T = $r; sp_Class _cl$t = $e0; if (!sp_class_is_module_val(_cl$t)) sp_raise_cls(\"TypeError\", \"wrong argument type Class (expected Module)\"); !sp_class_eq(_cl$T, _cl$t) && sp_class_le(_cl$T, _cl$t); })", BOP_K(TY_CLASS) },
+   { TY_CLASS, "include?",        1,   1, BF_ANY,      TY_BOOL,       BOPE_NONE },
+   /* Class#inherited and Module's method_added, singleton_method_added,
+      method_undefined and singleton_method_undefined: private no-ops
+diff --git a/src/codegen.c b/src/codegen.c
+index 2f94b12b6..000b3679e 100644
+--- a/src/codegen.c
++++ b/src/codegen.c
+@@ -23146,6 +23146,33 @@ static int program_reopens_builtin_class(Compiler *c) {
+   return 0;
+ }
+ 
++/* A module the ancestors walk steps through by name: a builtin with no
++   class id that a class includes by path (`include IO::WaitReadable`),
++   held in the include lists as anc_name_code(i). */
++static const char **g_anc_names;
++static int g_anc_nnames;
++static int anc_name_code(ClassInfo *ci, const char *leaf) {
++  for (int m = 0; leaf && m < ci->nincluded_mod_names; m++) {
++    const char *n = ci->included_mod_names[m], *t = strrchr(n, ':');
++    if (!sp_streq(t ? t + 1 : n, leaf)) continue;
++    int i = 0;
++    while (i < g_anc_nnames && !sp_streq(g_anc_names[i], n)) i++;
++    if (i == g_anc_nnames) {
++      g_anc_names = realloc(g_anc_names, sizeof(char *) * (size_t)(g_anc_nnames + 1));
++      if (!g_anc_names) { fprintf(stderr, "spinel: out of memory\n"); exit(1); }
++      g_anc_names[g_anc_nnames++] = n;
++    }
++    return -1000000 - i;
++  }
++  return -1;
++}
++static void emit_anc_mod_step(Buf *b, int m) {
++  if (m <= -1000000 && -1000000 - m < g_anc_nnames)
++    buf_printf(b, "if(sp_class_anc_step(a,want,sp_box_class_name(\"%s\")))return 1;", g_anc_names[-1000000 - m]);
++  else
++    buf_printf(b, "if(sp_class_anc_step(a,want,sp_box_class(((sp_Class){%d}))))return 1;", m);
++}
++
+ /* Whether builtin module `mod` is already on builtin class `bid`'s own
+    chain, as the ancestors walk's builtin arm emits it (Numeric, String,
+    Symbol and Time include Comparable; Array, Hash, Range, Enumerator,
+@@ -23181,10 +23208,9 @@ static void emit_builtin_reopen_mod_arms(Compiler *c, int **mods, const int *nmo
+       int m = mods[ci][q];
+       int mb = m < 0 ? m : reopened_builtin_class_id(c, m);
+       if (!incs && mb && builtin_chain_has_module(bid, mb)) continue;
+-      buf_printf(b, "if(sp_class_anc_step(a,want,sp_box_class(((sp_Class){%d}))))return 1;", m);
++      emit_anc_mod_step(b, m);
+       if (incs && m >= 0)
+-        for (int r = nincs[m] - 1; r >= 0; r--)
+-          buf_printf(b, "if(sp_class_anc_step(a,want,sp_box_class(((sp_Class){%d}))))return 1;", incs[m][r]);
++        for (int r = nincs[m] - 1; r >= 0; r--) emit_anc_mod_step(b, incs[m][r]);
+     }
+     buf_puts(b, "}\n");
+   }
+@@ -23594,6 +23620,7 @@ static void emit_class_machinery(const NodeTable *nt, Compiler *c, Buf *b, char
+         for (int x = g; x < ge; x++) {
+           const LrMixin *m = &mx[x];
+           int mid2 = elab_mixin_module(c, m);
++          if (mid2 == -1 && m->ref >= 0) mid2 = anc_name_code(&c->classes[ci], nt_str(c->nt, m->ref, "name"));
+           if (mid2 == -1) continue;
+           int found2 = 0;
+           for (int q = 0; q < tgt_n[ci] && !found2; q++) found2 = tgt_mods[ci][q] == mid2;
+@@ -23755,8 +23782,7 @@ static void emit_class_machinery(const NodeTable *nt, Compiler *c, Buf *b, char
+           int *zone = malloc(sizeof(int) * (size_t)cap);
+           if (!zone) { fprintf(stderr, "spinel: out of memory\n"); exit(1); }
+           nz = prep_zone_build(c, ci, cls_preps, cls_npreps, cls_incs, cls_nincs, zone, cap, zone_busy, zone_memo, zone_memo_n);
+-          for (int z = 0; z < nz; z++)
+-            buf_printf(b, " if(sp_class_anc_step(a,want,sp_box_class(((sp_Class){%d}))))return 1;", zone[z]);
++          for (int z = 0; z < nz; z++) { buf_puts(b, " "); emit_anc_mod_step(b, zone[z]); }
+           free(zone);
+           buf_puts(b, " break;\n");
+         }
+@@ -23773,8 +23799,7 @@ static void emit_class_machinery(const NodeTable *nt, Compiler *c, Buf *b, char
+       buf_printf(b, "    case %d:", ci);
+       /* Ruby includes are prepended: last include is highest priority, so
+          insert in reverse include order after the class itself. */
+-      for (int q = cls_nincs[ci] - 1; q >= 0; q--)
+-        buf_printf(b, " if(sp_class_anc_step(a,want,sp_box_class(((sp_Class){%d}))))return 1;", cls_incs[ci][q]);
++      for (int q = cls_nincs[ci] - 1; q >= 0; q--) { buf_puts(b, " "); emit_anc_mod_step(b, cls_incs[ci][q]); }
+       buf_puts(b, " break;\n");
+     }
+     buf_puts(b, "    }\n");
+@@ -23801,8 +23826,8 @@ static void emit_class_machinery(const NodeTable *nt, Compiler *c, Buf *b, char
+     buf_puts(b, "  sp_PolyArray *r=sp_PolyArray_new(); SP_GC_ROOT(r);\n");
+     /* the receiver itself is not one of the modules it includes: a module's
+        ancestors now start with the module, and it showed up in its own list */
+-    buf_puts(b, "  for(sp_int i=0;a&&i<a->len;i++){ sp_Class m={a->data[i].v.i,NULL};\n");
+-    buf_puts(b, "    if(m.cls_id==c.cls_id) continue;\n");
++    buf_puts(b, "  for(sp_int i=0;a&&i<a->len;i++){ sp_Class m=sp_unbox_class(a->data[i]);\n");
++    buf_puts(b, "    if(sp_class_eq(m,c)) continue;\n");
+     buf_puts(b, "    if(sp_class_is_module_val(m)) sp_PolyArray_push(r,a->data[i]); }\n");
+     buf_puts(b, "  return r;\n}\n\n");
+     /* Module-aware <= by the ancestors walk (replaces simpler versions). */
+diff --git a/test/ancestors_builtin_module_by_path.rb b/test/ancestors_builtin_module_by_path.rb
+new file mode 100644
+index 000000000..ed627a183
+--- /dev/null
++++ b/test/ancestors_builtin_module_by_path.rb
+@@ -0,0 +1,37 @@
++# A class that includes IO::WaitReadable by path lists the module in
++# ancestors, and include? takes the module. Same for a prepend.
++module T; class Other < StandardError; include IO::WaitReadable; end; end
++p T::Other.ancestors
++p T::Other.include?(IO::WaitReadable)
++p T::Other.new.is_a?(IO::WaitReadable)
++p IO::WaitReadable === T::Other.new
++p T::Other < IO::WaitReadable
++p T::Other.included_modules
++module M; end
++class K; include M; include IO::WaitWritable; include Comparable; end
++p K.ancestors
++p K.included_modules
++module N; include IO::WaitReadable; end
++class J; include N; end
++p J.ancestors
++p J.include?(IO::WaitReadable)
++p N.include?(IO::WaitReadable)
++begin
++  raise T::Other, "x"
++rescue IO::WaitReadable => e
++  p e.class
++end
++p IO::WaitReadable.include?(IO::WaitReadable)
++p IO::WaitReadable.is_a?(Module)
++p IO::WaitReadable.instance_of?(Class)
++p IO::EAGAINWaitReadable.include?(IO::WaitReadable)
++p IO::WaitReadable.class
++class P; prepend IO::WaitReadable; end
++p P.ancestors
++p P.include?(IO::WaitReadable)
++class PE < StandardError; prepend IO::WaitWritable; end
++begin
++  raise PE
++rescue IO::WaitWritable => e
++  p e.class
++end
+diff --git a/test/ancestors_builtin_module_by_path.rb.expected b/test/ancestors_builtin_module_by_path.rb.expected
+new file mode 100644
+index 000000000..0ac19ac08
+--- /dev/null
++++ b/test/ancestors_builtin_module_by_path.rb.expected
+@@ -0,0 +1,20 @@
++[T::Other, IO::WaitReadable, StandardError, Exception, Object, Kernel, BasicObject]
++true
++true
++true
++true
++[IO::WaitReadable, Kernel]
++[K, Comparable, IO::WaitWritable, M, Object, Kernel, BasicObject]
++[Comparable, IO::WaitWritable, M, Kernel]
++[J, N, IO::WaitReadable, Object, Kernel, BasicObject]
++true
++true
++T::Other
++false
++true
++false
++true
++Module
++[IO::WaitReadable, P, Object, Kernel, BasicObject]
++true
++PE
+-- 
+2.43.0
+

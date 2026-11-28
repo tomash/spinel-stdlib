@@ -1,0 +1,136 @@
+From a3ab75b0beedb1574fccb4a7447ef81492afb0d9 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 03:34:44 +0900
+Subject: [PATCH 59/65] undump, format, chop and succ keep a BINARY String
+ binary
+
+More of #11847: undump answered UTF-8 for a dumped BINARY String (the
+dump keeps the receiver's encoding, so does CRuby's undump); format and
+String#% with a BINARY %s argument answered UTF-8 where CRuby answers
+BINARY; chop backed over bytes 0x80 to 0xBF as UTF-8 continuation bytes
+and dropped two; succ read the last byte as a UTF-8 code point and wrote
+the next in UTF-8, where CRuby steps the byte with a carry (0xFF to 0x00,
+a 0x01 prepended past the first byte). A BINARY String's bytes are its
+characters in all four. `["".b, "".b].join` still answers UTF-8.
+
+Fixes #12821
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ lib/sp_poly_cold.c                                  |  4 +++-
+ lib/sp_str.c                                        |  4 ++--
+ lib/sp_str_cold.c                                   |  6 +++---
+ test/binary_string_undump_format_chop_succ.rb       | 13 +++++++++++++
+ ...inary_string_undump_format_chop_succ.rb.expected |  9 +++++++++
+ 5 files changed, 30 insertions(+), 6 deletions(-)
+ create mode 100644 test/binary_string_undump_format_chop_succ.rb
+ create mode 100644 test/binary_string_undump_format_chop_succ.rb.expected
+
+diff --git a/lib/sp_poly_cold.c b/lib/sp_poly_cold.c
+index 94dd77da2..86fd4bff6 100644
+--- a/lib/sp_poly_cold.c
++++ b/lib/sp_poly_cold.c
+@@ -1991,6 +1991,7 @@ const char *sp_str_format_polyarr(const char *fmt, sp_PolyArray *a) {
+   char *buf = (char *)malloc(cap);
+   if (!buf) { perror("malloc"); exit(1); }
+   size_t out = 0; sp_int idx = 0; const char *p = fmt;
++  int anybin = 0;   /* a BINARY %s argument makes the result BINARY, as CRuby's format does */
+   /* CRuby refuses to mix numbered (%1$s), sequential (%s) and named (%<a>d)
+      references in one format string (#3723) */
+   sp_bool used_numbered = FALSE, used_sequential = FALSE, used_named = FALSE;
+@@ -2233,6 +2234,7 @@ else if (conv == 's' || conv == 'p') {
+          conversion over the inspect text (C's %p is a pointer). */
+       const char *sv = (conv == 's') ? sp_poly_to_s(v) : sp_poly_inspect(v);
+       if (!sv) sv = "";
++      if (conv == 's' && sp_str_is_binary(sv)) anybin = 1;
+       /* The field is composed by hand: snprintf's %s counts BYTES, so a width
+          or a precision fell in the middle of a multibyte character (`%.1s` of
+          "日本" cut it in half, `%-6s` padded it by its byte count), it stops at
+@@ -2307,7 +2309,7 @@ else {
+     free(wide);
+   }
+   buf[out] = 0;
+-  char *r = sp_str_alloc(out); memcpy(r, buf, out); free(buf); return r;
++  char *r = sp_str_alloc(out); memcpy(r, buf, out); free(buf); if (anybin) sp_str_mark_binary(r); return r;
+ }
+ 
+ /* A grouped redirection shares one open file description across its slots. */
+diff --git a/lib/sp_str.c b/lib/sp_str.c
+index 0251d4cf6..d0a77a527 100644
+--- a/lib/sp_str.c
++++ b/lib/sp_str.c
+@@ -611,10 +611,10 @@ const char*sp_str_bytesplice(const char*s,sp_int start,sp_int len,const char*val
+   return sp_str_bytesplice5(s,start,len,val,0,val?(sp_int)sp_str_byte_len(val):0);}
+ /* String#ascii_only?: 1 iff every byte is in the 7-bit ASCII range. */
+ int sp_str_ascii_only(const char*s){sp_int bl=(sp_int)sp_str_byte_len(s);for(sp_int i=0;i<bl;i++){if((unsigned char)s[i]>=0x80)return 0;}return 1;}
+-const char*sp_str_format_strarr(const char*fmt,sp_StrArray*a){SP_GC_ROOT_STR(fmt);size_t cap=strlen(fmt)+64;char*buf=(char*)malloc(cap);if(!buf){perror("malloc");exit(1);}size_t out=0;sp_int idx=0;const char*p=fmt;while(*p){if(*p=='%'){if(p[1]=='s'){const char*s=(idx<a->len)?SP_SEB(a->data[idx]):"";size_t sl=sp_str_byte_len(s);   /* the byte length: an embedded NUL is a byte of the string (#4632) */if(out+sl>=cap){size_t nc=((out+sl)*2)+1;char*nb=(char*)realloc(buf,nc);if(!nb){free(buf);perror("realloc");exit(1);}buf=nb;cap=nc;}memcpy(buf+out,s,sl);out+=sl;idx++;p+=2;}
++const char*sp_str_format_strarr(const char*fmt,sp_StrArray*a){SP_GC_ROOT_STR(fmt);size_t cap=strlen(fmt)+64;char*buf=(char*)malloc(cap);if(!buf){perror("malloc");exit(1);}size_t out=0;sp_int idx=0;int anybin=0;const char*p=fmt;while(*p){if(*p=='%'){if(p[1]=='s'){const char*s=(idx<a->len)?SP_SEB(a->data[idx]):"";size_t sl=sp_str_byte_len(s);if(sp_str_is_binary(s))anybin=1;   /* a BINARY argument makes the result BINARY, as CRuby's format does */   /* the byte length: an embedded NUL is a byte of the string (#4632) */if(out+sl>=cap){size_t nc=((out+sl)*2)+1;char*nb=(char*)realloc(buf,nc);if(!nb){free(buf);perror("realloc");exit(1);}buf=nb;cap=nc;}memcpy(buf+out,s,sl);out+=sl;idx++;p+=2;}
+ else if(p[1]=='%'){if(out+1>=cap){size_t nc=cap*2;char*nb=(char*)realloc(buf,nc);if(!nb){free(buf);perror("realloc");exit(1);}buf=nb;cap=nc;}buf[out++]='%';p+=2;}
+ else{if(out+1>=cap){size_t nc=cap*2;char*nb=(char*)realloc(buf,nc);if(!nb){free(buf);perror("realloc");exit(1);}buf=nb;cap=nc;}buf[out++]=*p++;}}
+-else{if(out+1>=cap){size_t nc=cap*2;char*nb=(char*)realloc(buf,nc);if(!nb){free(buf);perror("realloc");exit(1);}buf=nb;cap=nc;}buf[out++]=*p++;}}buf[out]=0;char*r=sp_str_alloc(out);memcpy(r,buf,out);free(buf);return r;}
++else{if(out+1>=cap){size_t nc=cap*2;char*nb=(char*)realloc(buf,nc);if(!nb){free(buf);perror("realloc");exit(1);}buf=nb;cap=nc;}buf[out++]=*p++;}}buf[out]=0;char*r=sp_str_alloc(out);memcpy(r,buf,out);free(buf);if(anybin)sp_str_mark_binary(r);return r;}
+ /* The longest string a caller-sized operation builds: String#*, and the
+    center/ljust/rjust family. Past it the request raises ArgumentError, which a
+    program can rescue, instead of reaching the allocator -- a failed
+diff --git a/lib/sp_str_cold.c b/lib/sp_str_cold.c
+index c47fa8d64..c4f6facc7 100644
+--- a/lib/sp_str_cold.c
++++ b/lib/sp_str_cold.c
+@@ -354,7 +354,7 @@ else {
+   sp_str_set_len(r, l);
+   return sp_str_bin_like(s,r);
+ }
+-const char*sp_str_chop(const char*s){SP_GC_ROOT_STR(s);if(!s)sp_nil_recv("chop");size_t l=sp_str_byte_len(s);if(l>0){if(l>=2&&s[l-2]=='\r'&&s[l-1]=='\n')l-=2;else{l--;/* back up over any UTF-8 continuation bytes to the char boundary (#3085) */while(l>0&&((unsigned char)s[l]&0xC0)==0x80)l--;}}char*r=sp_str_alloc_raw(l+1);memcpy(r,s,l);r[l]=0;sp_str_set_len(r,l);return sp_str_bin_like(s,r);}
++const char*sp_str_chop(const char*s){SP_GC_ROOT_STR(s);if(!s)sp_nil_recv("chop");size_t l=sp_str_byte_len(s);if(l>0){if(l>=2&&s[l-2]=='\r'&&s[l-1]=='\n')l-=2;else{l--;/* back up over any UTF-8 continuation bytes to the char boundary (#3085); a BINARY String's bytes are its characters */if(!sp_str_is_binary(s))while(l>0&&((unsigned char)s[l]&0xC0)==0x80)l--;}}char*r=sp_str_alloc_raw(l+1);memcpy(r,s,l);r[l]=0;sp_str_set_len(r,l);return sp_str_bin_like(s,r);}
+ /* byte-exact search and lengths: strstr/strlen stop at an embedded NUL, so a
+    pattern or subject holding one matched the wrong place or not at all (the
+    opportunistic NUL policy -- fix what is met). */
+@@ -413,9 +413,9 @@ const char*sp_str_undump(const char*s){SP_GC_ROOT_STR(s);
+     }
+     else out[oi++]=c;
+   }
+-  out[oi]=0;sp_str_set_len(out,oi);return out;
++  out[oi]=0;sp_str_set_len(out,oi);return sp_str_bin_like(s,out);   /* the dumped String's encoding, as CRuby's undump keeps it */
+ }
+-const char*sp_str_succ_impl(const char*s){SP_GC_ROOT_STR(s);if(!s)sp_nil_recv("succ");size_t l=sp_str_byte_len(s);if(l==0){char*r=sp_str_alloc_raw(1);r[0]=0;sp_str_set_len(r,0);return sp_str_bin_like(s,r);}/* Find start of last codepoint */size_t lc=l-1;while(lc>0&&((unsigned char)s[lc]&0xC0)==0x80)lc--;if((unsigned char)s[lc]>=0x80){/* Multibyte tail: increment its codepoint */uint32_t cp;sp_utf8_decode(s+lc,&cp);cp++;char enc[4];int el=sp_utf8_encode(cp,enc);char*r=sp_str_alloc_raw(lc+el+1);memcpy(r,s,lc);memcpy(r+lc,enc,el);r[lc+el]=0;sp_str_set_len(r,lc+(size_t)el);return sp_str_bin_like(s,r);}/* ASCII tail: CRuby's alnum-aware carry. The rightmost alphanumeric
++const char*sp_str_succ_impl(const char*s){SP_GC_ROOT_STR(s);if(!s)sp_nil_recv("succ");size_t l=sp_str_byte_len(s);if(l==0){char*r=sp_str_alloc_raw(1);r[0]=0;sp_str_set_len(r,0);return sp_str_bin_like(s,r);}/* a BINARY String's bytes are its characters: no alphanumeric among them, and the last byte steps with a carry (0xFF to 0x00, a 0x01 prepended past the first byte), as CRuby's does */if(sp_str_is_binary(s)){sp_int k=(sp_int)l-1;while(k>=0&&!((((unsigned char)s[k])>='0'&&((unsigned char)s[k])<='9')||(((unsigned char)s[k])>='a'&&((unsigned char)s[k])<='z')||(((unsigned char)s[k])>='A'&&((unsigned char)s[k])<='Z')))k--;if(k<0){char*r=sp_str_alloc_raw(l+2);memcpy(r+1,s,l);r[l+1]=0;sp_int i=(sp_int)l;for(;i>=1;i--){if((unsigned char)r[i]!=0xFF){r[i]=(char)((unsigned char)r[i]+1);break;}r[i]=0;}if(i>=1){memmove(r,r+1,l);r[l]=0;sp_str_set_len(r,l);}else{r[0]=1;sp_str_set_len(r,l+1);}return sp_str_bin_like(s,r);}}else{/* Find start of last codepoint */size_t lc=l-1;while(lc>0&&((unsigned char)s[lc]&0xC0)==0x80)lc--;if((unsigned char)s[lc]>=0x80){/* Multibyte tail: increment its codepoint */uint32_t cp;sp_utf8_decode(s+lc,&cp);cp++;char enc[4];int el=sp_utf8_encode(cp,enc);char*r=sp_str_alloc_raw(lc+el+1);memcpy(r,s,lc);memcpy(r+lc,enc,el);r[lc+el]=0;sp_str_set_len(r,lc+(size_t)el);return sp_str_bin_like(s,r);}}/* ASCII tail: CRuby's alnum-aware carry. The rightmost alphanumeric
+    increments; a wrap (9->0, z->a, Z->A) carries into the adjacent character
+    when it is alphanumeric of any class, else into the nearest alphanumeric
+    to the left of the SAME class (digit vs alpha); with no carry target left,
+diff --git a/test/binary_string_undump_format_chop_succ.rb b/test/binary_string_undump_format_chop_succ.rb
+new file mode 100644
+index 000000000..47f06f348
+--- /dev/null
++++ b/test/binary_string_undump_format_chop_succ.rb
+@@ -0,0 +1,13 @@
++# a BINARY String stays BINARY through undump (the dumped encoding) and format
++# (a %s argument), and chop and succ step its bytes, not UTF-8 characters:
++# chop drops one byte, succ carries 0xFF to 0x00 with a 0x01 prepended. They
++# answered UTF-8, or read the bytes as UTF-8 characters.
++p "\xFF".b.dump.undump.encoding
++p format("%s", "\xAF".b).encoding
++p ("%s" % "\xAF".b).encoding
++p "a\xAF".b.chop
++p "\xAF\xA0".b.chop
++p "a\xFF".b.succ
++p "\xFF".b.succ
++p "ab".b.prepend("p").encoding
++p "a\xFF".b.dump.undump == "a\xFF".b
+diff --git a/test/binary_string_undump_format_chop_succ.rb.expected b/test/binary_string_undump_format_chop_succ.rb.expected
+new file mode 100644
+index 000000000..6dea26292
+--- /dev/null
++++ b/test/binary_string_undump_format_chop_succ.rb.expected
+@@ -0,0 +1,9 @@
++#<Encoding:BINARY (ASCII-8BIT)>
++#<Encoding:BINARY (ASCII-8BIT)>
++#<Encoding:BINARY (ASCII-8BIT)>
++"a"
++"\xAF"
++"b\xFF"
++"\x01\x00"
++#<Encoding:BINARY (ASCII-8BIT)>
++true
+-- 
+2.43.0
+

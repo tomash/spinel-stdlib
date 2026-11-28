@@ -1,0 +1,106 @@
+From 20e15d971a2b46fa535e5b9efe49cd761fce8b26 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 01:21:37 +0900
+Subject: [PATCH 33/65] find on a boxed receiver walks it one member ahead of
+ the scan
+
+`r.detect { }` with r known at run time only (a parameter also called
+with another kind) converted the receiver through to_a and scanned the
+Array: a Range of the program's objects had every succ called before the
+scan began, where the typed scan stops at the member it answers (#11208),
+and an endless generator never returned. The scan walks the receiver as
+the spliced each loops do (sp_poly_iter_walk), one member ahead; a Hash,
+an Enumerator of pairs and an Array answer as before.
+
+Fixes #12792
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen_call_recv.c                  | 13 +++++++---
+ test/boxed_find_walks_lazily.rb          | 31 ++++++++++++++++++++++++
+ test/boxed_find_walks_lazily.rb.expected |  6 +++++
+ 3 files changed, 46 insertions(+), 4 deletions(-)
+ create mode 100644 test/boxed_find_walks_lazily.rb
+ create mode 100644 test/boxed_find_walks_lazily.rb.expected
+
+diff --git a/src/codegen_call_recv.c b/src/codegen_call_recv.c
+index 8fd01c37c..1ca64a984 100644
+--- a/src/codegen_call_recv.c
++++ b/src/codegen_call_recv.c
+@@ -5900,15 +5900,20 @@ static int emit_array_call_arms(Compiler *c, int id, Buf *b) {
+       int trecv = ++g_tmp, ti = ++g_tmp, tres = ++g_tmp;
+       Buf rb = expr_buf(c, recv);
+       emit_poly_iter_recv_reject(c, id, name, &rb, g_pre, g_indent);   /* before the conversion through to_a */
++      /* the receiver walked as the spliced each loops walk it
++         (sp_poly_iter_walk): a Range of the program's objects and a
++         generator run one member ahead of the scan, so the scan stops
++         calling succ at the member it answers, as the typed scan does
++         (#11208); the conversion through to_a walked the whole Range */
+       emit_indent(g_pre, g_indent);
+-      buf_printf(g_pre, "sp_PolyArray *_t%d = sp_poly_arr_recv(%s, \"%s\"); SP_GC_ROOT(_t%d);\n",
+-                 trecv, rb.p ? rb.p : "sp_box_nil()", name, trecv);
++      buf_printf(g_pre, "sp_RbVal _t%d = %s; SP_GC_ROOT_RBVAL(_t%d); sp_poly_iter_check(_t%d, \"%s\"); _t%d = sp_poly_iter_walk(_t%d);\n",
++                 trecv, rb.p ? rb.p : "sp_box_nil()", trecv, trecv, name, trecv, trecv);
+       free(rb.p);
+       emit_indent(g_pre, g_indent);
+       buf_printf(g_pre, "sp_RbVal _t%d = sp_box_nil(); SP_GC_ROOT_RBVAL(_t%d);\n", tres, tres);
+       emit_indent(g_pre, g_indent);
+-      buf_printf(g_pre, "for (sp_int _t%d = 0; _t%d < _t%d->len; _t%d++) {\n", ti, ti, trecv, ti);
+-      char es[64]; snprintf(es, sizeof es, "sp_PolyArray_get(_t%d, _t%d)", trecv, ti);
++      buf_printf(g_pre, "for (sp_int _t%d = 0; _t%d < sp_poly_arr_len_ex(_t%d); _t%d++) {\n", ti, ti, trecv, ti);
++      char es[64]; snprintf(es, sizeof es, "sp_poly_each_elem(_t%d, _t%d)", trecv, ti);
+       int splat = emit_iter_autosplat(c, fblock, TY_POLY_ARRAY, es, g_indent + 1);
+       if (!splat && bp) { emit_indent(g_pre, g_indent + 1); buf_printf(g_pre, "sp_RbVal lv_%s = %s;\n", bp, es); }
+       Buf cb = block_cond_buf(c, fblock, fbb, fbn);
+diff --git a/test/boxed_find_walks_lazily.rb b/test/boxed_find_walks_lazily.rb
+new file mode 100644
+index 000000000..f906fa2f5
+--- /dev/null
++++ b/test/boxed_find_walks_lazily.rb
+@@ -0,0 +1,31 @@
++# find / detect on a receiver known at run time only (a parameter also called with
++# another kind, a local also written another value): a Range of the program's
++# objects stops calling succ at the member it answers, and an endless
++# generator stops at the first hit; a Hash, an Enumerator of pairs and an
++# Array answer as before. The scan walked the whole Range first.
++class N
++  include Comparable
++  attr_reader :n
++  def initialize(n) = @n = n
++  def <=>(o) = n <=> o.n
++  def succ
++    print @n, " "
++    N.new(@n + 1)
++  end
++end
++def pick(r, k = r.detect { |v| v.n > 2 }) = k.n
++pick(true) if ARGV.size > 99
++p pick(N.new(0)..N.new(9))
++h = { a: 1, b: 2 }
++h = 3 if ARGV.size > 99
++p h.find { |k, v| v == 2 }
++e = [5, 6].each_with_index
++e = 1 if ARGV.size > 99
++p e.detect { |x, i| i == 1 }
++a = [1, 2, 3]
++a = nil if ARGV.size > 99
++p a.find { |x| x > 1 }
++p a.find { |x| x > 5 }
++g = Enumerator.new { |y| i = 0; loop { y << (i += 7) } }
++g = 2.5 if ARGV.size > 99
++p g.find { |v| v > 20 }
+diff --git a/test/boxed_find_walks_lazily.rb.expected b/test/boxed_find_walks_lazily.rb.expected
+new file mode 100644
+index 000000000..bb09e9519
+--- /dev/null
++++ b/test/boxed_find_walks_lazily.rb.expected
+@@ -0,0 +1,6 @@
++0 1 2 3
++[:b, 2]
++[6, 1]
++2
++nil
++21
+-- 
+2.43.0
+

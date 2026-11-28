@@ -1,0 +1,40 @@
+From dfce8130aa61bfcb2d38268bc2630b8d460b882b Mon Sep 17 00:00:00 2001
+From: "William T. Nelson" <35801+wtn@users.noreply.github.com>
+Date: Sun, 22 Nov 2026 16:03:54 -0600
+Subject: [PATCH 11/65] Fix the CI jobs listed in README.md
+
+A pull request runs the ubuntu-latest / clang job alone. The macOS and
+gcc jobs run on pushes to master.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ README.md | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index 974d9d447..2e55a2385 100644
+--- a/README.md
++++ b/README.md
+@@ -538,9 +538,16 @@ The runtime is POSIX-flavoured and targets POSIX platforms:
+ | Windows | Use [WSL](https://learn.microsoft.com/windows/wsl/) (builds/runs as Linux) | gcc, clang |
+ | Windows, native (x64) | Community-maintained, best effort; may lag behind master; see [docs/windows.md](docs/windows.md) | MinGW-w64 gcc (UCRT) |
+ 
+-Every PR runs `ubuntu-latest / gcc`, `ubuntu-latest / clang`, and
+-`macos-latest / clang` jobs end-to-end (parser build, codegen build,
+-full test + benchmark suites). WSL is the dependable way to run Spinel
++A pull request runs one job of the CI workflow, `ubuntu-latest / clang`:
++the parser build, the codegen build and the whole test corpus at -O0. A
++pull request that changes only `docs/` or top-level Markdown files skips
++the CI workflow. A push to master runs `ubuntu-latest / gcc`,
++`ubuntu-latest / clang` and `macos-latest / clang`, each on a rotating
++slice of the corpus (the macOS job adds the tests that
++`tools/os_sensitive.re` matches and the package tests, and the gcc job
++adds the benchmarks and optcarrot), along with the `clang -m32`,
++`--int-overflow=wrap`, `--int-overflow=promote` and
++`wasm32-wasi` jobs. WSL is the dependable way to run Spinel
+ on Windows: it builds and runs there as a native Linux toolchain. A native
+ build with MinGW-w64 gcc (as MSYS2 and RubyInstaller's Devkit ship it) is
+ community-maintained and best effort: the runtime is written against POSIX,
+-- 
+2.43.0
+

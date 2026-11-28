@@ -1,0 +1,227 @@
+From f486531251a36755ebfb2a138cc393cd848a0c8d Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 00:34:24 +0900
+Subject: [PATCH 27/65] A boxed Thread answers keys, fetch and the
+ thread_variable methods
+
+`t.keys` with t a local the program also writes another value (the
+Thread boxed) raised NoMethodError: the boxed keys read a Hash's only.
+A Thread arm reads its fiber-local keys, fetch reads the local by its key
+(the default, or KeyError, where it is not set) on a boxed Thread as on a
+typed one, which had no fetch either, and the thread_variable methods on
+a boxed receiver read at run time (sp_poly_thread_tls), a value that is
+no Thread raising as CRuby does.
+
+Fixes #12788
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ lib/spinel_rt.h                               | 25 ++++++++++++++++-
+ src/analyze_infer.c                           |  5 ++++
+ src/builtin_ops.c                             |  1 +
+ src/codegen_call_concurrency.c                | 10 +++++++
+ src/codegen_call_poly.c                       | 17 +++++++++++
+ ...oxed_thread_keys_fetch_thread_variables.rb | 28 +++++++++++++++++++
+ ...ad_keys_fetch_thread_variables.rb.expected | 14 ++++++++++
+ tools/boxed_methods_check.rb                  |  2 +-
+ 8 files changed, 100 insertions(+), 2 deletions(-)
+ create mode 100644 test/boxed_thread_keys_fetch_thread_variables.rb
+ create mode 100644 test/boxed_thread_keys_fetch_thread_variables.rb.expected
+
+diff --git a/lib/spinel_rt.h b/lib/spinel_rt.h
+index 9d22fdbc6..9607fe4ea 100644
+--- a/lib/spinel_rt.h
++++ b/lib/spinel_rt.h
+@@ -14790,7 +14790,8 @@ static sp_RbVal sp_poly_values_at_n(sp_RbVal recv, sp_int n, const sp_RbVal *key
+    still says so. `has_dflt` separates `fetch(k)` from `fetch(k, nil)`, which
+    are different calls. */
+ static sp_RbVal sp_poly_fetch(sp_RbVal recv, sp_RbVal key, int has_dflt, sp_RbVal dflt) {
+-  if (recv.tag == SP_TAG_OBJ && sp_poly_is_hash_kind(recv.cls_id)) {
++  /* (a Thread's fetch reads its fiber-local by the key, as Thread#[] does) */
++  if (recv.tag == SP_TAG_OBJ && (sp_poly_is_hash_kind(recv.cls_id) || recv.cls_id == SP_BUILTIN_THREAD)) {
+     if (sp_poly_has_key(recv, key)) return sp_poly_index_poly(recv, key);
+     if (has_dflt) return dflt;
+     sp_raise_key_not_found(key);
+@@ -14813,6 +14814,27 @@ static sp_RbVal sp_poly_fetch(sp_RbVal recv, sp_RbVal key, int has_dflt, sp_RbVa
+   return sp_box_nil();
+ }
+ 
++/* thread_variable_get / thread_variable_set / thread_variable? on a value
++   known at run time only: a Thread's, else CRuby's NoMethodError */
++static SP_UNUSED sp_RbVal sp_poly_thread_tls(sp_RbVal v, const char *name, sp_RbVal key, int has_val, sp_RbVal val) {
++  if (!(v.tag == SP_TAG_OBJ && v.cls_id == SP_BUILTIN_THREAD && v.v.p)) sp_raise_nomethod(sp_nomethod_msg(name, v));
++  SP_GC_ROOT_RBVAL(v); SP_GC_ROOT_RBVAL(key); SP_GC_ROOT_RBVAL(val);
++  sp_thread *t = (sp_thread *)v.v.p;
++  sp_sym k = sp_thread_local_key(key);
++  if (has_val) { sp_Thread_tls_set(t, k, val); return val; }
++  if (name[strlen(name) - 1] == '?') return sp_box_bool(sp_Thread_tls_key(t, k));
++  return sp_Thread_tls_get(t, k);
++}
++/* Thread#fetch(key[, default]): the fiber-local, the default where the key
++   is not set, else CRuby's KeyError */
++static SP_UNUSED sp_RbVal sp_Thread_tls_fetch(sp_thread *t, sp_RbVal key, int has_dflt, sp_RbVal dflt) {
++  SP_GC_ROOT(t); SP_GC_ROOT_RBVAL(key); SP_GC_ROOT_RBVAL(dflt);
++  sp_sym k = sp_thread_local_key(key);
++  if (sp_Thread_tls_key(t, k)) return sp_Thread_tls_get(t, k);
++  if (has_dflt) return dflt;
++  sp_raise_key_not_found(key);
++  return sp_box_nil();
++}
+ /* Integer-returning counterpart of sp_poly_index_poly for `poly[int]` where
+    the poly element holds an int-returning callable/container -- a bound
+    method (called with the int arg, int ABI) or an int array. Used when
+@@ -17766,6 +17788,7 @@ static sp_PolyArray *sp_poly_keys(sp_RbVal v) {
+     case SP_BUILTIN_STR_POLY_HASH: { sp_StrPolyHash *h = (sp_StrPolyHash*)v.v.p; return sp_poly_str_keys(h, h->order, h->len); }
+     case SP_BUILTIN_SYM_POLY_HASH: { sp_IntArray *k = sp_SymPolyHash_keys((sp_SymPolyHash*)v.v.p); SP_GC_ROOT(k); sp_PolyArray *a = sp_PolyArray_new(); SP_GC_ROOT(a); for (sp_int i = 0; i < k->len; i++) sp_PolyArray_push(a, sp_box_sym((sp_sym)k->data[k->start + i])); return a; }
+     case SP_BUILTIN_POLY_POLY_HASH: return sp_PolyPolyHash_keys((sp_PolyPolyHash*)v.v.p);
++    case SP_BUILTIN_THREAD: return sp_Thread_tls_keys((sp_thread *)v.v.p);   /* Thread#keys: its fiber-local keys */
+   }
+   sp_raise_nomethod(sp_nomethod_msg("keys", v));   /* nil and the rest named as CRuby does */
+   return NULL;  /* unreachable: sp_raise_cls is noreturn */
+diff --git a/src/analyze_infer.c b/src/analyze_infer.c
+index 30354900e..94e0f395a 100644
+--- a/src/analyze_infer.c
++++ b/src/analyze_infer.c
+@@ -4004,6 +4004,11 @@ static int infer_poly_operand_call(Compiler *c, int id, const NodeTable *nt, con
+          type the call is UNKNOWN, and emit_boxed's untyped arm renders
+          `(expr, sp_box_nil())` -- it evaluates the answer and throws it away. */
+       if (sp_streq(name, "encoding") && argc == 0) { *out = an_poly_concrete(c, id, name, TY_POLY); return 1; }
++      /* a boxed Thread's thread variables: the value, boxed (sp_poly_thread_tls) */
++      if (nt_ref(nt, id, "block") < 0 &&
++          ((argc == 1 && (sp_streq(name, "thread_variable_get") || sp_streq(name, "thread_variable?"))) ||
++           (argc == 2 && sp_streq(name, "thread_variable_set"))) &&
++          !an_user_poly_arm(c, name, argc)) { *out = an_poly_concrete(c, id, name, TY_POLY); return 1; }
+       /* nil-aware conversions (a nil local widens to poly): boxed results */
+       if (nt_ref(nt, id, "block") < 0 &&
+           ((argc == 0 && (sp_streq(name, "to_a") || sp_streq(name, "to_h") ||
+diff --git a/src/builtin_ops.c b/src/builtin_ops.c
+index 5e3b6dbc3..c63b319fb 100644
+--- a/src/builtin_ops.c
++++ b/src/builtin_ops.c
+@@ -1658,6 +1658,7 @@ static const BuiltinOp bop_rows[] = {
+   { TY_THREAD, "key?", 1, 1, BF_ANY, TY_BOOL, BOPE_TEMPLATE, "sp_Thread_tls_key($r, $e0)", BOP_K(TY_SYMBOL) },
+   { TY_THREAD, "key?", 1, 1, BF_ANY, TY_BOOL, BOPE_THREAD_TLS },
+   { TY_THREAD, "key?", 0, BOP_ARGC_ANY, BF_ANY, TY_BOOL, BOPE_NONE },
++  { TY_THREAD, "fetch", 1, 2, BF_NONE, TY_POLY, BOPE_THREAD_TLS },
+   { TY_THREAD, "thread_variable_get", 1, 1,            BF_ANY, TY_POLY, BOPE_THREAD_TLS },
+   { TY_THREAD, "thread_variable_get", 0, BOP_ARGC_ANY, BF_ANY, TY_POLY, BOPE_NONE },
+   { TY_THREAD, "thread_variable_set", 2, 2,            BF_ANY, TY_POLY, BOPE_THREAD_TLS },
+diff --git a/src/codegen_call_concurrency.c b/src/codegen_call_concurrency.c
+index 109fac68f..3988a5a7e 100644
+--- a/src/codegen_call_concurrency.c
++++ b/src/codegen_call_concurrency.c
+@@ -44,6 +44,16 @@ int emit_op_thread_tls(Compiler *c, const BopCtx *x, Buf *b) {
+   const int *argv = call_args(c->nt, x->id, &argc);
+   int tv_get = sp_streq(name, "thread_variable_get"), tv_set = sp_streq(name, "thread_variable_set"),
+       tv_key = sp_streq(name, "thread_variable?");
++  /* fetch(key[, default]): the local, the default, or the KeyError */
++  if (sp_streq(name, "fetch") && (argc == 1 || argc == 2)) {
++    int tt = ++g_tmp, tk = ++g_tmp, tv = ++g_tmp;
++    buf_printf(b, "({ sp_thread *_t%d = ", tt); emit_expr(c, recv, b);
++    buf_printf(b, "; SP_GC_ROOT(_t%d); sp_RbVal _t%d = ", tt, tk); emit_boxed(c, argv[0], b);
++    buf_printf(b, "; SP_GC_ROOT_RBVAL(_t%d); sp_RbVal _t%d = ", tk, tv);
++    if (argc == 2) emit_boxed(c, argv[1], b); else buf_puts(b, "sp_box_nil()");
++    buf_printf(b, "; SP_GC_ROOT_RBVAL(_t%d); sp_Thread_tls_fetch(_t%d, _t%d, %d, _t%d); })", tv, tt, tk, argc == 2, tv);
++    return 1;
++  }
+   if (((sp_streq(name, "[]") || sp_streq(name, "key?") || tv_get || tv_key) && argc == 1) ||
+       ((sp_streq(name, "[]=") || tv_set) && argc == 2)) {
+     int tt = ++g_tmp, tk = ++g_tmp, tv = ++g_tmp;
+diff --git a/src/codegen_call_poly.c b/src/codegen_call_poly.c
+index 34297cd1a..abf7b5cd3 100644
+--- a/src/codegen_call_poly.c
++++ b/src/codegen_call_poly.c
+@@ -216,6 +216,23 @@ int emit_call_poly_builtin_arms(Compiler *c, int id, Buf *b, const NodeTable *nt
+       return 1;
+     }
+   }
++  /* the thread variables of a boxed Thread (a local the program also writes
++     another value): read at run time, a value that is no Thread raising */
++  if (recv >= 0 && rt == TY_POLY && nt_ref(nt, id, "block") < 0 &&
++      ((argc == 1 && (sp_streq(name, "thread_variable_get") || sp_streq(name, "thread_variable?"))) ||
++       (argc == 2 && sp_streq(name, "thread_variable_set"))) &&
++      !poly_name_user_claimed(c, name, argc)) {
++    Buf fv; memset(&fv, 0, sizeof fv);
++    int tv = ++g_tmp, tk = ++g_tmp, tz = ++g_tmp;
++    buf_printf(&fv, "({ sp_RbVal _t%d = ", tv); emit_boxed(c, recv, &fv);
++    buf_printf(&fv, "; SP_GC_ROOT_RBVAL(_t%d); sp_RbVal _t%d = ", tv, tk); emit_boxed(c, argv[0], &fv);
++    buf_printf(&fv, "; SP_GC_ROOT_RBVAL(_t%d); sp_RbVal _t%d = ", tk, tz);
++    if (argc == 2) emit_boxed(c, argv[1], &fv); else buf_puts(&fv, "sp_box_nil()");
++    buf_printf(&fv, "; SP_GC_ROOT_RBVAL(_t%d); sp_poly_thread_tls(_t%d, \"%s\", _t%d, %d, _t%d); })", tz, tv, name, tk, argc == 2, tz);
++    emit_unbox_text(c, repr_of(c, id).as_ty, fv.p, b);
++    free(fv.p);
++    return 1;
++  }
+   /* resume / transfer / raise on a boxed Fiber (one read out of an Array, or
+      a local that was nil first). Anything else in the slot raises
+      NoMethodError at run time -- but a boxed Thread answers #raise too (one
+diff --git a/test/boxed_thread_keys_fetch_thread_variables.rb b/test/boxed_thread_keys_fetch_thread_variables.rb
+new file mode 100644
+index 000000000..1df89ab16
+--- /dev/null
++++ b/test/boxed_thread_keys_fetch_thread_variables.rb
+@@ -0,0 +1,28 @@
++# a Thread held in a local the program also writes another value (so the
++# Thread is boxed): keys, fetch and the thread_variable methods answer as on a
++# typed Thread. They raised NoMethodError; a typed Thread had no fetch.
++t = Thread.new { Thread.current[:w] = 3 }
++t.join
++p t.fetch(:w)
++p t.fetch(:zz, 0)
++begin
++  t.fetch(:zz)
++rescue KeyError => e
++  p e.message
++end
++t = [1, 2] if ARGV.size > 99
++p t[:w]
++p t.key?(:w)
++p t.keys
++p t.fetch(:w)
++p t.fetch(:zz, 0)
++begin
++  t.fetch(:zz)
++rescue KeyError => e
++  p e.message
++end
++p t.thread_variable_get(:v)
++p t.thread_variable?(:v)
++p t.thread_variable_set(:v, 9)
++p t.thread_variable?(:v)
++p t.thread_variable?(:q)
+diff --git a/test/boxed_thread_keys_fetch_thread_variables.rb.expected b/test/boxed_thread_keys_fetch_thread_variables.rb.expected
+new file mode 100644
+index 000000000..c3fe5dcf6
+--- /dev/null
++++ b/test/boxed_thread_keys_fetch_thread_variables.rb.expected
+@@ -0,0 +1,14 @@
++3
++0
++"key not found: :zz"
++3
++true
++[:w]
++3
++0
++"key not found: :zz"
++nil
++false
++9
++true
++false
+diff --git a/tools/boxed_methods_check.rb b/tools/boxed_methods_check.rb
+index 47e5e69c0..6491d4484 100644
+--- a/tools/boxed_methods_check.rb
++++ b/tools/boxed_methods_check.rb
+@@ -41,7 +41,7 @@ module BoxedMethodsCheck
+     # list yet (boxcar items 50, 67 and 29)
+     "Thread" => %w[value join kill exit terminate raise wakeup run alive? stop?
+                    report_on_exception report_on_exception= status name name= priority
+-                   priority= [] []= key? thread_variable_get thread_variable_set
++                   priority= [] []= key? fetch thread_variable_get thread_variable_set
+                    thread_variable? keys],
+     "Mutex" => %w[lock unlock try_lock locked? owned? mon_owned? synchronize sleep
+                   enter mon_enter exit mon_exit try_enter mon_try_enter try_mon_enter
+-- 
+2.43.0
+

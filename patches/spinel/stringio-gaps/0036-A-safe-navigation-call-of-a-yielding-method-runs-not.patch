@@ -1,0 +1,278 @@
+From 6e18af7036fdbd787e52ae388c20838e8304ef5e Mon Sep 17 00:00:00 2001
+From: Francesco Kirchhoff <mail@frances.co>
+Date: Sat, 28 Nov 2026 15:31:32 +0000
+Subject: [PATCH 36/65] A safe-navigation call of a yielding method runs
+ nothing on nil
+
+`k&.pick { :v }` with k nil answered :v: the inliner spliced the method's
+body, and the block with it, ahead of the safe-navigation guard, so both
+ran on the nil receiver where CRuby answers nil and runs neither. The fix
+is in the inliner (emit_inline_call_x and its value entry): a `&.` call
+whose guard is pending (sn_guard_pending) stands down to the guard, which
+re-enters the splice on the non-nil receiver, as the other emitters that
+run before the guard do; the statement path no longer refuses such a call,
+since the guard splices it.
+
+Two answers the guard and the splice must agree on follow. A method that
+answers nothing has no C value to hold, and its splice holds the body's
+value boxed: the guard (emit_call_safe_nav_arms) runs the call for its
+effect and answers its nil arm, as it already did where the call hoists
+statements. Under the guard the splice's slot is typed by the call's
+non-nil answer at this site, while the yield in the body is typed for
+every site of its method, so a block that leaves by a jump
+(`k&.pick { return :r }`) filled the slot with a nil of the yield's type.
+A yield that hands no value at this site is one codegen fact,
+yield_hands_no_value (the block it runs ends in a jump that leaves it);
+the tail value runs it for effect and gives the slot its own nil, as it
+does for a call that answers no type.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/codegen_call_object.c                    | 13 +++--
+ src/codegen_internal.h                       |  1 +
+ src/codegen_iter.c                           | 20 ++++++++
+ src/codegen_stmt.c                           | 13 ++++-
+ src/node_table.h                             |  7 +++
+ test/safe_nav_inlined_yield_call.rb          | 51 ++++++++++++++++++++
+ test/safe_nav_inlined_yield_call.rb.expected | 39 +++++++++++++++
+ 7 files changed, 139 insertions(+), 5 deletions(-)
+ create mode 100644 test/safe_nav_inlined_yield_call.rb
+ create mode 100644 test/safe_nav_inlined_yield_call.rb.expected
+
+diff --git a/src/codegen_call_object.c b/src/codegen_call_object.c
+index 353b8425f..55bec362f 100644
+--- a/src/codegen_call_object.c
++++ b/src/codegen_call_object.c
+@@ -2359,12 +2359,17 @@ int emit_call_safe_nav_arms(Compiler *c, int id, Buf *b, const NodeTable *nt, co
+         }
+         else emit_expr(c, recv, &vbs);  /* override table full: degrade to unguarded */
+         g_pre = sv_pre2;
+-        if (!preb2.p || !preb2.p[0])
++        /* a method answering nothing has no C value to hold (a spliced one
++           holds its body's value boxed): the guarded call runs for its
++           effect, and the `&.` answers its nil arm */
++        int no_value = !ty_is_object(ret2) && !oint_kind(ret2) && !c_type_name(ret2);
++        if ((!preb2.p || !preb2.p[0]) && no_value)
++          buf_printf(b, "(%s ? %s : ((void)(%s), %s))", nilt, nilv, vbs.p ? vbs.p : "0", nilv);
++        else if (!preb2.p || !preb2.p[0])
+           buf_printf(b, ret2 == TY_STRBUF ? "(%s ? %s : SP_STR_HDL(%s))" : "(%s ? %s : (%s))",
+                      nilt, nilv, vbs.p ? vbs.p : "");
+-        else if (!ty_is_object(ret2) && !oint_kind(ret2) && !c_type_name(ret2)) {
+-          /* a method answering nothing has no C value to hold: the guarded
+-             call runs as a statement and the `&.` answers its nil arm */
++        else if (no_value) {
++          /* (the guarded call runs as a statement here) */
+           emit_indent(g_pre, g_indent);
+           buf_printf(g_pre, "if (!(%s)) {\n", nilt);
+           buf_puts(g_pre, preb2.p);
+diff --git a/src/codegen_internal.h b/src/codegen_internal.h
+index e57e9975e..23c5d3077 100644
+--- a/src/codegen_internal.h
++++ b/src/codegen_internal.h
+@@ -3244,6 +3244,7 @@ int emit_inline_call(Compiler *c, int id, Buf *b, int indent);
+ int emit_poly_recv_block_dispatch(Compiler *c, int id, Buf *b, int indent);
+ int emit_poly_recv_block_value(Compiler *c, int id, Buf *b);
+ int is_block_call(Compiler *c, int id);
++int yield_hands_no_value(Compiler *c, int node);
+ int is_blockless_block_param_call(Compiler *c, int id);
+ const char *blockless_block_param_call_name(Compiler *c, int id);
+ void emit_block_invoke(Compiler *c, int site, Buf *b, int indent, int as_expr, TyKind want_ty);
+diff --git a/src/codegen_iter.c b/src/codegen_iter.c
+index ea8068c52..6fe4e57dd 100644
+--- a/src/codegen_iter.c
++++ b/src/codegen_iter.c
+@@ -722,6 +722,10 @@ int emit_inline_call_x(Compiler *c, int id, Buf *b, int indent, int as_expr) {
+   const char *name = nt_str(nt, id, "name");
+   int recv = nt_ref(nt, id, "receiver");
+   if (!name) return 0;
++  /* a `&.` call reaches its safe-navigation guard first, which re-enters
++     here on the non-nil receiver (g_sn_skip): spliced ahead of the guard,
++     the body ran on a nil receiver, where the call answers nil */
++  if (sn_guard_pending(c, id)) return 0;
+   /* the target is the call's plan where its form says the binding;
+      otherwise, and under --plan-check as the assertion, the lookup */
+   InlineTarget it;
+@@ -1284,6 +1288,20 @@ int emit_inline_call(Compiler *c, int id, Buf *b, int indent) {
+   return emit_inline_call_x(c, id, b, indent, 0);
+ }
+ 
++/* Does `node`, a `yield` or a call of the method's own block (`b.call`) as
++   this splice emits it, run a literal block whose body ends in a jump that
++   leaves it (`break`, `redo`, `retry`, `return`; a `next` hands a value), so
++   that it never produces a value here? A consumer runs such a node for its
++   effect and keeps its own nil, whatever type the node itself was given:
++   the node is typed for every site of its method, this answer for one. */
++int yield_hands_no_value(Compiler *c, int node) {
++  const NodeTable *nt = c->nt;
++  int n = nt_paren_single(nt, node);
++  if (g_yield_proc_ref || (nt_kind(nt, n) != NK_YieldNode && !is_block_call(c, n))) return 0;
++  if (nt_kind(nt, g_block_id) != NK_BlockNode) return 0;
++  int j = nt_block_tail_jump(nt, g_block_id);
++  return j >= 0 && nt_kind(nt, j) != NK_NextNode;
++}
+ /* Is `id` a `<&block-param>.call(...)` invocation of the active block? */
+ int is_block_call(Compiler *c, int id) {
+   const NodeTable *nt = c->nt;
+@@ -3891,6 +3909,8 @@ int emit_inline_expr(Compiler *c, int id, Buf *b) {
+   return ok;
+ }
+ static int emit_inline_expr_held(Compiler *c, int id, Buf *b) {
++  /* a `&.` call is spliced from its guard (emit_inline_call_x) */
++  if (sn_guard_pending(c, id)) return 0;
+   /* only when a value is actually produced (scalar return) */
+   TyKind rt = repr_of(c, id).as_ty;
+   if (!is_scalar_ret(rt)) {
+diff --git a/src/codegen_stmt.c b/src/codegen_stmt.c
+index bcc1ada54..52d91a4fb 100644
+--- a/src/codegen_stmt.c
++++ b/src/codegen_stmt.c
+@@ -15188,6 +15188,15 @@ void emit_tail_value(Compiler *c, int node, Buf *b) {
+     emit_ret_nil(c, g_ret_type, b); buf_puts(b, ")");
+     return;
+   }
++  /* So is a yield whose block leaves by a jump at this site (`pick { return
++     :r }`): its slot is this splice's, typed for this site, where the yield
++     is typed for every site of its method (yield_hands_no_value) */
++  if (yield_hands_no_value(c, node)) {
++    buf_puts(b, "((void)("); emit_expr_for_effect(c, node, b); buf_puts(b, "), ");
++    emit_ret_nil(c, (g_result_var && g_result_ty != TY_UNKNOWN) ? g_result_ty : g_ret_type, b);
++    buf_puts(b, ")");
++    return;
++  }
+   /* An inlined body whose tail answers a different POINTER kind than the slot
+      this emission types: the blockless `each` splice types its result from the
+      CALL (an Enumerator) while the body's tail is `self`. That value is the
+@@ -21245,7 +21254,9 @@ static int emit_call_stmt(Compiler *c, int id, Buf *b, int indent, const NodeTab
+       if (ty_is_object(yrt)) {
+         int ycid = ty_object_class(yrt);
+         int ymi = ycid >= 0 ? call_target(c, id, ycid, ycn, 0, NULL) : -1;
+-        if (ymi >= 0 && c->scopes[ymi].yields && !block_call_takes_class_dispatch(c, id))
++        /* (a `&.` call goes on to its guard, which splices it) */
++        if (ymi >= 0 && c->scopes[ymi].yields && !block_call_takes_class_dispatch(c, id) &&
++            !sn_guard_pending(c, id))
+           unsupported_feature(c, id,
+             "a block-driving call to a method that yields could not be inlined "
+             "(a yielding method has no standalone function to call)");
+diff --git a/src/node_table.h b/src/node_table.h
+index 661094df9..3932d1234 100644
+--- a/src/node_table.h
++++ b/src/node_table.h
+@@ -664,6 +664,13 @@ static inline const int *nt_arr(const NodeTable *nt, int id, const char *key, in
+     }
+   return NULL;
+ }
++/* The jump (nt_is_jump) that ends the body of the literal block `blk`, or -1:
++   a block ending so never hands its call a value of the body's own. */
++static inline int nt_block_tail_jump(const NodeTable *nt, int blk) {
++  int bn = 0;
++  const int *bd = nt_arr(nt, nt_ref(nt, blk, "body"), "body", &bn);
++  return bn > 0 && nt_is_jump(nt, bd[bn - 1]) ? bd[bn - 1] : -1;
++}
+ /* ---- an argument list's shape ----
+    Prism sets ArgumentsNodeFlags on an ArgumentsNode (CONTAINS_SPLAT,
+    CONTAINS_MULTIPLE_SPLATS, CONTAINS_KEYWORDS, CONTAINS_KEYWORD_SPLAT,
+diff --git a/test/safe_nav_inlined_yield_call.rb b/test/safe_nav_inlined_yield_call.rb
+new file mode 100644
+index 000000000..9207e3157
+--- /dev/null
++++ b/test/safe_nav_inlined_yield_call.rb
+@@ -0,0 +1,51 @@
++# A `&.` call of a method that yields, on a nil receiver, answers nil and
++# runs neither the method nor its block; on an object it runs both.
++
++class K
++  attr_reader :n
++  def initialize = (@n = 1)
++  def pick = yield
++  def two(a) = yield(a) + 1
++  def plain = (block_given? ? yield : :nob)
++  def each2; yield 1; yield 2; end
++end
++class V
++  def kinds
++    yield :a
++    yield :b
++  end
++end
++class H
++  def initialize(k) = (@k = k)
++  def go = @k&.pick { @k.n }
++end
++
++def tail(k) = k&.pick { :tail }
++def ret(k) = k&.pick { return :ret }
++
++def run(k)
++  p k&.pick { :v }
++  p k&.two(1) { |v| v * 2 }
++  k&.pick { p :ran }
++  p k&.plain, k&.plain { :blk }
++  x = k&.pick { 5 }
++  p x
++  p [k&.pick { 1 }, k&.two(2) { |v| v }]
++  k&.each2 { |i| p i }
++  p tail(k), ret(k)
++  p "#{k&.pick { :s }}", (k&.pick { 3 }).nil?
++  p k&.pick { k&.two(1) { |v| v } }
++  p k&.pick { break :b }, k&.pick { next :nx }
++  p(k&.pick { 7 } || :dflt)
++  p H.new(k).go
++end
++
++run(K.new)
++run(nil)
++[K.new, nil].each { |o| p o&.pick { :e } }
++def mk(i) = i == 0 ? V.new : nil
++m = mk(0)
++m&.kinds { |s| puts s }
++n = mk(1)
++n&.kinds { |s| puts s }
++p(m&.kinds { |s| s }, n&.kinds { |s| s })
+diff --git a/test/safe_nav_inlined_yield_call.rb.expected b/test/safe_nav_inlined_yield_call.rb.expected
+new file mode 100644
+index 000000000..6f33edbdd
+--- /dev/null
++++ b/test/safe_nav_inlined_yield_call.rb.expected
+@@ -0,0 +1,39 @@
++:v
++3
++:ran
++:nob
++:blk
++5
++[1, 3]
++1
++2
++:tail
++:ret
++"s"
++false
++2
++:b
++:nx
++7
++1
++nil
++nil
++nil
++nil
++nil
++[nil, nil]
++nil
++nil
++""
++true
++nil
++nil
++nil
++:dflt
++nil
++:e
++nil
++a
++b
++:b
++nil
+-- 
+2.43.0
+

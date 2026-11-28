@@ -1,7 +1,7 @@
 From a0f81827aec0617f063d5ab52d29a93be31dfeca Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:15:12 +0100
-Subject: [PATCH 2/4] docs/limitations.md: aliases of the special globals are
+Subject: [PATCH 2/6] docs/limitations.md: aliases of the special globals are
  resolved now
 
 The section said such an alias is rejected at compile time and that

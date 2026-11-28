@@ -1,0 +1,119 @@
+From c0018a221d065c58441369edb67f50170a8feb68 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 01:27:02 +0900
+Subject: [PATCH 35/65] An Integer element lifts into a block parameter widened
+ to Bignum
+
+`[0].each { |x| 1.times { x = 6.gcd([].fetch(0, 4)) }; p x }`: gcd of
+a boxed argument answers Bignum, and the parameter's slot, unified over
+its writes, is a Bignum's; the element the each loop binds to it is an
+Integer, assigned as it was, and the C did not build. The each loops
+(the lowered one, the fold's and the param binder) lift an Integer
+element into a Bignum parameter as a local's write converts it.
+
+Fixes #12780
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen_fold.c                            |  7 ++++++-
+ src/codegen_iter.c                            | 19 +++++++++++++++++--
+ test/block_param_widened_to_bignum_by_gcd.rb  | 15 +++++++++++++++
+ ...param_widened_to_bignum_by_gcd.rb.expected |  4 ++++
+ 4 files changed, 42 insertions(+), 3 deletions(-)
+ create mode 100644 test/block_param_widened_to_bignum_by_gcd.rb
+ create mode 100644 test/block_param_widened_to_bignum_by_gcd.rb.expected
+
+diff --git a/src/codegen_fold.c b/src/codegen_fold.c
+index 536e32b4e..5db3fa216 100644
+--- a/src/codegen_fold.c
++++ b/src/codegen_fold.c
+@@ -6744,7 +6744,12 @@ int emit_collect_expr(Compiler *c, int id, Buf *b) {
+     emit_indent(g_pre, bodyIndent);
+     /* a param that holds its nil takes the element with it */
+     int o0 = clv0 && oint_kind(clv0->type) && slot_is_oint(clv0) && !sp_streq(k, "Poly");
+-    buf_printf(g_pre, "lv_%s = sp_%sArray_%s%s(_t%d, _t%d);\n", p0, k, o0 ? "oget" : "get", o0 ? "" : typed_elem_store_sfx(rt), trecv, ti);
++    /* an Integer element into a parameter a nested block's write widened to
++       Bignum (`x = x.gcd(boxed)`; the cell takes no shadow): lifted, as a
++       local's write converts it (CF_INT2BIG) */
++    int lift_big = !o0 && clv0 && clv0->type == TY_BIGINT && et_elem == TY_INT;
++    buf_printf(g_pre, "lv_%s = %ssp_%sArray_%s%s(_t%d, _t%d)%s;\n", p0, lift_big ? "sp_bigint_new_int(" : "", k,
++               o0 ? "oget" : "get", o0 ? "" : typed_elem_store_sfx(rt), trecv, ti, lift_big ? ")" : "");
+   }
+   /* a `*rest` param: splat-only wraps the whole element; alongside required
+      params it binds empty (scalar elements never distribute) */
+diff --git a/src/codegen_iter.c b/src/codegen_iter.c
+index 0874e1cff..2a7e234b1 100644
+--- a/src/codegen_iter.c
++++ b/src/codegen_iter.c
+@@ -3979,6 +3979,16 @@ void emit_iter_param_assign(Compiler *c, int block, const char *p0_orig,
+     buf_printf(b, "lv_%s = %s;\n", p0_ren, ub.p ? ub.p : src_expr);
+     free(ub.p);
+   }
++  /* an Integer element into a parameter the body widened to Bignum (a
++     write of `x.gcd(boxed)` in an inner block): the element lifted, as a
++     local's write converts (emit_coerce); assigned as it was, the C did not
++     build */
++  else if (src_type == TY_INT && pt == TY_BIGINT) {
++    buf_printf(b, "lv_%s = sp_bigint_new_int(%s);\n", p0_ren, src_expr);
++  }
++  else if (src_type == TY_POLY && pt == TY_BIGINT) {
++    buf_printf(b, "lv_%s = sp_poly_as_bigint(%s);\n", p0_ren, src_expr);
++  }
+   else {
+     buf_printf(b, "lv_%s = %s;\n", p0_ren, src_expr);
+   }
+@@ -6820,13 +6830,18 @@ static int iter_enum_poly_walk_arms(Compiler *c, int id, Buf *b, int indent, con
+           buf_puts(b, ";\n");
+         }
+         else {
+-        buf_printf(b, "lv_%s = ", p0);
++        /* an Integer element into a parameter a nested block's write widened
++           to Bignum (`x = x.gcd(boxed)` in a `times` block): lifted, as a
++           local's write converts it (CF_INT2BIG); assigned as it was, the C
++           did not build */
++        int lift_big = !o0 && bp0_type == TY_BIGINT && et == TY_INT;
++        buf_printf(b, "lv_%s = %s", p0, lift_big ? "sp_bigint_new_int(" : "");
+         /* (an oint slot's element in place, its nil a nil-free length rules out) */
+         int cob = ehcv && hd[0] ? iter_cob_open(c, recv, o0, et, t, b) : 0;
+         buf_printf(b, "sp_%sArray_%s(", k, o0 ? "oget" : "get");
+         buf_puts(b, rb.p); buf_printf(b, ", _t%d)", t);
+         if (cob) hc_cob_mark(b, 2);
+-        buf_puts(b, ";\n");
++        buf_puts(b, lift_big ? ");\n" : ";\n");
+         }
+       }
+     }
+diff --git a/test/block_param_widened_to_bignum_by_gcd.rb b/test/block_param_widened_to_bignum_by_gcd.rb
+new file mode 100644
+index 000000000..36270de4e
+--- /dev/null
++++ b/test/block_param_widened_to_bignum_by_gcd.rb
+@@ -0,0 +1,15 @@
++# a block parameter an inner block reassigns to Integer#gcd (or lcm) of a boxed
++# value is typed Bignum; the Integer element the outer each puts into it is
++# lifted to one. The C assigned the Integer to the Bignum slot and did not build.
++[0].each do |x|
++  1.times { x = 6.gcd([].fetch(0, 4)) }
++  p x
++end
++[0].each do |x|
++  1.times { x = 6.lcm([].fetch(0, 4)) }
++  p x
++end
++[2, 3].each do |y|
++  1.times { y = y.gcd([].fetch(0, 4)) if y > 2 }
++  p y
++end
+diff --git a/test/block_param_widened_to_bignum_by_gcd.rb.expected b/test/block_param_widened_to_bignum_by_gcd.rb.expected
+new file mode 100644
+index 000000000..996ec940c
+--- /dev/null
++++ b/test/block_param_widened_to_bignum_by_gcd.rb.expected
+@@ -0,0 +1,4 @@
++2
++12
++2
++1
+-- 
+2.43.0
+

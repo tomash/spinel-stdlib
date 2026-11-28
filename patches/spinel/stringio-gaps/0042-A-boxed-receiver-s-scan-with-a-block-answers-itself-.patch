@@ -1,0 +1,75 @@
+From ed8cf5249257eb7dc50dd713e54305c57645642e Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 01:35:08 +0900
+Subject: [PATCH 42/65] A boxed receiver's scan with a block answers itself
+ boxed where its slot is
+
+`def walk(s) = s.scan(/./) { break :early }` called with a String
+subclass and, in code that never runs, a plain String: the parameter is
+boxed, and the break's Symbol made the call's slot boxed too. The boxed
+scan's block form answered the receiver's bytes, which the C assigned to
+the boxed slot and did not build. It answers the receiver boxed where the
+slot is.
+
+Fixes #12803
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen_call_recv.c                          |  6 +++++-
+ test/scan_block_break_on_string_subclass.rb      | 16 ++++++++++++++++
+ ...an_block_break_on_string_subclass.rb.expected |  3 +++
+ 3 files changed, 24 insertions(+), 1 deletion(-)
+ create mode 100644 test/scan_block_break_on_string_subclass.rb
+ create mode 100644 test/scan_block_break_on_string_subclass.rb.expected
+
+diff --git a/src/codegen_call_recv.c b/src/codegen_call_recv.c
+index 1ca64a984..ba68508c0 100644
+--- a/src/codegen_call_recv.c
++++ b/src/codegen_call_recv.c
+@@ -19107,7 +19107,11 @@ static int emit_poly_scan_block(Compiler *c, int id, Buf *b, const NodeTable *nt
+         buf_printf(b, " const char *lv_%s = SP_STR_B(%s);", sp0r, sm);
+     }
+     emit_iter_step_lead(c, sbody, sbn, b, 0);
+-    buf_printf(b, " } _t%d; })", ts);
++    /* the receiver is the answer: boxed where the call's slot is (a block
++       that breaks with a value of another kind made the slot poly, and the
++       bytes assigned to it did not build) */
++    if (repr_of(c, id).kind == RK_BOXED) buf_printf(b, " } SP_STR_BOX(_t%d); })", ts);
++    else buf_printf(b, " } _t%d; })", ts);
+     return 1;
+   }
+   return 0;
+diff --git a/test/scan_block_break_on_string_subclass.rb b/test/scan_block_break_on_string_subclass.rb
+new file mode 100644
+index 000000000..dd9946f2a
+--- /dev/null
++++ b/test/scan_block_break_on_string_subclass.rb
+@@ -0,0 +1,16 @@
++# scan with a block that breaks, on a parameter that holds a String subclass and
++# (in code that never runs) a plain String, while a program class defines scan:
++# the boxed scan answers its receiver boxed, as the call's slot is. The bytes
++# were assigned to the boxed slot and the C did not build.
++class Sub < String
++end
++class Own < String
++  def scan(pattern) = nil
++end
++def walk(s) = s.scan(/./) { break :early }
++walk("") if ARGV.size > 99
++p walk(Sub.new("g"))
++p walk(Sub.new(""))
++def count(s) = (n = 0; s.scan(/./) { n += 1 }; n)
++count("") if ARGV.size > 99
++p count(Sub.new("abc"))
+diff --git a/test/scan_block_break_on_string_subclass.rb.expected b/test/scan_block_break_on_string_subclass.rb.expected
+new file mode 100644
+index 000000000..2657c9c58
+--- /dev/null
++++ b/test/scan_block_break_on_string_subclass.rb.expected
+@@ -0,0 +1,3 @@
++:early
++""
++3
+-- 
+2.43.0
+

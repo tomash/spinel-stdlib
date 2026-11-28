@@ -1,0 +1,110 @@
+From 1038ca76373ed4792a56e7d09bee31bf9c585637 Mon Sep 17 00:00:00 2001
+From: Francesco Kirchhoff <mail@frances.co>
+Date: Sat, 28 Nov 2026 15:32:27 +0000
+Subject: [PATCH 37/65] A yield whose block leaves by a jump takes no type from
+ that block
+
+The yield of a method spliced per call site took its type from the first
+site's block, and a block that only breaks (`m { break :b }`) hands the
+yield no value, so the yield went untyped: `block_given? ? yield : :none`
+rendered an untyped arm beside a Symbol one, and the C did not compile,
+for every site of the method. Two layers own the two halves. In inference
+(yield_value_type), a literal block whose body ends in `break`, `redo` or
+`retry` types nothing, and the next site's block types the yield; where
+none answers, the yield keeps master's unknown type, which every operand
+accepts. In codegen, the conditional's arm join (emit_ternary_arm_o) takes
+a yield that hands no value at this site (yield_hands_no_value) as it
+takes a void arm: it runs the arm for its jump and gives the result type
+its nil.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/analyze_util.c                         |  5 +++++
+ src/codegen_expr.c                         |  4 +++-
+ test/yield_value_of_jump_block.rb          | 20 ++++++++++++++++++++
+ test/yield_value_of_jump_block.rb.expected | 14 ++++++++++++++
+ 4 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 test/yield_value_of_jump_block.rb
+ create mode 100644 test/yield_value_of_jump_block.rb.expected
+
+diff --git a/src/analyze_util.c b/src/analyze_util.c
+index 9a17e6ba5..63c2b0686 100644
+--- a/src/analyze_util.c
++++ b/src/analyze_util.c
+@@ -4259,6 +4259,11 @@ TyKind yield_value_type(Compiler *c, int mi) {
+       result = ty_unify(result, ft);
+       continue;
+     }
++    /* a block whose body ends in `break`, `redo` or `retry` hands the yield
++       no value: it types nothing, and the next site's block does (a `next`
++       hands one, and a `return` is typed as its value, yvt_literal_block_value) */
++    { int j = nt_kind(nt, blk) == NK_BlockNode ? nt_block_tail_jump(nt, blk) : -1;
++      if (j >= 0 && nt_kind(nt, j) != NK_NextNode && nt_kind(nt, j) != NK_ReturnNode) continue; }
+     TyKind bt = yvt_literal_block_value(c, blk);
+     /* A yield-inlined (or self-recursive-lowered) method is specialized per
+        call site, so its internal block type is the first concrete block. A
+diff --git a/src/codegen_expr.c b/src/codegen_expr.c
+index 657e90f6b..e766982ac 100644
+--- a/src/codegen_expr.c
++++ b/src/codegen_expr.c
+@@ -1039,8 +1039,10 @@ static void emit_ternary_arm_o(Compiler *c, int nd, TyKind res, int res_o, Buf *
+      -- NULL for a pointer, which IS nil there -- the same shape as the raise
+      coercion below. The poly arm above already handles it by boxing, which is
+      why only a TYPED sibling ever saw this (#4163). */
++  /* (so has a yield that hands no value at this site, yield_hands_no_value,
++     whatever its type) */
+   { TyKind at = repr_of(c, nd).as_ty;
+-    if ((at == TY_VOID || at == TY_NIL) && res != TY_POLY && res != TY_UNKNOWN &&
++    if ((at == TY_VOID || at == TY_NIL || yield_hands_no_value(c, nd)) && res != TY_POLY && res != TY_UNKNOWN &&
+         res != TY_VOID && res != TY_NIL) {
+       Buf ab; memset(&ab, 0, sizeof ab);
+       emit_expr_for_effect(c, nd, &ab);
+diff --git a/test/yield_value_of_jump_block.rb b/test/yield_value_of_jump_block.rb
+new file mode 100644
+index 000000000..a9b8ae06f
+--- /dev/null
++++ b/test/yield_value_of_jump_block.rb
+@@ -0,0 +1,20 @@
++# A block that leaves by a jump (`break`) hands its yield no value: the
++# yield takes its type from the sites whose blocks answer, and where none
++# does, a conditional around it keeps its other arm's type.
++
++class Y
++  attr_reader :b
++  def m = (@b = block_given? ? yield : :none)
++  def n; @b = yield; end
++end
++def pick = (block_given? ? yield : 2)
++def pick2 = (block_given? ? yield : :none)
++def pick3(x) = (x > 0 ? yield(x) : -1)
++
++y = Y.new
++p y.m { break :b }, y.b, y.m { 3 }, y.b
++p y.n { break :c }, y.n { 4 }
++p((pick { break :x }), (pick2 { break 4 }), (pick2 { 3 }), pick2)
++p((pick3(1) { |v| break v * 5 }), (pick3(2) { |v| v + 1 }), (pick3(0) { |v| v }))
++r = [1, 2].map { |i| pick2 { break i if i == 1; i * 10 } }
++p r
+diff --git a/test/yield_value_of_jump_block.rb.expected b/test/yield_value_of_jump_block.rb.expected
+new file mode 100644
+index 000000000..e7968c761
+--- /dev/null
++++ b/test/yield_value_of_jump_block.rb.expected
+@@ -0,0 +1,14 @@
++:b
++nil
++3
++3
++:c
++4
++:x
++4
++3
++:none
++5
++3
++-1
++[1, 20]
+-- 
+2.43.0
+

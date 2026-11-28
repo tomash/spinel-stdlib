@@ -1,0 +1,83 @@
+From d41abd6c36fa41aa12234cd559e636242cef3a52 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 01:37:40 +0900
+Subject: [PATCH 43/65] prepend and concat on a boxed receiver take a block
+ they ignore
+
+`a.prepend { }` and `a.concat { }` (or with a block-pass operand) on an
+Array or String held in a local the program also writes another value:
+the receiver's face rows took no call with a block, so the call fell to
+NoMethodError, where the typed arms answer the receiver and ignore the
+block (#11334) as CRuby does. The rows take either form.
+
+Fixes #12799
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/types.c                                     | 10 ++++++----
+ test/boxed_array_prepend_concat_with_block.rb   | 17 +++++++++++++++++
+ ..._array_prepend_concat_with_block.rb.expected |  7 +++++++
+ 3 files changed, 30 insertions(+), 4 deletions(-)
+ create mode 100644 test/boxed_array_prepend_concat_with_block.rb
+ create mode 100644 test/boxed_array_prepend_concat_with_block.rb.expected
+
+diff --git a/src/types.c b/src/types.c
+index 1a049b3af..6011ebfa7 100644
+--- a/src/types.c
++++ b/src/types.c
+@@ -89,10 +89,12 @@ static const PolyFace ty_poly_face_tbl[] = {
+      the arm. concat's arguments are of the receiver's own kind in CRuby
+      (a String concatenates Strings, an Array Arrays), so an argument the
+      inference has typed as the other kind rules that arm out. */
+-  {"concat", PF_STRING | PF_MUT | PF_ARGS_OWN | PF_VAL_SELF | PF_SPREAD, 0, -1, 0},
+-  {"concat", PF_ARRAY | PF_MUT | PF_VAL_SELF | PF_ARGS_OWN | PF_SPREAD, 0, -1, 0},
+-  {"prepend", PF_STRING | PF_MUT | PF_ARGS_OWN | PF_VAL_SELF | PF_SPREAD, 0, -1, 0},
+-  {"prepend", PF_ARRAY | PF_MUT | PF_VAL_SELF | PF_SPREAD, 0, -1, 0},
++  /* (a block, which CRuby ignores, takes the rows too, as the typed arms
++     take it: `a.prepend { }` on a boxed Array raised NoMethodError) */
++  {"concat", PF_STRING | PF_MUT | PF_ARGS_OWN | PF_VAL_SELF | PF_SPREAD, 0, -1, -1},
++  {"concat", PF_ARRAY | PF_MUT | PF_VAL_SELF | PF_ARGS_OWN | PF_SPREAD, 0, -1, -1},
++  {"prepend", PF_STRING | PF_MUT | PF_ARGS_OWN | PF_VAL_SELF | PF_SPREAD, 0, -1, -1},
++  {"prepend", PF_ARRAY | PF_MUT | PF_VAL_SELF | PF_SPREAD, 0, -1, -1},
+   {"reverse!", PF_STRING | PF_MUT | PF_VAL_SELF | PF_STR_TYPED | PF_STR_SELF, 0, 0, 0}, {"reverse!", PF_ARRAY | PF_MUT | PF_VAL_SELF, 0, 0, 0},
+   {"slice!", PF_STRING | PF_MUT, 1, 2, 0}, {"slice!", PF_ARRAY | PF_MUT, 1, 2, 0},
+   /* The Hash mutators, on a Hash at run time; a typed variant takes the
+diff --git a/test/boxed_array_prepend_concat_with_block.rb b/test/boxed_array_prepend_concat_with_block.rb
+new file mode 100644
+index 000000000..af1a158d7
+--- /dev/null
++++ b/test/boxed_array_prepend_concat_with_block.rb
+@@ -0,0 +1,17 @@
++# prepend and concat with a block (which CRuby ignores) or a block-pass operand,
++# on an Array or String held in a local the program also writes another value
++# (so boxed): the Array, as on a typed one. The boxed arm took no call with a
++# block and raised NoMethodError.
++a = [1]
++a = true if ARGV.size > 99
++p a.prepend { }
++p a.concat { }
++p a.prepend(0)
++s = +"b"
++s = 1 if ARGV.size > 99
++p s.prepend { }
++p s.concat { }
++o = Object.new
++def o.to_proc = proc { }
++p a.prepend(&o)
++p a.concat(&o)
+diff --git a/test/boxed_array_prepend_concat_with_block.rb.expected b/test/boxed_array_prepend_concat_with_block.rb.expected
+new file mode 100644
+index 000000000..23b88ccc4
+--- /dev/null
++++ b/test/boxed_array_prepend_concat_with_block.rb.expected
+@@ -0,0 +1,7 @@
++[1]
++[1]
++[0, 1]
++"b"
++"b"
++[0, 1]
++[0, 1]
+-- 
+2.43.0
+

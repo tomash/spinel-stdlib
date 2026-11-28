@@ -1,0 +1,85 @@
+From 5a44d8b49772dec793327397ee4288928fcd8308 Mon Sep 17 00:00:00 2001
+From: Tagami Daiki <toda0310@gmail.com>
+Date: Fri, 27 Nov 2026 21:46:13 +0900
+Subject: [PATCH 63/65] Lift a boxed receiver's to_i(base) to the oint its
+ consumer takes
+
+A boxed receiver's to_i(16) is typed by every to_i its dispatch set holds,
+the zero-arity ones a one-argument call raises ArgumentError on too: one
+that can answer nil (an ivar's nullable Integer) makes the call nullable,
+and its consumer boxed it as an oint while the String arm wrote a plain
+sp_int, which clang refused. The arm's answer is lifted to the oint where
+the node is one.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/codegen_call_recv.c                      |  4 ++++
+ test/poly_to_i_base_nullable_arm.rb          | 23 ++++++++++++++++++++
+ test/poly_to_i_base_nullable_arm.rb.expected |  4 ++++
+ 3 files changed, 31 insertions(+)
+ create mode 100644 test/poly_to_i_base_nullable_arm.rb
+ create mode 100644 test/poly_to_i_base_nullable_arm.rb.expected
+
+diff --git a/src/codegen_call_recv.c b/src/codegen_call_recv.c
+index 68bf72198..daf0ce7f7 100644
+--- a/src/codegen_call_recv.c
++++ b/src/codegen_call_recv.c
+@@ -18809,12 +18809,16 @@ static int emit_poly_numeric_call(Compiler *c, int id, Buf *b, const NodeTable *
+       repr_of(c, id).kind != RK_BOXED) {
+     int tr = ++g_tmp, tb = ++g_tmp;
+     char bv[48];
++    /* (in its oint form where the consumer takes one: rexml's
++       `ref[0] == "x" ? ref[1..].to_i(16) : ref.to_i` on a boxed ref) */
++    oint_lift_open(c, id, TY_INT, b);
+     buf_printf(b, "({ sp_RbVal _t%d = ", tr); emit_expr(c, recv, b);
+     if (base_arg_may_gc(c, argv[0])) buf_printf(b, "; SP_GC_ROOT_RBVAL(_t%d)", tr);
+     emit_base_arg(c, argv[0], tb, bv, sizeof bv, b);
+     buf_printf(b, "; sp_rbval_is_string(_t%d) ? sp_str_to_i_base(sp_rbval_string_bytes(_t%d), %s)"
+                   " : (sp_raise_cls(\"ArgumentError\", \"wrong number of arguments (given 1, expected 0)\"), (sp_int)0); })",
+                tr, tr, bv);
++    oint_lift_close(c, id, b);
+     { *out = 1; return 1; }
+   }
+ 
+diff --git a/test/poly_to_i_base_nullable_arm.rb b/test/poly_to_i_base_nullable_arm.rb
+new file mode 100644
+index 000000000..fae358e83
+--- /dev/null
++++ b/test/poly_to_i_base_nullable_arm.rb
+@@ -0,0 +1,23 @@
++# A boxed receiver's to_i(16) whose dispatch set holds a zero-arity to_i
++# that can answer nil (Stamp's): the call is typed nullable and its consumer
++# takes the nullable form, while the String arm answers a plain Integer.
++class Stamp
++  def initialize(v) = @value = v
++  def to_i = @value
++end
++
++class Box
++  def [](i, n = 1) = Stamp.new(n > 1 ? i : nil)
++  def length = 2
++  def to_i = "box"
++end
++
++def code_of(ref)
++  code = ref[0] == "x" ? ref[1, ref.length - 1].to_i(16) : ref.to_i
++  code.is_a?(Integer) ? code : code.inspect
++end
++
++p Stamp.new(nil).to_i
++p code_of(["x41", Box.new][0])
++p code_of(["65", Box.new][0])
++p code_of(["x41", Box.new][1])
+diff --git a/test/poly_to_i_base_nullable_arm.rb.expected b/test/poly_to_i_base_nullable_arm.rb.expected
+new file mode 100644
+index 000000000..b5d279d14
+--- /dev/null
++++ b/test/poly_to_i_base_nullable_arm.rb.expected
+@@ -0,0 +1,4 @@
++nil
++65
++65
++"\"box\""
+-- 
+2.43.0
+

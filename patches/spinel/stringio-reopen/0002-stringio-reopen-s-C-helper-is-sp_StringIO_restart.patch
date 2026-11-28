@@ -1,0 +1,67 @@
+From eb45da42d2eae8201c755f63b3cdff06d839e418 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 22:54:12 +0100
+Subject: [PATCH 2/3] stringio: reopen's C helper is sp_StringIO_restart
+
+A Ruby method of StringIO compiles to sp_StringIO_<name>, so the helper
+named sp_StringIO_reopen collided with #reopen's own function in any
+program that compiles #reopen (the logger tests).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/stringio/sp_stringio.c | 5 +++--
+ packages/stringio/sp_stringio.h | 2 +-
+ packages/stringio/stringio.rb   | 2 +-
+ 3 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/packages/stringio/sp_stringio.c b/packages/stringio/sp_stringio.c
+index 2830601e6..ba7d25d42 100644
+--- a/packages/stringio/sp_stringio.c
++++ b/packages/stringio/sp_stringio.c
+@@ -835,14 +835,15 @@ sp_StringIO *sp_StringIO_set_enc(sp_StringIO *s, sp_int e) {
+ sp_int sp_StringIO_enc(sp_StringIO *s) { return s->enc; }
+ sp_StringIO *sp_StringIO_binmode(sp_StringIO *s) { return sp_StringIO_set_enc(s, SIO_ENC_BINARY); }
+ 
+-/* #reopen(string, ...): the StringIO starts over on that String, in place
++/* #reopen(string, ...) (named _restart: a Ruby method of StringIO compiles
++   to sp_StringIO_<name>, and #reopen is one): the StringIO starts over on that String, in place
+    (its class id kept), as CRuby's strio_reopen -> strio_init: position and
+    line number 0, its own encoding cleared. `sides` are the closed bits the
+    mode leaves (SIO_NO_READ / SIO_NO_WRITE), `trunc` empties the String and
+    `append` starts at its end. A frozen String opened for writing is EACCES
+    and one to truncate a FrozenError, CRuby's order. stringio.rb turns the
+    mode (a String or IO::* flags) and the argument forms into these. */
+-void sp_StringIO_reopen(sp_StringIO *s, const char *str, sp_int sides, sp_int trunc, sp_int append) {SP_GC_ROOT(s);SP_GC_ROOT_STR(str);
++void sp_StringIO_restart(sp_StringIO *s, const char *str, sp_int sides, sp_int trunc, sp_int append) {SP_GC_ROOT(s);SP_GC_ROOT_STR(str);
+   sp_String *h = sp_String_new_shared(str);
+   SP_GC_ROOT(h);
+   int frozen = sp_String_is_frozen(h);
+diff --git a/packages/stringio/sp_stringio.h b/packages/stringio/sp_stringio.h
+index 5afbccc44..f80bc1377 100644
+--- a/packages/stringio/sp_stringio.h
++++ b/packages/stringio/sp_stringio.h
+@@ -70,7 +70,7 @@ void sp_StringIO_ungetbytes(sp_StringIO *s, const char *d);
+ sp_StringIO *sp_StringIO_set_enc(sp_StringIO *s, sp_int e);
+ sp_int sp_StringIO_enc(sp_StringIO *s);
+ sp_StringIO *sp_StringIO_binmode(sp_StringIO *s);
+-void sp_StringIO_reopen(sp_StringIO *s, const char *str, sp_int sides, sp_int trunc, sp_int append);
++void sp_StringIO_restart(sp_StringIO *s, const char *str, sp_int sides, sp_int trunc, sp_int append);
+ sp_bool sp_StringIO_eof_p(sp_StringIO *s);
+ sp_int sp_StringIO_truncate(sp_StringIO *s, sp_int l);
+ void sp_StringIO_close(sp_StringIO *s);
+diff --git a/packages/stringio/stringio.rb b/packages/stringio/stringio.rb
+index 53afa6ec0..29278b74c 100644
+--- a/packages/stringio/stringio.rb
++++ b/packages/stringio/stringio.rb
+@@ -102,7 +102,7 @@ module StringIOPackage
+   native_method :binmode,   [], :self,     "sp_StringIO_binmode"
+   # #reopen's in-place restart (below, in Ruby): the String, the sides its
+   # mode leaves closed (1 read, 2 write), truncate, append
+-  native_method :__reopen,  [:string, :int, :int, :int], :nil, "sp_StringIO_reopen"
++  native_method :__reopen,  [:string, :int, :int, :int], :nil, "sp_StringIO_restart"
+   native_method :sync,     [], :bool,    "sp_StringIO_sync"
+   native_method :isatty,   [], :bool,    "sp_StringIO_isatty"
+   native_method :tty?,     [], :bool,    "sp_StringIO_isatty"
+-- 
+2.43.0
+

@@ -1,0 +1,84 @@
+From 999110580983a100cb70b1b39e65508d5ecfc879 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 00:02:49 +0900
+Subject: [PATCH 12/65] to_h with a block over an empty Array literal answers
+ the boxed-key Hash
+
+`[].to_h { |w| [w, w.size] }`: the block's key reads the element, which
+an empty literal gives no type, and the arm that waits for a key type to
+settle (mid-fixpoint) left the call untyped for good. The Hash was then
+boxed, and filter_map, flat_map, min_by, each_with_object, group_by,
+partition and tally on it raised NoMethodError. An empty Array literal's
+key has nothing to settle to, so the call answers the boxed-key Hash at
+once, as a key of a known but unnamed type does.
+
+Fixes #12806
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/analyze_infer_recv.c                     |  9 +++++++--
+ test/to_h_block_of_empty_literal.rb          | 15 +++++++++++++++
+ test/to_h_block_of_empty_literal.rb.expected |  9 +++++++++
+ 3 files changed, 31 insertions(+), 2 deletions(-)
+ create mode 100644 test/to_h_block_of_empty_literal.rb
+ create mode 100644 test/to_h_block_of_empty_literal.rb.expected
+
+diff --git a/src/analyze_infer_recv.c b/src/analyze_infer_recv.c
+index 51262c362..abc4e1b18 100644
+--- a/src/analyze_infer_recv.c
++++ b/src/analyze_infer_recv.c
+@@ -1186,8 +1186,13 @@ int infer_array_call(Compiler *c, int id, TyKind rt, TyKind *out) {
+             if (kt == TY_STRING) { *out = TY_STR_POLY_HASH; return 1; }
+             /* the key's type hasn't settled yet (mid-fixpoint) -- stay
+                unknown rather than locking in poly_poly_hash prematurely,
+-               which would then never narrow once kt resolves. */
+-            if (kt == TY_UNKNOWN) { *out = TY_UNKNOWN; return 1; }
++               which would then never narrow once kt resolves. An empty
++               Array literal's element has no type to settle to: its key
++               stays unknown, and the Hash is the boxed-key one. */
++            int en0 = 0;
++            if (recv >= 0 && nt_kind(nt, recv) == NK_ArrayNode) nt_arr(nt, recv, "elements", &en0);
++            int empty_lit = recv >= 0 && nt_kind(nt, recv) == NK_ArrayNode && en0 == 0;
++            if (kt == TY_UNKNOWN && !empty_lit) { *out = TY_UNKNOWN; return 1; }
+           }
+         }
+         { *out = TY_POLY_POLY_HASH; return 1; }
+diff --git a/test/to_h_block_of_empty_literal.rb b/test/to_h_block_of_empty_literal.rb
+new file mode 100644
+index 000000000..a5f9349a2
+--- /dev/null
++++ b/test/to_h_block_of_empty_literal.rb
+@@ -0,0 +1,15 @@
++# to_h with a block over an empty Array literal: the block's key has no type
++# to settle to, and the Hash it answers is the boxed-key one, which answers
++# every Enumerable call. The call was left untyped, the Hash boxed, and
++# filter_map, flat_map and min_by on it raised NoMethodError.
++h = [].to_h { |w| [w, w.size] }
++p h.filter_map { |k, v| k }
++p h.flat_map { |k, v| [k] }
++p h.min_by { |k, v| v }
++p h.each_with_object([]) { |(k, v), a| a << k }
++p h.group_by { |k, v| v }
++p h.partition { |k, v| v > 1 }
++p h.tally
++g = ["ab"].to_h { |w| [w, w.size] }
++p g.filter_map { |k, v| k }
++p g.tally
+diff --git a/test/to_h_block_of_empty_literal.rb.expected b/test/to_h_block_of_empty_literal.rb.expected
+new file mode 100644
+index 000000000..387d988cb
+--- /dev/null
++++ b/test/to_h_block_of_empty_literal.rb.expected
+@@ -0,0 +1,9 @@
++[]
++[]
++nil
++[]
++{}
++[[], []]
++{}
++["ab"]
++{["ab", 2] => 1}
+-- 
+2.43.0
+

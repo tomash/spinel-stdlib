@@ -1,0 +1,177 @@
+From 85f40eb51ff2d6bf8bfd87dc078c364bb4881cee Mon Sep 17 00:00:00 2001
+From: Tagami Daiki <toda0310@gmail.com>
+Date: Sun, 29 Nov 2026 03:10:40 +0900
+Subject: [PATCH 48/65] NUM2ULONG takes a Bignum or a Float up to ULONG_MAX, as
+ CRuby's does; NUM2ULL with it
+
+rb_num2ulong went through rb_num2long, so 2**63..2**64-1 raised "bignum too
+big to convert into 'long'". It now converts a Bignum up to ULONG_MAX, wraps a
+negative one down to LONG_MIN (a Bignum may hold -(2**63)), takes a Float below
+2**64, and raises CRuby's RangeError past either end. NUM2ULL, which the layer
+did not provide, is the same conversion.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ include/ruby.h                                |  2 +
+ lib/sp_cext_bridge.c                          | 37 ++++++++++++++++++-
+ test/cext/compiler-test.rb                    |  1 +
+ test/cext/compiler/unsigned_longs.c           |  8 ++++
+ test/cext/compiler/unsigned_longs.rb          | 11 ++++++
+ test/cext/compiler/unsigned_longs.rb.expected | 28 ++++++++++++++
+ tools/cext/recorder.c                         |  1 +
+ 7 files changed, 86 insertions(+), 2 deletions(-)
+ create mode 100644 test/cext/compiler/unsigned_longs.c
+ create mode 100644 test/cext/compiler/unsigned_longs.rb
+ create mode 100644 test/cext/compiler/unsigned_longs.rb.expected
+
+diff --git a/include/ruby.h b/include/ruby.h
+index 50c61dc41..b46d2abe4 100644
+--- a/include/ruby.h
++++ b/include/ruby.h
+@@ -104,6 +104,8 @@ long long rb_num2ll(VALUE);
+ #define NUM2LL(v) rb_num2ll((VALUE)(v))
+ unsigned long rb_num2ulong(VALUE);
+ #define NUM2ULONG(v) rb_num2ulong((VALUE)(v))
++unsigned long long rb_num2ull(VALUE);
++#define NUM2ULL(v) rb_num2ull((VALUE)(v))
+ #define NUM2SIZET(v) ((size_t)rb_num2ulong((VALUE)(v)))
+ VALUE rb_ull2inum(unsigned long long);
+ #define ULL2NUM(v) rb_ull2inum((unsigned long long)(v))
+diff --git a/lib/sp_cext_bridge.c b/lib/sp_cext_bridge.c
+index a880085b6..7a9e41ea3 100644
+--- a/lib/sp_cext_bridge.c
++++ b/lib/sp_cext_bridge.c
+@@ -309,8 +309,41 @@ long long rb_num2ll(VALUE value) {
+         rb_raise(rb_eTypeError,"no implicit conversion from string");
+     return (long long)rb_num2long(value);
+ }
+-/* NUM2ULONG: a negative number wraps, as CRuby's rb_num2ulong */
+-unsigned long rb_num2ulong(VALUE value) { return (unsigned long)rb_num2long(value); }
++/* NUM2ULONG / NUM2ULL as CRuby's rb_num2ulong / rb_num2ull: a negative number
++ * down to the signed minimum wraps, a Bignum or a Float up to the unsigned
++ * maximum converts, past either end raises CRuby's RangeError */
++size_t sp_bigint_to_le_bytes(sp_Bigint *, unsigned char *, size_t);
++static unsigned long long num2unsigned(VALUE value,const char *type) {
++    sp_RbVal number=sp_cext_rbval(value);
++    if(number.tag==SP_TAG_BIGINT) {
++        sp_Bigint *b=(sp_Bigint *)number.v.p;
++        int negative=sp_bigint_sign(b)<0;
++        /* (a negative Bignum is a magnitude here: -(2**63), which a Bignum may hold, still wraps) */
++        if(sp_bigint_bit_length(b)>64)
++            rb_raise(rb_eRangeError,negative ? "bignum out of range of %s" : "bignum too big to convert into '%s'",type);
++        unsigned char bytes[8]={0};
++        sp_bigint_to_le_bytes(b,bytes,sizeof bytes);
++        unsigned long long n=0;
++        for(int i=7;i>=0;i--)n=(n<<8)|bytes[i];
++        if(!negative)return n;
++        if(n>9223372036854775808ULL)rb_raise(rb_eRangeError,"bignum out of range of %s",type);
++        return 0ULL-n;
++    }
++    if(number.tag==SP_TAG_FLT) {
++        double d=number.v.f;
++        if(d<9223372036854775808.0 && d>-9223372036854775809.0)return (unsigned long long)(long long)d;
++        if(d>=0 && d<18446744073709551616.0)return (unsigned long long)d;
++        char text[32];
++        if(isnan(d))snprintf(text,sizeof text,"NaN");
++        else if(isinf(d))snprintf(text,sizeof text,d<0?"-Inf":"Inf");
++        else snprintf(text,sizeof text,"%-.10g",d);
++        /* (CRuby names Integer for unsigned long here, the type for unsigned long long) */
++        rb_raise(rb_eRangeError,"float %s out of range of %s",text,strcmp(type,"unsigned long") ? type : "integer");
++    }
++    return (unsigned long long)rb_num2long(value);
++}
++unsigned long rb_num2ulong(VALUE value) { return (unsigned long)num2unsigned(value,"unsigned long"); }
++unsigned long long rb_num2ull(VALUE value) { return num2unsigned(value,"unsigned long long"); }
+ VALUE rb_ull2inum(unsigned long long number) {
+     if(number<=(unsigned long long)INT64_MAX)return sp_cext_value(sp_box_int((int64_t)number));
+     /* past the word: twice its upper 63 bits, plus its low bit */
+diff --git a/test/cext/compiler-test.rb b/test/cext/compiler-test.rb
+index 8fce8d8cc..ec666ad2f 100644
+--- a/test/cext/compiler-test.rb
++++ b/test/cext/compiler-test.rb
+@@ -123,4 +123,5 @@ cruby_oracle('spread_sends')
+ cruby_oracle('callback_versions')
+ cruby_oracle('string_returns')
+ cruby_oracle('yield_next_result')
++cruby_oracle('unsigned_longs')
+ puts 'C extension compiler bridge: CRuby oracle and GC modes passed'
+diff --git a/test/cext/compiler/unsigned_longs.c b/test/cext/compiler/unsigned_longs.c
+new file mode 100644
+index 000000000..139700667
+--- /dev/null
++++ b/test/cext/compiler/unsigned_longs.c
+@@ -0,0 +1,8 @@
++#include <ruby.h>
++static VALUE to_ulong(VALUE self, VALUE v) { (void)self; return ULL2NUM((unsigned long long)NUM2ULONG(v)); }
++static VALUE to_ull(VALUE self, VALUE v) { (void)self; return ULL2NUM(NUM2ULL(v)); }
++void Init_unsigned_longs(void) {
++    VALUE m = rb_define_module("Ulongs");
++    rb_define_module_function(m, "ulong", to_ulong, 1);
++    rb_define_module_function(m, "ull", to_ull, 1);
++}
+diff --git a/test/cext/compiler/unsigned_longs.rb b/test/cext/compiler/unsigned_longs.rb
+new file mode 100644
+index 000000000..919eb6953
+--- /dev/null
++++ b/test/cext/compiler/unsigned_longs.rb
+@@ -0,0 +1,11 @@
++# frozen_string_literal: true
++require_relative 'unsigned_longs'
++[0, 1, 2**63 - 1, 2**63, 2**64 - 1, -1, -(2**63), 2**64, -(2**63) - 1, 2**70, 1.0e19, 2.0**64, -1.0e19, -1.5].each do |n|
++  [:ulong, :ull].each do |m|
++    begin
++      p [m, n, Ulongs.public_send(m, n)]
++    rescue RangeError, TypeError => e
++      p [m, n, e.class, e.message]
++    end
++  end
++end
+diff --git a/test/cext/compiler/unsigned_longs.rb.expected b/test/cext/compiler/unsigned_longs.rb.expected
+new file mode 100644
+index 000000000..5002f40a6
+--- /dev/null
++++ b/test/cext/compiler/unsigned_longs.rb.expected
+@@ -0,0 +1,28 @@
++[:ulong, 0, 0]
++[:ull, 0, 0]
++[:ulong, 1, 1]
++[:ull, 1, 1]
++[:ulong, 9223372036854775807, 9223372036854775807]
++[:ull, 9223372036854775807, 9223372036854775807]
++[:ulong, 9223372036854775808, 9223372036854775808]
++[:ull, 9223372036854775808, 9223372036854775808]
++[:ulong, 18446744073709551615, 18446744073709551615]
++[:ull, 18446744073709551615, 18446744073709551615]
++[:ulong, -1, 18446744073709551615]
++[:ull, -1, 18446744073709551615]
++[:ulong, -9223372036854775808, 9223372036854775808]
++[:ull, -9223372036854775808, 9223372036854775808]
++[:ulong, 18446744073709551616, RangeError, "bignum too big to convert into 'unsigned long'"]
++[:ull, 18446744073709551616, RangeError, "bignum too big to convert into 'unsigned long long'"]
++[:ulong, -9223372036854775809, RangeError, "bignum out of range of unsigned long"]
++[:ull, -9223372036854775809, RangeError, "bignum out of range of unsigned long long"]
++[:ulong, 1180591620717411303424, RangeError, "bignum too big to convert into 'unsigned long'"]
++[:ull, 1180591620717411303424, RangeError, "bignum too big to convert into 'unsigned long long'"]
++[:ulong, 1.0e+19, 10000000000000000000]
++[:ull, 1.0e+19, 10000000000000000000]
++[:ulong, 1.8446744073709552e+19, RangeError, "float 1.844674407e+19 out of range of integer"]
++[:ull, 1.8446744073709552e+19, RangeError, "float 1.844674407e+19 out of range of unsigned long long"]
++[:ulong, -1.0e+19, RangeError, "float -1e+19 out of range of integer"]
++[:ull, -1.0e+19, RangeError, "float -1e+19 out of range of unsigned long long"]
++[:ulong, -1.5, 18446744073709551615]
++[:ull, -1.5, 18446744073709551615]
+diff --git a/tools/cext/recorder.c b/tools/cext/recorder.c
+index 6e24eea69..d4f92c5a6 100644
+--- a/tools/cext/recorder.c
++++ b/tools/cext/recorder.c
+@@ -394,6 +394,7 @@ ID sp_cext_scanned_sym2id(VALUE v) { return (ID)(v >> RUBY_SPECIAL_SHIFT); }
+ VALUE rb_str_intern(VALUE v) { (void)v;DENIED("rb_str_intern"); }
+ long long rb_num2ll(VALUE v) { (void)v;DENIED("NUM2LL"); }
+ unsigned long rb_num2ulong(VALUE v) { (void)v;DENIED("NUM2ULONG"); }
++unsigned long long rb_num2ull(VALUE v) { (void)v;DENIED("NUM2ULL"); }
+ VALUE rb_ull2inum(unsigned long long n) { (void)n;DENIED("ULL2NUM"); }
+ double rb_num2dbl(VALUE v) { (void)v;DENIED("NUM2DBL"); }
+ int rb_integer_pack(VALUE v,void *w,size_t n,size_t s,size_t nails,int flags) { (void)v;(void)w;(void)n;(void)s;(void)nails;(void)flags;DENIED("rb_integer_pack"); }
+-- 
+2.43.0
+

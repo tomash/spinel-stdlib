@@ -1,0 +1,106 @@
+From 33f78fc9549569a91458b28f48113ed723291349 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 00:10:31 +0900
+Subject: [PATCH 15/65] A push onto a local written a Hash is no Array evidence
+
+`d = Hash.new { |h, k| 0 }; d << "" if never`: the container-usage pass
+read the push as proof the local is an Array (a `[]` read may have
+guessed a Hash before, and the push was to win), typed d a String Array,
+and the C assigned the Hash to that slot and did not build; with `d =
+{}` the program was refused. A local written a Hash (a literal, a
+Hash.new of any form, a value of a Hash type) answers no `<<`: the push
+is CRuby's NoMethodError at run time, and the local keeps its Hash.
+
+Fixes #12802
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/analyze_pass.c                          | 23 +++++++++++++++++----
+ test/hash_local_with_dead_shift.rb          | 19 +++++++++++++++++
+ test/hash_local_with_dead_shift.rb.expected |  4 ++++
+ 3 files changed, 42 insertions(+), 4 deletions(-)
+ create mode 100644 test/hash_local_with_dead_shift.rb
+ create mode 100644 test/hash_local_with_dead_shift.rb.expected
+
+diff --git a/src/analyze_pass.c b/src/analyze_pass.c
+index 95a908656..7d0132678 100644
+--- a/src/analyze_pass.c
++++ b/src/analyze_pass.c
+@@ -4435,6 +4435,14 @@ static int param_push_note(Compiler *c, LocalVar *p, const int *argv, int from,
+   return 1;
+ }
+ 
++/* Is `id` a `Hash.new` call (with a default, a block or neither)? */
++static int value_is_hash_new(const NodeTable *nt, int id) {
++  if (id < 0 || nt_kind(nt, id) != NK_CallNode) return 0;
++  const char *name = nt_str(nt, id, "name");
++  int recv = nt_ref(nt, id, "receiver");
++  return name && sp_streq(name, "new") && recv >= 0 && nt_kind(nt, recv) == NK_ConstantReadNode &&
++         nt_str(nt, recv, "name") && sp_streq(nt_str(nt, recv, "name"), "Hash");
++}
+ static int infer_write_container_usage(Compiler *c, const NodeTable *nt, int nfb, int *fb, LWIndex lw_ix, LWIndex ivw_ix) {
+   int changed = 0, any = 0;
+   /* the walks the stores start share what they found unchanged, until a
+@@ -5129,13 +5137,20 @@ static int infer_write_container_usage(Compiler *c, const NodeTable *nt, int nfb
+          Set outright, as a plain local is reset each round and the stash
+          compare sees the change. */
+       if (is_push || is_idx_write) {
+-        int assigned = 0;
+-        for (int _r = lw_index_first(&lw_ix, rnm, (int)(lsc - c->scopes)); _r >= 0 && !assigned; _r = lw_ix.next[_r]) {
++        int assigned = 0, hash_write = 0;
++        for (int _r = lw_index_first(&lw_ix, rnm, (int)(lsc - c->scopes)); _r >= 0; _r = lw_ix.next[_r]) {
+           int w = lw_ix.node[_r];
+           const char *wn = nt_str(nt, w, "name");
+-          assigned = nt_kind(nt, w) == NK_LocalVariableWriteNode && wn && sp_streq(wn, rnm) &&
+-                     comp_scope_of(c, w) == lsc;
++          if (!(nt_kind(nt, w) == NK_LocalVariableWriteNode && wn && sp_streq(wn, rnm) &&
++                comp_scope_of(c, w) == lsc)) continue;
++          assigned = 1;
++          /* a Hash the local is written (a literal, a Hash.new) answers no
++             `<<`: the push is CRuby's NoMethodError, not Array evidence */
++          int wv = nt_ref(nt, w, "value");
++          if (wv >= 0 && (nt_kind(nt, wv) == NK_HashNode || ty_is_hash(infer_type(c, wv)) || value_is_hash_new(nt, wv)))
++            hash_write = 1;
+         }
++        if (is_push && hash_write) continue;
+         int lit = assigned ? -1 : local_proc_literal_param_of(c, lsc, rnm);
+         if (lit >= 0 && !proc_literal_calls_in_sight(c, lit)) { lv_set_type(lv, TY_POLY); continue; }
+       }
+diff --git a/test/hash_local_with_dead_shift.rb b/test/hash_local_with_dead_shift.rb
+new file mode 100644
+index 000000000..cafdca8f5
+--- /dev/null
++++ b/test/hash_local_with_dead_shift.rb
+@@ -0,0 +1,19 @@
++# a `<<` or push on a local written a Hash (a literal, Hash.new with a
++# default or a block), in code that never runs: no Array evidence, the local
++# stays the Hash, and the push that does run is CRuby's NoMethodError. The
++# push typed the local a String Array, and the C did not build.
++d = Hash.new { |h, k| 0 }
++d << "" if ARGV.size > 99
++p d[:y]
++e = {}
++e << 1 if ARGV.size > 99
++e[:k] = 2
++p e
++f = Hash.new(5)
++f.push(3) if ARGV.size > 99
++p f[1]
++begin
++  d << ""
++rescue NoMethodError => ex
++  puts ex.message[0, 24]
++end
+diff --git a/test/hash_local_with_dead_shift.rb.expected b/test/hash_local_with_dead_shift.rb.expected
+new file mode 100644
+index 000000000..adc28046b
+--- /dev/null
++++ b/test/hash_local_with_dead_shift.rb.expected
+@@ -0,0 +1,4 @@
++0
++{k: 2}
++5
++undefined method '<<' fo
+-- 
+2.43.0
+

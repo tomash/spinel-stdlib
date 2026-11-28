@@ -1,0 +1,176 @@
+From 03699916d230310ccb5b7f315fab372d27eee96c Mon Sep 17 00:00:00 2001
+From: Tagami Daiki <toda0310@gmail.com>
+Date: Sun, 29 Nov 2026 00:33:11 +0900
+Subject: [PATCH 20/65] A C extension builds from what CRuby's mkmf hands it:
+ libc headers, no libruby, CFLAGS libraries, the Darwin stack probe
+
+- ruby.h includes the C library headers CRuby's ruby.h does (stdarg, stdio,
+  stdlib, string, strings, ctype, errno), so memcpy/calloc/snprintf need no
+  include of the extension's own (ed25519, lz4-ruby, rpam2).
+- An extconf recipe drops the host CRuby's own library, which mkmf's LIBS
+  names (`-l$(RUBY_SO_NAME)`) for a shared-libruby Ruby, and links a `-l`
+  written in CFLAGS, as mkmf's link line does (blurhash's `-lm`).
+- The recorder accepts `__chkstk_darwin`, the stack probe Apple's clang
+  inserts for a frame larger than a page, as it accepts __stack_chk_fail.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ include/ruby.h             | 11 ++++++++++-
+ test/cext/extconf-test.rb  | 10 +++++++++-
+ test/cext/header-test.sh   | 15 +++++++++++++++
+ test/cext/recorder-test.rb |  5 +++++
+ tools/cext-extconf.rb      |  9 ++++++++-
+ tools/cext-record.rb       |  3 ++-
+ 6 files changed, 49 insertions(+), 4 deletions(-)
+
+diff --git a/include/ruby.h b/include/ruby.h
+index 50c61dc41..ecf7b7026 100644
+--- a/include/ruby.h
++++ b/include/ruby.h
+@@ -6,7 +6,9 @@
+    header as its config.h does: the GNU / Darwin feature macros, so a
+    -std=c11 build still declares clock_gettime and getpid, and <time.h>,
+    <unistd.h>, bool and rb_pid_t (sqlite3 keeps a struct timespec deadline
+-   and the pid that opened the database) */
++   and the pid that opened the database), and the C library headers it
++   includes on every platform, so memcpy, calloc, snprintf, isspace, errno
++   and va_list need no include of the extension's own (ed25519, lz4-ruby) */
+ #ifndef _GNU_SOURCE
+ #define _GNU_SOURCE 1
+ #endif
+@@ -20,8 +22,15 @@
+ #include <stdbool.h>
+ #include <time.h>
+ #include <sys/types.h>
++#include <stdarg.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <ctype.h>
++#include <errno.h>
+ #ifndef _WIN32
+ #include <unistd.h>
++#include <strings.h>
+ #endif
+ 
+ #ifdef __cplusplus
+diff --git a/test/cext/extconf-test.rb b/test/cext/extconf-test.rb
+index 086c927bb..f982e4085 100644
+--- a/test/cext/extconf-test.rb
++++ b/test/cext/extconf-test.rb
+@@ -19,7 +19,9 @@ Dir.mktmpdir('spinel-extconf-test-') do |dir|
+     CPPFLAGS = -DEXAMPLE=7
+     CFLAGS = -arch arm64 -O3 -fno-fast-math -ggdb3 -Wall -fstack-clash-protection -fcf-protection -ffile-prefix-map=/build=/src
+     LOCAL_LIBS = vendor/libsample.a
+-    LIBS = -lssl -lcrypto
++    RUBY_SO_NAME = ruby.4.0
++    LIBRUBYARG_SHARED = -l$(RUBY_SO_NAME)
++    LIBS = $(LIBRUBYARG_SHARED) -lssl -lcrypto
+     DLDFLAGS = -shared -L vendor
+   MAKE
+   recipe = CextExtconf.recipe(makefile)
+@@ -29,6 +31,12 @@ Dir.mktmpdir('spinel-extconf-test-') do |dir|
+   raise 'extension definition lost' unless recipe.fetch('cflags').include?('-DEXAMPLE=7')
+   raise 'native library path lost' unless recipe.fetch('libs').include?(File.join(dir, 'vendor/libsample.a'))
+   raise 'library search path lost' unless recipe.fetch('libs').include?('-L' + File.join(dir, 'vendor'))
++  raise "host CRuby's library linked" if recipe.fetch('libs').include?('-lruby.4.0')
++  raise 'native library lost' unless recipe.fetch('libs').include?('-lssl')
++  File.write(makefile, File.read(makefile).sub('-Wall', '-Wall -lm'))
++  linked = CextExtconf.recipe(makefile)
++  raise 'a CFLAGS library was not linked' unless linked.fetch('libs').include?('-lm') && !linked.fetch('cflags').include?('-lm')
++  File.write(makefile, File.read(makefile).sub('-Wall -lm', '-Wall'))
+   CextRecord.validate_flags(recipe.fetch('cflags'))
+   File.write(makefile, File.read(makefile).sub('-Wall', '-include custom.h'))
+   begin
+diff --git a/test/cext/header-test.sh b/test/cext/header-test.sh
+index c6a591f55..a3e07e3c9 100644
+--- a/test/cext/header-test.sh
++++ b/test/cext/header-test.sh
+@@ -17,6 +17,21 @@ int main(void) {
+ EOF
+ ${CC:-cc} -std=c11 -Wall -Wextra -Werror -Iinclude "$tmp/libc.c" -o "$tmp/libc"
+ "$tmp/libc"
++# and the C library headers it includes: an extension calls memcpy, calloc, snprintf, isspace and errno with no include of its own (ed25519, lz4-ruby)
++cat > "$tmp/clib.c" <<'EOF'
++#include <ruby.h>
++static int sum(int n, ...) { va_list ap; int t = 0; va_start(ap, n); while (n-- > 0) t += va_arg(ap, int); va_end(ap); return t; }
++int main(void) {
++    char buf[16], *copy = calloc(4, 1);
++    errno = 0;
++    memcpy(copy, "ab", 3);
++    snprintf(buf, sizeof buf, "%s%d", copy, sum(2, 1, 2));
++    free(copy);
++    return strcmp(buf, "ab3") == 0 && isspace(' ') && strcasecmp("A", "a") == 0 && errno == 0 ? 0 : 1;
++}
++EOF
++${CC:-cc} -std=c11 -Wall -Wextra -Werror -Iinclude "$tmp/clib.c" -o "$tmp/clib"
++"$tmp/clib"
+ "$tmp/immediates"
+ for api in RBASIC ROBJECT RSTRUCT; do
+     printf '#include <ruby.h>\nint main(void) { return %s(Qnil) != 0; }\n' "$api" > "$tmp/refuse.c"
+diff --git a/test/cext/recorder-test.rb b/test/cext/recorder-test.rb
+index ae5d33a3a..15c1cec36 100644
+--- a/test/cext/recorder-test.rb
++++ b/test/cext/recorder-test.rb
+@@ -133,6 +133,11 @@ Dir.mktmpdir("cext-recorder-test-") do |dir|
+   File.write(b, '#include "ruby.h"' + "\nvoid helper(void) { rb_define_module(\"Helper\"); }\n")
+   check(CextRecord.record(**options.merge(sources: [a,b]))["definitions"].first["path"] == "Helper", "cross-TU definition")
+ 
++  # A frame larger than a page: Apple's clang probes it with __chkstk_darwin, which the compiler inserts as it does __stack_chk_fail (blurhash, bcrypt_pbkdf).
++  File.write(a, '#include "ruby.h"' + "\nextern void helper(char *); void Init_sample(void) { char big[65536]; helper(big); }\n")
++  File.write(b, '#include "ruby.h"' + "\nvoid helper(char *buf) { buf[0] = 0; rb_define_module(\"Helper\"); }\n")
++  check(CextRecord.record(**options.merge(sources: [a,b]))["definitions"].first["path"] == "Helper", "a page-sized frame's stack probe")
++
+   # A macro-produced literal survives preprocessing; comments do not create IDs.
+   text = "# 1 \"fixture.c\"\nrb_intern(\"str\" \"ip\"); rb_funcall(v, id, 1, (a,b));"
+   check(CextRecord.scan(text).first(2) == [["strip"], [1]], "nested argument tokenization")
+diff --git a/tools/cext-extconf.rb b/tools/cext-extconf.rb
+index 38c3762d6..1f2230b7e 100644
+--- a/tools/cext-extconf.rb
++++ b/tools/cext-extconf.rb
+@@ -110,6 +110,7 @@ module CextExtconf
+     ruby_dirs = %w[hdrdir rubyhdrdir arch_hdrdir rubyarchhdrdir].map { |key| File.expand_path(get.call(key), dir) }.uniq
+     words = Shellwords.split(%w[INCFLAGS CPPFLAGS CFLAGS].map { |key| get.call(key) }.join(' '))
+     flags = []
++    cflag_libs = []
+     index = 0
+     while index < words.length
+       word = words[index]
+@@ -130,13 +131,19 @@ module CextExtconf
+         raise Refusal, 'extconf preincluded headers require an explicit [cext.*] recipe' unless words[index] == 'stdbool.h'
+       elsif word.start_with?('-D', '-U', '-std=', '-O', '-W', '-g', '-f') || word == '-pipe' || word == '-pthread'
+         flags << word
++      elsif word.match?(/\A-l[A-Za-z0-9_.+-]+\z/)
++        # mkmf links with CFLAGS too, so CRuby links a library named there (blurhash's `$CFLAGS += ' -lm'`).
++        cflag_libs << word
+       else
+         raise Refusal, "unsupported extconf compiler flag #{word.inspect}; provide [cext.*] in spin.toml"
+       end
+       index += 1
+     end
+     link_words = Shellwords.split(%w[LOCAL_LIBS LIBS DLDFLAGS].map { |key| get.call(key) }.join(' '))
+-    libs = []
++    # Not the host CRuby's own library, which mkmf's LIBS names for a shared-libruby Ruby: the extension links into a Spinel program.
++    libruby = ['-l' + get.call('RUBY_SO_NAME'), get.call('LIBRUBY'), get.call('LIBRUBY_A')].reject { |word| word.empty? || word == '-l' }
++    link_words = link_words.reject { |word| libruby.include?(word) }
++    libs = cflag_libs.dup
+     index = 0
+     while index < link_words.length
+       word = link_words[index]
+diff --git a/tools/cext-record.rb b/tools/cext-record.rb
+index 4559fc944..163ab5ab4 100644
+--- a/tools/cext-record.rb
++++ b/tools/cext-record.rb
+@@ -24,7 +24,8 @@ module CextRecord
+   LIBC = %w[malloc calloc realloc free memcpy memmove memset memcmp strlen
+             strcmp strncmp strcpy strncpy strcat strchr strrchr strstr
+             __stack_chk_fail __stack_chk_guard __memcpy_chk __memmove_chk
+-            __memset_chk __strcpy_chk __strncpy_chk __strcat_chk].freeze
++            __memset_chk __strcpy_chk __strncpy_chk __strcat_chk
++            __chkstk_darwin].freeze
+   OUTLINE_ATOMICS = /\A__aarch64_(?:cas|swp|ld(?:add|clr|eor|set))(?:1|2|4|8|16)_(?:relax|acq|rel|acq_rel|sync)\z/
+   # Match C tokens after preprocessing, not source-text strings/comments.
+   TOKEN = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[A-Za-z_][A-Za-z_0-9]*|(?:0[xX][0-9a-fA-F]+|[0-9]+)[uUlL]*|[^\s]/m
+-- 
+2.43.0
+

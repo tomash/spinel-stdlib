@@ -1,0 +1,36 @@
+From 2f40aaeac957443c90f5dabbb401e0e1070d9d7d Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 01:46:06 +0900
+Subject: [PATCH 51/65] CSV::Row#each yields the header and field as one pair,
+ as CRuby's does
+
+The package's Row#each yielded the header and the field as two values,
+where CRuby's yields the pair as one Array (`@row.each(&block)`). A block
+of one parameter over it (`row.map { |pair| pair }`) takes the pair in
+CRuby, and took the header once a boxed receiver's walk read the two
+values as such (28fd70796); the typed receiver had taken the header all
+along. The each yields the pair.
+
+Refs #12797
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ packages/csv/csv.rb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/packages/csv/csv.rb b/packages/csv/csv.rb
+index 45b79c35c..f32dbb49c 100644
+--- a/packages/csv/csv.rb
++++ b/packages/csv/csv.rb
+@@ -64,7 +64,7 @@ class CSV
+     def each
+       i = 0
+       while i < @headers.size
+-        yield @headers[i], @fields[i]
++        yield [@headers[i], @fields[i]]   # one pair, as CRuby's Row#each yields
+         i += 1
+       end
+       self
+-- 
+2.43.0
+

@@ -1,0 +1,111 @@
+From d61e8ba25e6152158910cdb55ab73b5790bad351 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 01:33:14 +0900
+Subject: [PATCH 41/65] An inlined yielding method's block parameters are
+ looked up by their own names
+
+A block over an Array of Arrays, or over a map of one, inside a method
+that yields: the method is inlined at its call site and its locals are
+renamed, and the typed map and sort emitters looked the block's parameters
+up in the scope by the renamed names, finding no slot. A parameter whose
+slot holds its nil (the inlined frame declares it ahead of its binding)
+was then bound as a plain Integer and the C did not build; the sort
+comparator's shadow is declared as the slot and a plain element lifted
+into it.
+
+Fixes #12779
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen_fold.c                            | 18 +++++++++++----
+ ...thod_inlined_block_params_keep_nil_slot.rb | 22 +++++++++++++++++++
+ ...ned_block_params_keep_nil_slot.rb.expected |  3 +++
+ 3 files changed, 39 insertions(+), 4 deletions(-)
+ create mode 100644 test/yielding_method_inlined_block_params_keep_nil_slot.rb
+ create mode 100644 test/yielding_method_inlined_block_params_keep_nil_slot.rb.expected
+
+diff --git a/src/codegen_fold.c b/src/codegen_fold.c
+index 5db3fa216..d7cfcf07e 100644
+--- a/src/codegen_fold.c
++++ b/src/codegen_fold.c
+@@ -5536,8 +5536,11 @@ else {
+     fold_elem_getf(rd, sizeof rd, ono, hold, rt, k, tr, "_t%d", tj);
+     emit_indent(g_pre, g_indent + 3); buf_printf(g_pre, "%s _t%d = %s;\n", ecs, tb, rd); }
+   Scope *sbsc = comp_scope_of(c, block);
+-  LocalVar *slv0 = (sbsc && p0) ? scope_local(sbsc, p0) : NULL;
+-  LocalVar *slv1 = (sbsc && p1) ? scope_local(sbsc, p1) : NULL;
++  /* (by the parameters' own names: inside an inlined yielding method p0 and
++     p1 are the renamed ones, and the lookup by them found no slot, so a
++     nil-holding parameter was declared plain and the C did not build) */
++  LocalVar *slv0 = (sbsc && p0) ? scope_local(sbsc, block_param_name(c, block, 0)) : NULL;
++  LocalVar *slv1 = (sbsc && p1) ? scope_local(sbsc, block_param_name(c, block, 1)) : NULL;
+   TyKind spt0 = slv0 ? slv0->type : TY_UNKNOWN;
+   TyKind spt1 = slv1 ? slv1->type : TY_UNKNOWN;
+   /* (one representation: a String element's parameter is its handle, so
+@@ -5554,9 +5557,13 @@ else {
+     const char *pn = pi ? p1 : p0;
+     LocalVar *plv = pi ? slv1 : slv0;
+     if (!pn) continue;
+-    int pto = ono && slot_is_oint(plv);
++    /* a parameter whose slot holds its nil (one an inlined frame declares
++       ahead of its binding) is shadowed as that slot, the body reading it
++       so: a plain element is lifted into it */
++    int pto = slot_is_oint(plv);
+     if (pto) buf_puts(g_pre, oint_ctype(et)); else emit_ctype(c, pet, g_pre);
+     if (ono && !pto) buf_printf(g_pre, " lv_%s = %s(_t%d); ", pn, oint_arg(et), pi ? tb : ta);
++    else if (!ono && pto) buf_printf(g_pre, " lv_%s = %s(_t%d); ", pn, oint_of(et), pi ? tb : ta);
+     else if (hold) buf_printf(g_pre, " lv_%s = _t%d; ", pn, pi ? tb : ta);
+     else if (pet != et) buf_printf(g_pre, " lv_%s = SP_STR_HDL(_t%d); ", pn, pi ? tb : ta);
+     else buf_printf(g_pre, " lv_%s = _t%d; ", pn, pi ? tb : ta);
+@@ -6689,7 +6696,10 @@ int emit_collect_expr(Compiler *c, int id, Buf *b) {
+      the element type and use a C shadow declaration so body emission sees the
+      right type. */
+   Scope *csc = (p0 && !splat_bound) ? comp_scope_of(c, block) : NULL;
+-  LocalVar *clv0 = (csc && p0) ? scope_local(csc, p0) : NULL;
++  /* (the scope holds the parameter under its own name: inside an inlined
++     yielding method p0 is the renamed one, and the lookup by it found no
++     slot, so a nil-holding parameter was bound without its nil (#12779)) */
++  LocalVar *clv0 = (csc && p0) ? scope_local(csc, block_param_name(c, block, 0)) : NULL;
+   TyKind csaved0 = clv0 ? clv0->type : TY_UNKNOWN;
+   /* a parameter the scope holds as the shared handle binds each String
+      element through it (elem_param_is_handle) rather than shadowing it */
+diff --git a/test/yielding_method_inlined_block_params_keep_nil_slot.rb b/test/yielding_method_inlined_block_params_keep_nil_slot.rb
+new file mode 100644
+index 000000000..76716c83c
+--- /dev/null
++++ b/test/yielding_method_inlined_block_params_keep_nil_slot.rb
+@@ -0,0 +1,22 @@
++# a block over an Array of Arrays (or a map of one) inside a method that yields:
++# the method is inlined at its call site, its locals renamed, and the block
++# parameters are looked up by their own names, so a parameter whose slot holds
++# its nil is bound and declared with it. The C did not build.
++def f
++  yield
++  [[1], [2, 3]].map { |a| a.size }.map { |x| x + 1 }
++end
++p(f { })
++def g
++  yield
++  [[1, 2]].each.map(&:size)
++end
++p(g { })
++def h
++  yield
++  [[[1], [2, 3]].map { |a| a.size }.select { |x| x > 1 },
++   [[1], [2, 3]].map { |a| a.size }.sort { |x, y| y <=> x },
++   [1, 2, 3].combination(2).map(&:sum),
++   [1, 2].permutation(2).map(&:sum)]
++end
++p(h { })
+diff --git a/test/yielding_method_inlined_block_params_keep_nil_slot.rb.expected b/test/yielding_method_inlined_block_params_keep_nil_slot.rb.expected
+new file mode 100644
+index 000000000..f07cff96d
+--- /dev/null
++++ b/test/yielding_method_inlined_block_params_keep_nil_slot.rb.expected
+@@ -0,0 +1,3 @@
++[2, 3]
++[2]
++[[2], [2, 1], [3, 4, 5], [3, 3]]
+-- 
+2.43.0
+

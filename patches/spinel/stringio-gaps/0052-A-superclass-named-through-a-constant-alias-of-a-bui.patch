@@ -1,0 +1,94 @@
+From 28ae7018e1b974fdbbc62db5b291b6ae20f673a3 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 02:14:44 +0900
+Subject: [PATCH 52/65] A superclass named through a constant alias of a
+ builtin exception is one
+
+`MyErr = StandardError; class CustomErr < MyErr`: the superclass test read
+the constant's name alone, found no builtin exception of that name, and
+took the class for a plain object, so `raise CustomErr, "ok"` was CRuby's
+TypeError for a non-exception class. The test follows the alias chain
+(const_alias_source) to the builtin it names, as the class alias
+resolution does.
+
+Fixes #12828
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/analyze_util.c                            | 14 +++++++++-
+ test/subclass_of_exception_alias_constant.rb  | 26 +++++++++++++++++++
+ ...ss_of_exception_alias_constant.rb.expected |  4 +++
+ 3 files changed, 43 insertions(+), 1 deletion(-)
+ create mode 100644 test/subclass_of_exception_alias_constant.rb
+ create mode 100644 test/subclass_of_exception_alias_constant.rb.expected
+
+diff --git a/src/analyze_util.c b/src/analyze_util.c
+index 34fd5ede5..3018079e8 100644
+--- a/src/analyze_util.c
++++ b/src/analyze_util.c
+@@ -1328,7 +1328,19 @@ const char *superclass_builtin_exc_name(const Compiler *c, const NodeTable *nt,
+       }
+     }
+   }
+-  return is_builtin_exception_name(leaf) ? leaf : NULL;
++  if (is_builtin_exception_name(leaf)) return leaf;
++  /* a constant the program assigned from one (`MyErr = StandardError;
++     class E < MyErr`): the alias chain is followed to the builtin it
++     names, at most once per constant (a cycle ends); without it the class
++     was taken for a plain object and `raise E` was the TypeError */
++  if (is_read) {
++    const char *src = leaf;
++    for (int d = 0; src && d <= c->nconsts; d++) {
++      src = const_alias_source((Compiler *)c, src);
++      if (src && is_builtin_exception_name(src)) return src;
++    }
++  }
++  return NULL;
+ }
+ int class_inherits_builtin_exception(Compiler *c, int ci) {
+   for (int k = ci; k >= 0; k = c->classes[k].parent)
+diff --git a/test/subclass_of_exception_alias_constant.rb b/test/subclass_of_exception_alias_constant.rb
+new file mode 100644
+index 000000000..88b9557d5
+--- /dev/null
++++ b/test/subclass_of_exception_alias_constant.rb
+@@ -0,0 +1,26 @@
++# a class whose superclass is a constant the program assigned from a builtin
++# exception (MyErr = StandardError; class CustomErr < MyErr): raise accepts it,
++# and a rescue of the builtin catches it. The class was taken for a plain object
++# and raise answered TypeError.
++MyErr = StandardError
++class CustomErr < MyErr
++end
++r = begin
++  raise CustomErr, "ok"
++rescue StandardError => e
++  [e.class.name, e.message]
++end
++p [CustomErr.superclass.name, CustomErr < StandardError, r]
++begin
++  raise CustomErr
++rescue CustomErr => e
++  p e.message
++end
++Base2 = MyErr
++class Deep < Base2; end
++begin
++  raise Deep, "deep"
++rescue MyErr => e
++  p [e.class.name, e.message, e.is_a?(StandardError)]
++end
++p Deep.ancestors.include?(StandardError)
+diff --git a/test/subclass_of_exception_alias_constant.rb.expected b/test/subclass_of_exception_alias_constant.rb.expected
+new file mode 100644
+index 000000000..4556e1355
+--- /dev/null
++++ b/test/subclass_of_exception_alias_constant.rb.expected
+@@ -0,0 +1,4 @@
++["StandardError", true, ["CustomErr", "ok"]]
++"CustomErr"
++["Deep", "deep", true]
++true
+-- 
+2.43.0
+

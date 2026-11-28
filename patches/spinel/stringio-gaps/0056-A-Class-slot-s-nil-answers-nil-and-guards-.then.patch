@@ -1,0 +1,86 @@
+From d99cf883893934550e98453f166f3ecc977ad7f8 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 02:24:44 +0900
+Subject: [PATCH 56/65] A Class slot's nil answers `== nil` and guards `&.then`
+
+A parameter defaulting to nil and given a Class elsewhere holds its nil
+as the nil class value. `x == nil` fell to the arm for a value that is
+never nil and answered false, and `x&.then { }` took the then emitter
+before the safe-navigation guard, so its block ran on the nil (its name
+"nil"). The equality asks sp_class_nil_p, and a Class receiver's `&.`
+goes through the guard's class arm first.
+
+Fixes #12818
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen_call.c                                    |  6 ++++++
+ src/codegen_iter.c                                    |  5 +++--
+ test/nil_class_param_equality_and_safe_nav.rb         | 11 +++++++++++
+ .../nil_class_param_equality_and_safe_nav.rb.expected |  3 +++
+ 4 files changed, 23 insertions(+), 2 deletions(-)
+ create mode 100644 test/nil_class_param_equality_and_safe_nav.rb
+ create mode 100644 test/nil_class_param_equality_and_safe_nav.rb.expected
+
+diff --git a/src/codegen_call.c b/src/codegen_call.c
+index cd7e5a649..72841a89a 100644
+--- a/src/codegen_call.c
++++ b/src/codegen_call.c
+@@ -18257,6 +18257,12 @@ static int emit_case_eq_call(Compiler *c, int id, Buf *b) {
+            (Repr.may_nil), which is all `nil == a[1]` reaches here. */
+         buf_puts(b, "(("); emit_expr(c, other, b); buf_printf(b, ") %s 0)", eq ? "==" : "!=");
+       }
++      /* a Class slot holds its nil as the nil class value (a nil-defaulted
++         parameter given a Class elsewhere): its own test, where the
++         fallback below answered false for the nil */
++      else if (ot == TY_CLASS) {
++        buf_puts(b, eq ? "sp_class_nil_p(" : "(!sp_class_nil_p("); emit_expr(c, other, b); buf_puts(b, eq ? ")" : "))");
++      }
+       else { buf_puts(b, "(("); emit_expr_for_effect(c, other, b); buf_printf(b, "), %d)", eq ? 0 : 1); }
+       if (r_niltyped) buf_puts(b, ")");
+       else if (a_niltyped) {
+diff --git a/src/codegen_iter.c b/src/codegen_iter.c
+index e4632f810..e4f89c9c5 100644
+--- a/src/codegen_iter.c
++++ b/src/codegen_iter.c
+@@ -4277,8 +4277,9 @@ int emit_tap_then_expr(Compiler *c, int id, Buf *b) {
+   /* `x&.then { }` on a pointer whose NULL is nil (a Regexp, a Proc, an
+      Exception a nil-defaulted parameter holds): the safe-navigation guard
+      comes first and re-enters here for the non-nil arm (#11851) */
+-  if (nt_safe_nav(nt, id) && g_sn_skip != id && ty_null_is_nil(et) && et != TY_POLY &&
+-      et != TY_STRING && !ty_is_object(et) && node_may_be_null_nil(c, recv)) return 0;
++  if (nt_safe_nav(nt, id) && g_sn_skip != id &&
++      ((ty_null_is_nil(et) && et != TY_POLY && et != TY_STRING && !ty_is_object(et) && node_may_be_null_nil(c, recv)) ||
++       et == TY_CLASS)) return 0;   /* (a Class slot holds its nil as the nil class value: the guard's sn_cls arm) */
+   /* an object whose class writes its own tap / then is called */
+   if (ty_is_object(et) && call_target(c, id, ty_object_class(et), name, 0, NULL) >= 0) return 0;
+   /* a boxed receiver that may be one goes through the dispatch, whose
+diff --git a/test/nil_class_param_equality_and_safe_nav.rb b/test/nil_class_param_equality_and_safe_nav.rb
+new file mode 100644
+index 000000000..9748144ca
+--- /dev/null
++++ b/test/nil_class_param_equality_and_safe_nav.rb
+@@ -0,0 +1,11 @@
++# a parameter defaulting to nil that is given a Class elsewhere holds its nil as
++# the nil class value: `x == nil` and `nil == x` test it, and `x&.then { }`
++# skips its block for the nil. == answered false and the block ran on the nil.
++def f(x = nil)
++  [x == nil, x.nil?, x&.then { |y| y.name }, x&.name, nil == x, x != nil]
++end
++p f(String)
++p f
++x = String
++x = nil if ARGV.size > 99
++p x&.then { |y| y.name }
+diff --git a/test/nil_class_param_equality_and_safe_nav.rb.expected b/test/nil_class_param_equality_and_safe_nav.rb.expected
+new file mode 100644
+index 000000000..5c3021d1c
+--- /dev/null
++++ b/test/nil_class_param_equality_and_safe_nav.rb.expected
+@@ -0,0 +1,3 @@
++[false, false, "String", "String", false, true]
++[true, true, nil, nil, true, false]
++"String"
+-- 
+2.43.0
+

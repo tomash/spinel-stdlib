@@ -1,0 +1,81 @@
+From efc845741c18850149f42ba891ece609a9ab33b3 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 02:28:00 +0900
+Subject: [PATCH 58/65] sub and gsub with a block keep the tail past a NUL byte
+
+The inlined block forms of sub, gsub and gsub! appended what follows the
+last match as a C string, so a NUL byte in the tail ended it, where the
+replacement-String forms keep every byte. The tail is appended by its
+byte count.
+
+Fixes #12820
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen_fold.c                         |  7 +++++--
+ test/gsub_block_keeps_nul_tail.rb          | 13 +++++++++++++
+ test/gsub_block_keeps_nul_tail.rb.expected |  7 +++++++
+ 3 files changed, 25 insertions(+), 2 deletions(-)
+ create mode 100644 test/gsub_block_keeps_nul_tail.rb
+ create mode 100644 test/gsub_block_keeps_nul_tail.rb.expected
+
+diff --git a/src/codegen_fold.c b/src/codegen_fold.c
+index d7cfcf07e..afbf49d7a 100644
+--- a/src/codegen_fold.c
++++ b/src/codegen_fold.c
+@@ -2073,7 +2073,9 @@ int emit_gsub_block_expr(Compiler *c, int id, Buf *b) {
+   else {
+     emit_indent(g_pre, g_indent + 1); buf_printf(g_pre, "sp_int _t%d = %s(sp_re_pat_%d, _t%d, _t%d);\n", tm, re_next, reidx, ts, tpos);
+   }
+-  emit_indent(g_pre, g_indent + 1); buf_printf(g_pre, "if (_t%d < 0) { sp_String_append_bin(_t%d, _t%d + _t%d); break; }\n", tm, tout, ts, tpos);
++  /* the tail after the last match by its byte count: a NUL in it ends a C
++     string, and the tail was cut there */
++  emit_indent(g_pre, g_indent + 1); buf_printf(g_pre, "if (_t%d < 0) { sp_String_append_n(_t%d, _t%d + _t%d, (size_t)(_t%d - _t%d)); break; }\n", tm, tout, ts, tpos, tslen, tpos);
+   emit_indent(g_pre, g_indent + 1); buf_puts(g_pre, "sp_re_sub_matched = 1;\n");   /* the bang forms' nil contract */
+   if (tsm) { emit_indent(g_pre, g_indent + 1); buf_printf(g_pre, "_t%d = 1;\n", tsm); }
+   if (polypat) {
+@@ -2133,7 +2135,8 @@ int emit_gsub_block_expr(Compiler *c, int id, Buf *b) {
+   g_indent = save;
+   emit_indent(g_pre, g_indent + 1); buf_printf(g_pre, "sp_String_append_bin(_t%d, %s);\n", tout, vb.p ? vb.p : "\"\""); free(vb.p);
+   if (once) {
+-    emit_indent(g_pre, g_indent + 1); buf_printf(g_pre, "sp_String_append_bin(_t%d, _t%d + _t%d + _t%d); break;\n", tout, ts, tpos, tme);
++    /* (the tail by its byte count too: a NUL in it ended the C string) */
++    emit_indent(g_pre, g_indent + 1); buf_printf(g_pre, "sp_String_append_n(_t%d, _t%d + _t%d + _t%d, (size_t)(_t%d - _t%d - _t%d)); break;\n", tout, ts, tpos, tme, tslen, tpos, tme);
+   }
+   else {
+     emit_indent(g_pre, g_indent + 1); buf_printf(g_pre, "if (_t%d == _t%d) { if (_t%d + _t%d < _t%d) sp_String_append_bin(_t%d, sp_str_substr(_t%d, _t%d + _t%d, 1)); _t%d += _t%d + 1; }\n",
+diff --git a/test/gsub_block_keeps_nul_tail.rb b/test/gsub_block_keeps_nul_tail.rb
+new file mode 100644
+index 000000000..def1ada2c
+--- /dev/null
++++ b/test/gsub_block_keeps_nul_tail.rb
+@@ -0,0 +1,13 @@
++# sub, gsub and gsub! with a block keep what follows a NUL byte after the last
++# match, as the replacement-String forms do. The tail was appended as a C
++# string and cut at the NUL.
++s = "a1\0b"
++p s.gsub(/\d/) { "x" }
++p s.sub(/\d/) { "x" }
++p s.gsub("1") { "x" }
++t = +"a1\0b"
++t.gsub!(/\d/) { "x" }
++p t
++p s.gsub(/\d/, "x")
++p "no\0match".gsub(/\d/) { "x" }
++p "a1\0b".gsub(/\d/) { |m| m * 2 }.bytesize
+diff --git a/test/gsub_block_keeps_nul_tail.rb.expected b/test/gsub_block_keeps_nul_tail.rb.expected
+new file mode 100644
+index 000000000..933c41143
+--- /dev/null
++++ b/test/gsub_block_keeps_nul_tail.rb.expected
+@@ -0,0 +1,7 @@
++"ax\u0000b"
++"ax\u0000b"
++"ax\u0000b"
++"ax\u0000b"
++"ax\u0000b"
++"no\u0000match"
++5
+-- 
+2.43.0
+

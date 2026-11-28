@@ -1,0 +1,47 @@
+From b1c350a030dce9b5a86ffaf3a2558d4b4a72d44f Mon Sep 17 00:00:00 2001
+From: alfonso <alfonso@team-milestone.io>
+Date: Sat, 28 Nov 2026 23:37:34 +0900
+Subject: [PATCH 06/65] The connect interrupt test's cleanup wait allows a
+ helper already reaped
+
+The wait for the helper can reap it and then raise the Interrupt: when the
+process wakes to the helper's signal and its exit together, waitpid returns
+the reaped pid and the signal runs on the way out (process_wait_reap stores
+$? and then runs it, as CRuby does). reaped stayed false, and the cleanup
+wait after the rescue raised Errno::ECHILD, outside any rescue, so the test
+stopped before its output (CodeRabbit, #12766). The cleanup wait now
+rescues Errno::ECHILD; a helper still unreaped is still waited for.
+
+Reproduced on macOS with a waitpid that keeps SIGINT blocked through the
+wait and unblocks it as the wait returns: the merged test stops at
+Errno::ECHILD under Spinel, and this one prints the expected output, under
+Spinel and CRuby, as it does without the shim and with the helper's signal
+delayed to six seconds.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FZx6aidJacMwcGbsDY2D5s
+---
+ test/socket_connect_interrupt_releases.rb | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/test/socket_connect_interrupt_releases.rb b/test/socket_connect_interrupt_releases.rb
+index daae6fa2a..e4100f7b7 100644
+--- a/test/socket_connect_interrupt_releases.rb
++++ b/test/socket_connect_interrupt_releases.rb
+@@ -40,7 +40,12 @@ begin
+ rescue Interrupt
+   interrupted = true
+ end
+-Process.wait(helper) unless reaped
++# The wait the signal interrupted may have reaped the helper first (it
++# woke to the signal and the exit together), and then there is none left.
++begin
++  Process.wait(helper) unless reaped
++rescue Errno::ECHILD
++end
+ p interrupted
+ s.close
+ again = Socket.new(:INET, :STREAM)
+-- 
+2.43.0
+

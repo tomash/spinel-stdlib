@@ -1,7 +1,7 @@
 From 9057a71e8b595e8690d513466d97d36a6d0e1785 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:29:10 +0100
-Subject: [PATCH 4/4] packages/English test: a class_eval String reads an
+Subject: [PATCH 4/6] packages/English test: a class_eval String reads an
  English alias
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

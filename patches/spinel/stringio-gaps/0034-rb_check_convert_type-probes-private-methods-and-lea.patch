@@ -1,0 +1,83 @@
+From 6d9059ee2602a791d73079088fdace30e8fac780 Mon Sep 17 00:00:00 2001
+From: Tagami Daiki <toda0310@gmail.com>
+Date: Sun, 29 Nov 2026 01:24:00 +0900
+Subject: [PATCH 34/65] rb_check_convert_type probes private methods and leaves
+ T_DATA unconverted; mismatch errors name classes; US-ASCII non-ASCII bytes
+ refused; a locked String is copied frozen; rb_isspace reads its argument once
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ include/ruby.h               |  2 +-
+ include/ruby/spinel_record.h |  4 ++--
+ lib/sp_cext_bridge.c         | 11 ++++++-----
+ 3 files changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/include/ruby.h b/include/ruby.h
+index 3f7e03cd6..f01f4513e 100644
+--- a/include/ruby.h
++++ b/include/ruby.h
+@@ -214,7 +214,7 @@ long sp_cext_string_len(VALUE);
+ /* a frozen String of the same bytes and encoding: the String itself when it is frozen already */
+ VALUE rb_str_new_frozen(VALUE);
+ /* CRuby's locale-independent ctype (ruby/internal/ctype.h) */
+-#define rb_isspace(c) ((c) == ' ' || ('\t' <= (c) && (c) <= '\r'))
++static inline int rb_isspace(int c) { return c == ' ' || ('\t' <= c && c <= '\r'); }
+ char *sp_cext_string_cstr(VALUE);
+ #define StringValuePtr(v) sp_cext_string_ptr((v))
+ #define StringValueCStr(v) sp_cext_string_cstr((v))
+diff --git a/include/ruby/spinel_record.h b/include/ruby/spinel_record.h
+index 088491b24..4c3e39416 100644
+--- a/include/ruby/spinel_record.h
++++ b/include/ruby/spinel_record.h
+@@ -81,8 +81,8 @@ void rb_iter_break_value(VALUE) SP_CEXT_NORETURN;
+  * call site's literal, so the scanner records it as it does StringValue's */
+ VALUE sp_cext_check_convert(VALUE, int, const char *, const char *, VALUE);
+ #define rb_check_convert_type(v, t, tname, method) ({ VALUE sp_cc_v_ = (v); int sp_cc_t_ = (t); \
+-  rb_type(sp_cc_v_) == sp_cc_t_ ? sp_cc_v_ : sp_cext_check_convert(sp_cc_v_, sp_cc_t_, (tname), (method), \
+-    rb_respond_to(sp_cc_v_, rb_intern(method)) ? rb_funcall(sp_cc_v_, rb_intern(method), 0) : Qnil); })
++  rb_type(sp_cc_v_) == sp_cc_t_ && sp_cc_t_ != T_DATA ? sp_cc_v_ : sp_cext_check_convert(sp_cc_v_, sp_cc_t_, (tname), (method), \
++    rb_obj_respond_to(sp_cc_v_, rb_intern(method), 1) ? rb_funcall(sp_cc_v_, rb_intern(method), 0) : Qnil); })
+ #define rb_obj_respond_to(obj, id, priv) \
+   RTEST(rb_funcall((obj), rb_intern("respond_to?"), 2, ID2SYM(id), (priv) ? Qtrue : Qfalse))
+ #endif
+diff --git a/lib/sp_cext_bridge.c b/lib/sp_cext_bridge.c
+index 6d5b4d9ec..3ac3a0374 100644
+--- a/lib/sp_cext_bridge.c
++++ b/lib/sp_cext_bridge.c
+@@ -395,12 +395,9 @@ int rb_proc_arity(VALUE proc) {
+ void rb_ext_ractor_safe(bool safe) { (void)safe; }
+ /* StringValue's conversion: what to_str answered (Qundef when the object has
+  * no to_str), checked as CRuby's rb_string_value checks it */
+-static const char *convert_name(VALUE value) {
+-    return value==Qnil ? "nil" : value==Qtrue ? "true" : value==Qfalse ? "false" : rb_class2name(rb_obj_class(value));
+-}
+ VALUE sp_cext_check_convert(VALUE value,int type,const char *tname,const char *method,VALUE converted) {
+     if(converted==Qnil || rb_type(converted)==type)return converted;
+-    const char *name=convert_name(value);
++    const char *name=rb_class2name(rb_obj_class(value));
+     rb_raise(rb_eTypeError,"can't convert %s to %s (%s#%s gives %s)",name,tname,name,method,rb_class2name(rb_obj_class(converted)));
+ }
+ VALUE sp_cext_to_str(VALUE value,VALUE converted) {
+@@ -590,6 +587,10 @@ VALUE rb_enc_associate_index(VALUE value,int index) {
+ }
+ VALUE rb_utf8_str_new_cstr(const char *bytes) { return rb_utf8_str_new(bytes,(long)strlen(bytes)); }
+ VALUE rb_enc_str_new(const char *bytes,long length,rb_encoding *encoding) {
++    /* not answered as UTF-8: a String carries no US-ASCII mark, and these bytes would then decode */
++    if(encoding==&usascii && bytes)
++        for(long i=0;i<length;i++)
++            if((unsigned char)bytes[i]>=0x80)rb_raise(rb_eArgError,"a US-ASCII String of non-ASCII bytes is not supported");
+     VALUE value=rb_str_new(bytes,length);
+     return encoding ? rb_enc_associate(value,encoding) : value;
+ }
+@@ -622,7 +623,7 @@ unsigned int rb_enc_codepoint_len(const char *p,const char *e,int *length,rb_enc
+ VALUE rb_str_new_frozen(VALUE value) {
+     if(rb_type(value)!=T_STRING)rb_raise(rb_eTypeError,"expected a String");
+     sp_RbVal r=sp_cext_rbval(value);
+-    if(!(r.tag==SP_TAG_OBJ && r.cls_id==SP_BUILTIN_STRBUF) || sp_String_is_immutable(r.v.p))return value;
++    if(!(r.tag==SP_TAG_OBJ && r.cls_id==SP_BUILTIN_STRBUF) || sp_String_is_frozen(r.v.p))return value;
+     VALUE copy=rb_str_new(RSTRING_PTR(value),RSTRING_LEN(value));
+     rb_enc_associate_index(copy,rb_enc_get_index(value));
+     return rb_str_freeze(copy);
+-- 
+2.43.0
+

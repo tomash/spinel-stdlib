@@ -1,0 +1,107 @@
+From 00364977e421bc177845fabdf5998bd506863e91 Mon Sep 17 00:00:00 2001
+From: Tagami Daiki <toda0310@gmail.com>
+Date: Sun, 29 Nov 2026 02:34:53 +0900
+Subject: [PATCH 44/65] ENC_CODERANGE reads the runtime's 7-bit mark, never
+ scans: 7BIT or UNKNOWN, as CRuby's cached bits may answer (jaro_winkler)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ include/ruby/encoding.h                  | 5 +++++
+ lib/sp_cext_bridge.c                     | 3 +++
+ test/cext/compiler/text_scan.c           | 9 +++++++++
+ test/cext/compiler/text_scan.rb          | 3 +++
+ test/cext/compiler/text_scan.rb.expected | 2 ++
+ tools/cext/recorder.c                    | 1 +
+ 6 files changed, 23 insertions(+)
+
+diff --git a/include/ruby/encoding.h b/include/ruby/encoding.h
+index a48688c7f..e509a3174 100644
+--- a/include/ruby/encoding.h
++++ b/include/ruby/encoding.h
+@@ -29,6 +29,11 @@ VALUE rb_str_encode(VALUE, VALUE, int, VALUE);
+ VALUE rb_str_export_to_enc(VALUE, rb_encoding *);
+ rb_encoding *rb_default_internal_encoding(void);
+ #define ENCODING_GET(v) rb_enc_get_index((VALUE)(v))
++/* the coderange already known of a String, as CRuby's macro reads its cached
++ * bits: ENC_CODERANGE_7BIT where the runtime has marked the bytes 7-bit,
++ * ENC_CODERANGE_UNKNOWN otherwise; it never scans */
++int sp_cext_enc_coderange(VALUE);
++#define ENC_CODERANGE(v) sp_cext_enc_coderange((VALUE)(v))
+ VALUE rb_enc_str_new(const char *, long, rb_encoding *);
+ const char *rb_enc_name(rb_encoding *);
+ /* UTF-8 and UTF-16 take up to 4 bytes a character; ASCII-8BIT and US-ASCII one */
+diff --git a/lib/sp_cext_bridge.c b/lib/sp_cext_bridge.c
+index 3ac3a0374..50842251a 100644
+--- a/lib/sp_cext_bridge.c
++++ b/lib/sp_cext_bridge.c
+@@ -634,6 +634,9 @@ VALUE rb_enc_interned_str_cstr(const char *bytes,rb_encoding *encoding) {
+     return rb_str_freeze(value);
+ }
+ extern sp_bool sp_str_valid_encoding(const char *);
++int sp_cext_enc_coderange(VALUE value) {
++    return sp_str_is_ascii7(RSTRING_PTR(value)) ? ENC_CODERANGE_7BIT : ENC_CODERANGE_UNKNOWN;
++}
+ int rb_enc_str_coderange(VALUE value) {
+     const char *bytes=RSTRING_PTR(value);
+     if(sp_str_ascii_only(bytes))return ENC_CODERANGE_7BIT;
+diff --git a/test/cext/compiler/text_scan.c b/test/cext/compiler/text_scan.c
+index e2dd4bfa5..eb61c6181 100644
+--- a/test/cext/compiler/text_scan.c
++++ b/test/cext/compiler/text_scan.c
+@@ -68,6 +68,14 @@ static VALUE arity(VALUE self, VALUE given, VALUE min, VALUE max) {
+     rb_error_arity(NUM2INT(given), NUM2INT(min), NUM2INT(max));
+ }
+ 
++/* jaro_winkler's shape: ENC_CODERANGE is a cache read, 7BIT or a range not yet known */
++static VALUE known_7bit(VALUE self, VALUE str) {
++    (void)self;
++    int cr = ENC_CODERANGE(str);
++    return rb_ary_new_from_args(2, cr == ENC_CODERANGE_7BIT || cr == ENC_CODERANGE_UNKNOWN ? Qtrue : Qfalse,
++                                cr == ENC_CODERANGE_7BIT ? Qtrue : Qfalse);
++}
++
+ static VALUE api_version(VALUE self) {
+     (void)self;
+     return INT2NUM(RUBY_API_VERSION_CODE >= 30000);
+@@ -84,4 +92,5 @@ void Init_text_scan(void) {
+     rb_define_module_function(mod, "frozen", frozen, 1);
+     rb_define_module_function(mod, "arity", arity, 3);
+     rb_define_module_function(mod, "api_version", api_version, 0);
++    rb_define_module_function(mod, "known_7bit", known_7bit, 1);
+ }
+diff --git a/test/cext/compiler/text_scan.rb b/test/cext/compiler/text_scan.rb
+index 9f59458a7..ab9b34fce 100644
+--- a/test/cext/compiler/text_scan.rb
++++ b/test/cext/compiler/text_scan.rb
+@@ -46,3 +46,6 @@ p TextScan.frozen("lit".b)[1..]
+   end
+ end
+ p TextScan.api_version
++p TextScan.known_7bit(+"caf\u00e9")[1]
++ascii = +"plain"
++p TextScan.known_7bit(ascii)[0]
+diff --git a/test/cext/compiler/text_scan.rb.expected b/test/cext/compiler/text_scan.rb.expected
+index b552a6847..304b64670 100644
+--- a/test/cext/compiler/text_scan.rb.expected
++++ b/test/cext/compiler/text_scan.rb.expected
+@@ -18,3 +18,5 @@
+ "wrong number of arguments (given 3, expected 1+)"
+ "wrong number of arguments (given 5, expected 0..2)"
+ 1
++false
++true
+diff --git a/tools/cext/recorder.c b/tools/cext/recorder.c
+index ead8e6980..1324289aa 100644
+--- a/tools/cext/recorder.c
++++ b/tools/cext/recorder.c
+@@ -326,6 +326,7 @@ long sp_cext_string_len(VALUE v) { (void)v;DENIED("RSTRING_LEN"); }
+ VALUE rb_str_cat(VALUE v,const char *s,long n) { (void)v;(void)s;(void)n;DENIED("rb_str_cat"); }
+ VALUE rb_str_cat_cstr(VALUE v,const char *s) { (void)v;(void)s;DENIED("rb_str_cat_cstr"); }
+ VALUE rb_str_new_frozen(VALUE v) { (void)v;DENIED("rb_str_new_frozen"); }
++int sp_cext_enc_coderange(VALUE v) { (void)v;DENIED("ENC_CODERANGE"); }
+ VALUE rb_enc_str_new(const char *s,long n,rb_encoding *e) { (void)s;(void)n;(void)e;DENIED("rb_enc_str_new"); }
+ const char *rb_enc_name(rb_encoding *e) { (void)e;DENIED("rb_enc_name"); }
+ int rb_enc_mbmaxlen(rb_encoding *e) { (void)e;DENIED("rb_enc_mbmaxlen"); }
+-- 
+2.43.0
+

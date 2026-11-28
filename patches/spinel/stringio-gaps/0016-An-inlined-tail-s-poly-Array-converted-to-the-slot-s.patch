@@ -1,0 +1,78 @@
+From d53c196634e3cc96b75c71fcbcdf939faddba4f6 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 00:15:40 +0900
+Subject: [PATCH 16/65] An inlined tail's poly Array converted to the slot's
+ kind is kept
+
+A chain of seven methods each passing the call on with or without a
+block (`block_given? ? c1(n) { |i| yield i } : c1(n)`), one link also
+called with a String in code that never runs: the chain inlines into the
+site, where the slot is the Integer array `[n]` answers for an Integer
+while the inner link, taking a boxed n, answers the poly Array. The
+tail's conversion to the slot's kind was emitted and then dropped by the
+arm that evaluates a mismatched tail for effect and answers the slot's
+nil, so the call answered nil. A poly Array tail into a slot of a scalar
+Array kind is converted, not dropped.
+
+Fixes #12795
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen_stmt.c                                 |  4 ++++
+ test/block_given_chain_with_foreign_call.rb        | 14 ++++++++++++++
+ ...block_given_chain_with_foreign_call.rb.expected |  2 ++
+ 3 files changed, 20 insertions(+)
+ create mode 100644 test/block_given_chain_with_foreign_call.rb
+ create mode 100644 test/block_given_chain_with_foreign_call.rb.expected
+
+diff --git a/src/codegen_stmt.c b/src/codegen_stmt.c
+index 6590e7107..0900d7c05 100644
+--- a/src/codegen_stmt.c
++++ b/src/codegen_stmt.c
+@@ -25069,11 +25069,15 @@ void emit_stmt_tail_inner(Compiler *c, int id, Buf *b, int indent) {
+      QUALIFIED spelling raises identically and was not in this list, so
+      `begin; NoSuchMod::Missing; rescue NameError; "s"; end` assigned an
+      sp_Class to a `const char *` and did not build -- a program CRuby runs. */
++  /* (a poly Array tail into a slot of a scalar Array kind is converted by
++     emit_tail_value, not dropped: an inlined chain of yielding methods
++     answers the poly one where the site's slot is the Integer array) */
+   else if (g_result_var && !g_result_poly &&
+            (k == NK_CallNode || k == NK_ConstantReadNode ||
+             k == NK_ConstantPathNode) &&
+            (vty == TY_VOID || vty == TY_NIL ||
+             (g_result_ty != TY_UNKNOWN && vty != g_result_ty &&
++             !(vty == TY_POLY_ARRAY && (g_result_ty == TY_STR_ARRAY || g_result_ty == TY_INT_ARRAY || g_result_ty == TY_FLOAT_ARRAY)) &&
+              /* a numeric slot takes an int-ish raise result, but not a struct
+                 one (an sp_Class from an unknown constant) */
+              (!ty_is_numeric(g_result_ty) || !ty_is_numeric(vty))))) {
+diff --git a/test/block_given_chain_with_foreign_call.rb b/test/block_given_chain_with_foreign_call.rb
+new file mode 100644
+index 000000000..3014a08ee
+--- /dev/null
++++ b/test/block_given_chain_with_foreign_call.rb
+@@ -0,0 +1,14 @@
++# A chain of seven methods each passing the call on with or without a block,
++# one link also called with a String (in code that never runs): the inlined
++# chain answers a boxed Array where the site's slot is the Integer array, and
++# the conversion stands. The converted value was dropped for the slot's nil.
++def c0(n) = block_given? ? c1(n) { |i| yield i } : c1(n)
++def c1(n) = block_given? ? c2(n) { |i| yield i } : c2(n)
++def c2(n) = block_given? ? c3(n) { |i| yield i } : c3(n)
++def c3(n) = block_given? ? c4(n) { |i| yield i } : c4(n)
++def c4(n) = block_given? ? c5(n) { |i| yield i } : c5(n)
++def c5(n) = block_given? ? c6(n) { |i| yield i } : c6(n)
++def c6(n) = block_given? ? [yield(n)] : [n]
++c1("s") if ARGV.size > 99
++p c0(2)
++p c0(3) { |i| i * 10 }
+diff --git a/test/block_given_chain_with_foreign_call.rb.expected b/test/block_given_chain_with_foreign_call.rb.expected
+new file mode 100644
+index 000000000..2c18f7a21
+--- /dev/null
++++ b/test/block_given_chain_with_foreign_call.rb.expected
+@@ -0,0 +1,2 @@
++[2]
++[30]
+-- 
+2.43.0
+

@@ -1,0 +1,196 @@
+From cfba056c6eb7ee798e5e954b9b9c49a94c5b11fa Mon Sep 17 00:00:00 2001
+From: "William T. Nelson" <35801+wtn@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 11:08:06 -0600
+Subject: [PATCH 05/65] Refuse a program subclass of a socket class
+
+MySock.new(host, port) for a subclass of TCPSocket raised ArgumentError.
+builtin_value_superclass now lists the socket classes for a program that
+requires socket, same as IO and File. A reopen such as class Socket <
+BasicSocket compiles as before.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ docs/limitations.md                           |  9 +++++++--
+ src/analyze_scope.c                           | 15 ++++++++++++++-
+ test/collect/refusals.expected                | 12 ++++++++++++
+ test/io_reopen_user_socket_name.rb            | 11 +++++++++++
+ test/io_reopen_user_socket_name.rb.expected   |  2 ++
+ test/reject/class_basicsocket_io_no_socket.rb |  5 +++++
+ test/reject/class_new_basicsocket_builder.rb  |  5 +++++
+ test/reject/class_subclasses_tcpsocket.rb     |  8 ++++++++
+ 8 files changed, 64 insertions(+), 3 deletions(-)
+ create mode 100644 test/reject/class_basicsocket_io_no_socket.rb
+ create mode 100644 test/reject/class_new_basicsocket_builder.rb
+ create mode 100644 test/reject/class_subclasses_tcpsocket.rb
+
+diff --git a/docs/limitations.md b/docs/limitations.md
+index 497f7865b..d5206b7ed 100644
+--- a/docs/limitations.md
++++ b/docs/limitations.md
+@@ -70,7 +70,7 @@ registry, or stack reification -- none of which exist in a flat compiled binary.
+ | `respond_to?`, `method_defined?` and its kin, `instance_method`, `method`, `public_method` naming a method that one `def` defines under an `if` or `unless` only the run time decides (`if ENV["X"]; def m ... end; end`), also in a `Class.new`, `Struct.new` or `Data.define` block, or that a `define_method` defines in a `Struct.new` or `Data.define` block in code that may not run, or naming a method only the run time knows, and `instance_methods` / `methods` and their kin on a receiver whose class, or a class above it, has such a def, or in a program with one at the top level, in Object or BasicObject, or in a module | refused at compile time | the method is called only when its branch ran (otherwise NoMethodError, as in CRuby), but its name answers from the start, so these would say true where CRuby says false when the branch did not run. For a method defined in code that may not run (an iterator's block, a `case`, a `rescue`) or by several versions, they answer as if a version had run. A block that never runs defines nothing, as in CRuby: the block a call on self in a class or module body (a statement of the body, under a condition or in an expression there) hands to one of the class's own class methods (its own, an extended module's, a superclass's), where no method the program defines by that name uses its block and the program takes the name away nowhere (`class_methods do ... end` under `def class_methods(&block) = nil`). A call of a method only such a block would have defined is then a call of a method the program defines nowhere, refused at compile time where it [cannot exist](#a-call-that-cannot-exist-is-refused-at-compile-time-not-raised-at-run-time). Other blocks that never run still answer as if they had: one handed over in a loop, an iterator's block or a `begin` with `rescue` clauses, in a `class << self` body or a `Struct.new` block, on another receiver or to a top-level method, by a name a builtin runs its block by (`loop`, `each`, `tap`, `class_eval`, `define_method`), or to a method that tests its block parameter or keeps the block without calling it. A `class_eval`, `class_exec`, `module_eval` or `module_exec` with a literal block and no argument is read as the defs it holds, under the conditions around its call, as a def directly under them is |
+ | A class's singleton class (`Foo.singleton_class`, self in a `class << Foo` body, `class << Foo; self; end`): its superclass and ancestors (`superclass`, `ancestors`, `<`, `<=`, `include?`, `included_modules`), and its method table beyond `instance_methods(false)`, `method_defined?(:m)` and `public_method_defined?(:m)` (`instance_methods`, `instance_method`, `private_method_defined?`, ...) | refused at compile time where the receiver is seen to be one; for a singleton class held in a variable they raise NotImplementedError when they run | the singleton class is a value of its own: it prints as `#<Class:Foo>`, its `name` is nil, it is equal only to itself and is a Hash key of its own, `singleton_class?` is true, and `new` raises TypeError as in CRuby. Its ancestry (`#<Class:Foo>`, `#<Class:Object>`, ..., `Class`, `Module`, ...) is not modeled. The singleton class of an object other than a class (`obj.singleton_class`), and that of a singleton class, are still refused |
+ | An instance variable of a Time (`@x = v` in a method added to Time, `t.instance_variable_set(:@x, v)`) | raises NotImplementedError when it runs | a Time is copied by value, so it has no one identity for the variable to live on. A String, an Array, a Hash, a Random, a Proc, an exception and a class value keep their instance variables, in a table keyed by the object (as CRuby's); a String's is keyed by the String object, and its `dup` and `clone` copy them; a class value's own class-level slots stay where its class methods read them, and its `instance_variables` lists those only its class methods wrote after the reflective sets. An Integer, a Float, a Symbol, nil, true, false and a Range read nil and raise FrozenError on a write, as in CRuby. An ivar of a builtin value as a multiple-assignment target (`@a, @b = x, y` in an Array method) is refused: assign each on its own |
+-| A subclass of a builtin value class: `class Span < Range`, and likewise Proc, Method, UnboundMethod, Integer, Float, Symbol, Rational, Complex, NilClass, TrueClass, FalseClass, Regexp, MatchData, Random, Enumerator, IO, File, Dir, Thread, Fiber, Mutex, Queue, SizedQueue, ConditionVariable, OpenStruct, or a class a package binds to C that does not declare `native_subclass`; also `Thread::Queue` | refused at compile time, naming the class | the subclass would be built as a plain object: none of the parent's methods reach it, its constructor takes none of the parent's arguments, and `p`, `to_s`, `==` and `respond_to?` answer as for an Object. Supporting it needs an instance that IS a Range (Integer, ...) with the subclass's methods dispatched on it, as an Array, a Hash, a String or a Time subclass's is (below); until then, keep the value in an instance variable of a class of your own. A subclass of Object, BasicObject, an exception, Struct / Data, Numeric, or a package class written in Ruby (Set, Date, BigDecimal) works, as does a class of the program's own that shares a builtin's name under a namespace (`Jobs::Queue`). So does a subclass of StringIO, whose instance is a StringIO with its own instance variables after it: StringIO's methods reach it, `super` in its methods reaches StringIO's, and its initialize must call `super` (one that does not is refused, where CRuby raises IOError on the first use). Its `dup` and `clone` raise NoMethodError, as StringIO's do |
++| A subclass of a builtin value class: `class Span < Range`, and likewise Proc, Method, UnboundMethod, Integer, Float, Symbol, Rational, Complex, NilClass, TrueClass, FalseClass, Regexp, MatchData, Random, Enumerator, IO, File, Dir, Thread, Fiber, Mutex, Queue, SizedQueue, ConditionVariable, OpenStruct, BasicSocket, IPSocket, TCPSocket, TCPServer, UDPSocket, UNIXSocket, UNIXServer, Socket (these eight in a program that requires "socket"), or a class a package binds to C that does not declare `native_subclass`; also `Thread::Queue` | refused at compile time, naming the class | the subclass would be built as a plain object: none of the parent's methods reach it, its constructor takes none of the parent's arguments, and `p`, `to_s`, `==` and `respond_to?` answer as for an Object. Supporting it needs an instance that IS a Range (Integer, ...) with the subclass's methods dispatched on it, as an Array, a Hash, a String or a Time subclass's is (below); until then, keep the value in an instance variable of a class of your own. A subclass of Object, BasicObject, an exception, Struct / Data, Numeric, or a package class written in Ruby (Set, Date, BigDecimal) works, as does a class of the program's own that shares a builtin's name under a namespace (`Jobs::Queue`). So does a subclass of StringIO, whose instance is a StringIO with its own instance variables after it: StringIO's methods reach it, `super` in its methods reaches StringIO's, and its initialize must call `super` (one that does not is refused, where CRuby raises IOError on the first use). Its `dup` and `clone` raise NoMethodError, as StringIO's do |
+ | A subclass of Array (`class Page < Array`, `::Array`, `Class.new(Array) do ... end`) | supported, except the shapes in the next column, which are refused at compile time | its instance IS its Array: the struct starts with the Array, so Array's methods run on it, a boxed one is an Array to the runtime, and its class is read back off its own GC scan function. Refused: `Class.new(Array)` without a block (no class of the program's own stands for it; write `class Name < Array`), and a bare `super` into one of Array's methods from a method with keyword or `**` parameters, where the method's own parameters list no keyword (`push`; pass the arguments explicitly), or from a `(...)` method whose calls pass different positional counts. `Marshal.dump` writes an instance as CRuby does (`C` with the class, the elements, and its ivars under `I`), and `Marshal.load` reads that back as an instance of the class, whether Spinel or CRuby wrote it |
+ | A subclass of Hash (`class Registry < Hash`, `Class.new(Hash) do ... end`) | supported, except the shapes in the next column, which are refused at compile time | its instance IS its Hash, as an Array subclass's is its Array: Hash's methods run on it (`merge`, `compact`, `dup` and `clone` answer an instance of the class, `select`, `slice`, `to_h` a plain Hash, as in CRuby), `super` in `initialize` takes Hash.new's default and default block, and a reopen of `Hash` beside it (activesupport's core extensions) gives it the reopen's methods. An `alias_method` of one of Hash's methods ahead of the class's own definition (`alias_method :regular_writer, :[]=`) keeps naming Hash's, in an Array subclass too. Refused: `Class.new(Hash)` without a block, and a bare `super` into one of Hash's methods from a method with keyword or `**` parameters, where the method's own parameters list no keyword (`merge`), or from a `(...)` method whose calls pass different positional counts |
+ | A subclass of String (`class Name < String`, `Class.new(String) do ... end`) | supported, except the shapes in the next column, which are refused at compile time | its instance IS its String: the struct starts with a String handle, so String's methods run on it (the ones that change it, `<<`, `replace`, `upcase!`, `[]=` and the like, in place on the instance; the others on a copy of its bytes, answering a plain String as CRuby does), it is a String wherever one is wanted (`==`, interpolation, `puts`, a String argument), `super` in `initialize` is String.new's, and `dup` and `clone` keep its ivars and, for clone, its frozen state. A boxed one is a String to the runtime, its class read back off its own GC scan function. Refused: `Class.new(String)` without a block, and a bare `super` into one of String's methods from a method with keyword or `**` parameters, where the method's own parameters list no keyword, or from a `(...)` method whose calls pass different positional counts |
+@@ -633,7 +633,12 @@ constants are undefined, as in CRuby.
+ from. They sit in CRuby's chain (`TCPServer < TCPSocket < IPSocket <
+ BasicSocket < IO`), so `#is_a?`, `#class`, `.superclass` and `.ancestors`
+ answer as CRuby does. (IO's own mixins, `File::Constants` and `Enumerable`, are
+-still missing, so `ancestors` diverges past `IO`.)
++still missing, so `ancestors` diverges past `IO`.) A program class that
++subclasses one of them (`class MySock < TCPSocket`, `Class.new(BasicSocket) {}`)
++is refused at compile time; a reopen with the builtin's own superclass (`class
++Socket < BasicSocket`) is supported. Without `require "socket"`, a class of the
++program's own named `Socket` or `TCPSocket` is a plain class, and so is a
++subclass of it.
+ 
+ **Constructors.** `TCPServer.new(port)` / `TCPServer.new(host, port)`,
+ `TCPSocket.new(host, port)`, `UDPSocket.new`, `UNIXServer.new(path)`,
+diff --git a/src/analyze_scope.c b/src/analyze_scope.c
+index a764355a1..3a004e371 100644
+--- a/src/analyze_scope.c
++++ b/src/analyze_scope.c
+@@ -7957,7 +7957,13 @@ static const char *builtin_value_superclass_at(Compiler *c, int sc, int depth) {
+     "Integer", "Float", "Symbol", "Rational", "Complex",
+     "NilClass", "TrueClass", "FalseClass", "Regexp", "MatchData", "Time",
+     "Random", "Enumerator", "IO", "File", "Dir", "Thread", "Fiber", "Mutex",
+-    "Queue", "SizedQueue", "ConditionVariable", "OpenStruct", "Monitor", NULL };
++    "Queue", "SizedQueue", "ConditionVariable", "OpenStruct", "Monitor",
++    "BasicSocket", "IPSocket", "TCPSocket", "TCPServer", "UDPSocket",
++    "UNIXSocket", "UNIXServer", "Socket", NULL };
++  /* a socket class is the builtin only in a program that requires socket */
++  static const char *const sockets[] = {
++    "BasicSocket", "IPSocket", "TCPSocket", "TCPServer", "UDPSocket",
++    "UNIXSocket", "UNIXServer", "Socket", NULL };
+   const NodeTable *nt = c->nt;
+   if (sc < 0) return NULL;
+   NodeKind k = nt_kind(nt, sc);
+@@ -7971,6 +7977,7 @@ static const char *builtin_value_superclass_at(Compiler *c, int sc, int depth) {
+     int w = top && depth < 8 && comp_class_index(c, nm) < 0 ? const_single_write(c, nm) : -1;
+     return w >= 0 ? builtin_value_superclass_at(c, nt_ref(nt, w, "value"), depth + 1) : NULL;
+   }
++  if (str_in(nm, sockets) && !io_family_name(nm)) return NULL;
+   if (k == NK_ConstantPathNode) {
+     int par = nt_ref(nt, sc, "parent");
+     if (par >= 0) {
+@@ -8027,6 +8034,12 @@ static void check_builtin_subclasses(Compiler *c) {
+     int hc = cp >= 0 && nt_str(nt, cp, "qc_name") ? elab_header_class(c, id, NULL, NULL) : -1;
+     const char *cn = hc >= 0 ? class_ruby_name(c, hc) : class_def_key(c, id);
+     const char *par = refused_builtin_superclass(c, sc);
++    /* a reopen of an IO-family builtin with its own superclass
++       (`class Socket < BasicSocket`); `Socket = Class.new(BasicSocket) {}`
++       makes a new class */
++    if (par && cn && io_family_name(cn) && io_super_name(cn) && sp_streq(io_super_name(cn), par) &&
++        class_def_builder(nt, id) < 0)
++      continue;
+     /* an Array or Hash subclass is supported (mark_array_subclasses), beside
+        a reopen of its builtin too: the reopen's methods are the builtin's
+        (comp_arysub_reopen) */
+diff --git a/test/collect/refusals.expected b/test/collect/refusals.expected
+index ba845ce31..29216b886 100644
+--- a/test/collect/refusals.expected
++++ b/test/collect/refusals.expected
+@@ -400,6 +400,10 @@ spinel: 1 refusal, nothing written
+ spinel: test/reject/class_attribute_writer_redefines_reader.rb:9: Module#define_singleton_method in a method body with a block that reads or writes a local from outside it, where the definer is inside another definer's block is not supported (see docs/limitations.md)
+ == test/reject/class_attribute_writer_redefines_reader.rb [promote] rc=1
+ spinel: test/reject/class_attribute_writer_redefines_reader.rb:9: Module#define_singleton_method in a method body with a block that reads or writes a local from outside it, where the definer is inside another definer's block is not supported (see docs/limitations.md)
++== test/reject/class_basicsocket_io_no_socket.rb [default] rc=1
++spinel: test/reject/class_basicsocket_io_no_socket.rb:3: class BasicSocket < IO: subclassing IO is not supported yet (a subclass would answer differently from CRuby); wrap an IO in an instance variable instead
++== test/reject/class_basicsocket_io_no_socket.rb [promote] rc=1
++spinel: test/reject/class_basicsocket_io_no_socket.rb:3: class BasicSocket < IO: subclassing IO is not supported yet (a subclass would answer differently from CRuby); wrap an IO in an instance variable instead
+ == test/reject/class_body_block_next.rb [default] rc=1
+ spinel: test/reject/class_body_block_next.rb:7: next in a block that is a class body (the block of Class.new, Module.new, Struct.new or Data.define): the definitions after it would be made or not at run time
+ == test/reject/class_body_block_next.rb [promote] rc=1
+@@ -618,6 +622,10 @@ spinel: 1 refusal, nothing written
+ spinel: test/reject/class_named_like_monitor_path.rb:4: unsupported class name 'Monitor': collides with the builtin class of that name
+ == test/reject/class_named_like_monitor_path.rb [promote] rc=1
+ spinel: test/reject/class_named_like_monitor_path.rb:4: unsupported class name 'Monitor': collides with the builtin class of that name
++== test/reject/class_new_basicsocket_builder.rb [default] rc=1
++spinel: test/reject/class_new_basicsocket_builder.rb:4: class Socket < BasicSocket: subclassing BasicSocket is not supported yet (a subclass would answer differently from CRuby); wrap a BasicSocket in an instance variable instead
++== test/reject/class_new_basicsocket_builder.rb [promote] rc=1
++spinel: test/reject/class_new_basicsocket_builder.rb:4: class Socket < BasicSocket: subclassing BasicSocket is not supported yet (a subclass would answer differently from CRuby); wrap a BasicSocket in an instance variable instead
+ == test/reject/class_new_captured_attr_reader.rb [default] rc=1
+ spinel: test/reject/class_new_captured_attr_reader.rb:6: Class.new or Module.new with a block that captures outer locals is not supported; see docs/limitations.md
+ spinel: 1 refusal, nothing written
+@@ -824,6 +832,10 @@ spinel: test/reject/class_reopens_sized_queue.rb:3: reopening the builtin class
+ spinel: test/reject/class_subclasses_monitor.rb:5: class A::Monitor < Monitor: subclassing Monitor is not supported yet (a subclass would answer differently from CRuby); wrap a Monitor in an instance variable instead
+ == test/reject/class_subclasses_monitor.rb [promote] rc=1
+ spinel: test/reject/class_subclasses_monitor.rb:5: class A::Monitor < Monitor: subclassing Monitor is not supported yet (a subclass would answer differently from CRuby); wrap a Monitor in an instance variable instead
++== test/reject/class_subclasses_tcpsocket.rb [default] rc=1
++spinel: test/reject/class_subclasses_tcpsocket.rb:5: class MySock < TCPSocket: subclassing TCPSocket is not supported yet (a subclass would answer differently from CRuby); wrap a TCPSocket in an instance variable instead
++== test/reject/class_subclasses_tcpsocket.rb [promote] rc=1
++spinel: test/reject/class_subclasses_tcpsocket.rb:5: class MySock < TCPSocket: subclassing TCPSocket is not supported yet (a subclass would answer differently from CRuby); wrap a TCPSocket in an instance variable instead
+ == test/reject/class_superclass_method_call.rb [default] rc=1
+ spinel: test/reject/class_superclass_method_call.rb:10: unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant)): write the superclass as a constant
+ == test/reject/class_superclass_method_call.rb [promote] rc=1
+diff --git a/test/io_reopen_user_socket_name.rb b/test/io_reopen_user_socket_name.rb
+index 457084b1f..35cf72dc6 100644
+--- a/test/io_reopen_user_socket_name.rb
++++ b/test/io_reopen_user_socket_name.rb
+@@ -10,3 +10,14 @@ module Net
+   end
+ end
+ p Socket.new(3).h, Net::Socket.new.x
++
++# A subclass of the program's own Socket or TCPSocket is a plain subclass.
++class WebSock < Socket
++end
++class TCPSocket
++  attr_reader :a
++  def initialize(a) = @a = a
++end
++class My < TCPSocket
++end
++p WebSock.new(4).h, My.new(5).a
+diff --git a/test/io_reopen_user_socket_name.rb.expected b/test/io_reopen_user_socket_name.rb.expected
+index 4f5f1c625..2cb2b620b 100644
+--- a/test/io_reopen_user_socket_name.rb.expected
++++ b/test/io_reopen_user_socket_name.rb.expected
+@@ -1,2 +1,4 @@
+ 3
+ "x"
++4
++5
+diff --git a/test/reject/class_basicsocket_io_no_socket.rb b/test/reject/class_basicsocket_io_no_socket.rb
+new file mode 100644
+index 000000000..cf2243bae
+--- /dev/null
++++ b/test/reject/class_basicsocket_io_no_socket.rb
+@@ -0,0 +1,5 @@
++# Without `require "socket"`, a class BasicSocket of the program's own is
++# a plain class, and its IO superclass is refused as any IO subclass is.
++class BasicSocket < IO
++end
++p BasicSocket.superclass
+diff --git a/test/reject/class_new_basicsocket_builder.rb b/test/reject/class_new_basicsocket_builder.rb
+new file mode 100644
+index 000000000..4a914aac5
+--- /dev/null
++++ b/test/reject/class_new_basicsocket_builder.rb
+@@ -0,0 +1,5 @@
++# Socket = Class.new(BasicSocket) { } makes a new subclass of BasicSocket,
++# where `class Socket < BasicSocket` reopens the builtin.
++require "socket"
++Socket = Class.new(BasicSocket) { }
++p Socket.superclass
+diff --git a/test/reject/class_subclasses_tcpsocket.rb b/test/reject/class_subclasses_tcpsocket.rb
+new file mode 100644
+index 000000000..c889f8b83
+--- /dev/null
++++ b/test/reject/class_subclasses_tcpsocket.rb
+@@ -0,0 +1,8 @@
++# A socket handle has no room for a program class, so MySock.new took the
++# program's zero-argument initialize (CRuby connects); refused like IO and
++# File.
++require "socket"
++class MySock < TCPSocket
++end
++srv = TCPServer.new("127.0.0.1", 0)
++p MySock.new("127.0.0.1", srv.addr[1]).write("ab")
+-- 
+2.43.0
+

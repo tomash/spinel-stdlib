@@ -1,7 +1,7 @@
 From 6d3de1ded07cdfcb94600abc964984a782b18f7c Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:28:48 +0100
-Subject: [PATCH 3/4] A class_eval / eval snippet keeps the program's
+Subject: [PATCH 3/6] A class_eval / eval snippet keeps the program's
  special-global aliases
 
 The snippet path reset the alias table before collecting the snippet's

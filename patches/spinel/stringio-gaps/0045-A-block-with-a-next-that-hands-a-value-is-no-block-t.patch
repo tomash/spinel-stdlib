@@ -1,0 +1,105 @@
+From bc781822791ddaa36a7726d4acecc62b6ff917fb Mon Sep 17 00:00:00 2001
+From: Francesco Kirchhoff <mail@frances.co>
+Date: Sat, 28 Nov 2026 17:41:13 +0000
+Subject: [PATCH 45/65] A block with a next that hands a value is no block that
+ leaves only by a jump
+
+A block whose body ends in a return or break but holds an earlier `next`
+with a value (`pick { next 7 if flag; return :r }`) can still complete with
+that value. The yield's inference skipped such a block's type and the
+splice's tail and conditional arm ran the yield only for its effect, so
+`f(true)` answered nil where CRuby answers 7 (master gave a C compile
+error). One predicate in the analysis layer, block_leaving_jump, now
+answers whether a literal block leaves only by its tail jump: the tail is
+a jump and no `next` in the body hands the block a value
+(block_next_value_ty). The yield's inference (yvt) and codegen's
+yield_hands_no_value both ask it, so the two read one rule; such a block
+keeps master's typing.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/analyze.h      |  1 +
+ src/analyze_util.c | 20 +++++++++++++++-----
+ src/codegen_iter.c |  9 ++++-----
+ 3 files changed, 20 insertions(+), 10 deletions(-)
+
+diff --git a/src/analyze.h b/src/analyze.h
+index 1593dad25..2345cc8be 100644
+--- a/src/analyze.h
++++ b/src/analyze.h
+@@ -1524,6 +1524,7 @@ TyKind hash_merge_block_value_ty(Compiler *c, int id);
+    type a yield, and the emitter joins it with the same tail to type the
+    splice the yield reads -- one answer for one question. */
+ TyKind block_next_value_ty(Compiler *c, int node);
++int block_leaving_jump(Compiler *c, int blk);
+ int block_next_value_nullable(Compiler *c, int blk);
+ TyKind block_store_value_ty(Compiler *c, int body, int tail, TyKind joined, TyKind elem, unsigned *num);
+ 
+diff --git a/src/analyze_util.c b/src/analyze_util.c
+index 63c2b0686..bc7c64729 100644
+--- a/src/analyze_util.c
++++ b/src/analyze_util.c
+@@ -3965,6 +3965,15 @@ TyKind block_next_value_ty(Compiler *c, int node) {
+   return r;
+ }
+ 
++/* The jump a literal block's body ends in (`break`, `redo`, `retry`,
++   `return`: nt_block_tail_jump) where no `next` in the body hands the block
++   a value (block_next_value_ty), so that the block never completes with one;
++   -1 otherwise. `{ next 7 if f; return :r }` can still hand 7. */
++int block_leaving_jump(Compiler *c, int blk) {
++  int j = nt_block_tail_jump(c->nt, blk);
++  return j >= 0 && block_next_value_ty(c, nt_ref(c->nt, blk, "body")) == TY_UNKNOWN ? j : -1;
++}
++
+ /* Is `t` a kind block_store_value_ty answers: a concrete one that is not
+    `want`? With no `want` (the receiver's elements are not known yet: a
+    row read out of a table), one that no typed Array of numbers or objects
+@@ -4259,11 +4268,12 @@ TyKind yield_value_type(Compiler *c, int mi) {
+       result = ty_unify(result, ft);
+       continue;
+     }
+-    /* a block whose body ends in `break`, `redo` or `retry` hands the yield
+-       no value: it types nothing, and the next site's block does (a `next`
+-       hands one, and a `return` is typed as its value, yvt_literal_block_value) */
+-    { int j = nt_kind(nt, blk) == NK_BlockNode ? nt_block_tail_jump(nt, blk) : -1;
+-      if (j >= 0 && nt_kind(nt, j) != NK_NextNode && nt_kind(nt, j) != NK_ReturnNode) continue; }
++    /* a block that leaves only by `break`, `redo` or `retry` (no `next`
++       hands it a value: block_leaving_jump) hands the yield no value: it
++       types nothing, and the next site's block does (a `return` is typed as
++       its value, yvt_literal_block_value) */
++    { int j = nt_kind(nt, blk) == NK_BlockNode ? block_leaving_jump(c, blk) : -1;
++      if (j >= 0 && nt_kind(nt, j) != NK_ReturnNode) continue; }
+     TyKind bt = yvt_literal_block_value(c, blk);
+     /* A yield-inlined (or self-recursive-lowered) method is specialized per
+        call site, so its internal block type is the first concrete block. A
+diff --git a/src/codegen_iter.c b/src/codegen_iter.c
+index ec2cc4f18..90c6ff921 100644
+--- a/src/codegen_iter.c
++++ b/src/codegen_iter.c
+@@ -1299,9 +1299,9 @@ int emit_inline_call(Compiler *c, int id, Buf *b, int indent) {
+ }
+ 
+ /* Does `node`, a `yield` or a call of the method's own block (`b.call`) as
+-   this splice emits it, run a literal block whose body ends in a jump that
+-   leaves it (`break`, `redo`, `retry`, `return`; a `next` hands a value), so
+-   that it never produces a value here? A consumer runs such a node for its
++   this splice emits it, run a literal block that leaves only by a jump
++   (block_leaving_jump: no `next` hands it a value), so that it never
++   produces a value here? A consumer runs such a node for its
+    effect and keeps its own nil, whatever type the node itself was given:
+    the node is typed for every site of its method, this answer for one. */
+ int yield_hands_no_value(Compiler *c, int node) {
+@@ -1309,8 +1309,7 @@ int yield_hands_no_value(Compiler *c, int node) {
+   int n = nt_paren_single(nt, node);
+   if (g_yield_proc_ref || (nt_kind(nt, n) != NK_YieldNode && !is_block_call(c, n))) return 0;
+   if (nt_kind(nt, g_block_id) != NK_BlockNode) return 0;
+-  int j = nt_block_tail_jump(nt, g_block_id);
+-  return j >= 0 && nt_kind(nt, j) != NK_NextNode;
++  return block_leaving_jump(c, g_block_id) >= 0;
+ }
+ /* Is `id` a `<&block-param>.call(...)` invocation of the active block? */
+ int is_block_call(Compiler *c, int id) {
+-- 
+2.43.0
+

@@ -1,0 +1,51 @@
+From b9adb25bb9e552398e98f381860b6dff86f4e887 Mon Sep 17 00:00:00 2001
+From: Tagami Daiki <toda0310@gmail.com>
+Date: Sun, 29 Nov 2026 00:49:44 +0900
+Subject: [PATCH 24/65] The host CRuby's library is dropped from the whole link
+ list: a separated -l and a CFLAGS -l too
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ test/cext/extconf-test.rb | 5 ++++-
+ tools/cext-extconf.rb     | 2 +-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/test/cext/extconf-test.rb b/test/cext/extconf-test.rb
+index f982e4085..5e55b4d85 100644
+--- a/test/cext/extconf-test.rb
++++ b/test/cext/extconf-test.rb
+@@ -36,7 +36,10 @@ Dir.mktmpdir('spinel-extconf-test-') do |dir|
+   File.write(makefile, File.read(makefile).sub('-Wall', '-Wall -lm'))
+   linked = CextExtconf.recipe(makefile)
+   raise 'a CFLAGS library was not linked' unless linked.fetch('libs').include?('-lm') && !linked.fetch('cflags').include?('-lm')
+-  File.write(makefile, File.read(makefile).sub('-Wall -lm', '-Wall'))
++  File.write(makefile, File.read(makefile).sub('-Wall -lm', '-Wall -lruby.4.0').sub('$(LIBRUBYARG_SHARED)', '-l ruby.4.0'))
++  separated = CextExtconf.recipe(makefile)
++  raise "host CRuby's library linked from CFLAGS or a separated -l" if separated.fetch('libs').include?('-lruby.4.0')
++  File.write(makefile, File.read(makefile).sub('-Wall -lruby.4.0', '-Wall').sub('-l ruby.4.0', '$(LIBRUBYARG_SHARED)'))
+   CextRecord.validate_flags(recipe.fetch('cflags'))
+   File.write(makefile, File.read(makefile).sub('-Wall', '-include custom.h'))
+   begin
+diff --git a/tools/cext-extconf.rb b/tools/cext-extconf.rb
+index 1f2230b7e..59da32e3b 100644
+--- a/tools/cext-extconf.rb
++++ b/tools/cext-extconf.rb
+@@ -142,7 +142,6 @@ module CextExtconf
+     link_words = Shellwords.split(%w[LOCAL_LIBS LIBS DLDFLAGS].map { |key| get.call(key) }.join(' '))
+     # Not the host CRuby's own library, which mkmf's LIBS names for a shared-libruby Ruby: the extension links into a Spinel program.
+     libruby = ['-l' + get.call('RUBY_SO_NAME'), get.call('LIBRUBY'), get.call('LIBRUBY_A')].reject { |word| word.empty? || word == '-l' }
+-    link_words = link_words.reject { |word| libruby.include?(word) }
+     libs = cflag_libs.dup
+     index = 0
+     while index < link_words.length
+@@ -155,6 +154,7 @@ module CextExtconf
+       libs << word if word.start_with?('-l', '-L') || word.end_with?('.a', '.so', '.dylib')
+       index += 1
+     end
++    libs = libs.reject { |word| libruby.include?(word) }
+     libs = libs.map { |word| word.start_with?('-L') ? '-L' + File.expand_path(word[2..], dir) : word.start_with?('-l') ? word : File.expand_path(word, dir) }
+     prefix = get.call('target_prefix').sub(/\A\//, '')
+     feature = prefix.empty? ? name : prefix + '/' + name
+-- 
+2.43.0
+

@@ -1,0 +1,361 @@
+From c998d6638ccd350b95f8e10bce97cf33ac213827 Mon Sep 17 00:00:00 2001
+From: Tagami Daiki <toda0310@gmail.com>
+Date: Sun, 29 Nov 2026 00:47:12 +0900
+Subject: [PATCH 23/65] The String buffer, narrow integer and warning C API:
+ rb_str_resize, rb_str_modify, rb_str_set_len, rb_str_buf_new,
+ NUM2UINT/USHORT/SHORT/CHR, rb_warn
+
+- rb_str_resize / rb_str_modify / rb_str_modify_expand / rb_str_set_len /
+  rb_str_buf_new: a String filled in place through RSTRING_PTR, as lz4-ruby
+  and xorcist fill theirs. Writes go through sp_fd_grow and sp_fd_publish, so
+  a cached hash or ASCII-only bit is dropped once the bytes change; the
+  bytes rb_str_resize adds are zero where CRuby leaves them unset.
+- NUM2UINT / FIX2UINT / NUM2SHORT / NUM2USHORT / NUM2CHR / UINT2NUM /
+  FIX2ULONG / RB_INT2FIX, with CRuby's ranges and RangeError messages.
+- rb_warn prints to stderr (without CRuby's file:line prefix); rb_warning
+  prints nothing, as both do under CRuby's default $VERBOSE = false.
+- The recorder refuses each of them during Init, as it does rb_str_cat.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ include/ruby.h                                | 24 ++++++++
+ lib/sp_cext_bridge.c                          | 59 +++++++++++++++++++
+ lib/sp_cext_exc.c                             |  7 +++
+ test/cext/compiler-test.rb                    |  1 +
+ test/cext/compiler/string_buffers.c           | 59 +++++++++++++++++++
+ test/cext/compiler/string_buffers.rb          | 44 ++++++++++++++
+ test/cext/compiler/string_buffers.rb.expected | 18 ++++++
+ tools/cext/recorder.c                         | 11 ++++
+ 8 files changed, 223 insertions(+)
+ create mode 100644 test/cext/compiler/string_buffers.c
+ create mode 100644 test/cext/compiler/string_buffers.rb
+ create mode 100644 test/cext/compiler/string_buffers.rb.expected
+
+diff --git a/include/ruby.h b/include/ruby.h
+index 50c61dc41..671a26d68 100644
+--- a/include/ruby.h
++++ b/include/ruby.h
+@@ -90,6 +90,8 @@ static inline SIGNED_VALUE sp_cext_fix2long(VALUE v) {
+ #define LONG2FIX INT2FIX
+ #define FIX2LONG(v) sp_cext_fix2long((VALUE)(v))
+ #define FIX2INT(v) ((int)FIX2LONG(v))
++#define RB_INT2FIX INT2FIX
++#define FIX2ULONG(v) ((unsigned long)FIX2LONG(v))
+ int rb_num2int(VALUE);
+ VALUE rb_ll2inum(long long);
+ VALUE rb_float_new(double);
+@@ -105,9 +107,21 @@ long long rb_num2ll(VALUE);
+ unsigned long rb_num2ulong(VALUE);
+ #define NUM2ULONG(v) rb_num2ulong((VALUE)(v))
+ #define NUM2SIZET(v) ((size_t)rb_num2ulong((VALUE)(v)))
++/* the narrower conversions take CRuby's ranges: a negative number down to the
++   signed type's minimum wraps, past either end raises its RangeError */
++unsigned int rb_num2uint(VALUE);
++short rb_num2short(VALUE);
++unsigned short rb_num2ushort(VALUE);
++char rb_num2chr(VALUE);
++#define NUM2UINT(v) rb_num2uint((VALUE)(v))
++#define FIX2UINT(v) rb_num2uint((VALUE)(v))
++#define NUM2SHORT(v) rb_num2short((VALUE)(v))
++#define NUM2USHORT(v) rb_num2ushort((VALUE)(v))
++#define NUM2CHR(v) rb_num2chr((VALUE)(v))
+ VALUE rb_ull2inum(unsigned long long);
+ #define ULL2NUM(v) rb_ull2inum((unsigned long long)(v))
+ #define ULONG2NUM(v) ULL2NUM((unsigned long)(v))
++#define UINT2NUM(v) ULL2NUM((unsigned int)(v))
+ #define SIZET2NUM(v) ULL2NUM((size_t)(v))
+ double rb_num2dbl(VALUE);
+ #define NUM2DBL(v) rb_num2dbl((VALUE)(v))
+@@ -217,6 +231,16 @@ VALUE rb_str_cat(VALUE, const char *, long);
+ VALUE rb_str_cat_cstr(VALUE, const char *);
+ #define rb_str_buf_cat rb_str_cat
+ #define rb_str_buf_cat2 rb_str_cat_cstr
++/* a String filled in place through RSTRING_PTR: grown or cut to a length,
++   checked writable, or set to the length the extension wrote */
++VALUE rb_str_resize(VALUE, long);
++void rb_str_modify(VALUE);
++void rb_str_modify_expand(VALUE, long);
++void rb_str_set_len(VALUE, long);
++VALUE rb_str_buf_new(long);
++/* $VERBOSE is CRuby's default false: rb_warn prints, rb_warning does not */
++void rb_warn(const char *, ...);
++void rb_warning(const char *, ...);
+ VALUE rb_str_plus(VALUE, VALUE);
+ VALUE rb_sym2str(VALUE);
+ int rb_proc_arity(VALUE);
+diff --git a/lib/sp_cext_bridge.c b/lib/sp_cext_bridge.c
+index a880085b6..c86a89d3b 100644
+--- a/lib/sp_cext_bridge.c
++++ b/lib/sp_cext_bridge.c
+@@ -311,6 +311,29 @@ long long rb_num2ll(VALUE value) {
+ }
+ /* NUM2ULONG: a negative number wraps, as CRuby's rb_num2ulong */
+ unsigned long rb_num2ulong(VALUE value) { return (unsigned long)rb_num2long(value); }
++unsigned int rb_num2uint(VALUE value) {
++    long number=rb_num2long(value);
++    if(number>(long)UINT_MAX)rb_raise(rb_eRangeError,"integer %ld too big to convert to 'unsigned int'",number);
++    if(number<INT_MIN)rb_raise(rb_eRangeError,"integer %ld too small to convert to 'unsigned int'",number);
++    return (unsigned int)number;
++}
++short rb_num2short(VALUE value) {
++    long number=rb_num2long(value);
++    if(number>SHRT_MAX)rb_raise(rb_eRangeError,"integer %ld too big to convert to 'short'",number);
++    if(number<SHRT_MIN)rb_raise(rb_eRangeError,"integer %ld too small to convert to 'short'",number);
++    return (short)number;
++}
++unsigned short rb_num2ushort(VALUE value) {
++    long number=rb_num2long(value);
++    if(number>USHRT_MAX)rb_raise(rb_eRangeError,"integer %ld too big to convert to 'unsigned short'",number);
++    if(number<SHRT_MIN)rb_raise(rb_eRangeError,"integer %ld too small to convert to 'unsigned short'",number);
++    return (unsigned short)number;
++}
++/* NUM2CHR: a String's first byte, else the number's low byte, as CRuby's rb_num2char_inline */
++char rb_num2chr(VALUE value) {
++    if(RB_TYPE_P(value,T_STRING) && RSTRING_LEN(value)>=1)return RSTRING_PTR(value)[0];
++    return (char)(rb_num2int(value)&0xff);
++}
+ VALUE rb_ull2inum(unsigned long long number) {
+     if(number<=(unsigned long long)INT64_MAX)return sp_cext_value(sp_box_int((int64_t)number));
+     /* past the word: twice its upper 63 bits, plus its low bit */
+@@ -609,6 +632,42 @@ long sp_cext_string_len(VALUE v) {
+ }
+ VALUE rb_str_cat(VALUE v,const char *s,long len) { if(len<0)rb_raise(rb_eArgError,"negative string size");sp_String_append_n(string(v),s,(size_t)len);return v; }
+ VALUE rb_str_cat_cstr(VALUE v,const char *s) { return rb_str_cat(v,s,(long)strlen(s)); }
++static sp_String *writable_string(VALUE v) {
++    sp_String *s=string(v);
++    if(sp_String_is_immutable(s))sp_raise_frozen_str(s->data);
++    return s;
++}
++static void string_room(sp_String *s,long len) {
++    if(len>INT64_MAX/2-64)rb_raise(rb_eArgError,"string size too big");
++    if(!sp_fd_grow(s,len))rb_raise(rb_eNoMemError,"string allocation failed");
++}
++/* the bytes past the old length are zero, where CRuby leaves them unset */
++VALUE rb_str_resize(VALUE v,long len) {
++    if(len<0)rb_raise(rb_eArgError,"negative string size (or size too big)");
++    sp_String *s=writable_string(v);
++    if(len>s->len) { string_room(s,len);memset(s->data+s->len,0,(size_t)(len-s->len)); }
++    s->len=len;s->data[len]=0;sp_fd_publish(s);
++    return v;
++}
++/* the extension is about to write the bytes: what was cached of them is dropped now */
++void rb_str_modify(VALUE v) { sp_fd_publish(writable_string(v)); }
++void rb_str_modify_expand(VALUE v,long expand) {
++    if(expand<0)rb_raise(rb_eArgError,"negative expanding string size");
++    sp_String *s=writable_string(v);
++    if(expand>INT64_MAX/2-64-s->len)rb_raise(rb_eArgError,"string size too big");
++    string_room(s,s->len+expand);sp_fd_publish(s);
++}
++void rb_str_set_len(VALUE v,long len) {
++    sp_String *s=writable_string(v);
++    if(len<0||len>s->cap)rb_raise(rb_eArgError,"probable buffer overflow: %ld for %ld",len,(long)s->cap);
++    s->len=len;s->data[len]=0;sp_fd_publish(s);
++}
++VALUE rb_str_buf_new(long capacity) {
++    if(capacity<0)rb_raise(rb_eArgError,"negative string size (or size too big)");
++    VALUE v=rb_str_new("",0);
++    string_room(string(v),capacity);
++    return v;
++}
+ static sp_PolyArray *array(VALUE value) {
+     sp_RbVal r=sp_cext_rbval(value);
+     if(r.tag==SP_TAG_OBJ && r.cls_id==SP_BUILTIN_POLY_ARRAY)return r.v.p;
+diff --git a/lib/sp_cext_exc.c b/lib/sp_cext_exc.c
+index 1f43a8bb3..9600a005a 100644
+--- a/lib/sp_cext_exc.c
++++ b/lib/sp_cext_exc.c
+@@ -167,6 +167,13 @@ void rb_raise(VALUE klass, const char *fmt, ...) {
+     SP_GC_ROOT_STR(message);
+     rb_exc_raise(new_exception(name, message));
+ }
++/* without CRuby's "file:line: " prefix: the Ruby frame that called the extension is not known here */
++void rb_warn(const char *fmt, ...) {
++    va_list args; va_start(args, fmt);
++    const char *message = format(fmt, args); va_end(args);
++    fprintf(stderr, "warning: %s\n", message);
++}
++void rb_warning(const char *fmt, ...) { (void)fmt; }
+ void rb_exc_raise(VALUE value) {
+     sp_Exception *e = exception(value);
+     sp_cext_set_errinfo(value);
+diff --git a/test/cext/compiler-test.rb b/test/cext/compiler-test.rb
+index 8fce8d8cc..95d4414db 100644
+--- a/test/cext/compiler-test.rb
++++ b/test/cext/compiler-test.rb
+@@ -123,4 +123,5 @@ cruby_oracle('spread_sends')
+ cruby_oracle('callback_versions')
+ cruby_oracle('string_returns')
+ cruby_oracle('yield_next_result')
++cruby_oracle('string_buffers')
+ puts 'C extension compiler bridge: CRuby oracle and GC modes passed'
+diff --git a/test/cext/compiler/string_buffers.c b/test/cext/compiler/string_buffers.c
+new file mode 100644
+index 000000000..9f708e13e
+--- /dev/null
++++ b/test/cext/compiler/string_buffers.c
+@@ -0,0 +1,59 @@
++#include <ruby.h>
++#include <string.h>
++
++/* lz4-ruby's shape: room for the most it can write, the bytes written through
++   RSTRING_PTR, then the String cut to what was written */
++static VALUE fill(VALUE self, VALUE count) {
++    (void)self;
++    long n = NUM2LONG(count);
++    VALUE out = rb_str_new(NULL, 0);
++    rb_str_resize(out, n + 8);
++    char *p = RSTRING_PTR(out);
++    for (long i = 0; i < n; i++) p[i] = (char)('a' + i % 26);
++    rb_str_resize(out, n);
++    return out;
++}
++
++static VALUE grow(VALUE self, VALUE text) {
++    (void)self;
++    rb_str_resize(text, RSTRING_LEN(text) + 2);
++    return rb_str_new(RSTRING_PTR(text), RSTRING_LEN(text));
++}
++
++/* xorcist's shape: modified in place after rb_str_modify */
++static VALUE xor_in_place(VALUE self, VALUE text, VALUE key) {
++    (void)self;
++    rb_str_modify(text);
++    char *p = RSTRING_PTR(text);
++    unsigned char k = (unsigned char)NUM2CHR(key);
++    for (long i = 0; i < RSTRING_LEN(text); i++) p[i] = (char)(p[i] ^ k);
++    return text;
++}
++
++static VALUE buffered(VALUE self) {
++    (void)self;
++    VALUE out = rb_str_buf_new(64);
++    rb_str_modify_expand(out, 16);
++    memcpy(RSTRING_PTR(out), "buffered", 8);
++    rb_str_set_len(out, 8);
++    return rb_ary_new_from_args(2, out, LONG2NUM(RSTRING_LEN(out)));
++}
++
++static VALUE to_uint(VALUE self, VALUE n) { (void)self; return UINT2NUM(NUM2UINT(n)); }
++static VALUE to_ushort(VALUE self, VALUE n) { (void)self; return INT2NUM(NUM2USHORT(n)); }
++static VALUE to_short(VALUE self, VALUE n) { (void)self; return INT2NUM(NUM2SHORT(n)); }
++static VALUE chr(VALUE self, VALUE v) { (void)self; return INT2NUM((unsigned char)NUM2CHR(v)); }
++static VALUE quiet(VALUE self) { (void)self; rb_warning("verbose only %d", 1); return Qnil; }
++
++void Init_string_buffers(void) {
++    VALUE mod = rb_define_module("Buffers");
++    rb_define_module_function(mod, "fill", fill, 1);
++    rb_define_module_function(mod, "grow", grow, 1);
++    rb_define_module_function(mod, "xor_in_place", xor_in_place, 2);
++    rb_define_module_function(mod, "buffered", buffered, 0);
++    rb_define_module_function(mod, "uint", to_uint, 1);
++    rb_define_module_function(mod, "ushort", to_ushort, 1);
++    rb_define_module_function(mod, "sshort", to_short, 1);
++    rb_define_module_function(mod, "chr", chr, 1);
++    rb_define_module_function(mod, "quiet", quiet, 0);
++}
+diff --git a/test/cext/compiler/string_buffers.rb b/test/cext/compiler/string_buffers.rb
+new file mode 100644
+index 000000000..090a3a641
+--- /dev/null
++++ b/test/cext/compiler/string_buffers.rb
+@@ -0,0 +1,44 @@
++# frozen_string_literal: true
++require_relative 'string_buffers'
++
++filled = Buffers.fill(30)
++p [filled, filled.bytesize, filled.encoding.to_s]
++p Buffers.fill(0)
++text = +"ab"
++p Buffers.grow(text).bytes.first(2)
++p text.bytesize
++secret = +"hello"
++same = Buffers.xor_in_place(secret, 1)
++p [secret, same.equal?(secret)]
++Buffers.xor_in_place(secret, "\x01")
++p secret
++begin
++  Buffers.xor_in_place("frozen".freeze, 1)
++rescue FrozenError => e
++  p e.class
++end
++p Buffers.buffered
++p Buffers.uint(4_294_967_295)
++p Buffers.uint(-1)
++[4_294_967_296, -2_147_483_649].each do |n|
++  begin
++    Buffers.uint(n)
++  rescue RangeError => e
++    p e.message
++  end
++end
++p [Buffers.ushort(65_535), Buffers.ushort(-1), Buffers.sshort(-32_768)]
++[65_536, -32_769].each do |n|
++  begin
++    Buffers.ushort(n)
++  rescue RangeError => e
++    p e.message
++  end
++end
++begin
++  Buffers.sshort(32_768)
++rescue RangeError => e
++  p e.message
++end
++p [Buffers.chr("A"), Buffers.chr(321)]
++p Buffers.quiet
+diff --git a/test/cext/compiler/string_buffers.rb.expected b/test/cext/compiler/string_buffers.rb.expected
+new file mode 100644
+index 000000000..9af4d82aa
+--- /dev/null
++++ b/test/cext/compiler/string_buffers.rb.expected
+@@ -0,0 +1,18 @@
++["abcdefghijklmnopqrstuvwxyzabcd", 30, "ASCII-8BIT"]
++""
++[97, 98]
++4
++["idmmn", true]
++"hello"
++FrozenError
++["buffered", 8]
++4294967295
++4294967295
++"integer 4294967296 too big to convert to 'unsigned int'"
++"integer -2147483649 too small to convert to 'unsigned int'"
++[65535, 65535, -32768]
++"integer 65536 too big to convert to 'unsigned short'"
++"integer -32769 too small to convert to 'unsigned short'"
++"integer 32768 too big to convert to 'short'"
++[65, 65]
++nil
+diff --git a/tools/cext/recorder.c b/tools/cext/recorder.c
+index 6e24eea69..83498e9c0 100644
+--- a/tools/cext/recorder.c
++++ b/tools/cext/recorder.c
+@@ -325,6 +325,13 @@ char *sp_cext_string_ptr(VALUE v) { (void)v;DENIED("RSTRING_PTR"); }
+ long sp_cext_string_len(VALUE v) { (void)v;DENIED("RSTRING_LEN"); }
+ VALUE rb_str_cat(VALUE v,const char *s,long n) { (void)v;(void)s;(void)n;DENIED("rb_str_cat"); }
+ VALUE rb_str_cat_cstr(VALUE v,const char *s) { (void)v;(void)s;DENIED("rb_str_cat_cstr"); }
++VALUE rb_str_resize(VALUE v,long n) { (void)v;(void)n;DENIED("rb_str_resize"); }
++void rb_str_modify(VALUE v) { (void)v;DENIED("rb_str_modify"); }
++void rb_str_modify_expand(VALUE v,long n) { (void)v;(void)n;DENIED("rb_str_modify_expand"); }
++void rb_str_set_len(VALUE v,long n) { (void)v;(void)n;DENIED("rb_str_set_len"); }
++VALUE rb_str_buf_new(long n) { (void)n;DENIED("rb_str_buf_new"); }
++void rb_warn(const char *s,...) { (void)s;DENIED("rb_warn"); }
++void rb_warning(const char *s,...) { (void)s;DENIED("rb_warning"); }
+ VALUE rb_ary_new(void) { DENIED("rb_ary_new"); }
+ VALUE rb_hash_new(void) { DENIED("rb_hash_new"); }
+ char *sp_cext_string_cstr(VALUE v) { (void)v;DENIED("StringValueCStr"); }
+@@ -394,6 +401,10 @@ ID sp_cext_scanned_sym2id(VALUE v) { return (ID)(v >> RUBY_SPECIAL_SHIFT); }
+ VALUE rb_str_intern(VALUE v) { (void)v;DENIED("rb_str_intern"); }
+ long long rb_num2ll(VALUE v) { (void)v;DENIED("NUM2LL"); }
+ unsigned long rb_num2ulong(VALUE v) { (void)v;DENIED("NUM2ULONG"); }
++unsigned int rb_num2uint(VALUE v) { (void)v;DENIED("NUM2UINT"); }
++short rb_num2short(VALUE v) { (void)v;DENIED("NUM2SHORT"); }
++unsigned short rb_num2ushort(VALUE v) { (void)v;DENIED("NUM2USHORT"); }
++char rb_num2chr(VALUE v) { (void)v;DENIED("NUM2CHR"); }
+ VALUE rb_ull2inum(unsigned long long n) { (void)n;DENIED("ULL2NUM"); }
+ double rb_num2dbl(VALUE v) { (void)v;DENIED("NUM2DBL"); }
+ int rb_integer_pack(VALUE v,void *w,size_t n,size_t s,size_t nails,int flags) { (void)v;(void)w;(void)n;(void)s;(void)nails;(void)flags;DENIED("rb_integer_pack"); }
+-- 
+2.43.0
+

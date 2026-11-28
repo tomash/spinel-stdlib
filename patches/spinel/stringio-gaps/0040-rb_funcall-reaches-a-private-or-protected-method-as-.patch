@@ -1,0 +1,111 @@
+From d7e0fdf6da02a36218d7dee5ca568fe2fea4562c Mon Sep 17 00:00:00 2001
+From: Tagami Daiki <toda0310@gmail.com>
+Date: Sun, 29 Nov 2026 01:33:08 +0900
+Subject: [PATCH 40/65] rb_funcall reaches a private or protected method, as
+ CRuby's function call does
+
+The bridge's send stub spelled each recorded name as `r.name(...)`, a call
+with an explicit receiver, so a private method raised NoMethodError where
+CRuby's rb_funcall (CALL_FCALL) calls it. The renamed call carries the
+ignore-visibility flag the receiverless form has.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/analyze_cext.c                           |  5 +++-
+ test/cext/compiler-test.rb                   |  1 +
+ test/cext/compiler/private_sends.c           | 12 ++++++++++
+ test/cext/compiler/private_sends.rb          | 24 ++++++++++++++++++++
+ test/cext/compiler/private_sends.rb.expected |  4 ++++
+ 5 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 test/cext/compiler/private_sends.c
+ create mode 100644 test/cext/compiler/private_sends.rb
+ create mode 100644 test/cext/compiler/private_sends.rb.expected
+
+diff --git a/src/analyze_cext.c b/src/analyze_cext.c
+index 4eaa1e317..7dfe1b5a1 100644
+--- a/src/analyze_cext.c
++++ b/src/analyze_cext.c
+@@ -318,8 +318,11 @@ void desugar_cext_decls(Compiler *c) {
+       nt_node_set_int(nt, site, "cext_stub", c->n_cext_stubs);
+       CextStub *stub = &c->cext_stubs[c->n_cext_stubs - 1];
+       for (int j = imported; j < nt->count; j++) if (nt_kind(nt, j) == NK_CallNode &&
+-          nt_str(nt, j, "name") && sp_streq(nt_str(nt, j, "name"), "__cext_target"))
++          nt_str(nt, j, "name") && sp_streq(nt_str(nt, j, "name"), "__cext_target")) {
+         nt_node_set_str(nt, j, "name", stub->key);
++        /* CRuby's rb_funcall is a function call (CALL_FCALL): it reaches a private method */
++        nt_set_ignore_visibility(nt, j, 1);
++      }
+       for (int j = imported; j < nt->count; j++) if (nt_kind(nt, j) == NK_DefNode) {
+         nt_node_set_int(nt, j, "cext_extension", ext + 1);
+         nt_node_set_int(nt, j, "cext_stub", c->n_cext_stubs);
+diff --git a/test/cext/compiler-test.rb b/test/cext/compiler-test.rb
+index 8fce8d8cc..981e6cc69 100644
+--- a/test/cext/compiler-test.rb
++++ b/test/cext/compiler-test.rb
+@@ -123,4 +123,5 @@ cruby_oracle('spread_sends')
+ cruby_oracle('callback_versions')
+ cruby_oracle('string_returns')
+ cruby_oracle('yield_next_result')
++cruby_oracle('private_sends')
+ puts 'C extension compiler bridge: CRuby oracle and GC modes passed'
+diff --git a/test/cext/compiler/private_sends.c b/test/cext/compiler/private_sends.c
+new file mode 100644
+index 000000000..afb955e33
+--- /dev/null
++++ b/test/cext/compiler/private_sends.c
+@@ -0,0 +1,12 @@
++#include <ruby.h>
++
++static VALUE secret(VALUE self, VALUE obj) { (void)self; return rb_funcall(obj, rb_intern("secret"), 0); }
++static VALUE guarded(VALUE self, VALUE obj, VALUE n) { (void)self; return rb_funcall(obj, rb_intern("guarded"), 1, n); }
++static VALUE open_one(VALUE self, VALUE obj) { (void)self; return rb_funcall(obj, rb_intern("open_one"), 0); }
++
++void Init_private_sends(void) {
++    VALUE mod = rb_define_module("PrivateSends");
++    rb_define_module_function(mod, "secret", secret, 1);
++    rb_define_module_function(mod, "guarded", guarded, 2);
++    rb_define_module_function(mod, "open_one", open_one, 1);
++}
+diff --git a/test/cext/compiler/private_sends.rb b/test/cext/compiler/private_sends.rb
+new file mode 100644
+index 000000000..746429a14
+--- /dev/null
++++ b/test/cext/compiler/private_sends.rb
+@@ -0,0 +1,24 @@
++# frozen_string_literal: true
++require_relative 'private_sends'
++
++class Vault
++  def open_one = "open"
++
++  private
++
++  def secret = "secret"
++
++  protected
++
++  def guarded(n) = n * 2
++end
++
++vault = Vault.new
++p PrivateSends.open_one(vault)
++p PrivateSends.secret(vault)
++p PrivateSends.guarded(vault, 21)
++begin
++  vault.secret
++rescue NoMethodError => e
++  p e.message.start_with?("private method 'secret' called")
++end
+diff --git a/test/cext/compiler/private_sends.rb.expected b/test/cext/compiler/private_sends.rb.expected
+new file mode 100644
+index 000000000..fd05fca47
+--- /dev/null
++++ b/test/cext/compiler/private_sends.rb.expected
+@@ -0,0 +1,4 @@
++"open"
++"secret"
++42
++true
+-- 
+2.43.0
+

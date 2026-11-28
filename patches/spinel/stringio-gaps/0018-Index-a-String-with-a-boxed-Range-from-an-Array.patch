@@ -1,0 +1,85 @@
+From 16f97dfa886840f5975c692db363ca470919a78b Mon Sep 17 00:00:00 2001
+From: "William T. Nelson" <35801+wtn@users.noreply.github.com>
+Date: Wed, 25 Nov 2026 21:39:20 -0600
+Subject: [PATCH 18/65] Index a String with a boxed Range from an Array
+
+String#[] and slice on a boxed index took the Range arm only when
+value_may_be_range saw a Range by its form, so a Range read from a mixed
+Array took the Integer arm and raised TypeError. The arm is now also
+taken when the class facts of the index admit a Range.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen_call_recv.c                       | 10 ++++++----
+ test/index_range_from_mixed_array.rb          | 10 ++++++++++
+ test/index_range_from_mixed_array.rb.expected | 13 +++++++++++++
+ 3 files changed, 29 insertions(+), 4 deletions(-)
+ create mode 100644 test/index_range_from_mixed_array.rb
+ create mode 100644 test/index_range_from_mixed_array.rb.expected
+
+diff --git a/src/codegen_call_recv.c b/src/codegen_call_recv.c
+index 68bf72198..ec2c57598 100644
+--- a/src/codegen_call_recv.c
++++ b/src/codegen_call_recv.c
+@@ -8839,7 +8839,7 @@ static int str_arms_slice_encode(Compiler *c, int id, Buf *b, const char *name,
+        bounds (the literal form keeps its specialized arm below) */
+     int trg2 = ++g_tmp;
+     buf_printf(b, "({ sp_Range _t%d = sp_range_ix(", trg2); emit_expr(c, argv[0], b); buf_puts(b, ")");
+-    buf_printf(b, "; sp_str_sub_range_r(%s, _t%d.first, _t%d.last, (int)_t%d.excl); })",
++    buf_printf(b, "; sp_str_sub_range_r(%s, sp_range_first_from(_t%d), _t%d.last, (int)_t%d.excl); })",
+                r, trg2, trg2, trg2);
+   }
+   else if ((is_slice_alias(name)) && argc == 1 &&
+@@ -10355,9 +10355,11 @@ static int str_arms_poly_pattern(Compiler *c, int id, Buf *b, const NodeTable *n
+   ok = ok && str_arms_text(c, id, &eb, nt, name, recv, argc, argv, rs);
+   view_pop(c, v);
+   view_unbind(bind);
+-  /* a Range (value_may_be_range) takes the substring arm:
+-     s[range] read it as an Integer index */
+-  if (is_slice_alias(name) && argc == 1 && value_may_be_range(c, argv[0])) {
++  /* a Range (value_may_be_range, or a value whose class facts admit one:
++     an element of a mixed Array) takes the substring arm: s[range] read it
++     as an Integer index */
++  if (is_slice_alias(name) && argc == 1 &&
++      (value_may_be_range(c, argv[0]) || (cls_fact_node(c, argv[0]) && cls_fact_may_hold_builtin(c, argv[0], CORE_RANGE)))) {
+     buf_printf(&eb, ") : ((_t%d = sp_poly_frange_ix(_t%d)).tag == SP_TAG_OBJ && _t%d.cls_id == SP_BUILTIN_RANGE) ? (", tp, tp, tp);
+     bind = view_bind(argv[0], "(*(sp_Range *)_t%d.v.p)", tp);
+     v = view_push(c, argv[0], TY_RANGE);
+diff --git a/test/index_range_from_mixed_array.rb b/test/index_range_from_mixed_array.rb
+new file mode 100644
+index 000000000..bf3e7de0e
+--- /dev/null
++++ b/test/index_range_from_mixed_array.rb
+@@ -0,0 +1,10 @@
++# A Range read from a mixed Array indexes a String as a span: the class
++# facts of the index say it may be a Range.
++positions = [0, 1..2, 1...3, 2.., ..2, ...2, /l+/, "ell", -1, 9]
++positions.each { |pos| p "hello"[pos] }
++
++def at(s, pos) = s[pos]
++p at("hello", 1..3)
++p at("hello", 4)
++r = (..2)
++p "hello"[r]
+diff --git a/test/index_range_from_mixed_array.rb.expected b/test/index_range_from_mixed_array.rb.expected
+new file mode 100644
+index 000000000..f1fda019e
+--- /dev/null
++++ b/test/index_range_from_mixed_array.rb.expected
+@@ -0,0 +1,13 @@
++"h"
++"el"
++"el"
++"llo"
++"hel"
++"he"
++"ll"
++"ell"
++"o"
++nil
++"ell"
++"o"
++"hel"
+-- 
+2.43.0
+

@@ -273,6 +273,13 @@ a local. The same goes for a singleton class's `include Enumerable`
 (`@k.to_a`). All 13 failing examples of ruby/spec `library/prime` hit it;
 packages/prime now writes its forwarders as `def self.m`.
 
+## 17. `File.world_readable?` / `world_writable?` returned from a method: nil raises TypeError (fix: branch `file-world-pred-nil`)
+
+`def ww(path) = File.world_writable?(path); p ww("/etc/passwd")` raises "no
+implicit conversion from nil to integer". `file_stat_nil_call` knew only
+`File.size?`'s class form leaves nil in its Integer slot. Found through
+`Pathname#world_writable?`. The fix adds the two names there.
+
 ## Test-harness observations (not bugs)
 
 * Per example, `cc` takes about 18 s even at `-O0` on a 1.8 GHz core: each

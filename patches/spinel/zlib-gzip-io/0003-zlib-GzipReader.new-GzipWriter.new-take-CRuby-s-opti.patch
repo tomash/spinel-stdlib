@@ -1,0 +1,88 @@
+From c9c8034f4b9a3ead3b0dffea3273a8772dc23231 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 22:47:57 +0100
+Subject: [PATCH 3/3] zlib: GzipReader.new / GzipWriter.new take CRuby's
+ options; GzipReader#read(len, outbuf)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/zlib/test/zlib_gzip_io.rb          |  7 +++++++
+ packages/zlib/test/zlib_gzip_io.rb.expected |  3 +++
+ packages/zlib/zlib.rb                       | 20 ++++++++++++++------
+ 3 files changed, 24 insertions(+), 6 deletions(-)
+
+diff --git a/packages/zlib/test/zlib_gzip_io.rb b/packages/zlib/test/zlib_gzip_io.rb
+index de013358e..72d81019d 100644
+--- a/packages/zlib/test/zlib_gzip_io.rb
++++ b/packages/zlib/test/zlib_gzip_io.rb
+@@ -66,3 +66,10 @@ rescue Zlib::GzipFile::Error => e
+   puts "GzipFile::Error: #{e.message}"
+ end
+ p w2.closed?
++
++# CRuby's constructor options are taken; read with a buffer fills it
++r3 = Zlib::GzipReader.new(StringIO.new(bytes), external_encoding: Encoding::UTF_8)
++buf = +"old"
++p r3.read(5, buf), buf
++w3 = Zlib::GzipWriter.new(StringIO.new(+""), Zlib::BEST_SPEED, nil, external_encoding: Encoding::UTF_8)
++p w3.level
+diff --git a/packages/zlib/test/zlib_gzip_io.rb.expected b/packages/zlib/test/zlib_gzip_io.rb.expected
+index 301dce45e..bb5cab9b6 100644
+--- a/packages/zlib/test/zlib_gzip_io.rb.expected
++++ b/packages/zlib/test/zlib_gzip_io.rb.expected
+@@ -42,3 +42,6 @@ StringIO
+ [" line\n"]
+ GzipFile::Error: closed gzip stream
+ true
++"first"
++"first"
++1
+diff --git a/packages/zlib/zlib.rb b/packages/zlib/zlib.rb
+index e0d55e3c0..50346c8c2 100644
+--- a/packages/zlib/zlib.rb
++++ b/packages/zlib/zlib.rb
+@@ -542,7 +542,9 @@ module Zlib
+     # is what is left to read (with what #ungetc pushed back in front of
+     # @at), @at the read index into it, @pos the position CRuby reports
+     # (bytes read less bytes pushed back: -1 after an ungetbyte at the start).
+-    def initialize(io)
++    # CRuby's options (external_encoding:, internal_encoding:, encoding:) are
++    # taken and not modelled: the stream reads as the package's Strings do
++    def initialize(io, **options)
+       @io = io
+       @raw = nil
+       @inflated = nil
+@@ -572,11 +574,17 @@ module Zlib
+       out
+     end
+ 
+-    def read(len = nil)
++    def read(len = nil, outbuf = nil)
++      raise ArgumentError, "negative length #{len} given" if len && len < 0
+       d = data
+-      return nil if @at >= d.bytesize && !len.nil?
+-      return __take(d.bytesize - @at) if len.nil?
+-      __take(len)
++      if @at >= d.bytesize && !len.nil?
++        outbuf.replace("") if outbuf
++        return nil
++      end
++      s = len.nil? ? __take(d.bytesize - @at) : __take(len)
++      return s unless outbuf
++      outbuf.replace(s)
++      outbuf
+     end
+ 
+     def readpartial(maxlen, outbuf = nil)
+@@ -838,7 +846,7 @@ module Zlib
+     # stream, so the header can carry what CRuby's does: the mtime (the time
+     # the first write went out unless #mtime= set one; 0 means none), the
+     # name and comment, XFL for the best/fastest levels, and the OS.
+-    def initialize(io, level = Zlib::DEFAULT_COMPRESSION)
++    def initialize(io, level = Zlib::DEFAULT_COMPRESSION, strategy = nil, **options)
+       @io = io
+       @level = level.nil? ? Zlib::DEFAULT_COMPRESSION : level
+       @deflate = Deflate.new(@level, -Zlib::MAX_WBITS)
+-- 
+2.43.0
+

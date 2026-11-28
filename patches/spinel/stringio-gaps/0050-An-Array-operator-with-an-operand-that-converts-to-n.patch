@@ -1,0 +1,97 @@
+From 260cbacde30679474e389dd539f38dcda5ea3f76 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 01:40:03 +0900
+Subject: [PATCH 50/65] An Array operator with an operand that converts to no
+ Array answers boxed
+
+`(a - 2).then { |z| z }` and `4 / (a - 2)`: the operator's rows take an
+Array operand alone, so with an Integer (a String, nil) the call was
+left untyped, and a value it flowed into had no C type (`void _t`) and
+the C did not build; the call itself raises CRuby's TypeError when it
+runs (emit_array_operand_type_error, 862f66d19 for the numeric side).
+The call is typed boxed, as the raise's text answers.
+
+Fixes #12781
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/analyze_infer_recv.c                      | 14 ++++++++++
+ .../array_operator_misfit_operand_flows_on.rb | 27 +++++++++++++++++++
+ ...erator_misfit_operand_flows_on.rb.expected |  6 +++++
+ 3 files changed, 47 insertions(+)
+ create mode 100644 test/array_operator_misfit_operand_flows_on.rb
+ create mode 100644 test/array_operator_misfit_operand_flows_on.rb.expected
+
+diff --git a/src/analyze_infer_recv.c b/src/analyze_infer_recv.c
+index abc4e1b18..a97173417 100644
+--- a/src/analyze_infer_recv.c
++++ b/src/analyze_infer_recv.c
+@@ -1166,6 +1166,20 @@ int infer_array_call(Compiler *c, int id, TyKind rt, TyKind *out) {
+       const BuiltinOp *op = array_call_row(c, id, name, argc, argv, block >= 0);
+       if (op && (*out = an_bop_result(c, op, rt, id, argc, argv)) != TY_UNKNOWN) return 1;
+     }
++    /* + - & | with an operand that is no Array and converts to none (a
++       builtin scalar or container with no to_ary): CRuby's TypeError when it
++       runs (emit_array_operand_type_error). The rows (looked up above, so the
++       plan check sees the row the codegen takes) take an Array alone and
++       left the call untyped, so a value it flowed into (`(a - 2).then { |z|
++       }`) had no C type and the C did not build; the raise answers boxed. */
++    if (argc == 1 && block < 0 &&
++        (sp_streq(name, "+") || sp_streq(name, "-") || sp_streq(name, "&") || sp_streq(name, "|"))) {
++      TyKind at = infer_type(c, argv[0]);
++      if (at != TY_UNKNOWN && at != TY_POLY && at != TY_VOID && !ty_is_array(at) && !ty_is_obj_array(at) &&
++          !ty_is_ptr_array(at) && !ty_is_object(at)) {
++        *out = TY_POLY; return 1;
++      }
++    }
+     if (block >= 0) {
+       if (ty_iter_shape(name) == TY_ITER_MAP)
+         { *out = infer_map_block_ty(c, id, block); return 1; }
+diff --git a/test/array_operator_misfit_operand_flows_on.rb b/test/array_operator_misfit_operand_flows_on.rb
+new file mode 100644
+index 000000000..fe4e281d6
+--- /dev/null
++++ b/test/array_operator_misfit_operand_flows_on.rb
+@@ -0,0 +1,27 @@
++# Array + - & | with an operand that is no Array and converts to none (an
++# Integer, a String, nil): CRuby's TypeError when it runs, also where the
++# value flows on into a block or another operator. The call was left untyped
++# and the C did not build.
++a = [1]
++begin
++  p((a - 2).then { |z| z })
++rescue TypeError => e
++  p e.class
++end
++begin
++  p(4 / (a - 2))
++rescue TypeError => e
++  p e.class
++end
++begin
++  p((a + "s").size)
++rescue TypeError => e
++  p e.class
++end
++begin
++  p((a & nil).first)
++rescue TypeError => e
++  p e.class
++end
++p((a | [2]).size)
++p(a - [1])
+diff --git a/test/array_operator_misfit_operand_flows_on.rb.expected b/test/array_operator_misfit_operand_flows_on.rb.expected
+new file mode 100644
+index 000000000..e09f666e0
+--- /dev/null
++++ b/test/array_operator_misfit_operand_flows_on.rb.expected
+@@ -0,0 +1,6 @@
++TypeError
++TypeError
++TypeError
++TypeError
++2
++[]
+-- 
+2.43.0
+

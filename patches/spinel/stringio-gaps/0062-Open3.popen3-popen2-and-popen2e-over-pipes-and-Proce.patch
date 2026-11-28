@@ -1,0 +1,257 @@
+From 44de1522d4c8ad220a348a3f2190ced4df9cab1b Mon Sep 17 00:00:00 2001
+From: Akira Matsuda <ronnie@dio.jp>
+Date: Sun, 29 Nov 2026 05:50:12 +0900
+Subject: [PATCH 62/65] Open3.popen3, popen2 and popen2e over pipes and
+ Process.detach
+
+The open3 package had the capture forms only, over temporary files, and
+a program that opened a child with a live stream (`Open3.popen2e` for a
+command fed and read while it runs, as a shell does for its helpers) was
+refused as "unsupported multiple assignment", the method being
+undefined. Each piece exists in the runtime: IO.pipe, Process.spawn
+with a pipe in a standard slot, and Process.detach, whose Thread has
+the child's pid and the Process::Status as its value.
+
+popen3, popen2 and popen2e are CRuby's: the parent's three (or two)
+pipe ends and wait_thr, or with a block its value, the pipes closed and
+the thread joined after it. An env Hash first and the options of
+Process.spawn go through. popen2e gives the child one pipe as both out
+and err, which is what CRuby's `[:out, :err] => w` does. A spawn that
+raises closes the pipes before the raise.
+
+packages/open3/test/open3_popen.rb: the three forms with and without a
+block, the exit status through wait_thr, an env Hash with chdir:, a
+pipe the block closed itself, and a command that is not there.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X4cowVuqf7ezXxMZJTo2MW
+---
+ docs/limitations.md                         |  2 +-
+ packages/open3/open3.rb                     | 88 ++++++++++++++++++++-
+ packages/open3/spin.toml                    |  5 +-
+ packages/open3/test/open3_popen.rb          | 60 ++++++++++++++
+ packages/open3/test/open3_popen.rb.expected | 12 +++
+ 5 files changed, 162 insertions(+), 5 deletions(-)
+ create mode 100644 packages/open3/test/open3_popen.rb
+ create mode 100644 packages/open3/test/open3_popen.rb.expected
+
+diff --git a/docs/limitations.md b/docs/limitations.md
+index 497f7865b..a422c66e1 100644
+--- a/docs/limitations.md
++++ b/docs/limitations.md
+@@ -498,7 +498,7 @@ Limited today, but additively fixable; listed roughly easiest-first.
+ | The value of `super` in `initialize` (`c = super`, `super.frozen?`, `c = if f then super else [] end`) when the parent's `initialize` is the program's own | refused at compile time, naming the line | an `initialize` is compiled to return nothing, since `new` drops its value; one whose value a subclass's `super` asks for would return its last value instead |
+ | A call the program writes of a method an Array, a Hash, a String, an Integer, a Float, a Symbol or a Range has, on a value of that type, that the compiler has no route for (`h.transform_values` with no block) | refused at compile time, naming the class and the method; with `--defer-refusals` the call raises `NotImplementedError` where it runs. It used to raise `NoMethodError`, which CRuby does not | each such call is its own missing route, additive |
+ | `Array#hash` (and arrays as hash keys) | unsupported | a builtin is additive, but array *keys* need the fundamental key-dispatch above |
+-| `IO.popen` | refused at compile time, naming it | the bundled `open3` package's `Open3.capture2` / `capture3` (with `stdin_data:`) and `Process.spawn` with pipes cover what it is used for; the method itself is a stream held open over a child, which the open3 package does not model yet |
++| `IO.popen` | refused at compile time, naming it | the bundled `open3` package's `Open3.popen3` / `popen2` / `popen2e` hold pipes open over a child, `Open3.capture2` / `capture3` (with `stdin_data:`) collect its output, and `Process.spawn` with pipes covers the rest; the method itself, an IO that is both the child's input and output, is not routed yet |
+ | `File.read` with an options hash other than an encoding (`mode:`, `open_args:`, a transcoding encoding) | refused at compile time, naming it | `encoding:` / `external_encoding:` of UTF-8 reads as the call without it, and of BINARY / ASCII-8BIT as `File.binread`; `File.open` takes a mode |
+ | Sockets | TCP / UDP / UNIX-domain, as IO handles -- see below | additive: each missing class and method is its own runtime binding |
+ | A read-only `File.open` of a named pipe (FIFO) while another thread is alive | the open returns when the writer sends its first byte or (on Linux) closes, where CRuby's returns when the writer opens; on macOS a writer that closes without sending a byte leaves the open waiting | a green thread cannot sit in the blocking `open(2)`: that would stall every thread of its worker. It opens the FIFO non-blocking and sleeps in the scheduler until the descriptor is readable, and Linux reports a writer's open on the reader's descriptor only through the data or the hangup that follows it; macOS reports only the data. The reader is asleep for the whole wait (`Thread#status` is `"sleep"`, `Thread#kill` ends it), and reads nothing while it waits. On Linux a program differs only where the writer waits for the reader's open before it writes (the reader signals after `File.open` returns, the writer writes on that signal): both then wait. On macOS a program also differs where the writer opens and closes without writing (`: > fifo`): the open keeps waiting. With no other thread alive the open is the blocking one and returns as CRuby's does |
+diff --git a/packages/open3/open3.rb b/packages/open3/open3.rb
+index eb57062ca..c92ee4a45 100644
+--- a/packages/open3/open3.rb
++++ b/packages/open3/open3.rb
+@@ -1,11 +1,14 @@
+-# Spinel bundled `open3` -- Open3.capture3 / capture2 / capture2e.
++# Spinel bundled `open3` -- Open3.capture3 / capture2 / capture2e, and
++# Open3.popen3 / popen2 / popen2e.
+ #
+ # The child's stdin (stdin_data:), stdout and stderr are files in a private
+ # temporary directory (Dir.mktmpdir, mode 0700) the spawn redirects to; once
+ # the child exits they are read back and removed.
+ # That is the whole difference from CRuby's pipes: output arrives all at once,
+ # after the process ends, which is what the capture forms return anyway.
+-# popen2/popen3/pipeline (a stream held open while the child runs) are not here.
++# popen3, popen2 and popen2e hold pipes open while the child runs, as CRuby's
++# do, with the Thread of Process.detach as wait_thr. pipeline and its kin
++# are not here.
+ require "tmpdir"
+ 
+ module Open3
+@@ -81,4 +84,85 @@ module Open3
+     out, _err, status = __capture(cmd, stdin_data, true, true, chdir, binmode)
+     [out, status]
+   end
++  # popen3(*cmd, **opts) -> [stdin, stdout, stderr, wait_thr]; with a block,
++  # yields the four, then closes the three pipes and joins wait_thr, and
++  # answers the block's value. cmd may start with an env Hash, and opts are
++  # the options of Process.spawn (chdir:, pgroup:, ...). wait_thr is the
++  # Thread of Process.detach: its pid is the child's and its value the
++  # Process::Status.
++  def self.popen3(*cmd, **opts)
++    in_r, in_w = IO.pipe
++    in_w.sync = true
++    out_r, out_w = IO.pipe
++    err_r, err_w = IO.pipe
++    wait_thr = __popen_spawn(cmd, opts, { in: in_r, out: out_w, err: err_w }, [in_r, out_w, err_w], [in_w, out_r, err_r])
++    if block_given?
++      begin
++        return yield(in_w, out_r, err_r, wait_thr)
++      ensure
++        __popen_close([in_w, out_r, err_r])
++        wait_thr.join
++      end
++    end
++    [in_w, out_r, err_r, wait_thr]
++  end
++
++  # popen2(*cmd, **opts) -> [stdin, stdout, wait_thr]; stderr is the parent's
++  def self.popen2(*cmd, **opts)
++    in_r, in_w = IO.pipe
++    in_w.sync = true
++    out_r, out_w = IO.pipe
++    wait_thr = __popen_spawn(cmd, opts, { in: in_r, out: out_w }, [in_r, out_w], [in_w, out_r])
++    if block_given?
++      begin
++        return yield(in_w, out_r, wait_thr)
++      ensure
++        __popen_close([in_w, out_r])
++        wait_thr.join
++      end
++    end
++    [in_w, out_r, wait_thr]
++  end
++
++  # popen2e(*cmd, **opts) -> [stdin, stdout and stderr merged, wait_thr]: the
++  # child's two output streams are one pipe, in the order it writes them
++  def self.popen2e(*cmd, **opts)
++    in_r, in_w = IO.pipe
++    in_w.sync = true
++    out_r, out_w = IO.pipe
++    wait_thr = __popen_spawn(cmd, opts, { in: in_r, out: out_w, err: out_w }, [in_r, out_w], [in_w, out_r])
++    if block_given?
++      begin
++        return yield(in_w, out_r, wait_thr)
++      ensure
++        __popen_close([in_w, out_r])
++        wait_thr.join
++      end
++    end
++    [in_w, out_r, wait_thr]
++  end
++
++  # Spawns cmd with the redirections and opts, closes the child's ends of the
++  # pipes in this process and answers the Thread of Process.detach. A spawn
++  # that raises (Errno::ENOENT for a command that is not there) closes every
++  # pipe first, where CRuby leaves them to the GC.
++  def self.__popen_spawn(cmd, opts, redirects, child_io, parent_io)
++    env = cmd[0].is_a?(Hash) ? cmd[0] : nil
++    args = env ? cmd.drop(1) : cmd
++    all = redirects.merge(opts)
++    begin
++      pid = env ? Process.spawn(env, *args, **all) : Process.spawn(*args, **all)
++    rescue Exception
++      __popen_close(child_io)
++      __popen_close(parent_io)
++      raise
++    end
++    wait_thr = Process.detach(pid)
++    __popen_close(child_io)
++    wait_thr
++  end
++
++  def self.__popen_close(ios)
++    ios.each { |io| io.close unless io.closed? }
++  end
+ end
+diff --git a/packages/open3/spin.toml b/packages/open3/spin.toml
+index 547480ae7..b31989e72 100644
+--- a/packages/open3/spin.toml
++++ b/packages/open3/spin.toml
+@@ -3,5 +3,6 @@ name = "open3"
+ 
+ # Pre-installed spin package: ships with the compiler, versioned with it.
+ # Open3's capture family over Process.spawn and files: the child's streams go
+-# to temporary files, read back once it has exited. No pipes are held open, so
+-# there is no popen2/popen3 (a live stream both ways) -- only the capture forms.
++# to temporary files, read back once it has exited. popen3, popen2 and popen2e
++# hold pipes open while the child runs, with the Thread of Process.detach as
++# wait_thr. pipeline and its kin are not here.
+diff --git a/packages/open3/test/open3_popen.rb b/packages/open3/test/open3_popen.rb
+new file mode 100644
+index 000000000..d3dbed9c6
+--- /dev/null
++++ b/packages/open3/test/open3_popen.rb
+@@ -0,0 +1,60 @@
++# Open3.popen3, popen2 and popen2e: the child's streams are pipes the
++# parent holds while the child runs, and wait_thr is the Thread that
++# Process.detach answers, whose value is the Process::Status. The block
++# form yields them, closes the pipes and joins the thread, and answers
++# the block's value. An env Hash first and the options of Process.spawn
++# go through as in CRuby.
++require "open3"
++
++stdin, stdout, stderr, wait_thr = Open3.popen3("sh", "-c", "read x; echo got $x; echo warn >&2; exit 3")
++stdin.puts "hello"
++stdin.close
++p stdout.read
++p stderr.read
++st = wait_thr.value
++p [wait_thr.pid == st.pid, st.exitstatus]
++stdout.close
++stderr.close
++
++r = Open3.popen3("cat") do |i, o, e, t|
++  i.write "abc"
++  i.close
++  [o.read, e.read, t.value.success?, t.alive?]
++end
++p r
++
++out, st = Open3.popen2("tr", "a-z", "A-Z") do |i, o, t|
++  i.print "mixed Case\n"
++  i.close
++  [o.read, t.value]
++end
++p out
++p st.success?
++
++Open3.popen2e("sh", "-c", "echo out; echo err >&2") do |i, oe, t|
++  i.close
++  p oe.read.lines.sort
++  p t.value.exitstatus
++end
++
++# an env Hash first, and an option of Process.spawn
++Open3.popen3({"POPEN_X" => "42"}, "sh", "-c", "echo $POPEN_X; pwd", chdir: "/") do |i, o, e, t|
++  i.close
++  p o.read.lines.map(&:chomp)
++  p e.read
++  t.join
++end
++
++# a closed pipe is left alone by the block form
++Open3.popen2("true") do |i, o, t|
++  i.close
++  o.close
++  p t.value.success?
++end
++
++# a command that does not exist raises in the parent, as Process.spawn does
++begin
++  Open3.popen3("no_such_command_here_xyz")
++rescue Errno::ENOENT => e
++  p e.class
++end
+diff --git a/packages/open3/test/open3_popen.rb.expected b/packages/open3/test/open3_popen.rb.expected
+new file mode 100644
+index 000000000..8ec42268c
+--- /dev/null
++++ b/packages/open3/test/open3_popen.rb.expected
+@@ -0,0 +1,12 @@
++"got hello\n"
++"warn\n"
++[true, 3]
++["abc", "", true, false]
++"MIXED CASE\n"
++true
++["err\n", "out\n"]
++0
++["42", "/"]
++""
++true
++Errno::ENOENT
+-- 
+2.43.0
+

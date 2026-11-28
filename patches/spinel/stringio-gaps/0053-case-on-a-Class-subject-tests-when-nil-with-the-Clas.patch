@@ -1,0 +1,66 @@
+From 46014e2725d28e324c9a802085f0e41842fcbd6f Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 02:17:58 +0900
+Subject: [PATCH 53/65] case on a Class subject tests `when nil` with the
+ Class's own nil test
+
+`case x when nil` with x holding a Class compared the Class struct with 0
+(`_t == 0`), and the C did not build; the pattern-match form and the
+operators ask sp_class_nil_p. The when arm does the same.
+
+Fixes #12816
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen_stmt.c                           |  5 +++++
+ test/case_class_subject_when_nil.rb          | 11 +++++++++++
+ test/case_class_subject_when_nil.rb.expected |  3 +++
+ 3 files changed, 19 insertions(+)
+ create mode 100644 test/case_class_subject_when_nil.rb
+ create mode 100644 test/case_class_subject_when_nil.rb.expected
+
+diff --git a/src/codegen_stmt.c b/src/codegen_stmt.c
+index 0900d7c05..dac5f1ac5 100644
+--- a/src/codegen_stmt.c
++++ b/src/codegen_stmt.c
+@@ -10593,6 +10593,11 @@ static void emit_case_obj_eq(Compiler *c, int cond, int t, TyKind pt, Buf *b) {
+         emit_int_flt_rel(b, pt == TY_INT ? sv : cv, pt == TY_INT ? cv : sv, 1, "==");
+         buf_puts(b, "; })");
+       }
++      /* a Class subject against `when nil`: the Class's own nil test (a
++         struct takes no `== 0`, and the C did not build) */
++      else if (pt == TY_CLASS && nt_kind(c->nt, cond) == NK_NilNode) {
++        buf_printf(b, "sp_class_nil_p(_t%d)", t);
++      }
+       else {
+         buf_printf(b, "(_t%d == ", t); emit_expr(c, cond, b); buf_puts(b, ")");
+       }
+diff --git a/test/case_class_subject_when_nil.rb b/test/case_class_subject_when_nil.rb
+new file mode 100644
+index 000000000..f18810aea
+--- /dev/null
++++ b/test/case_class_subject_when_nil.rb
+@@ -0,0 +1,11 @@
++# `case x when nil` with x holding a Class (a local, a parameter given one, a
++# nil-defaulted parameter): the Class's own nil test. The C compared the
++# Class struct with 0 and did not build.
++x = String
++case x
++when nil then puts "nil"
++else puts "set"
++end
++def f(x = nil) = (case x when nil then 1 else 2 end)
++p f(String)
++p f
+diff --git a/test/case_class_subject_when_nil.rb.expected b/test/case_class_subject_when_nil.rb.expected
+new file mode 100644
+index 000000000..0901ee6d2
+--- /dev/null
++++ b/test/case_class_subject_when_nil.rb.expected
+@@ -0,0 +1,3 @@
++set
++2
++1
+-- 
+2.43.0
+

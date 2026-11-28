@@ -1,0 +1,92 @@
+From 7354b3ee617eef8a26f9ceea8c99dd95a174b94a Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 02:27:01 +0900
+Subject: [PATCH 57/65] StringIO#truncate past the end extends the String with
+ NUL bytes
+
+`io.truncate(5)` on a two-byte StringIO left the String as it was, where
+CRuby extends it with NUL bytes to the length (File#truncate's shape);
+a negative length was read as 0, where CRuby raises Errno::EINVAL. The
+truncate grows the buffer and fills the gap, and refuses a negative
+length.
+
+Fixes #12819
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ packages/stringio/sp_stringio.c               | 19 ++++++++++++++++++-
+ .../test/stringio_truncate_extends.rb         | 19 +++++++++++++++++++
+ .../stringio_truncate_extends.rb.expected     |  5 +++++
+ 3 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 packages/stringio/test/stringio_truncate_extends.rb
+ create mode 100644 packages/stringio/test/stringio_truncate_extends.rb.expected
+
+diff --git a/packages/stringio/sp_stringio.c b/packages/stringio/sp_stringio.c
+index 259606846..100c7e281 100644
+--- a/packages/stringio/sp_stringio.c
++++ b/packages/stringio/sp_stringio.c
+@@ -291,7 +291,24 @@ sp_int sp_StringIO_tell(sp_StringIO *s) { return s->pos; }
+    negative one is CRuby's Errno::EINVAL */
+ sp_int sp_StringIO_set_pos(sp_StringIO *s, sp_int p) { if (p < 0) sp_raise_cls("Errno::EINVAL", "Invalid argument"); s->pos = p; return p; }
+ sp_bool sp_StringIO_eof_p(sp_StringIO *s) { sio_check_read(s); sio_sync(s); return s->pos >= s->len; }
+-sp_int sp_StringIO_truncate(sp_StringIO *s, sp_int l) { sio_sync(s); if (l < 0) l = 0; sio_check_write(s); if (l < s->len) { sio_own(s); s->len = l; s->buf[l] = '\0'; sio_publish(s); } return 0; }
++/* truncate(n): cut to n, or extend with NUL bytes to n, as CRuby's does
++   (File#truncate's shape); a negative n is CRuby's Errno::EINVAL */
++sp_int sp_StringIO_truncate(sp_StringIO *s, sp_int l) {
++  sio_sync(s);
++  if (l < 0) sp_raise_cls("Errno::EINVAL", "Invalid argument");
++  sio_check_write(s);
++  if (l < s->len) { sio_own(s); s->len = l; s->buf[l] = '\0'; sio_publish(s); }
++  else if (l > s->len) {
++    int64_t pos = s->pos;
++    s->pos = s->len;
++    sio_grow(s, l - s->len);
++    memset(s->buf + s->len, 0, (size_t)(l - s->len));
++    s->len = l; s->buf[l] = '\0';
++    s->pos = pos;
++    sio_publish(s);
++  }
++  return 0;
++}
+ void sp_StringIO_close(sp_StringIO *s) { s->closed = SIO_NO_READ | SIO_NO_WRITE; }
+ sp_bool sp_StringIO_closed_p(sp_StringIO *s) { return s->closed == (SIO_NO_READ | SIO_NO_WRITE); }
+ sp_StringIO *sp_StringIO_flush(sp_StringIO *s) { return s; }
+diff --git a/packages/stringio/test/stringio_truncate_extends.rb b/packages/stringio/test/stringio_truncate_extends.rb
+new file mode 100644
+index 000000000..9ad954f8a
+--- /dev/null
++++ b/packages/stringio/test/stringio_truncate_extends.rb
+@@ -0,0 +1,19 @@
++# StringIO#truncate past the end extends the String with NUL bytes, as CRuby
++# (and File#truncate) do; a negative length is Errno::EINVAL. The String was
++# left as it was, and a negative length was read as 0.
++require "stringio"
++io = StringIO.new(+"ab")
++io.truncate(5)
++p io.string
++p io.size
++io.truncate(1)
++p io.string
++begin
++  io.truncate(-1)
++rescue Errno::EINVAL => e
++  p e.class
++end
++io2 = StringIO.new
++io2.write("xy")
++io2.truncate(4)
++p io2.string.bytes
+diff --git a/packages/stringio/test/stringio_truncate_extends.rb.expected b/packages/stringio/test/stringio_truncate_extends.rb.expected
+new file mode 100644
+index 000000000..839a0d10d
+--- /dev/null
++++ b/packages/stringio/test/stringio_truncate_extends.rb.expected
+@@ -0,0 +1,5 @@
++"ab\u0000\u0000\u0000"
++5
++"a"
++Errno::EINVAL
++[120, 121, 0, 0]
+-- 
+2.43.0
+

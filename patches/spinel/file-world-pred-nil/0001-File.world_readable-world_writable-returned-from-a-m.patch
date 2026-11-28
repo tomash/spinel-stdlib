@@ -1,0 +1,92 @@
+From 249c5bc54c511717a59f362eb2efea6898c98408 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 22:55:22 +0100
+Subject: [PATCH] File.world_readable? / world_writable? returned from a method
+ answer nil
+
+They answer nil where others may not read / write the file (the runtime's
+sp_file_world_* return an sp_oint), but only File.size?'s class form was
+known to leave nil in its Integer slot (file_stat_nil_call), so
+
+  def ww(path) = File.world_writable?(path)
+  p ww("/etc/passwd")
+
+raised TypeError (no implicit conversion from nil to integer); CRuby
+prints nil. Found through Pathname#world_writable?.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/analyze.c                                 | 12 +++++++++---
+ test/file_world_pred_returned_nil.rb          | 15 +++++++++++++++
+ test/file_world_pred_returned_nil.rb.expected |  7 +++++++
+ 3 files changed, 31 insertions(+), 3 deletions(-)
+ create mode 100644 test/file_world_pred_returned_nil.rb
+ create mode 100644 test/file_world_pred_returned_nil.rb.expected
+
+diff --git a/src/analyze.c b/src/analyze.c
+index 923e1acb9..3e2ef3516 100644
+--- a/src/analyze.c
++++ b/src/analyze.c
+@@ -37508,8 +37508,10 @@ static int reassert_rbs_param_seeds(Compiler *c) {
+ /* Names whose miss answers nil while the type stays TY_INT (a search index, a
+    pop off an empty array): the slot they leave holds nil. */
+ /* A File::Stat field on an IO (or a boxed value the call reaches one
+-   through) and `File.size?` answer nil where the stat fails or the file is
+-   empty: the runtime's sp_stat_field / sp_file_size_q answer an sp_oint. */
++   through), `File.size?` and `File.world_readable?` / `world_writable?`
++   answer nil where the stat fails, the file is empty or others may not read
++   or write it: the runtime's sp_stat_field / sp_file_size_q /
++   sp_file_world_* answer an sp_oint. */
+ int file_stat_nil_call(Compiler *c, int v) {
+   const NodeTable *nt = c->nt;
+   if (v < 0 || nt_kind(nt, v) != NK_CallNode || nt_ref(nt, v, "block") >= 0) return 0;
+@@ -37518,7 +37520,11 @@ int file_stat_nil_call(Compiler *c, int v) {
+   if (!nm || rc < 0) return 0;
+   int args = nt_ref(nt, v, "arguments"), argc = 0;
+   if (args >= 0) nt_arr(nt, args, "arguments", &argc);
+-  if (sp_streq(nm, "size?") && argc == 1 && nt_kind(nt, rc) == NK_ConstantReadNode) {
++  /* File.size? / File.world_readable? / File.world_writable?: sp_oint too
++     (sp_file_size_q, sp_file_world_readable / _writable), nil where the
++     file is missing or empty / others may not read or write it */
++  if ((sp_streq(nm, "size?") || sp_streq(nm, "world_readable?") || sp_streq(nm, "world_writable?")) &&
++      argc == 1 && nt_kind(nt, rc) == NK_ConstantReadNode) {
+     const char *cn = nt_str(nt, rc, "name");
+     return cn && (sp_streq(cn, "File") || sp_streq(cn, "FileTest"));
+   }
+diff --git a/test/file_world_pred_returned_nil.rb b/test/file_world_pred_returned_nil.rb
+new file mode 100644
+index 000000000..14aacf106
+--- /dev/null
++++ b/test/file_world_pred_returned_nil.rb
+@@ -0,0 +1,15 @@
++# File.world_readable? / world_writable? answer nil where others may not
++# read / write the file: returned from a method, that nil is nil, as
++# File.size?'s is (they were typed Integer, and the nil raised TypeError).
++def wr(path) = File.world_readable?(path)
++def ww(path) = File.world_writable?(path)
++def sq(path) = File.size?(path)
++
++path = "/tmp/spinel_world_pred_#{Process.pid}"
++File.write(path, "x")
++File.chmod(0644, path)
++p wr(path), ww(path), sq(path)
++File.chmod(0600, path)
++p wr(path), FileTest.world_readable?(path)
++p sq(path + ".missing"), wr(path + ".missing")
++File.delete(path)
+diff --git a/test/file_world_pred_returned_nil.rb.expected b/test/file_world_pred_returned_nil.rb.expected
+new file mode 100644
+index 000000000..3c79c9098
+--- /dev/null
++++ b/test/file_world_pred_returned_nil.rb.expected
+@@ -0,0 +1,7 @@
++420
++nil
++1
++nil
++nil
++nil
++nil
+-- 
+2.43.0
+

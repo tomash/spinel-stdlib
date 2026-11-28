@@ -1,0 +1,352 @@
+From ea242b8dc61b86a440a6e27739961f42d431c4b4 Mon Sep 17 00:00:00 2001
+From: Francesco Kirchhoff <mail@frances.co>
+Date: Sat, 28 Nov 2026 14:43:38 +0000
+Subject: [PATCH 38/65] A break in the block a constructor yields to leaves new
+ with its value
+
+The constructor splice (emit_ctor_yield_inline) ran a literal block's
+`break` with no break context bound, so it raised LocalJumpError, or
+emitted a bare C break outside any loop, instead of leaving `new` with the
+break's value; it also left the caller's break context altered after the
+splice, so a later `break` in the caller's block missed its own wrapper.
+The fix is in the codegen inliners' break context: the one rule every
+splice applies to the block it makes current (a literal block addresses
+the call site's wrapper under its ensure, exception and rescue bases, a
+forwarded block keeps its own, the spliced body's breaks never target the
+caller) becomes inline_block_brk_bind, which emit_inline_call_x, the super
+splice and now the constructor splice share, and the constructor splice
+restores the caller's whole block context at its end with
+inline_block_ctx_restore in place of its field-by-field restores.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/codegen.c                                |  7 +-
+ src/codegen_call.c                           | 23 ++----
+ src/codegen_internal.h                       |  1 +
+ src/codegen_iter.c                           | 22 +++--
+ test/ctor_block_break.rb                     | 84 ++++++++++++++++++++
+ test/ctor_block_break.rb.expected            | 41 ++++++++++
+ test/ctor_block_break_self_class.rb          | 24 ++++++
+ test/ctor_block_break_self_class.rb.expected |  9 +++
+ 8 files changed, 183 insertions(+), 28 deletions(-)
+ create mode 100644 test/ctor_block_break.rb
+ create mode 100644 test/ctor_block_break.rb.expected
+ create mode 100644 test/ctor_block_break_self_class.rb
+ create mode 100644 test/ctor_block_break_self_class.rb.expected
+
+diff --git a/src/codegen.c b/src/codegen.c
+index 2f94b12b6..800bee7c3 100644
+--- a/src/codegen.c
++++ b/src/codegen.c
+@@ -17306,12 +17306,7 @@ int emit_super_inline(Compiler *c, int id, Buf *b, int indent, int as_expr) {
+   int pushed_ytgt = yield_target_push(block, saved_block, saved_bpn, saved_nren, saved_ser, saved_ebase);
+   g_block_id = block;
+   g_block_nren = (block == saved_block) ? saved_bnren : saved_nren;
+-  /* same break-context rules as emit_inline_call_x */
+-  g_block_brk_var = (block == saved_block) ? saved_bbv : saved_ser;
+-  g_block_brk_ebase = (block == saved_block) ? saved_bbe : saved_ebase;
+-  g_block_brk_exc_base = (block == saved_block) ? saved_bbexc : saved_bexc;
+-  g_block_brk_rescue_base = (block == saved_block) ? saved_bbres : saved_bres;
+-  g_brk_ser_var = NULL;
++  inline_block_brk_bind(block == saved_block);
+   g_block_param_name = m->blk_param;
+   const char *saved_ypr = g_yield_proc_ref;
+   TyKind saved_yslot = g_yield_slot_ty;
+diff --git a/src/codegen_call.c b/src/codegen_call.c
+index 2ffb20c03..76949d9f6 100644
+--- a/src/codegen_call.c
++++ b/src/codegen_call.c
+@@ -268,12 +268,10 @@ int emit_ctor_yield_inline(Compiler *c, int id, int ci, const char *rtid, Buf *b
+   InlineBlockCtx caller_bc;
+   inline_block_ctx_save(&caller_bc);
+   int saved_nren = g_nren, saved_block = g_block_id;
+-  int saved_bnren = g_block_nren, saved_yfbn = g_yield_block_fallback_nren;
++  int saved_bnren = g_block_nren;
+   const char *saved_self = g_self;
+   const char *saved_self_deref = g_self_deref;
+   int saved_emcls = g_emitting_class_id;
+-  const char *saved_bpn = g_block_param_name;
+-  int saved_yfb = g_yield_block_fallback;
+   int is_val = c->classes[ci].is_value_type;
+   /* stack-local: this ctor inliner recurses (a constructor's block may itself
+      construct), and g_self points into this buffer -- a shared static would be
+@@ -289,9 +287,6 @@ int emit_ctor_yield_inline(Compiler *c, int id, int ci, const char *rtid, Buf *b
+   const char *saved_self_fb = g_yield_self_fallback;
+   const char *saved_deref_fb = g_yield_self_deref_fallback;
+   int saved_emcls_fb = g_yield_emitting_class_fallback;
+-  const char *saved_self_fb2 = g_yield_self_fallback2;
+-  const char *saved_deref_fb2 = g_yield_self_deref_fallback2;
+-  int saved_emcls_fb2 = g_yield_emitting_class_fallback2;
+   if (!fwd_block) {
+     /* a literal block runs under this call site's self; the block that was
+        current keeps its own self one level out (see codegen_iter.c) */
+@@ -308,6 +303,9 @@ int emit_ctor_yield_inline(Compiler *c, int id, int ci, const char *rtid, Buf *b
+   /* a literal block's `return` leaves the method it is written in, which
+      may itself be spliced into its caller (its `_yretN` funnel) */
+   BlockRetHome saved_brh = block_ret_home_enter(g_block_id, saved_block);
++  /* a literal block's `break` leaves this `new` with its value: it
++     addresses the call site's wrapper, as an inlined call's block does */
++  inline_block_brk_bind(fwd_block);
+   InlineBlockCtx callee_bc;
+   inline_block_ctx_save(&callee_bc);
+   inline_block_ctx_restore(&caller_bc);
+@@ -538,19 +536,12 @@ int emit_ctor_yield_inline(Compiler *c, int id, int ci, const char *rtid, Buf *b
+ 
+   block_ret_home_leave(fwd_block ? saved_block : block, saved_brh);
+   g_nren = saved_nren;
+-  g_block_id = saved_block;
+-  g_block_nren = saved_bnren;
+-  g_yield_block_fallback_nren = saved_yfbn;
+   g_self = saved_self;
+   g_self_deref = saved_self_deref;
+   g_emitting_class_id = saved_emcls;
+-  g_block_param_name = saved_bpn;
+-  g_yield_block_fallback = saved_yfb;
+-  g_yield_self_fallback = saved_self_fb;
+-  g_yield_self_fallback2 = saved_self_fb2; g_yield_self_deref_fallback2 = saved_deref_fb2;
+-  g_yield_emitting_class_fallback2 = saved_emcls_fb2;
+-  g_yield_self_deref_fallback = saved_deref_fb;
+-  g_yield_emitting_class_fallback = saved_emcls_fb;
++  /* the caller's block context, its break context among it (a `break`
++     after this `new` in the caller's block addresses the caller's wrapper) */
++  inline_block_ctx_restore(&caller_bc);
+   view_bind_unpark(c, parked);
+   return 1;
+ }
+diff --git a/src/codegen_internal.h b/src/codegen_internal.h
+index 23c5d3077..e9b1e20c6 100644
+--- a/src/codegen_internal.h
++++ b/src/codegen_internal.h
+@@ -749,6 +749,7 @@ typedef struct {
+ } InlineBlockCtx;
+ void inline_block_ctx_save(InlineBlockCtx *s);
+ void inline_block_ctx_restore(const InlineBlockCtx *s);
++void inline_block_brk_bind(int forwarded);
+ 
+ void block_ret_home_leave(int block, BlockRetHome old);
+ extern const char *g_yield_self_fallback;        /* see codegen_util.c */
+diff --git a/src/codegen_iter.c b/src/codegen_iter.c
+index 6fe4e57dd..ec2cc4f18 100644
+--- a/src/codegen_iter.c
++++ b/src/codegen_iter.c
+@@ -200,6 +200,21 @@ void inline_block_ctx_restore(const InlineBlockCtx *s) {
+   g_block_brk_var = s->brk_var; g_brk_ser_var = s->ser_var; g_block_brk_ebase = s->brk_ebase;
+   g_block_brk_exc_base = s->brk_exc_base; g_block_brk_rescue_base = s->brk_rescue_base;
+ }
++/* The break context a splice gives the block it makes current, the one
++   rule of every inliner (emit_inline_call_x, the super splice,
++   emit_ctor_yield_inline): a literal block's top-level `break` leaves the
++   spliced call, so it addresses the call site's wrapper (g_brk_ser_var as
++   the splice starts) under the call site's ensure, exception and rescue
++   bases; a forwarded block (`&b` of the method spliced around it) keeps
++   the context it was written under. The spliced body's own breaks (a
++   while inside the method) never target the caller. */
++void inline_block_brk_bind(int forwarded) {
++  if (!forwarded) {
++    g_block_brk_var = g_brk_ser_var; g_block_brk_ebase = g_brk_ensure_base;
++    g_block_brk_exc_base = g_brk_exc_base; g_block_brk_rescue_base = g_brk_rescue_base;
++  }
++  g_brk_ser_var = NULL;
++}
+ /* Entry `fe` is the block a splice makes current: its own yields bind its
+    lowered context (the spliced block's was what the fallback held), and
+    its target, when recorded, becomes the fallback with that target's own
+@@ -1026,12 +1041,7 @@ int emit_inline_call_x(Compiler *c, int id, Buf *b, int indent, int as_expr) {
+   g_yield_slot_ty = TY_UNKNOWN;        /* set to the inline's return type below */
+   /* the literal block binds to THIS call site's break scope; a forwarded
+      BlockArgumentNode block keeps its original definition-site scope */
+-  g_block_brk_var = (block == saved_block) ? saved_bbv : saved_ser;
+-  g_block_brk_ebase = (block == saved_block) ? saved_bbe : saved_ebase;
+-  g_block_brk_exc_base = (block == saved_block) ? saved_bbexc : saved_bexc;
+-  g_block_brk_rescue_base = (block == saved_block) ? saved_bbres : saved_bres;
+-  /* the METHOD BODY's own breaks (a while inside m) never target the caller */
+-  g_brk_ser_var = NULL;
++  inline_block_brk_bind(block == saved_block);
+   g_block_param_name = m->blk_param;
+   BlockRetHome saved_brh = block_ret_home_enter(block, saved_block);
+   /* The receiver, the `&callable` and the arguments below are call-site
+diff --git a/test/ctor_block_break.rb b/test/ctor_block_break.rb
+new file mode 100644
+index 000000000..bfe403161
+--- /dev/null
++++ b/test/ctor_block_break.rb
+@@ -0,0 +1,84 @@
++# A `break` in the block a yielding initialize runs leaves `new` with the
++# break's value, and a yield whose block leaves by a jump hands no value.
++
++class Bare
++  attr_reader :b
++  def initialize; @b = yield; end
++end
++class Given
++  attr_reader :b
++  def initialize = (@b = block_given? ? yield : :none)
++end
++class Looped
++  attr_reader :b
++  def initialize; @b = []; 3.times { |i| @b << yield(i) }; end
++end
++class Parent
++  attr_reader :b
++  def initialize; @b = yield; end
++end
++class Child < Parent
++  def initialize; super; @c = 1; end
++end
++class Amp
++  attr_reader :b
++  def initialize(&b); @b = b.call; end
++end
++class Args
++  attr_reader :b
++  def initialize(a, k: 1); @b = yield(a + k); end
++end
++class Guarded
++  attr_reader :b
++  def initialize
++    @b = yield
++  ensure
++    $ens = :ens
++  end
++end
++class Twice
++  attr_reader :b
++  def twice = yield
++  def initialize; @b = twice { yield }; end
++end
++class Sub < Given; end
++S = Struct.new(:a) do
++  def initialize; super(yield); end
++end
++C = Class.new do
++  attr_reader :b
++  def initialize; @b = yield; end
++end
++
++def show(x) = (x.respond_to?(:b) && !x.is_a?(String) ? [:obj, x.b] : x)
++
++$c = true
++p Bare.new { break :b }, Given.new { break :g }, Looped.new { |i| break i * 10 if i == 1; i }
++p Child.new { break :c }, Amp.new { break :a }, Args.new(1, k: 2) { |v| break v * 2 }
++p Bare.new { break }, Given.new { break nil }, Given.new { break 1, 2 }
++p show(Given.new { break :b if $c; 3 })
++$c = false
++p show(Given.new { break :b if $c; 3 }), show(Looped.new { |i| i }), show(Args.new(1) { |v| v })
++v = ARGV.empty? ? 1 : "s"
++w = ARGV.empty? ? nil : 2
++p Given.new { break v }, Given.new { break w }, Given.new { break w }.nil?
++p [show(Given.new { break :a }), show(Given.new { 3 })], [Bare.new { break :x }, Bare.new { break :y }]
++def mk_tail = Given.new { break :t }
++p mk_tail
++x = Given.new { break 4 }
++p x + 1, "v=#{Given.new { break 7 }}", Given.new { break nil }&.b, Given.new { 2 }&.b
++p show(Guarded.new { break :e }), $ens
++p show(Twice.new { break :l2 }), show(Twice.new { 2 })
++p show(Sub.new { break :z }), show(Sub.new { 1 })
++p S.new { break :s }, S.new { 1 }.a, C.new { break :k }, C.new { 2 }.b
++p show(Bare.new { Bare.new { break :inner }; 3 }), show(Bare.new { Bare.new { 1 }; break :outer })
++p [1, 2].map { |i| show(Given.new { break i if i == 1; i * 10 }) }
++[1, 2].each { |i| p Given.new { break i } }
++l = -> { Given.new { break :lb } }
++p l.call, l.call
++def ret_m
++  Given.new { return :r }
++  :no
++end
++p ret_m
++
+diff --git a/test/ctor_block_break.rb.expected b/test/ctor_block_break.rb.expected
+new file mode 100644
+index 000000000..9bec96463
+--- /dev/null
++++ b/test/ctor_block_break.rb.expected
+@@ -0,0 +1,41 @@
++:b
++:g
++10
++:c
++:a
++6
++nil
++nil
++[1, 2]
++:b
++[:obj, 3]
++[:obj, [0, 1, 2]]
++[:obj, 2]
++1
++nil
++true
++[:a, [:obj, 3]]
++[:x, :y]
++:t
++5
++"v=7"
++nil
++2
++:e
++:ens
++:l2
++[:obj, 2]
++:z
++[:obj, 1]
++:s
++1
++:k
++2
++[:obj, 3]
++:outer
++[1, [:obj, 20]]
++1
++2
++:lb
++:lb
++:r
+diff --git a/test/ctor_block_break_self_class.rb b/test/ctor_block_break_self_class.rb
+new file mode 100644
+index 000000000..bd132620f
+--- /dev/null
++++ b/test/ctor_block_break_self_class.rb
+@@ -0,0 +1,24 @@
++# A `break` in the block of `self.class.new` in an instance method leaves
++# the `new` with its value, one and two calls down, and on a Class.new class.
++
++class Maker
++  attr_reader :b
++  def initialize = (@b = block_given? ? yield : :none)
++  def mk(c) = self.class.new { break :inst if c; 4 }
++  def go(c) = mk(c)
++  def tail = self.class.new { break :tail }
++end
++class Plain
++  attr_reader :b
++  def initialize; @b = yield if block_given?; end
++  def mk = self.class.new { break :plain }
++end
++K = Class.new do
++  attr_reader :b
++  def initialize = (@b = block_given? ? yield : :none)
++  def mk = self.class.new { break :anon }
++end
++
++p Maker.new.mk(true), Maker.new.mk(false).b, Maker.new.go(true), Maker.new.go(false).b
++p Maker.new.tail, [Maker.new.tail, Maker.new.mk(false).b]
++p Plain.new.mk, K.new.mk, K.new { 5 }.b
+diff --git a/test/ctor_block_break_self_class.rb.expected b/test/ctor_block_break_self_class.rb.expected
+new file mode 100644
+index 000000000..e73a8d708
+--- /dev/null
++++ b/test/ctor_block_break_self_class.rb.expected
+@@ -0,0 +1,9 @@
++:inst
++4
++:inst
++4
++:tail
++[:tail, 4]
++:plain
++:anon
++5
+-- 
+2.43.0
+

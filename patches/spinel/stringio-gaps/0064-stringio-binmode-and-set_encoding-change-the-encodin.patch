@@ -1,7 +1,7 @@
 From e49d5e78ea7fb2d6000f5303d5b0e227572d2f10 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 17:52:15 +0100
-Subject: [PATCH 2/3] stringio: binmode and set_encoding change the encoding,
+Subject: [PATCH 64/65] stringio: binmode and set_encoding change the encoding,
  ungetc of a non-String is a TypeError
 
 #binmode and #set_encoding answered self and changed nothing, so a

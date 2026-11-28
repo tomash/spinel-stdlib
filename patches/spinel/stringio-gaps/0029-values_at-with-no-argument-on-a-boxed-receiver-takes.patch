@@ -1,0 +1,92 @@
+From 4312c712f2dc5fbc2366b788d8cff2467fc99c72 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sat, 28 Nov 2026 23:43:20 +0900
+Subject: [PATCH 29/65] values_at with no argument on a boxed receiver takes
+ the poly arm
+
+A boxed receiver's values_at with arguments goes through
+sp_poly_arr_values_at, which answers for an Array, a Hash and a Struct.
+With no argument the Array and Hash faces of the name claimed the call,
+and a Struct (a local a write that never runs widened) raised
+NoMethodError where CRuby answers []. The two zero-argument face rows go,
+and the arm takes the call with no index as with some.
+
+Fixes #12794
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/codegen_call_poly.c                         |  7 +++++--
+ src/types.c                                     |  2 +-
+ test/boxed_struct_values_at_no_args.rb          | 16 ++++++++++++++++
+ test/boxed_struct_values_at_no_args.rb.expected |  5 +++++
+ 4 files changed, 27 insertions(+), 3 deletions(-)
+ create mode 100644 test/boxed_struct_values_at_no_args.rb
+ create mode 100644 test/boxed_struct_values_at_no_args.rb.expected
+
+diff --git a/src/codegen_call_poly.c b/src/codegen_call_poly.c
+index abf7b5cd3..a512d9b72 100644
+--- a/src/codegen_call_poly.c
++++ b/src/codegen_call_poly.c
+@@ -171,8 +171,11 @@ int emit_call_poly_builtin_arms(Compiler *c, int id, Buf *b, const NodeTable *nt
+     emit_boxed_array_read(c, id, recv, name, argv[0], "sp_poly_arr_sample_n", BOPE_BOXED_ARRAY_ONLY, 0, b);
+     return 1;
+   }
+-  /* values_at takes any number of indices; collect them into a poly array. */
+-  if (recv >= 0 && rt == TY_POLY && argc >= 1 && nt_ref(nt, id, "block") < 0 &&
++  /* values_at takes any number of indices, none too (`s.values_at` answers
++     []; the arm serves a Struct as an Array or a Hash, where the Array and
++     Hash faces alone left a Struct to NoMethodError); collect them into a
++     poly array. */
++  if (recv >= 0 && rt == TY_POLY && argc >= 0 && nt_ref(nt, id, "block") < 0 &&
+       sp_streq(name, "values_at")) {
+     if (!poly_name_user_claimed(c, name, argc)) {
+       int ti9 = ++g_tmp;
+diff --git a/src/types.c b/src/types.c
+index 47a43c032..1a049b3af 100644
+--- a/src/types.c
++++ b/src/types.c
+@@ -155,7 +155,7 @@ static const PolyFace ty_poly_face_tbl[] = {
+      (`x.merge(*hs)` passed the list itself, a TypeError): the typed
+      emitter spreads them. A plain merge keeps its boxed arm. */
+   {"merge", PF_HASH | PF_SPREAD | PF_SPREAD_ONLY, 0, -1, -1},
+-  {"values_at", PF_ARRAY, 0, 0, 0}, {"values_at", PF_HASH, 0, 0, 0},
++
+   {"union", PF_ARRAY, 0, 0, 0}, {"difference", PF_ARRAY, 0, 0, 0}, {"intersection", PF_ARRAY, 0, 0, 0},
+   {"zip", PF_ARRAY | PF_HASH | PF_RANGE, 0, 0, 0},
+   {"index", PF_ARRAY | PF_STRING, 0, 0, 0}, {"rindex", PF_ARRAY | PF_STRING, 0, 0, 0},
+diff --git a/test/boxed_struct_values_at_no_args.rb b/test/boxed_struct_values_at_no_args.rb
+new file mode 100644
+index 000000000..037eab60a
+--- /dev/null
++++ b/test/boxed_struct_values_at_no_args.rb
+@@ -0,0 +1,16 @@
++# values_at with no argument on a Struct held boxed (a local a write that
++# never runs widens): [] as CRuby answers, through the poly arm that serves a
++# Struct as it serves an Array or a Hash (the Array and Hash faces alone left
++# the Struct to NoMethodError).
++S = Struct.new(:a, :b)
++s = S.new(1, 2)
++s = "" if ARGV.size > 99
++p s.values_at
++p s.values_at(0)
++p s.values_at(1, 0)
++a = [7, 8]
++a = nil if ARGV.size > 99
++p a.values_at
++h = { k: 1 }
++h = 2 if ARGV.size > 99
++p h.values_at
+diff --git a/test/boxed_struct_values_at_no_args.rb.expected b/test/boxed_struct_values_at_no_args.rb.expected
+new file mode 100644
+index 000000000..f496bebb5
+--- /dev/null
++++ b/test/boxed_struct_values_at_no_args.rb.expected
+@@ -0,0 +1,5 @@
++[]
++[1]
++[2, 1]
++[]
++[]
+-- 
+2.43.0
+

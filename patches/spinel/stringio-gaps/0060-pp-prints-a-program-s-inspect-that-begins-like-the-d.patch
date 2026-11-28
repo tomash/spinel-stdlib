@@ -1,0 +1,76 @@
+From ed79bc876327aa62e513a6236160e592dce2b5e0 Mon Sep 17 00:00:00 2001
+From: "Yukihiro \"Matz\" Matsumoto" <matz@ruby.or.jp>
+Date: Sun, 29 Nov 2026 04:10:59 +0900
+Subject: [PATCH 60/65] pp prints a program's inspect that begins like the
+ default one
+
+pp told the default Object#inspect by its "#<Name:0x" prefix, so a
+program's inspect built from to_s ("#<Conn:0x... redacted>", a
+connection hiding its secret) was taken for the default and the instance
+variables were printed instead. The default form goes on with ">" alone
+or " @ivar=" after the address; anything else is the program's own text.
+
+Fixes #12848
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ packages/pp/pp.rb                             |  3 +++
+ .../pp/test/pp_custom_inspect_from_to_s.rb    | 21 +++++++++++++++++++
+ .../pp_custom_inspect_from_to_s.rb.expected   |  3 +++
+ 3 files changed, 27 insertions(+)
+ create mode 100644 packages/pp/test/pp_custom_inspect_from_to_s.rb
+ create mode 100644 packages/pp/test/pp_custom_inspect_from_to_s.rb.expected
+
+diff --git a/packages/pp/pp.rb b/packages/pp/pp.rb
+index c4cc4b66d..868428d9f 100644
+--- a/packages/pp/pp.rb
++++ b/packages/pp/pp.rb
+@@ -118,6 +118,9 @@ class PP < PrettyPrint
+     return nil unless ins.start_with?(head)
+     i = head.length
+     i += 1 while i < ins.length && ins[i] != " " && ins[i] != ">"
++    # the default form goes on with ">" alone or " @ivar=": a program's
++    # inspect built from to_s ("#<Conn:0x... redacted>") is its own
++    return nil unless (ins[i] == ">" && i + 1 == ins.length) || ins[i, 2] == " @"
+     ins[0, i]
+   end
+ 
+diff --git a/packages/pp/test/pp_custom_inspect_from_to_s.rb b/packages/pp/test/pp_custom_inspect_from_to_s.rb
+new file mode 100644
+index 000000000..a3a09f11a
+--- /dev/null
++++ b/packages/pp/test/pp_custom_inspect_from_to_s.rb
+@@ -0,0 +1,21 @@
++# pp of an object whose own inspect is built from to_s ("#<Conn:0x... redacted>")
++# prints that inspect, as CRuby does; the default form (">" alone or " @ivar="
++# after the address) is still laid out by instance variables. pp took the
++# prefix for the default inspect and printed the instance variables.
++require "pp"
++class Conn
++  def initialize(secret)
++    @secret = secret
++  end
++  def inspect
++    "#{to_s.chomp(">")} redacted>"
++  end
++end
++c = Conn.new("example-secret")
++puts c.pretty_inspect.sub(/0x[0-9a-f]+/, "0xX")
++class Plain
++  def initialize = @v = 1
++end
++puts Plain.new.pretty_inspect.sub(/0x[0-9a-f]+/, "0xX")
++class Bare; end
++puts Bare.new.pretty_inspect.sub(/0x[0-9a-f]+/, "0xX")
+diff --git a/packages/pp/test/pp_custom_inspect_from_to_s.rb.expected b/packages/pp/test/pp_custom_inspect_from_to_s.rb.expected
+new file mode 100644
+index 000000000..de088f44f
+--- /dev/null
++++ b/packages/pp/test/pp_custom_inspect_from_to_s.rb.expected
+@@ -0,0 +1,3 @@
++#<Conn:0xX redacted>
++#<Plain:0xX @v=1>
++#<Bare:0xX>
+-- 
+2.43.0
+
