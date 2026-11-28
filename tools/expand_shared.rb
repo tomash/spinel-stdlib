@@ -28,7 +28,8 @@
 # require_relative's (shared/*.rb, ../shared/*.rb), and nested
 # it_behaves_like inside a shared body expand too (depth 4). Inline shared
 # describes are then removed from the spec file. `@method` is substituted
-# with the literal so `obj.send(@method, ...)` is a literal send.
+# with the literal so `obj.send(@method, ...)` is a literal send. Chained
+# predicates (`x.should.eos?`) are rewritten too (rewrite_predicates).
 require "prism"
 require "fileutils"
 
@@ -117,7 +118,25 @@ def expand(src, shared, depth)
   out.force_encoding(Encoding::UTF_8)
 end
 
+# `x.should.pred?(args)` -> `(!!(x.pred?(args))).should == true` (should_not: false).
+# mspec_lite answers a fixed list of chained predicates (it can't have a
+# method_missing spinel compiles), so `@s.should.eos?` was a NoMethodError
+# under CRuby too and the example harness skew. mspec passes on a truthy
+# answer, hence the `!!`. Single-line forms only.
+PRED_RE = /^(\s*)(\S.*?)\.should(_not)?\.([a-z_][a-z0-9_]*\?)(\(.*\))?\s*$/
+def rewrite_predicates(src)
+  n = 0
+  out = src.lines.map do |l|
+    m = PRED_RE.match(l)
+    next l unless m && !m[2].start_with?("#") && !m[2].include?(".should")
+    n += 1
+    "#{m[1]}(!!(#{m[2]}.#{m[4]}#{m[5]})).should == #{m[3] ? "false" : "true"}\n"
+  end.join
+  [out, n]
+end
+
 n_files = n_calls = 0
+n_preds = 0
 Dir[File.join(out_dir, "**", "*_spec.rb")].sort.each do |path|
   src = File.read(path, encoding: "UTF-8")
   next unless src.include?("it_behaves_like") || src.include?("shared: true")
@@ -128,4 +147,11 @@ Dir[File.join(out_dir, "**", "*_spec.rb")].sort.each do |path|
   n_files += 1
   n_calls += calls
 end
-puts "expand_shared: #{n_calls} it_behaves_like in #{n_files} files"
+Dir[File.join(out_dir, "**", "*_spec.rb")].sort.each do |path|
+  src = File.read(path, encoding: "UTF-8")
+  out, n = rewrite_predicates(src)
+  next if n.zero?
+  File.write(path, out)
+  n_preds += n
+end
+puts "expand_shared: #{n_calls} it_behaves_like in #{n_files} files, #{n_preds} chained predicates rewritten"

@@ -1,0 +1,270 @@
+append_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+append_spec__002	HARNESS-SKEW	MSPEC-DONE pass=1 fail=1
+append_spec__003	REJECT	unsupported native method `sp_StringScanner_concat` argument 1 (declared  `<<`
+append_spec__004	HARNESS-SKEW	crash
+beginning_of_line_spec__001	ERROR	rc=1 undefined method 'beginning_of_line?' for an instance of StringScanner (NoMethodError)
+beginning_of_line_spec__002	ERROR	rc=1 undefined method 'beginning_of_line?' for an instance of StringScanner (NoMethodError)
+bol_spec__001	REJECT	unsupported call `instance_method`
+captures_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+captures_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+captures_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+captures_spec__004	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+captures_spec__005	HARNESS-SKEW	crash
+charpos_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+charpos_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+check_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+check_spec__002	PASS	MSPEC-DONE pass=5 fail=0
+check_spec__003	HARNESS-SKEW	crash
+check_spec__004	HARNESS-SKEW	crash
+check_spec__005	HARNESS-SKEW	crash
+check_spec__006	HARNESS-SKEW	crash
+check_spec__007	HARNESS-SKEW	crash
+check_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+check_spec__009	HARNESS-SKEW	crash
+check_spec__010	HARNESS-SKEW	crash
+check_until_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+check_until_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+check_until_spec__003	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+check_until_spec__004	HARNESS-SKEW	crash
+check_until_spec__005	HARNESS-SKEW	crash
+check_until_spec__006	HARNESS-SKEW	crash
+check_until_spec__007	HARNESS-SKEW	crash
+check_until_spec__008	HARNESS-SKEW	crash
+check_until_spec__009	HARNESS-SKEW	crash
+check_until_spec__010	HARNESS-SKEW	crash
+check_until_spec__011	HARNESS-SKEW	crash
+check_until_spec__012	HARNESS-SKEW	crash
+check_until_spec__013	HARNESS-SKEW	crash
+check_until_spec__014	HARNESS-SKEW	crash
+concat_spec__001	REJECT	unsupported call `instance_method`
+dup_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+dup_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+dup_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+dup_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+element_reference_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+element_reference_spec__002	PASS	MSPEC-DONE pass=7 fail=0
+element_reference_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+element_reference_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+element_reference_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+element_reference_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+element_reference_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+element_reference_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+element_reference_spec__009	PASS	MSPEC-DONE pass=6 fail=0
+eos_spec__001	HARNESS-SKEW	crash
+eos_spec__002	HARNESS-SKEW	crash
+exist_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+exist_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+exist_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+exist_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+exist_spec__005	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+exist_spec__006	HARNESS-SKEW	crash
+exist_spec__007	HARNESS-SKEW	crash
+exist_spec__008	HARNESS-SKEW	crash
+exist_spec__009	HARNESS-SKEW	crash
+exist_spec__010	HARNESS-SKEW	crash
+exist_spec__011	HARNESS-SKEW	crash
+exist_spec__012	HARNESS-SKEW	crash
+exist_spec__013	HARNESS-SKEW	crash
+exist_spec__014	HARNESS-SKEW	crash
+exist_spec__015	HARNESS-SKEW	crash
+fixed_anchor_spec__001	HARNESS-SKEW	crash
+fixed_anchor_spec__002	HARNESS-SKEW	crash
+get_byte_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+get_byte_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+get_byte_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+get_byte_spec__004	HARNESS-SKEW	crash
+get_byte_spec__005	HARNESS-SKEW	crash
+get_byte_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+get_byte_spec__007	HARNESS-SKEW	crash
+get_byte_spec__008	HARNESS-SKEW	crash
+getch_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+getch_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+getch_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
+getch_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+getch_spec__005	HARNESS-SKEW	crash
+getch_spec__006	HARNESS-SKEW	crash
+getch_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+getch_spec__008	HARNESS-SKEW	crash
+getch_spec__009	HARNESS-SKEW	crash
+getch_spec__010	HARNESS-SKEW	crash
+initialize_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+initialize_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+initialize_spec__003	HARNESS-SKEW	crash
+initialize_spec__004	HARNESS-SKEW	crash
+inspect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+inspect_spec__002	FAIL	MSPEC-DONE pass=0 fail=3
+matched_size_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+matched_size_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+matched_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+matched_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+matched_spec__003	REJECT	Class.new(String) without a block is not supported yet (the call makes its class at run time); declare it as `class Name < String`
+matched_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+matched_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+match_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+match_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+match_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+match_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+match_spec__005	HARNESS-SKEW	crash
+match_spec__006	HARNESS-SKEW	crash
+must_C_version_spec__001	REJECT	undefined method 'must_C_version' for a Class
+named_captures_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+named_captures_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+named_captures_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+named_captures_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+peek_byte_spec__001	HARNESS-SKEW	crash
+peek_byte_spec__002	HARNESS-SKEW	crash
+peek_byte_spec__003	HARNESS-SKEW	crash
+peek_byte_spec__004	HARNESS-SKEW	crash
+peek_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+peek_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+peek_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
+peek_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+peek_spec__005	REJECT	Class.new(String) without a block is not supported yet (the call makes its class at run time); declare it as `class Name < String`
+pointer_spec__001	REJECT	unsupported call `instance_method`
+pointer_spec__002	REJECT	unsupported call `instance_method`
+pos_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+pos_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+pos_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+pos_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+pos_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+pos_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+pos_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+pos_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+post_match_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+post_match_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+post_match_spec__003	REJECT	Class.new(String) without a block is not supported yet (the call makes its class at run time); declare it as `class Name < String`
+pre_match_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+pre_match_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+pre_match_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+pre_match_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+pre_match_spec__005	REJECT	Class.new(String) without a block is not supported yet (the call makes its class at run time); declare it as `class Name < String`
+reset_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+rest_size_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+rest_size_spec__002	PASS	MSPEC-DONE pass=5 fail=0
+rest_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+rest_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+rest_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+rest_spec__004	REJECT	Class.new(String) without a block is not supported yet (the call makes its class at run time); declare it as `class Name < String`
+rest_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+rest_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+rest_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+scan_byte_spec__001	HARNESS-SKEW	crash
+scan_byte_spec__002	HARNESS-SKEW	crash
+scan_byte_spec__003	HARNESS-SKEW	crash
+scan_byte_spec__004	HARNESS-SKEW	crash
+scan_byte_spec__005	HARNESS-SKEW	crash
+scan_byte_spec__006	HARNESS-SKEW	crash
+scan_byte_spec__007	HARNESS-SKEW	crash
+scan_byte_spec__008	HARNESS-SKEW	crash
+scan_byte_spec__009	HARNESS-SKEW	crash
+scan_byte_spec__010	HARNESS-SKEW	crash
+scan_full_spec__001	ERROR	rc=1 undefined method 'scan_full' for an instance of StringScanner (NoMethodError)
+scan_full_spec__002	ERROR	rc=1 undefined method 'scan_full' for an instance of StringScanner (NoMethodError)
+scan_full_spec__003	ERROR	rc=1 undefined method 'scan_full' for an instance of StringScanner (NoMethodError)
+scan_full_spec__004	ERROR	rc=1 undefined method 'scan_full' for an instance of StringScanner (NoMethodError)
+scan_full_spec__005	HARNESS-SKEW	crash
+scan_full_spec__006	HARNESS-SKEW	crash
+scan_integer_spec__001	HARNESS-SKEW	crash
+scan_integer_spec__002	HARNESS-SKEW	crash
+scan_integer_spec__003	HARNESS-SKEW	crash
+scan_integer_spec__004	HARNESS-SKEW	crash
+scan_integer_spec__005	HARNESS-SKEW	crash
+scan_integer_spec__006	HARNESS-SKEW	crash
+scan_integer_spec__007	HARNESS-SKEW	crash
+scan_integer_spec__008	HARNESS-SKEW	crash
+scan_integer_spec__009	HARNESS-SKEW	crash
+scan_integer_spec__010	HARNESS-SKEW	crash
+scan_integer_spec__011	HARNESS-SKEW	crash
+scan_integer_spec__012	HARNESS-SKEW	crash
+scan_integer_spec__013	HARNESS-SKEW	crash
+scan_integer_spec__014	HARNESS-SKEW	crash
+scan_integer_spec__015	HARNESS-SKEW	crash
+scan_integer_spec__016	HARNESS-SKEW	crash
+scan_integer_spec__017	HARNESS-SKEW	crash
+scan_integer_spec__018	HARNESS-SKEW	crash
+scan_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+scan_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+scan_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+scan_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+scan_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+scan_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+scan_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+scan_spec__008	PASS	MSPEC-DONE pass=3 fail=0
+scan_spec__009	PASS	MSPEC-DONE pass=2 fail=0
+scan_spec__010	HARNESS-SKEW	MSPEC-DONE pass=2 fail=1
+scan_spec__011	HARNESS-SKEW	crash
+scan_spec__012	HARNESS-SKEW	crash
+scan_spec__013	PASS	MSPEC-DONE pass=4 fail=0
+scan_spec__014	FAIL	MSPEC-DONE pass=2 fail=1
+scan_spec__015	FAIL	MSPEC-DONE pass=1 fail=1
+scan_until_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+scan_until_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+scan_until_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+scan_until_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+scan_until_spec__005	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+scan_until_spec__006	HARNESS-SKEW	crash
+scan_until_spec__007	HARNESS-SKEW	crash
+scan_until_spec__008	HARNESS-SKEW	crash
+scan_until_spec__009	HARNESS-SKEW	crash
+scan_until_spec__010	HARNESS-SKEW	crash
+scan_until_spec__011	HARNESS-SKEW	crash
+scan_until_spec__012	HARNESS-SKEW	crash
+scan_until_spec__013	HARNESS-SKEW	crash
+scan_until_spec__014	HARNESS-SKEW	crash
+scan_until_spec__015	HARNESS-SKEW	crash
+scan_until_spec__016	HARNESS-SKEW	crash
+search_full_spec__001	ERROR	rc=1 undefined method 'search_full' for an instance of StringScanner (NoMethodError)
+search_full_spec__002	ERROR	rc=1 undefined method 'search_full' for an instance of StringScanner (NoMethodError)
+search_full_spec__003	ERROR	rc=1 undefined method 'search_full' for an instance of StringScanner (NoMethodError)
+search_full_spec__004	ERROR	rc=1 undefined method 'search_full' for an instance of StringScanner (NoMethodError)
+search_full_spec__005	ERROR	rc=1 undefined method 'search_full' for an instance of StringScanner (NoMethodError)
+search_full_spec__006	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+search_full_spec__007	HARNESS-SKEW	crash
+search_full_spec__008	HARNESS-SKEW	crash
+search_full_spec__009	HARNESS-SKEW	crash
+search_full_spec__010	HARNESS-SKEW	crash
+search_full_spec__011	HARNESS-SKEW	crash
+search_full_spec__012	HARNESS-SKEW	crash
+search_full_spec__013	HARNESS-SKEW	crash
+search_full_spec__014	HARNESS-SKEW	crash
+search_full_spec__015	HARNESS-SKEW	crash
+search_full_spec__016	HARNESS-SKEW	crash
+size_spec__001	ERROR	rc=1 undefined method 'size' for an instance of StringScanner (NoMethodError)
+size_spec__002	ERROR	rc=1 undefined method 'size' for an instance of StringScanner (NoMethodError)
+skip_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+skip_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+skip_spec__003	HARNESS-SKEW	crash
+skip_spec__004	HARNESS-SKEW	crash
+skip_until_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+skip_until_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+skip_until_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+skip_until_spec__004	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+skip_until_spec__005	HARNESS-SKEW	crash
+skip_until_spec__006	HARNESS-SKEW	crash
+skip_until_spec__007	HARNESS-SKEW	crash
+skip_until_spec__008	HARNESS-SKEW	crash
+skip_until_spec__009	HARNESS-SKEW	crash
+skip_until_spec__010	HARNESS-SKEW	crash
+skip_until_spec__011	HARNESS-SKEW	crash
+skip_until_spec__012	HARNESS-SKEW	crash
+skip_until_spec__013	HARNESS-SKEW	crash
+skip_until_spec__014	HARNESS-SKEW	crash
+skip_until_spec__015	HARNESS-SKEW	crash
+string_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+string_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+string_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+string_spec__004	HARNESS-SKEW	crash
+terminate_spec__001	HARNESS-SKEW	crash
+unscan_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+unscan_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+unscan_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+values_at_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+values_at_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+values_at_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+values_at_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+values_at_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+values_at_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+values_at_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+values_at_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+values_at_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+values_at_spec__010	PASS	MSPEC-DONE pass=1 fail=0
