@@ -64,7 +64,8 @@ class Integer
     [2,3,5,7,11,13,17,19,23,29,31,37],
     [2,3,5,7,11,13,17,19,23,29,31,37,41],
   ].map!(&:freeze).freeze
-  private_constant :MILLER_RABIN_BASES
+  # spinel: not private_constant -- a private constant of a builtin class read
+  # from the class's own reopened method raises NameError (upstream-issues.md)
 
   private def miller_rabin_bases
     # Miller-Rabin's complexity is O(k log^3n).
@@ -104,14 +105,24 @@ class Integer
     end
 
     self_minus_1 = self-1
-    bases.each do |a|
-      x = a.pow(d, self)
-      next if x == 1 || x == self_minus_1 || a == self
+    # spinel: an index loop, not `bases.each do |a| ... end` -- in prime.rb's
+    # context the block became a proc whose captured Integer self was typed
+    # `sp_Integer *` in the C (docs/upstream-issues.md, "sp_Integer").
+    n = self
+    bases.size.times do |i|
+      a = bases[i]
+      x = a.pow(d, n)
+      next if x == 1 || x == self_minus_1 || a == n
 
-      return false if r.times do
-        x = x.pow(2, self)
-        break if x == self_minus_1
+      witness = true
+      r.times do
+        x = x.pow(2, n)
+        if x == self_minus_1
+          witness = false
+          break
+        end
       end
+      return false if witness
     end
     true
   end
@@ -120,7 +131,11 @@ class Integer
   #
   # See +Prime+#each for more details.
   def Integer.each_prime(ubound, &block) # :yields: prime
-    Prime.each(ubound, &block)
+    # spinel: yields in place of passing &block on -- a block forwarded from
+    # this singleton method of Integer was refused when it captured a local
+    # of its caller (upstream-issues.md)
+    return Prime.each(ubound) unless block
+    Prime.each(ubound) { |prime| yield prime }
   end
 end
 
@@ -362,38 +377,29 @@ class Prime
       @ubound
     end
 
-    # returns the next pseudo-prime number, and move the internal
-    # position forward.
-    #
-    # +PseudoPrimeGenerator+#succ raises +NotImplementedError+.
-    def succ
-      raise NotImplementedError, "need to define `succ'"
-    end
-
-    # alias of +succ+.
-    def next
-      raise NotImplementedError, "need to define `next'"
-    end
-
-    # Rewinds the internal position for enumeration.
-    #
-    # See +Enumerator+#rewind.
-    def rewind
-      raise NotImplementedError, "need to define `rewind'"
-    end
+    # spinel: CRuby's PseudoPrimeGenerator defines succ, next and rewind as
+    # stubs that raise NotImplementedError, for subclasses to override. A
+    # raising stub is typed nil, and a call through it that a subclass
+    # answers with an Integer was miscompiled (docs/upstream-issues.md,
+    # "raising stub"), so the stubs are left out: calling one on a bare
+    # PseudoPrimeGenerator is a NoMethodError here.
 
     # Iterates the given block for each prime number.
     def each
       return self.dup unless block_given?
+      # spinel: `while true` where CRuby's has `loop do`: the generators' succ
+      # never raises StopIteration, and a `break` out of the caller's block
+      # crashed in loop's StopIteration rescue (docs/upstream-issues.md,
+      # "break through loop").
       if @ubound
         last_value = nil
-        loop do
+        while true
           prime = succ
           break last_value if prime > @ubound
           last_value = yield prime
         end
       else
-        loop do
+        while true
           yield succ
         end
       end
@@ -401,7 +407,10 @@ class Prime
 
     # see +Enumerator+#with_index.
     def with_index(offset = 0, &block)
-      return enum_for(:with_index, offset) { Float::INFINITY } unless block
+      # spinel: Enumerator.new where CRuby's has enum_for(:with_index, offset)
+      # { Float::INFINITY } (enum_for with arguments is refused). Same values;
+      # #size of it raises NotImplementedError here, Infinity in CRuby.
+      return Enumerator.new(Float::INFINITY) { |y| with_index(offset) { |pr, i| y.yield pr, i } } unless block
       return each_with_index(&block) if offset == 0
 
       each do |prime|
@@ -412,7 +421,8 @@ class Prime
 
     # see +Enumerator+#with_object.
     def with_object(obj)
-      return enum_for(:with_object, obj) { Float::INFINITY } unless block_given?
+      # spinel: as with_index above
+      return Enumerator.new(Float::INFINITY) { |y| with_object(obj) { |pr, o| y.yield pr, o } } unless block_given?
       each do |prime|
         yield prime, obj
       end
@@ -438,6 +448,7 @@ class Prime
     end
     def rewind
       initialize
+      nil # spinel: rewind's value was `initialize`'s, void in the C (upstream-issues.md); it is nil in CRuby too
     end
     alias next succ
   end
@@ -455,6 +466,7 @@ class Prime
     end
     def rewind
       initialize
+      nil # spinel: rewind's value was `initialize`'s, void in the C (upstream-issues.md); it is nil in CRuby too
     end
     alias next succ
   end
@@ -488,6 +500,7 @@ class Prime
     alias next succ
     def rewind
       initialize
+      nil # spinel: rewind's value was `initialize`'s, void in the C (upstream-issues.md); it is nil in CRuby too
     end
   end
 
