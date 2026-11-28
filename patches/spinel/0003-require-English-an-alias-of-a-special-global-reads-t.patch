@@ -1,0 +1,588 @@
+From e80231f893b885f35e97318e3bd3978855eee127 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 17:50:34 +0100
+Subject: [PATCH] require "English": an alias of a special global reads that
+ global
+
+`alias $ERROR_INFO $!` compiled, and $ERROR_INFO read nil: the gvar alias
+table (register_globals_consts) maps one storage slot onto another and
+records an alias only when both names are identifiers, while the special
+globals are read by node kind and name in codegen. english.rb is nothing
+but such aliases, so require "English" was a silent nil for every name.
+
+The front end now resolves them before the node table: every file's
+`alias $NEW $special` is collected first (english.rb is its own file in
+the load graph, with its own constant pool, so by name), and a read of
+$NEW is emitted as the node $special would have been -- a
+BackReferenceReadNode for $& $` $' $+, a NumberedReferenceReadNode for
+$1.., a GlobalVariableReadNode of the special's name otherwise -- and a
+write of $NEW as a write of the special. The alias node's own operands are
+left as written.
+
+packages/English: ruby/English 0.8.1's English.rb, unchanged, with a test
+of every alias.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/English/BSDL                         |  22 +++
+ packages/English/COPYING                      |  56 ++++++
+ packages/English/English.rb                   | 164 ++++++++++++++++++
+ packages/English/README.md                    |  14 ++
+ packages/English/spin.toml                    |   4 +
+ packages/English/test/english_aliases.rb      |  26 +++
+ .../English/test/english_aliases.rb.expected  |  23 +++
+ src/spinel_parse.c                            | 120 ++++++++++++-
+ 8 files changed, 423 insertions(+), 6 deletions(-)
+ create mode 100644 packages/English/BSDL
+ create mode 100644 packages/English/COPYING
+ create mode 100644 packages/English/English.rb
+ create mode 100644 packages/English/README.md
+ create mode 100644 packages/English/spin.toml
+ create mode 100644 packages/English/test/english_aliases.rb
+ create mode 100644 packages/English/test/english_aliases.rb.expected
+
+diff --git a/packages/English/BSDL b/packages/English/BSDL
+new file mode 100644
+index 000000000..66d93598a
+--- /dev/null
++++ b/packages/English/BSDL
+@@ -0,0 +1,22 @@
++Copyright (C) 1993-2013 Yukihiro Matsumoto. All rights reserved.
++
++Redistribution and use in source and binary forms, with or without
++modification, are permitted provided that the following conditions
++are met:
++1. Redistributions of source code must retain the above copyright
++   notice, this list of conditions and the following disclaimer.
++2. Redistributions in binary form must reproduce the above copyright
++   notice, this list of conditions and the following disclaimer in the
++   documentation and/or other materials provided with the distribution.
++
++THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND
++ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
++FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
++DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
++OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
++HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
++LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
++OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
++SUCH DAMAGE.
+diff --git a/packages/English/COPYING b/packages/English/COPYING
+new file mode 100644
+index 000000000..48e5a96de
+--- /dev/null
++++ b/packages/English/COPYING
+@@ -0,0 +1,56 @@
++Ruby is copyrighted free software by Yukihiro Matsumoto <matz@netlab.jp>.
++You can redistribute it and/or modify it under either the terms of the
++2-clause BSDL (see the file BSDL), or the conditions below:
++
++1. You may make and give away verbatim copies of the source form of the
++   software without restriction, provided that you duplicate all of the
++   original copyright notices and associated disclaimers.
++
++2. You may modify your copy of the software in any way, provided that
++   you do at least ONE of the following:
++
++   a. place your modifications in the Public Domain or otherwise
++      make them Freely Available, such as by posting said
++      modifications to Usenet or an equivalent medium, or by allowing
++      the author to include your modifications in the software.
++
++   b. use the modified software only within your corporation or
++      organization.
++
++   c. give non-standard binaries non-standard names, with
++      instructions on where to get the original software distribution.
++
++   d. make other distribution arrangements with the author.
++
++3. You may distribute the software in object code or binary form,
++   provided that you do at least ONE of the following:
++
++   a. distribute the binaries and library files of the software,
++      together with instructions (in the manual page or equivalent)
++      on where to get the original distribution.
++
++   b. accompany the distribution with the machine-readable source of
++      the software.
++
++   c. give non-standard binaries non-standard names, with
++      instructions on where to get the original software distribution.
++
++   d. make other distribution arrangements with the author.
++
++4. You may modify and include the part of the software into any other
++   software (possibly commercial).  But some files in the distribution
++   are not written by the author, so that they are not under these terms.
++
++   For the list of those files and their copying conditions, see the
++   file LEGAL.
++
++5. The scripts and library files supplied as input to or produced as
++   output from the software do not automatically fall under the
++   copyright of the software, but belong to whomever generated them,
++   and may be sold commercially, and may be aggregated with this
++   software.
++
++6. THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
++   IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
++   WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++   PURPOSE.
+diff --git a/packages/English/English.rb b/packages/English/English.rb
+new file mode 100644
+index 000000000..bf7896dcd
+--- /dev/null
++++ b/packages/English/English.rb
+@@ -0,0 +1,164 @@
++# frozen_string_literal: true
++#  Include the English library file in a Ruby script, and you can
++#  reference the global variables such as <code>$_</code> using less
++#  cryptic names, listed below.
++#
++#  Without 'English':
++#
++#      $\ = ' -- '
++#      "waterbuffalo" =~ /buff/
++#      print $', $$, "\n"
++#
++#  With 'English':
++#
++#      require "English"
++#
++#      $OUTPUT_FIELD_SEPARATOR = ' -- '
++#      "waterbuffalo" =~ /buff/
++#      print $POSTMATCH, $PID, "\n"
++#
++#  Below is a full list of descriptive aliases and their associated global
++#  variable:
++#
++#  <tt>$ERROR_INFO</tt>::              <tt>$!</tt>
++#  <tt>$ERROR_POSITION</tt>::          <tt>$@</tt>
++#  <tt>$FS</tt>::                      <tt>$;</tt>
++#  <tt>$FIELD_SEPARATOR</tt>::         <tt>$;</tt>
++#  <tt>$OFS</tt>::                     <tt>$,</tt>
++#  <tt>$OUTPUT_FIELD_SEPARATOR</tt>::  <tt>$,</tt>
++#  <tt>$RS</tt>::                      <tt>$/</tt>
++#  <tt>$INPUT_RECORD_SEPARATOR</tt>::  <tt>$/</tt>
++#  <tt>$ORS</tt>::                     <tt>$\</tt>
++#  <tt>$OUTPUT_RECORD_SEPARATOR</tt>:: <tt>$\</tt>
++#  <tt>$NR</tt>::                      <tt>$.</tt>
++#  <tt>$INPUT_LINE_NUMBER</tt>::       <tt>$.</tt>
++#  <tt>$LAST_READ_LINE</tt>::          <tt>$_</tt>
++#  <tt>$DEFAULT_OUTPUT</tt>::          <tt>$></tt>
++#  <tt>$DEFAULT_INPUT</tt>::           <tt>$<</tt>
++#  <tt>$PID</tt>::                     <tt>$$</tt>
++#  <tt>$PROCESS_ID</tt>::              <tt>$$</tt>
++#  <tt>$CHILD_STATUS</tt>::            <tt>$?</tt>
++#  <tt>$LAST_MATCH_INFO</tt>::         <tt>$~</tt>
++#  <tt>$ARGV</tt>::                    <tt>$*</tt>
++#  <tt>$MATCH</tt>::                   <tt>$&</tt>
++#  <tt>$PREMATCH</tt>::                <tt>$`</tt>
++#  <tt>$POSTMATCH</tt>::               <tt>$'</tt>
++#  <tt>$LAST_PAREN_MATCH</tt>::        <tt>$+</tt>
++#
++module English end if false
++
++# The exception object passed to +raise+.
++alias $ERROR_INFO              $!
++
++# The stack backtrace generated by the last
++# exception. See Kernel#caller for details. Thread local.
++alias $ERROR_POSITION          $@
++
++# The default separator pattern used by String#split.  May be set from
++# the command line using the <code>-F</code> flag.
++alias $FS                      $;
++alias $FIELD_SEPARATOR         $;
++
++# The separator string output between the parameters to methods such
++# as Kernel#print and Array#join. Defaults to +nil+, which adds no
++# text.
++
++# The separator string output between the parameters to methods such
++# as Kernel#print and Array#join. Defaults to +nil+, which adds no
++# text.
++alias $OFS                     $,
++alias $OUTPUT_FIELD_SEPARATOR  $,
++
++# The input record separator (newline by default). This is the value
++# that routines such as Kernel#gets use to determine record
++# boundaries. If set to +nil+, +gets+ will read the entire file.
++alias $RS                      $/
++alias $INPUT_RECORD_SEPARATOR  $/
++
++# The string appended to the output of every call to methods such as
++# Kernel#print and IO#write. The default value is +nil+.
++alias $ORS                     $\
++alias $OUTPUT_RECORD_SEPARATOR $\
++
++# The number of the last line read from the current input file.
++alias $NR                      $.
++alias $INPUT_LINE_NUMBER       $.
++
++# The last line read by Kernel#gets or
++# Kernel#readline. Many string-related functions in the
++# Kernel module operate on <code>$_</code> by default. The variable is
++# local to the current scope. Thread local.
++alias $LAST_READ_LINE          $_
++
++# The destination of output for Kernel#print
++# and Kernel#printf. The default value is
++# <code>$stdout</code>.
++alias $DEFAULT_OUTPUT          $>
++
++# An object that provides access to the concatenation
++# of the contents of all the files
++# given as command-line arguments, or <code>$stdin</code>
++# (in the case where there are no
++# arguments). <code>$<</code> supports methods similar to a
++# File object:
++# +inmode+, +close+,
++# <code>closed?</code>, +each+,
++# <code>each_byte</code>, <code>each_line</code>,
++# +eof+, <code>eof?</code>, +file+,
++# +filename+, +fileno+,
++# +getc+, +gets+, +lineno+,
++# <code>lineno=</code>, +path+,
++# +pos+, <code>pos=</code>,
++# +read+, +readchar+,
++# +readline+, +readlines+,
++# +rewind+, +seek+, +skip+,
++# +tell+, <code>to_a</code>, <code>to_i</code>,
++# <code>to_io</code>, <code>to_s</code>, along with the
++# methods in Enumerable. The method +file+
++# returns a File object for the file currently
++# being read. This may change as <code>$<</code> reads
++# through the files on the command line. Read only.
++alias $DEFAULT_INPUT           $<
++
++# The process number of the program being executed. Read only.
++alias $PID                     $$
++alias $PROCESS_ID              $$
++
++# The exit status of the last child process to terminate. Read
++# only. Thread local.
++alias $CHILD_STATUS            $?
++
++# A +MatchData+ object that encapsulates the results of a successful
++# pattern match. The variables <code>$&</code>, <code>$`</code>, <code>$'</code>,
++# and <code>$1</code> to <code>$9</code> are all derived from
++# <code>$~</code>. Assigning to <code>$~</code> changes the values of these
++# derived variables.  This variable is local to the current
++# scope.
++alias $LAST_MATCH_INFO         $~
++
++# An array of strings containing the command-line
++# options from the invocation of the program. Options
++# used by the Ruby interpreter will have been
++# removed. Read only. Also known simply as +ARGV+.
++alias $ARGV                    $*
++
++# The string matched by the last successful pattern
++# match. This variable is local to the current
++# scope. Read only.
++alias $MATCH                   $&
++
++# The string preceding the match in the last
++# successful pattern match. This variable is local to
++# the current scope. Read only.
++alias $PREMATCH                $`
++
++# The string following the match in the last
++# successful pattern match. This variable is local to
++# the current scope. Read only.
++alias $POSTMATCH               $'
++
++# The contents of the highest-numbered group matched in the last
++# successful pattern match. Thus, in <code>"cat" =~ /(c|a)(t|z)/</code>,
++# <code>$+</code> will be set to "t".  This variable is local to the
++# current scope. Read only.
++alias $LAST_PAREN_MATCH        $+
+diff --git a/packages/English/README.md b/packages/English/README.md
+new file mode 100644
+index 000000000..e111b85a4
+--- /dev/null
++++ b/packages/English/README.md
+@@ -0,0 +1,14 @@
++# English
++
++`require "English"`: readable names for the special globals (`$ERROR_INFO`
++for `$!`, `$MATCH` for `$&`, `$PID` for `$$`, ...), from ruby/English,
++unchanged.
++
++- Source: the `english` default gem as CRuby 4.0.7 ships it, version 0.8.1
++  (<https://github.com/ruby/English>, `lib/English.rb`)
++- Files: `lib/English.rb` is `English.rb` here
++- License: Ruby's (`COPYING`) or the 2-clause BSD license (`BSDL`)
++
++The file is only `alias $NEW $special` lines. The front end resolves an alias
++of a special global at parse time (`sp_gvar_alias_collect`,
++src/spinel_parse.c): a read of `$NEW` is the node `$special` would have been.
+diff --git a/packages/English/spin.toml b/packages/English/spin.toml
+new file mode 100644
+index 000000000..fedcde279
+--- /dev/null
++++ b/packages/English/spin.toml
+@@ -0,0 +1,4 @@
++[package]
++name = "English"
++
++# Pre-installed spin package: ships with the compiler, versioned with it.
+diff --git a/packages/English/test/english_aliases.rb b/packages/English/test/english_aliases.rb
+new file mode 100644
+index 000000000..a228e7310
+--- /dev/null
++++ b/packages/English/test/english_aliases.rb
+@@ -0,0 +1,26 @@
++# Each English name reads the special global it aliases: errinfo, match
++# globals, separators, the process id and status, the last read line.
++require "English"
++
++begin
++  raise ArgumentError, "boom"
++rescue
++  p $ERROR_INFO.class, $ERROR_INFO.message
++  p $ERROR_POSITION.is_a?(Array)
++end
++p $ERROR_INFO
++
++if "hello world" =~ /o (w)or/
++  p $MATCH, $PREMATCH, $POSTMATCH, $LAST_PAREN_MATCH
++  p $LAST_MATCH_INFO.class, $LAST_MATCH_INFO[1]
++end
++
++p $PID == Process.pid, $PROCESS_ID == $$
++system("exit 3")
++p $CHILD_STATUS.exitstatus
++p $FS.inspect, $FIELD_SEPARATOR.inspect, $OFS.inspect
++p $RS, $INPUT_RECORD_SEPARATOR, $ORS.inspect
++p $DEFAULT_OUTPUT == $stdout, $DEFAULT_INPUT == $stdin
++p $ARGV
++$OUTPUT_FIELD_SEPARATOR = nil
++puts "#{$ERROR_INFO.inspect} #$PID".start_with?("nil ")
+diff --git a/packages/English/test/english_aliases.rb.expected b/packages/English/test/english_aliases.rb.expected
+new file mode 100644
+index 000000000..d4d9ceeb5
+--- /dev/null
++++ b/packages/English/test/english_aliases.rb.expected
+@@ -0,0 +1,23 @@
++ArgumentError
++"boom"
++true
++nil
++"o wor"
++"hell"
++"ld"
++"w"
++MatchData
++"w"
++true
++true
++3
++"nil"
++"nil"
++"nil"
++"\n"
++"\n"
++"nil"
++true
++false
++[]
++true
+diff --git a/src/spinel_parse.c b/src/spinel_parse.c
+index 4df8efef4..02ae1607c 100644
+--- a/src/spinel_parse.c
++++ b/src/spinel_parse.c
+@@ -292,6 +292,94 @@ static char *cstr(pm_constant_id_t id) {
+   return buf;
+ }
+ 
++/* ---- `alias $NEW $special` ----
++   english.rb names the interpreter's special globals ($ERROR_INFO for $!,
++   $MATCH for $&, $NR for $., ...). Those are not storage slots: codegen
++   reads each by its node kind and name (`$~` is the last MatchData, `$&` a
++   BackReferenceReadNode), so the register_globals_consts alias table, which
++   maps one storage slot onto another, does not reach them, and a read of
++   $NEW was a plain global that nothing writes: nil. They are resolved here
++   instead, before the node table: every file's aliases are collected first
++   (english.rb is its own file in the load graph, with its own constant
++   pool, hence names, not constant ids), and a read or write of $NEW is
++   emitted as the node $special would have been. A write of an alias of a
++   match global stays a write of $NEW: CRuby refuses those too. */
++enum { SP_GA_GVAR = 1, SP_GA_BACKREF, SP_GA_NUMREF };
++typedef struct { char *from; int kind; char *to; int number; } SpGvarAlias;
++static SpGvarAlias *g_gvar_alias = NULL;
++static int g_ngvar_alias = 0, g_capgvar_alias = 0;
++static int g_in_gvar_alias = 0;   /* flattening an alias's own operands: leave them */
++
++static char *sp_pool_str(const pm_parser_t *p, pm_constant_id_t id) {
++  const pm_constant_t *c = pm_constant_pool_id_to_constant(&p->constant_pool, id);
++  char *buf = malloc(c->length + 1);
++  if (!buf) { fprintf(stderr, "spinel_parse: out of memory\n"); exit(1); }
++  memcpy(buf, c->start, c->length);
++  buf[c->length] = '\0';
++  return buf;
++}
++/* a global the program can't give a slot of its own: `$` and a name that
++   is not an identifier ($!, $~, $;, $0 ...) */
++static int sp_gvar_special(const char *nm) {
++  if (!nm || nm[0] != '$' || !nm[1]) return 0;
++  if (nm[1] >= '0' && nm[1] <= '9') return 1;
++  for (const char *q = nm + 1; *q; q++)
++    if (!((*q >= 'a' && *q <= 'z') || (*q >= 'A' && *q <= 'Z') || (*q >= '0' && *q <= '9') || *q == '_')) return 1;
++  return 0;
++}
++typedef struct { const pm_parser_t *p; } SpGaCollect;
++static bool sp_gvar_alias_visit(const pm_node_t *node, void *data) {
++  const SpGaCollect *cx = data;
++  if (PM_NODE_TYPE(node) != PM_ALIAS_GLOBAL_VARIABLE_NODE) return true;
++  const pm_alias_global_variable_node_t *n = (const pm_alias_global_variable_node_t *)node;
++  if (PM_NODE_TYPE(n->new_name) != PM_GLOBAL_VARIABLE_READ_NODE) return false;
++  SpGvarAlias a = { NULL, 0, NULL, 0 };
++  switch (PM_NODE_TYPE(n->old_name)) {
++  case PM_GLOBAL_VARIABLE_READ_NODE:
++    a.to = sp_pool_str(cx->p, ((const pm_global_variable_read_node_t *)n->old_name)->name);
++    if (!sp_gvar_special(a.to)) { free(a.to); return false; }
++    a.kind = SP_GA_GVAR;
++    break;
++  case PM_BACK_REFERENCE_READ_NODE:
++    a.to = sp_pool_str(cx->p, ((const pm_back_reference_read_node_t *)n->old_name)->name);
++    a.kind = SP_GA_BACKREF;
++    break;
++  case PM_NUMBERED_REFERENCE_READ_NODE:
++    a.number = (int)((const pm_numbered_reference_read_node_t *)n->old_name)->number;
++    a.kind = SP_GA_NUMREF;
++    break;
++  default:
++    return false;
++  }
++  a.from = sp_pool_str(cx->p, ((const pm_global_variable_read_node_t *)n->new_name)->name);
++  if (g_ngvar_alias == g_capgvar_alias) {
++    g_capgvar_alias = g_capgvar_alias ? g_capgvar_alias * 2 : 16;
++    g_gvar_alias = realloc(g_gvar_alias, (size_t)g_capgvar_alias * sizeof *g_gvar_alias);
++    if (!g_gvar_alias) { fprintf(stderr, "spinel_parse: out of memory\n"); exit(1); }
++  }
++  g_gvar_alias[g_ngvar_alias++] = a;   /* a later alias of the same name wins (lookup scans back) */
++  return false;
++}
++static void sp_gvar_alias_reset(void) {
++  for (int i = 0; i < g_ngvar_alias; i++) { free(g_gvar_alias[i].from); free(g_gvar_alias[i].to); }
++  g_ngvar_alias = 0;
++}
++static void sp_gvar_alias_collect(const pm_parser_t *p, const pm_node_t *root) {
++  if (!root) return;
++  SpGaCollect cx = { p };
++  pm_visit_node(root, sp_gvar_alias_visit, &cx);
++}
++/* the alias a global's name stands for, NULL for none */
++static const SpGvarAlias *sp_gvar_alias_of(pm_constant_id_t name) {
++  if (!g_ngvar_alias || g_in_gvar_alias) return NULL;
++  char *nm = cstr(name);
++  const SpGvarAlias *hit = NULL;
++  for (int i = g_ngvar_alias - 1; i >= 0 && !hit; i--)
++    if (strcmp(g_gvar_alias[i].from, nm) == 0) hit = &g_gvar_alias[i];
++  free(nm);
++  return hit;
++}
++
+ static int sp_in_builtin(const uint8_t *at);
+ #include "prism_eval.c"
+ #include "sp_snippet.c"
+@@ -2417,20 +2505,28 @@ static int flatten_node(pm_node_t *node) {
+   case PM_GLOBAL_VARIABLE_WRITE_NODE: {
+     pm_global_variable_write_node_t *n = (pm_global_variable_write_node_t *)node;
+     N("GlobalVariableWriteNode");
+-    NAME("name", n->name);
++    { const SpGvarAlias *ga = sp_gvar_alias_of(n->name);   /* a write of `alias $NEW $special`'s $NEW */
++      if (ga && ga->kind == SP_GA_GVAR) emit_str(id, "name", ga->to);
++      else NAME("name", n->name); }
+     R("value", n->value);
+     break;
+   }
+   case PM_GLOBAL_VARIABLE_READ_NODE: {
+     pm_global_variable_read_node_t *n = (pm_global_variable_read_node_t *)node;
++    const SpGvarAlias *ga = sp_gvar_alias_of(n->name);   /* `alias $NEW $special` (above) */
++    if (ga && ga->kind == SP_GA_BACKREF) { N("BackReferenceReadNode"); emit_str(id, "name", ga->to); break; }
++    if (ga && ga->kind == SP_GA_NUMREF) { N("NumberedReferenceReadNode"); I("number", ga->number); break; }
+     N("GlobalVariableReadNode");
+-    NAME("name", n->name);
++    if (ga) emit_str(id, "name", ga->to);
++    else NAME("name", n->name);
+     break;
+   }
+   case PM_GLOBAL_VARIABLE_OPERATOR_WRITE_NODE: {
+     pm_global_variable_operator_write_node_t *n = (pm_global_variable_operator_write_node_t *)node;
+     N("GlobalVariableOperatorWriteNode");
+-    NAME("name", n->name);
++    { const SpGvarAlias *ga = sp_gvar_alias_of(n->name);   /* a write of `alias $NEW $special`'s $NEW */
++      if (ga && ga->kind == SP_GA_GVAR) emit_str(id, "name", ga->to);
++      else NAME("name", n->name); }
+     NAME("binary_operator", n->binary_operator);
+     R("value", n->value);
+     break;
+@@ -2438,21 +2534,27 @@ static int flatten_node(pm_node_t *node) {
+   case PM_GLOBAL_VARIABLE_OR_WRITE_NODE: {
+     pm_global_variable_or_write_node_t *n = (pm_global_variable_or_write_node_t *)node;
+     N("GlobalVariableOrWriteNode");
+-    NAME("name", n->name);
++    { const SpGvarAlias *ga = sp_gvar_alias_of(n->name);   /* a write of `alias $NEW $special`'s $NEW */
++      if (ga && ga->kind == SP_GA_GVAR) emit_str(id, "name", ga->to);
++      else NAME("name", n->name); }
+     R("value", n->value);
+     break;
+   }
+   case PM_GLOBAL_VARIABLE_AND_WRITE_NODE: {
+     pm_global_variable_and_write_node_t *n = (pm_global_variable_and_write_node_t *)node;
+     N("GlobalVariableAndWriteNode");
+-    NAME("name", n->name);
++    { const SpGvarAlias *ga = sp_gvar_alias_of(n->name);   /* a write of `alias $NEW $special`'s $NEW */
++      if (ga && ga->kind == SP_GA_GVAR) emit_str(id, "name", ga->to);
++      else NAME("name", n->name); }
+     R("value", n->value);
+     break;
+   }
+   case PM_GLOBAL_VARIABLE_TARGET_NODE: {
+     pm_global_variable_target_node_t *n = (pm_global_variable_target_node_t *)node;
+     N("GlobalVariableTargetNode");
+-    NAME("name", n->name);
++    { const SpGvarAlias *ga = sp_gvar_alias_of(n->name);   /* a write of `alias $NEW $special`'s $NEW */
++      if (ga && ga->kind == SP_GA_GVAR) emit_str(id, "name", ga->to);
++      else NAME("name", n->name); }
+     break;
+   }
+   case PM_NO_KEYWORDS_PARAMETER_NODE: {
+@@ -3254,8 +3356,10 @@ else {
+        the C output uses one storage slot for both. */
+     pm_alias_global_variable_node_t *n = (pm_alias_global_variable_node_t *)node;
+     N("AliasGlobalVariableNode");
++    g_in_gvar_alias++;
+     R("new_name", n->new_name);
+     R("old_name", n->old_name);
++    g_in_gvar_alias--;
+     break;
+   }
+   default: {
+@@ -7755,6 +7859,8 @@ static NodeTable *sp_parse_graph(const char *source_file, const char *argv0) {
+     rbs = !(*sp_load_flags(&g, f) & SP_FILE_BUILTIN) && sp_inline_rbs_any(&g.gf[f]->src.parser);
+   for (int f = 0; f < g.nfile && ok && rbs; f++)
+     sp_inline_rbs_declare(&g.gf[f]->src.parser, g.gf[f]->src.root, g.gf[f]->text, strlen(g.gf[f]->text));
++  sp_gvar_alias_reset();
++  for (int f = 0; f < g.nfile && ok; f++) sp_gvar_alias_collect(&g.gf[f]->src.parser, g.gf[f]->src.root);
+   for (int f = 0; f < g.nfile && ok; f++) ok = sp_graph_flatten(&g, f, source_file);
+   for (int b = 0; b < g.nboot && ok; b++) sp_graph_boot_node(&g, g.boot[b], b);
+   if (ok) sp_pre_emit_cli_defines(out_nt->root_id, g.nboot);
+@@ -7908,6 +8014,8 @@ NodeTable *sp_parse_snippet_in(const char *src, const SnipFrame *f) {
+       g_parser = &parser;
+       out_nt = nt_new_table(); node_counter = 0;
+       for (int i = 0; f && i < f->nscopes; i++) decl_push(-1);   /* the host's scopes: no decl */
++      sp_gvar_alias_reset();
++      sp_gvar_alias_collect(&parser, root);
+       out_nt->root_id = flatten(root);
+       if (path) nt_put_source_file(out_nt, path);
+       res = out_nt;
+-- 
+2.43.0
+
