@@ -1,0 +1,218 @@
+From 3c40a9630341b07b22ceb5948ce2607a335b1f08 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 22:17:55 +0100
+Subject: [PATCH] stringio: reopen
+
+StringIO had no #reopen (17 of ruby/spec's library/stringio examples). It
+starts the StringIO over in place, as CRuby's strio_reopen does: with no
+argument on an empty read-write String; on a String, read-write (read-only
+when frozen) or in a mode given as a String or as IO::* flags; or as a copy
+of another StringIO (#to_strio converts, TypeError otherwise), taking its
+String, closed sides, position and line number. Position and line number
+otherwise restart at 0 and the encoding set by #binmode / #set_encoding is
+cleared. A frozen String opened for writing raises Errno::EACCES, one to
+truncate FrozenError.
+
+C: sp_StringIO_reopen re-initialises the struct in place (its class id
+kept) from the String, the closed sides, truncate and append, which
+stringio.rb derives from the argument forms.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/stringio/sp_stringio.c               | 20 +++++++
+ packages/stringio/sp_stringio.h               |  1 +
+ packages/stringio/stringio.rb                 | 36 ++++++++++++
+ packages/stringio/test/stringio_reopen.rb     | 56 +++++++++++++++++++
+ .../stringio/test/stringio_reopen.rb.expected | 25 +++++++++
+ 5 files changed, 138 insertions(+)
+ create mode 100644 packages/stringio/test/stringio_reopen.rb
+ create mode 100644 packages/stringio/test/stringio_reopen.rb.expected
+
+diff --git a/packages/stringio/sp_stringio.c b/packages/stringio/sp_stringio.c
+index 2153cc1a1..1680cec56 100644
+--- a/packages/stringio/sp_stringio.c
++++ b/packages/stringio/sp_stringio.c
+@@ -817,3 +817,23 @@ sp_StringIO *sp_StringIO_set_enc(sp_StringIO *s, sp_int e) {
+ }
+ sp_int sp_StringIO_enc(sp_StringIO *s) { return s->enc; }
+ sp_StringIO *sp_StringIO_binmode(sp_StringIO *s) { return sp_StringIO_set_enc(s, SIO_ENC_BINARY); }
++
++/* #reopen(string, ...): the StringIO starts over on that String, in place
++   (its class id kept), as CRuby's strio_reopen -> strio_init: position and
++   line number 0, its own encoding cleared. `sides` are the closed bits the
++   mode leaves (SIO_NO_READ / SIO_NO_WRITE), `trunc` empties the String and
++   `append` starts at its end. A frozen String opened for writing is EACCES
++   and one to truncate a FrozenError, CRuby's order. stringio.rb turns the
++   mode (a String or IO::* flags) and the argument forms into these. */
++void sp_StringIO_reopen(sp_StringIO *s, const char *str, sp_int sides, sp_int trunc, sp_int append) {SP_GC_ROOT(s);SP_GC_ROOT_STR(str);
++  sp_String *h = sp_String_new_shared(str);
++  SP_GC_ROOT(h);
++  int frozen = sp_String_is_frozen(h);
++  if (frozen && !(sides & SIO_NO_WRITE)) sp_raise_cls("Errno::EACCES", "Permission denied");
++  if (frozen && trunc) sp_raise_cls("FrozenError", "can't modify frozen String");
++  sp_StringIO_init_h(s, s->cls_id, h);
++  s->closed = (int)sides & SIO_SIDES;
++  s->closed |= s->closed << 2;
++  if (trunc) sp_StringIO_truncate(s, 0);
++  if (append) s->pos = s->len;
++}
+diff --git a/packages/stringio/sp_stringio.h b/packages/stringio/sp_stringio.h
+index fd3b7cc47..5afbccc44 100644
+--- a/packages/stringio/sp_stringio.h
++++ b/packages/stringio/sp_stringio.h
+@@ -70,6 +70,7 @@ void sp_StringIO_ungetbytes(sp_StringIO *s, const char *d);
+ sp_StringIO *sp_StringIO_set_enc(sp_StringIO *s, sp_int e);
+ sp_int sp_StringIO_enc(sp_StringIO *s);
+ sp_StringIO *sp_StringIO_binmode(sp_StringIO *s);
++void sp_StringIO_reopen(sp_StringIO *s, const char *str, sp_int sides, sp_int trunc, sp_int append);
+ sp_bool sp_StringIO_eof_p(sp_StringIO *s);
+ sp_int sp_StringIO_truncate(sp_StringIO *s, sp_int l);
+ void sp_StringIO_close(sp_StringIO *s);
+diff --git a/packages/stringio/stringio.rb b/packages/stringio/stringio.rb
+index 02dad0c9a..aacf78f80 100644
+--- a/packages/stringio/stringio.rb
++++ b/packages/stringio/stringio.rb
+@@ -100,6 +100,9 @@ module StringIOPackage
+   # native :self like #flush: a Ruby `def binmode` answering a StringIO
+   # mistyped `x.binmode` where x may also be an IO (the IO arm's sp_File *)
+   native_method :binmode,   [], :self,     "sp_StringIO_binmode"
++  # #reopen's in-place restart (below, in Ruby): the String, the sides its
++  # mode leaves closed (1 read, 2 write), truncate, append
++  native_method :__reopen,  [:string, :int, :int, :int], :nil, "sp_StringIO_reopen"
+   native_method :sync,     [], :bool,    "sp_StringIO_sync"
+   native_method :isatty,   [], :bool,    "sp_StringIO_isatty"
+   native_method :tty?,     [], :bool,    "sp_StringIO_isatty"
+@@ -300,4 +303,37 @@ class StringIO
+       Encoding::UTF_8
+     end
+   end
++
++  # #reopen: start over -- with no argument on an empty String, read-write;
++  # on a String (and a mode: a String, or IO::* flags); or as a copy of
++  # another StringIO (#to_strio converts), CRuby's argument forms. Position
++  # and line number restart at 0 (a copy takes the other's).
++  def reopen(*args)
++    if args.empty?
++      __reopen(+"", 0, 0, 0)
++    elsif args.size == 1 && !args[0].is_a?(String)
++      o = args[0]
++      o = o.to_strio if !o.is_a?(StringIO) && o.respond_to?(:to_strio)
++      raise TypeError, "can't convert #{args[0].class} into StringIO" unless o.is_a?(StringIO)
++      __reopen(o.string, (o.closed_read? ? 1 : 0) | (o.closed_write? ? 2 : 0), 0, 0)
++      self.pos = o.pos
++      self.lineno = o.lineno
++    else
++      str = __str_arg(args[0])
++      if args.size == 1
++        __reopen(str, str.frozen? ? 2 : 0, 0, 0)
++      elsif args[1].is_a?(Integer)
++        m = args[1]
++        acc = m & 3
++        sides = acc == File::WRONLY ? 1 : (acc == File::RDWR ? 0 : 2)
++        __reopen(str, sides, (m & File::TRUNC) != 0 ? 1 : 0, (m & File::APPEND) != 0 ? 1 : 0)
++      else
++        ms = __str_arg(args[1])
++        c = ms[0]
++        sides = ms.include?("+") ? 0 : (c == "r" ? 2 : 1)
++        __reopen(str, sides, c == "w" ? 1 : 0, c == "a" ? 1 : 0)
++      end
++    end
++    self
++  end
+ end
+diff --git a/packages/stringio/test/stringio_reopen.rb b/packages/stringio/test/stringio_reopen.rb
+new file mode 100644
+index 000000000..6ebe7e204
+--- /dev/null
++++ b/packages/stringio/test/stringio_reopen.rb
+@@ -0,0 +1,56 @@
++# StringIO#reopen: no argument (an empty read-write String), a String with
++# and without a mode (a String or IO::* flags), another StringIO; position,
++# line number and the closed sides start over.
++require "stringio"
++
++io = StringIO.new(+"example\nsecond")
++io.gets
++io.close
++p io.reopen.equal?(io), io.string, io.pos, io.lineno, io.closed_read?, io.closed_write?
++
++io.reopen("reopened", IO::RDONLY)
++p io.string, io.closed_read?, io.closed_write?
++io.reopen(+"twice", IO::WRONLY)
++p io.string, io.closed_read?, io.closed_write?
++io.reopen(+"three", IO::RDWR | IO::APPEND)
++io << "!"
++p io.string, io.closed_read?, io.closed_write?
++
++io = StringIO.new(+"hello", "a")
++io.reopen(+"goodbye")
++io << "x"
++p io.string
++io.reopen(+"goodbye", "a")
++io << "x"
++p io.string
++io.reopen(+"goodbye", "wb")
++io << "x"
++p io.string
++io.reopen("frozen", "r")
++p io.read
++
++begin
++  io.reopen("burn", IO::WRONLY)
++rescue SystemCallError => e
++  puts e.class
++end
++begin
++  io.reopen("burn", IO::RDONLY | IO::TRUNC)
++rescue FrozenError => e
++  puts e.class
++end
++begin
++  io.reopen(Object.new)
++rescue TypeError => e
++  puts "TypeError: #{e.message}"
++end
++begin
++  io.reopen(Object.new, "r")
++rescue TypeError => e
++  puts "TypeError: #{e.message}"
++end
++
++orig = StringIO.new(+"Original", IO::RDWR | IO::TRUNC)
++orig.write("BLAH")
++io.reopen(orig)
++p io.string, io.pos
+diff --git a/packages/stringio/test/stringio_reopen.rb.expected b/packages/stringio/test/stringio_reopen.rb.expected
+new file mode 100644
+index 000000000..c212cb119
+--- /dev/null
++++ b/packages/stringio/test/stringio_reopen.rb.expected
+@@ -0,0 +1,25 @@
++true
++""
++0
++0
++false
++false
++"reopened"
++false
++true
++"twice"
++true
++false
++"three!"
++false
++false
++"xoodbye"
++"goodbyex"
++"x"
++"frozen"
++Errno::EACCES
++FrozenError
++TypeError: can't convert Object into StringIO
++TypeError: no implicit conversion of Object into String
++"BLAH"
++4
+-- 
+2.43.0
+

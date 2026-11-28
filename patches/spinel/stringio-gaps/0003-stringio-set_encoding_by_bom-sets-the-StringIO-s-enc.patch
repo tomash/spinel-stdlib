@@ -1,0 +1,67 @@
+From 826b524b2701e08042ea2e984aca061af1186397 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 22:28:53 +0100
+Subject: [PATCH 3/3] stringio: set_encoding_by_bom sets the StringIO's
+ encoding, nil when unreadable
+
+It returned UTF-8 for a BOM but left #external_encoding as it was; it now
+sets the StringIO's encoding (re-tagging a writable String), as CRuby's,
+and answers nil on a StringIO not opened for reading.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/stringio/stringio.rb                       | 8 ++++++--
+ packages/stringio/test/stringio_io_gaps.rb          | 3 +++
+ packages/stringio/test/stringio_io_gaps.rb.expected | 5 +++++
+ 3 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/packages/stringio/stringio.rb b/packages/stringio/stringio.rb
+index 02dad0c9a..78ff1a8c8 100644
+--- a/packages/stringio/stringio.rb
++++ b/packages/stringio/stringio.rb
+@@ -291,12 +291,16 @@ class StringIO
+     self
+   end
+ 
+-  # A UTF-8 byte order mark at the start is skipped and named; spinel has no
+-  # UTF-16/32, so their marks are left in place and the answer is nil.
++  # A UTF-8 byte order mark at the start is skipped, and the StringIO's
++  # encoding becomes UTF-8 (its String's too when it can write it), as
++  # CRuby's; nil when there is none or the StringIO is not readable. Spinel
++  # has no UTF-16/32, so their marks are left in place and the answer is nil.
+   def set_encoding_by_bom
++    return nil if closed_read?
+     s = string
+     if s.bytesize >= 3 && s.getbyte(0) == 0xEF && s.getbyte(1) == 0xBB && s.getbyte(2) == 0xBF
+       self.pos = 3
++      __set_enc(2)
+       Encoding::UTF_8
+     end
+   end
+diff --git a/packages/stringio/test/stringio_io_gaps.rb b/packages/stringio/test/stringio_io_gaps.rb
+index 29bd2f041..13eb4884d 100644
+--- a/packages/stringio/test/stringio_io_gaps.rb
++++ b/packages/stringio/test/stringio_io_gaps.rb
+@@ -87,3 +87,6 @@ end
+ io = StringIO.new(+"b".b)
+ io.ungetc(0x41)
+ p io.string, io.string.encoding
++io = StringIO.new("\xEF\xBB\xBFab".b)
++p io.set_encoding_by_bom, io.external_encoding, io.string.encoding, io.read
++p StringIO.new("\xEF\xBB\xBF".b, "w").set_encoding_by_bom
+diff --git a/packages/stringio/test/stringio_io_gaps.rb.expected b/packages/stringio/test/stringio_io_gaps.rb.expected
+index be7caf36f..728f0987b 100644
+--- a/packages/stringio/test/stringio_io_gaps.rb.expected
++++ b/packages/stringio/test/stringio_io_gaps.rb.expected
+@@ -49,3 +49,8 @@ true
+ TypeError: no implicit conversion of Object into String
+ "Ab"
+ #<Encoding:BINARY (ASCII-8BIT)>
++#<Encoding:UTF-8>
++#<Encoding:UTF-8>
++#<Encoding:UTF-8>
++"ab"
++nil
+-- 
+2.43.0
+

@@ -265,6 +265,14 @@ patch 0001's `#binmode` is one.
 Inlining them (`tools/expand_shared.rb`) takes the 21 measured core suites
 from 6,992 to 11,561 examples, and library/stringio from 353 to 522.
 
+## 16. A yielding `class << self` method is a NoMethodError through a Class value — matz/spinel#12861
+
+`class K; class << self; def each; yield 1; end; end; end; @k = K; @k.each { }`
+raises NoMethodError. `K.each { }` works, and so does `def self.each` through
+a local. The same goes for a singleton class's `include Enumerable`
+(`@k.to_a`). All 13 failing examples of ruby/spec `library/prime` hit it;
+packages/prime now writes its forwarders as `def self.m`.
+
 ## Test-harness observations (not bugs)
 
 * Per example, `cc` takes about 18 s even at `-O0` on a 1.8 GHz core: each

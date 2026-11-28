@@ -1,0 +1,32 @@
+From 6d3de1ded07cdfcb94600abc964984a782b18f7c Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sat, 28 Nov 2026 22:28:48 +0100
+Subject: [PATCH 3/4] A class_eval / eval snippet keeps the program's
+ special-global aliases
+
+The snippet path reset the alias table before collecting the snippet's
+own aliases, so a String compiled by class_eval read $PID (from
+require "English") as a plain global. It now adds to the program's table.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/spinel_parse.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/spinel_parse.c b/src/spinel_parse.c
+index 02ae1607c..c1657e004 100644
+--- a/src/spinel_parse.c
++++ b/src/spinel_parse.c
+@@ -8014,7 +8014,8 @@ NodeTable *sp_parse_snippet_in(const char *src, const SnipFrame *f) {
+       g_parser = &parser;
+       out_nt = nt_new_table(); node_counter = 0;
+       for (int i = 0; f && i < f->nscopes; i++) decl_push(-1);   /* the host's scopes: no decl */
+-      sp_gvar_alias_reset();
++      /* a snippet (a class_eval / eval String) sees the program's aliases,
++         collected when it was parsed, and adds its own */
+       sp_gvar_alias_collect(&parser, root);
+       out_nt->root_id = flatten(root);
+       if (path) nt_put_source_file(out_nt, path);
+-- 
+2.43.0
+
