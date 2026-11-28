@@ -42,7 +42,7 @@ def defined_names(dir)
       case l
       when /^\s*def\s+(self\.)?([\w.]+[?!=]?|\[\]=?|[<=>+\-*\/%&|^~!@]+)/ then names[$2.split(".").last] << f
       when /^\s*native_(?:method|func)\s+:(["']?)([^,"'\s]+)\1/ then names[$2] << f
-      when /^\s*alias(?:_method)?\s+:?([\w?!=\[\]]+)/ then names[$1] << f
+      when /^\s*alias(?:_method)?\s+:?([^\s,]+)/ then names[$1] << f
       when /^\s*include\s+(Comparable|Enumerable)\b/
         Object.const_get($1).public_instance_methods.each { |m| names[m.to_s] << f }
       when /^\s*attr_(?:reader|accessor|writer)\s+(.*)/
