@@ -191,29 +191,31 @@ class Prime
 
   # spinel: CRuby's version forwards each instance method to Prime.instance
   # from a `method_added` hook (`def_delegator :instance, method`); here the
-  # class-level forwarders are written out, one per public instance method.
+  # class-level forwarders are written out, one per public instance method,
+  # as `def self.m` (a yielding method defined in `class << self` was not
+  # reached through a Class value held in a variable: matz/spinel#12861).
   class << self
     include Enumerable
+  end
 
-    def each(ubound = nil, generator = EratosthenesGenerator.new, &block)
-      instance.each(ubound, generator, &block)
-    end
+  def self.each(ubound = nil, generator = EratosthenesGenerator.new, &block)
+    instance.each(ubound, generator, &block)
+  end
 
-    def include?(obj)
-      instance.include?(obj)
-    end
+  def self.include?(obj)
+    instance.include?(obj)
+  end
 
-    def prime?(value, generator = Prime::Generator23.new)
-      instance.prime?(value, generator)
-    end
+  def self.prime?(value, generator = Prime::Generator23.new)
+    instance.prime?(value, generator)
+  end
 
-    def int_from_prime_division(pd)
-      instance.int_from_prime_division(pd)
-    end
+  def self.int_from_prime_division(pd)
+    instance.int_from_prime_division(pd)
+  end
 
-    def prime_division(value, generator = Prime::Generator23.new)
-      instance.prime_division(value, generator)
-    end
+  def self.prime_division(value, generator = Prime::Generator23.new)
+    instance.prime_division(value, generator)
   end
 
   # Iterates the given block over all prime numbers.

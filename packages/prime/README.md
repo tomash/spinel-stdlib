@@ -14,10 +14,13 @@ Changes from 0.1.4, each giving CRuby's answer unless it says otherwise:
 
 - **Class-level forwarding written out.** CRuby forwards every instance
   method of `Prime` to `Prime.instance` from a `method_added` hook that calls
-  `def_delegator :instance, method` on the singleton class. Here `class <<
-  self` defines `each`, `include?`, `prime?`, `int_from_prime_division` and
-  `prime_division` as one-line forwarders. It still includes `Enumerable`,
-  so `Prime.first(5)` and `Prime.lazy` work.
+  `def_delegator :instance, method` on the singleton class. Here `def
+  self.each`, `include?`, `prime?`, `int_from_prime_division` and
+  `prime_division` are one-line forwarders. They are `def self.` rather than
+  inside `class << self`, because a yielding `class << self` method was not
+  reached through a Class value held in a variable (matz/spinel#12861). The
+  singleton class still includes `Enumerable`, so `Prime.first(5)` and
+  `Prime.lazy` work.
 - `Prime#include?` of a Module answers `Prime.ancestors.include?(obj)` in
   place of `Module.instance_method(:include?).bind(Prime).call(obj)`.
 - `Integer::MILLER_RABIN_BASES` is not a `private_constant`: a private
@@ -47,3 +50,7 @@ Changes from 0.1.4, each giving CRuby's answer unless it says otherwise:
 
 Tests: `test/*.rb`, with snapshots taken from CRuby 4.0.7 running this
 file. Each snapshot is also identical to CRuby running its own prime 0.1.4.
+
+ruby/spec `library/prime` (shared examples inlined): 50 pass, 1 fail, 13 error
+out of 64. All 13 errors were `@object.each { }` with `@object = Prime`
+(matz/spinel#12861), which the `def self.` forwarders address.

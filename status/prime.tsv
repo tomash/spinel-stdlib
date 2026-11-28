@@ -1,0 +1,68 @@
+each_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__002	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__003	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__004	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__005	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__006	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__007	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__008	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__009	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__010	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__011	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__012	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__013	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__014	ERROR	rc=1 undefined method 'each' for class Prime (NoMethodError)
+each_spec__015	HARNESS-SKEW	crash
+each_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__018	PASS	MSPEC-DONE pass=169 fail=0
+each_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__022	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__023	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__024	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__025	PASS	MSPEC-DONE pass=3 fail=0
+each_spec__026	PASS	MSPEC-DONE pass=3 fail=0
+each_spec__027	PASS	MSPEC-DONE pass=4 fail=0
+each_spec__028	PASS	MSPEC-DONE pass=170 fail=0
+each_spec__029	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__030	PASS	MSPEC-DONE pass=2 fail=0
+each_spec__031	HARNESS-SKEW	crash
+each_spec__032	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__033	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__034	PASS	MSPEC-DONE pass=169 fail=0
+each_spec__035	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__036	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__037	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__038	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__039	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__040	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__041	PASS	MSPEC-DONE pass=3 fail=0
+each_spec__042	PASS	MSPEC-DONE pass=3 fail=0
+each_spec__043	PASS	MSPEC-DONE pass=4 fail=0
+each_spec__044	PASS	MSPEC-DONE pass=1 fail=0
+instance_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+instance_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+instance_spec__003	HARNESS-SKEW	crash
+instance_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+integer-each_prime_spec__001	HARNESS-SKEW	crash
+integer-from_prime_division_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+integer-from_prime_division_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+integer-prime_division_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+integer-prime_division_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+integer-prime_division_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+integer-prime_division_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+integer-prime_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+integer-prime_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+int_from_prime_division_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+int_from_prime_division_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+next_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+prime_division_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+prime_division_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+prime_division_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+prime_division_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+prime_division_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+prime_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+prime_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+succ_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
