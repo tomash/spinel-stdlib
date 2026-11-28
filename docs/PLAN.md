@@ -54,7 +54,9 @@ bigdecimal. Fixes go upstream (many are compiler intrinsics: JSON's
 generate/parse options are codegen, not Ruby).
 
 - [x] stringio: 141/319 → patch 0001 adds the 14 missing methods (re-measured in STATUS.md)
-- [ ] stringio: `reopen`, `set_encoding` that re-tags, `StringIO.allocate` (#12)
+- [x] stringio: `set_encoding`/`binmode` that re-tag (in matz/spinel#12831)
+- [ ] stringio: `reopen` (drafted), `StringIO.allocate` (matz/spinel#12857)
+- [ ] strscan: pointer, bol?, size, scan_full, search_full, scan_integer, fixed_anchor?, inspect (branch `strscan-gaps`, testing)
 - [ ] json: re-run with the fixed extractor; State/Parser/Coder are codegen work
 
 Missing basics, as new packages:
@@ -66,7 +68,7 @@ Missing basics, as new packages:
 | `mutex_m` | mutex_m 0.3.0 | 120 | `extend Mutex_m` on objects is by-design out; `include` form |
 | `fcntl` | fcntl 1.3.0 (C) | — | constants only: generate from `<fcntl.h>` |
 | `io/nonblock` | io-nonblock 0.3.2 (C) | — | `IO#nonblock?`/`nonblock=` over `fcntl` |
-| `English` | english 0.8.1 | 160 | **compiler**: `alias $NEW $special` is accepted but reads nil today |
+| `English` | english 0.8.1 | 160 | **PR matz/spinel#12859**: aliases of special globals resolved at parse time + packages/English |
 | `bigdecimal` (complete) | bigdecimal 4.0.1 is C; Ruby over Integer | big | the most-used gap: money, JSON `decimal_class`, YAML, CSV converters, `bigdecimal/util` |
 
 ### Tier 2 — missing pure-Ruby libraries
