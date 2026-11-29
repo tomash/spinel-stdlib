@@ -10,7 +10,7 @@ git -C vendor/spinel am ../../patches/spinel/<branch>/*.patch
 cd vendor/spinel && taskset -c 0-1 make -j2      # rebuild the package objects
 ```
 
-One directory per branch of tomash/spinel, each based on the pinned `862f66d19`.
+One directory per branch of tomash/spinel. The first nine are based on the pinned `862f66d19`, the bigdecimal ones on master `355f03cb3` (`bigdecimal-introspect` on `bigdecimal-special`, `bigdecimal-arith` on `bigdecimal-introspect`).
 
 | branch | what | upstream | tested |
 |---|---|---|---|
@@ -23,3 +23,6 @@ One directory per branch of tomash/spinel, each based on the pinned `862f66d19`.
 | `logger-securerandom-gaps` | logger sev_threshold/with_level; securerandom rand/gen_random | matz/spinel#12888 | 6/6, 17/17 |
 | `mutex_m` | new package mutex_m 0.3.0 | matz/spinel#12889 | 1/1 |
 | `stringio-reopen-2` | stringio: reopen; a poly reopen boxed when a program class defines one | matz/spinel#12890 | 34/34 + io_reopen_to_io |
+| `bigdecimal-special` | bigdecimal: NaN, ±Infinity, -0 in CRuby's default mode; nan?/infinite?/finite?/sign; BigDecimal(Float) without precision | matz/spinel#12891 | 5/5 + ffi_nil_numeric_arg |
+| `bigdecimal-introspect` | bigdecimal: exponent, precision, scale, precision_scale, n_significant_digits, split, fix, frac, to_r, to_int, hash/eql? | not yet opened (stacked on #12891) | 6/6 via -I |
+| `bigdecimal-arith` | bigdecimal: CRuby's division precision; add/sub/mult/div/quo with digits; div(v), %, modulo, remainder, divmod | not yet opened (stacked) | 7/7 via -I |

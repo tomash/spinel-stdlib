@@ -1,0 +1,253 @@
+From 5ba947915a92036f37dc14dfd079b7c0c3a3b990 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sun, 29 Nov 2026 10:48:32 +0100
+Subject: [PATCH] bigdecimal: exponent, precision, scale, split, fix, frac,
+ to_r, hash
+
+The introspection half of CRuby's BigDecimal, on the digit array:
+
+- exponent (n of the 0.xxxen form), scale (digits after the point),
+  precision (digits written out with no exponent: 1e20 has 21, 0.01
+  has 2), precision_scale, n_significant_digits; all 0 for a zero, NaN
+  and the infinities.
+- split -> [sign, "digits", 10, exponent], with CRuby's [0, "NaN", ...]
+  and [+-1, "Infinity", ...], and -1 for -0.
+- fix and frac keep the value's sign (-0.5.fix and -1.frac are -0.0);
+  NaN and the infinities answer themselves.
+- to_r (within Integer's range) and to_int; both raise FloatDomainError
+  for NaN and the infinities.
+- eql? is ==, as in CRuby, and hash is the normalised to_s's, so equal
+  values are one Hash key (1.50 and 1.5) and uniq folds them.
+
+test/bigdecimal_introspect.rb, .expected from CRuby 4.0.7 with
+bigdecimal 4.0.1.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/bigdecimal/bigdecimal.rb             | 69 +++++++++++++++-
+ .../bigdecimal/test/bigdecimal_introspect.rb  | 40 ++++++++++
+ .../test/bigdecimal_introspect.rb.expected    | 78 +++++++++++++++++++
+ 3 files changed, 185 insertions(+), 2 deletions(-)
+ create mode 100644 packages/bigdecimal/test/bigdecimal_introspect.rb
+ create mode 100644 packages/bigdecimal/test/bigdecimal_introspect.rb.expected
+
+diff --git a/packages/bigdecimal/bigdecimal.rb b/packages/bigdecimal/bigdecimal.rb
+index 575f09419..8105970be 100644
+--- a/packages/bigdecimal/bigdecimal.rb
++++ b/packages/bigdecimal/bigdecimal.rb
+@@ -11,8 +11,10 @@
+ # or Float on either side, comparison (<=>, ==, <, <=, >, >=, clamp through
+ # Comparable), -@, abs, zero?, nonzero?, negative?, positive?, nan?,
+ # infinite?, finite?, sign (the SIGN_* constants), BigDecimal::NAN and
+-# BigDecimal::INFINITY, to_f, to_i, to_s / inspect in CRuby's "0.xxxen"
+-# form, Math.sqrt through to_f (a Float, as in CRuby), the seven rounding
++# BigDecimal::INFINITY, exponent, precision, scale, precision_scale,
++# n_significant_digits, split, fix, frac, hash and eql? (so a BigDecimal
++# is a Hash key, 1.0 and 1 the same one), to_f, to_i / to_int, to_r,
++# to_s / inspect in CRuby's "0.xxxen" form, Math.sqrt through to_f (a Float, as in CRuby), the seven rounding
+ # constants (ROUND_UP, ROUND_DOWN, ROUND_HALF_UP, ROUND_HALF_DOWN,
+ # ROUND_HALF_EVEN, ROUND_CEILING, ROUND_FLOOR, with CRuby's integer values)
+ # and #round(n) / #round(n, mode) for a constant or its Symbol, and #floor,
+@@ -536,6 +538,69 @@ class BigDecimal < Numeric
+     @sign < 0 ? -n : n
+   end
+ 
++  def to_int = to_i
++
++  # The exact value as a Rational, within Integer's range for the
++  # numerator and the power of ten below it.
++  def to_r
++    raise FloatDomainError, __domain_msg if @kind != 0
++    return Rational(0, 1) if @sign == 0
++    m = @sign * __mantissa_s.to_i
++    return Rational(m * 10**@exp, 1) if @exp >= 0
++    Rational(m, 10**-@exp)
++  end
++
++  # ---- introspection ----
++
++  # n of to_s's 0.xxxen form; 0 for a zero, NaN and the infinities.
++  def exponent = @kind == 0 && @sign != 0 ? @digits.length + @exp : 0
++
++  # Digits after the decimal point, trailing zeros not counted.
++  def scale = @kind == 0 && @exp < 0 ? -@exp : 0
++
++  # Digits written out with no exponent and no zeros at either end: those
++  # of the integer part (none below one), then the scale's. 1e20 has 21,
++  # 0.01 has 2.
++  def precision
++    e = exponent
++    (e > 0 ? e : 0) + scale
++  end
++
++  def precision_scale = [precision, scale]
++  def n_significant_digits = @digits.length
++
++  # [sign, significant digits, 10, exponent]; the sign is 0 for NaN and -1
++  # for -0 and -Infinity.
++  def split
++    return [0, "NaN", 10, 0] if @kind == 1
++    return [@sign, "Infinity", 10, 0] if @kind == 2
++    return [__signbit, "0", 10, 0] if @sign == 0
++    [@sign, __mantissa_s, 10, exponent]
++  end
++
++  # The integer part and the fraction, each keeping the value's sign
++  # (-0.5.fix and -1.frac are -0.0); NaN and the infinities answer
++  # themselves.
++  def fix
++    return self if @kind != 0
++    return BigDecimal.__zero(__signbit) if @sign == 0 || @digits.length + @exp <= 0
++    return self if @exp >= 0
++    BigDecimal.new(@sign, @digits[-@exp, @digits.length + @exp], 0)
++  end
++
++  def frac
++    return self if @kind != 0
++    return BigDecimal.__zero(__signbit) if @sign == 0 || @exp >= 0
++    return self if @digits.length + @exp <= 0
++    BigDecimal.new(@sign, @digits[0, -@exp], @exp)
++  end
++
++  # eql? is ==, as in CRuby, so 1.0 and 1 are one Hash key; to_s is
++  # normalised, so equal values hash alike. -0 and 0 hash apart, as they
++  # do in CRuby.
++  def eql?(other) = self == other
++  def hash = to_s.hash
++
+   def to_s
+     return "NaN" if @kind == 1
+     return @sign > 0 ? "Infinity" : "-Infinity" if @kind == 2
+diff --git a/packages/bigdecimal/test/bigdecimal_introspect.rb b/packages/bigdecimal/test/bigdecimal_introspect.rb
+new file mode 100644
+index 000000000..ea9755fc5
+--- /dev/null
++++ b/packages/bigdecimal/test/bigdecimal_introspect.rb
+@@ -0,0 +1,40 @@
++# exponent, precision, scale, precision_scale, n_significant_digits, split,
++# fix, frac, to_r, to_int, and hash / eql? (BigDecimals as Hash keys),
++# across zeros, the special values, and magnitudes either side of one.
++require "bigdecimal"
++
++def show
++  x = yield
++  print x.inspect, "\n"
++rescue => e
++  print e.class, ": ", e.message, "\n"
++end
++
++%w[0 -0 1 -1 10 100 0.1 0.01 10.5 123.456 -123.456 1e20 1.5e-20
++   12345678901234567890.123 1000.000 0.000123 NaN Infinity -Infinity].each do |s|
++  b = BigDecimal(s)
++  p [s, b.exponent, b.precision, b.scale, b.precision_scale, b.n_significant_digits, b.split]
++  p [b.fix, b.frac, b.fix.class, b.frac.class]
++end
++
++%w[0 -0 1 -1 10 0.1 0.01 10.5 123.456 -123.456 1000.000 0.000123 -7.25 NaN Infinity -Infinity].each do |s|
++  b = BigDecimal(s)
++  show { b.to_r }
++  show { b.to_int }
++end
++
++p [BigDecimal("3.14").fix, BigDecimal("3.14").frac, BigDecimal("-3.14").fix, BigDecimal("-3.14").frac]
++p [BigDecimal("-0.5").fix, BigDecimal("-0.5").frac, BigDecimal("5").frac, BigDecimal("-5").frac]
++p [BigDecimal("1.23").to_r, BigDecimal("-1e3").to_r, BigDecimal("1e-3").to_r, BigDecimal("2.5").to_r.class]
++
++# eql? is ==; equal values hash alike, so they are one Hash key
++p [BigDecimal("1.0").eql?(BigDecimal("1")), BigDecimal("1").eql?(1), BigDecimal("1").eql?(BigDecimal("2"))]
++p [BigDecimal("NaN").eql?(BigDecimal("NaN")), BigDecimal("-0").eql?(BigDecimal("0"))]
++p [BigDecimal("1.0").hash == BigDecimal("1").hash, BigDecimal("0.10").hash == BigDecimal("0.1").hash,
++   BigDecimal("NaN").hash == BigDecimal("NaN").hash, BigDecimal("1").hash == BigDecimal("2").hash]
++h = {}
++h[BigDecimal("1.50")] = "a"
++h[BigDecimal("2")] = "b"
++h[BigDecimal("1.5")] = "c"
++p [h.size, h[BigDecimal("1.5")], h[BigDecimal("2.000")], h[BigDecimal("3")]]
++p [BigDecimal("1.5"), BigDecimal("1.50"), BigDecimal("2"), BigDecimal("1.5")].uniq
+diff --git a/packages/bigdecimal/test/bigdecimal_introspect.rb.expected b/packages/bigdecimal/test/bigdecimal_introspect.rb.expected
+new file mode 100644
+index 000000000..01ff703a4
+--- /dev/null
++++ b/packages/bigdecimal/test/bigdecimal_introspect.rb.expected
+@@ -0,0 +1,78 @@
++["0", 0, 0, 0, [0, 0], 0, [1, "0", 10, 0]]
++[0.0, 0.0, BigDecimal, BigDecimal]
++["-0", 0, 0, 0, [0, 0], 0, [-1, "0", 10, 0]]
++[-0.0, -0.0, BigDecimal, BigDecimal]
++["1", 1, 1, 0, [1, 0], 1, [1, "1", 10, 1]]
++[0.1e1, 0.0, BigDecimal, BigDecimal]
++["-1", 1, 1, 0, [1, 0], 1, [-1, "1", 10, 1]]
++[-0.1e1, -0.0, BigDecimal, BigDecimal]
++["10", 2, 2, 0, [2, 0], 1, [1, "1", 10, 2]]
++[0.1e2, 0.0, BigDecimal, BigDecimal]
++["100", 3, 3, 0, [3, 0], 1, [1, "1", 10, 3]]
++[0.1e3, 0.0, BigDecimal, BigDecimal]
++["0.1", 0, 1, 1, [1, 1], 1, [1, "1", 10, 0]]
++[0.0, 0.1e0, BigDecimal, BigDecimal]
++["0.01", -1, 2, 2, [2, 2], 1, [1, "1", 10, -1]]
++[0.0, 0.1e-1, BigDecimal, BigDecimal]
++["10.5", 2, 3, 1, [3, 1], 3, [1, "105", 10, 2]]
++[0.1e2, 0.5e0, BigDecimal, BigDecimal]
++["123.456", 3, 6, 3, [6, 3], 6, [1, "123456", 10, 3]]
++[0.123e3, 0.456e0, BigDecimal, BigDecimal]
++["-123.456", 3, 6, 3, [6, 3], 6, [-1, "123456", 10, 3]]
++[-0.123e3, -0.456e0, BigDecimal, BigDecimal]
++["1e20", 21, 21, 0, [21, 0], 1, [1, "1", 10, 21]]
++[0.1e21, 0.0, BigDecimal, BigDecimal]
++["1.5e-20", -19, 21, 21, [21, 21], 2, [1, "15", 10, -19]]
++[0.0, 0.15e-19, BigDecimal, BigDecimal]
++["12345678901234567890.123", 20, 23, 3, [23, 3], 23, [1, "12345678901234567890123", 10, 20]]
++[0.1234567890123456789e20, 0.123e0, BigDecimal, BigDecimal]
++["1000.000", 4, 4, 0, [4, 0], 1, [1, "1", 10, 4]]
++[0.1e4, 0.0, BigDecimal, BigDecimal]
++["0.000123", -3, 6, 6, [6, 6], 3, [1, "123", 10, -3]]
++[0.0, 0.123e-3, BigDecimal, BigDecimal]
++["NaN", 0, 0, 0, [0, 0], 0, [0, "NaN", 10, 0]]
++[NaN, NaN, BigDecimal, BigDecimal]
++["Infinity", 0, 0, 0, [0, 0], 0, [1, "Infinity", 10, 0]]
++[Infinity, Infinity, BigDecimal, BigDecimal]
++["-Infinity", 0, 0, 0, [0, 0], 0, [-1, "Infinity", 10, 0]]
++[-Infinity, -Infinity, BigDecimal, BigDecimal]
++(0/1)
++0
++(0/1)
++0
++(1/1)
++1
++(-1/1)
++-1
++(10/1)
++10
++(1/10)
++0
++(1/100)
++0
++(21/2)
++10
++(15432/125)
++123
++(-15432/125)
++-123
++(1000/1)
++1000
++(123/1000000)
++0
++(-29/4)
++-7
++FloatDomainError: Computation results in 'NaN' (Not a Number)
++FloatDomainError: Computation results in 'NaN' (Not a Number)
++FloatDomainError: Computation results in 'Infinity'
++FloatDomainError: Computation results in 'Infinity'
++FloatDomainError: Computation results in '-Infinity'
++FloatDomainError: Computation results in '-Infinity'
++[0.3e1, 0.14e0, -0.3e1, -0.14e0]
++[-0.0, -0.5e0, 0.0, -0.0]
++[(123/100), (-1000/1), (1/1000), Rational]
++[true, true, false]
++[false, true]
++[true, true, true, false]
++[2, "c", "b", nil]
++[0.15e1, 0.2e1]
+-- 
+2.43.0
+
