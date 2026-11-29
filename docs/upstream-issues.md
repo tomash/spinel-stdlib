@@ -282,7 +282,7 @@ implicit conversion from nil to integer". `file_stat_nil_call` knew only
 `File.size?`'s class form leaves nil in its Integer slot. Found through
 `Pathname#world_writable?`. The fix adds the two names there.
 
-## 18. A top-level def is unreachable from a method of a reopened Integer or Float (fix: branch `bx-copy-toplevel-call`)
+## 18. A top-level def is unreachable from a method of a reopened Integer or Float — fix: matz/spinel#12904
 
 `def helper(v) = v + 1; class Integer; def bumped = helper(self); end;
 3.bumped` raises NoMethodError, where CRuby answers 4. The concrete-receiver

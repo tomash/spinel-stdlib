@@ -24,8 +24,9 @@ One directory per branch of tomash/spinel. The first nine are based on the pinne
 | `mutex_m` | new package mutex_m 0.3.0 | **merged** matz/spinel#12889 | 1/1 |
 | `stringio-reopen-2` | stringio: reopen; a poly reopen boxed when a program class defines one | **merged** matz/spinel#12890 | 34/34 + io_reopen_to_io |
 | `bigdecimal-special` | bigdecimal: NaN, ±Infinity, -0 in CRuby's default mode; nan?/infinite?/finite?/sign; BigDecimal(Float) without precision | **merged** matz/spinel#12891 | 5/5 + ffi_nil_numeric_arg |
-| `bigdecimal-introspect` | bigdecimal: exponent, precision, scale, precision_scale, n_significant_digits, split, fix, frac, to_r, to_int, hash/eql? | in matz/spinel#12897 | 10/10 via -I |
-| `bigdecimal-arith` | bigdecimal: CRuby's division precision; add/sub/mult/div/quo with digits; div(v), %, modulo, remainder, divmod | in matz/spinel#12897 | |
-| `bigdecimal-format` | bigdecimal: to_s(fmt) with CRuby's formats | in matz/spinel#12897 | |
-| `bigdecimal-power` | bigdecimal: **, power, sqrt, BigMath.log/exp (bigdecimal 4.0's own Ruby) | in matz/spinel#12897 | |
-| `bigdecimal-util` | bigdecimal/util; BigDecimal(v, digits); VpAlloc's String parser; Float to 16 digits | matz/spinel#12897 (the five branches above, stacked) | 10/10 via -I |
+| `bigdecimal-introspect` | bigdecimal: exponent, precision, scale, precision_scale, n_significant_digits, split, fix, frac, to_r, to_int, hash/eql? | **merged** in matz/spinel#12897 | 11/11 via -I |
+| `bigdecimal-arith` | bigdecimal: CRuby's division precision; add/sub/mult/div/quo with digits; div(v), %, modulo, remainder, divmod | **merged** in matz/spinel#12897 | |
+| `bigdecimal-format` | bigdecimal: to_s(fmt) with CRuby's formats | **merged** in matz/spinel#12897 | |
+| `bigdecimal-power` | bigdecimal: **, power, sqrt, BigMath.log/exp (bigdecimal 4.0's own Ruby) | **merged** in matz/spinel#12897 | |
+| `bigdecimal-util` | bigdecimal/util; BigDecimal(v, digits); VpAlloc's String parser; Float to 16 digits | **merged** matz/spinel#12897 (the five branches above + review follow-ups on `bigdecimal-util-fix`) | 11/11 via -I |
+| `bx-copy-toplevel-call` | compiler: a top-level def reached from a method of a reopened Integer/Float (analyze_desugar.c bi_keeps_receiverless) | matz/spinel#12904 | 162/162 reopen corpus tests |
