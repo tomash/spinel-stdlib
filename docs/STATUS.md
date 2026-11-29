@@ -104,14 +104,20 @@ fails the extracted program) is left out. Regenerate the table with
   the methods #12860 adds.
 
 * **bigdecimal**: ruby/spec `library/bigdecimal` (shared examples inlined, 271
-  examples plus 74 harness-skew). Upstream master before matz/spinel#12897:
-  0 pass, because every file requires `bigdecimal/util` (status/bigdecimal.before.tsv).
-  With #12897's five feature commits: **230 pass**, 8 fail, 13 reject, 20 error
-  (status/bigdecimal.tsv). What is left: `BigDecimal.mode` / `limit` (11,
-  branch `bigdecimal-modes`), a Rational operand (12, same branch), the
-  `alias` checks, `dup`, `VERSION`, `BASE` (same branch), US-ASCII `to_s` (2),
-  `to_i` / `to_r` past 64 bits (2: Spinel's Integer does not grow by
-  default), `instance_method` (2, refused).
+  examples plus 74 harness-skew). Master before matz/spinel#12897: 0 pass
+  (every file requires `bigdecimal/util`; status/bigdecimal.before.tsv). After
+  #12897: 230. After #12905 and #12909 (upstream master, 2026-11-29):
+  **257 pass**, 5 fail, 2 reject, 7 error (status/bigdecimal.tsv). The 14 left:
+  - 5 need an Integer past 64 bits (`to_i`, `to_r`, `ceil`, `floor`,
+    `remainder` via `truncate` of 1e100-sized values): Spinel's Integer does
+    not grow by default;
+  - 1 is `exception: false`, refused by design (it would make every
+    `BigDecimal()` result nilable);
+  - 2 are `instance_method` (refused) and one "unsupported arithmetic" reject;
+  - 2 want `to_s` in US-ASCII encoding;
+  - 3 are core interplay: `Rational#coerce` with a BigDecimal (2),
+    `Time.at(BigDecimal)` (1);
+  - 1 checks `clone` is an alias of `dup`.
 
 ## Not measured yet
 
