@@ -1,0 +1,132 @@
+From 8cf912ae68c36ff1743e35d32b86cc5b724ba704 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sun, 29 Nov 2026 09:39:48 +0100
+Subject: [PATCH 2/3] logger: with_level overrides the level for the current
+ Fiber only, as CRuby's
+
+Saving and restoring @level let overlapping with_level blocks (two
+threads, or a fiber suspended inside one) leave the logger at another
+block's level. The override is now kept per Fiber, as CRuby's logger
+keeps it (level_override[Fiber.current]): #level answers the current
+Fiber's override or the logger's level, the severity predicates and #add
+read #level, and another thread sees the logger's own level. As CRuby's,
+the Fiber keeps its previous level as its override after the block.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/logger/logger.rb                     | 35 +++++++++++--------
+ packages/logger/test/logger_with_level.rb     | 10 ++++++
+ .../logger/test/logger_with_level.rb.expected |  3 ++
+ 3 files changed, 34 insertions(+), 14 deletions(-)
+
+diff --git a/packages/logger/logger.rb b/packages/logger/logger.rb
+index fc57fd9d7..f19b24e15 100644
+--- a/packages/logger/logger.rb
++++ b/packages/logger/logger.rb
+@@ -41,7 +41,11 @@ class Logger
+   end
+ 
+   attr_accessor :progname, :formatter
+-  attr_reader :level
++
++  # the level, or the current Fiber's override of it (#with_level)
++  def level
++    @level_override[Fiber.current] || @level
++  end
+ 
+   def initialize(logdev = nil, shift_age = 0, shift_size = 1048576, level: DEBUG,
+                  progname: nil, formatter: nil, datetime_format: nil)
+@@ -66,6 +70,7 @@ class Logger
+     @default_formatter = Formatter.new
+     @default_formatter.datetime_format = datetime_format
+     @level = 0
++    @level_override = {}
+     self.level = level
+   end
+ 
+@@ -75,18 +80,20 @@ class Logger
+   alias sev_threshold level
+   alias sev_threshold= level=
+ 
+-  # The block runs with the level set to severity, and the level is put back
+-  # after it. CRuby's override is per Fiber; this one is the logger's for
+-  # the block's extent. The block's value is carried in a local, not left as
+-  # the value of begin/ensure (see zlib.rb's GzipReader.open).
++  # The block runs with the level overridden to severity for the current
++  # Fiber only, as CRuby's: other threads and fibers keep theirs. As in
++  # CRuby, the Fiber keeps the level it had before the block as its override
++  # afterwards. The block's value is carried in a local, not left as the
++  # value of begin/ensure (see zlib.rb's GzipReader.open).
+   def with_level(severity)
+-    prev = @level
+-    @level = Logger.coerce_level(severity)
++    key = Fiber.current
++    prev = level
++    @level_override[key] = Logger.coerce_level(severity)
+     result = nil
+     begin
+       result = yield
+     ensure
+-      @level = prev
++      @level_override[key] = prev
+     end
+     result
+   end
+@@ -112,11 +119,11 @@ class Logger
+     @default_formatter.datetime_format
+   end
+ 
+-  def debug?; @level <= DEBUG; end
+-  def info?; @level <= INFO; end
+-  def warn?; @level <= WARN; end
+-  def error?; @level <= ERROR; end
+-  def fatal?; @level <= FATAL; end
++  def debug?; level <= DEBUG; end
++  def info?; level <= INFO; end
++  def warn?; level <= WARN; end
++  def error?; level <= ERROR; end
++  def fatal?; level <= FATAL; end
+ 
+   def debug!; @level = DEBUG; end
+   def info!; @level = INFO; end
+@@ -126,7 +133,7 @@ class Logger
+ 
+   def add(severity, message = nil, progname = nil, &block)
+     severity = UNKNOWN if severity.nil?
+-    return true if @logdev.nil? || severity < @level
++    return true if @logdev.nil? || severity < level
+     progname = @progname if progname.nil?
+     if message.nil?
+       if block
+diff --git a/packages/logger/test/logger_with_level.rb b/packages/logger/test/logger_with_level.rb
+index 8a02954c5..e344e1c73 100644
+--- a/packages/logger/test/logger_with_level.rb
++++ b/packages/logger/test/logger_with_level.rb
+@@ -21,3 +21,13 @@ rescue RuntimeError
+ end
+ p log.level
+ print io.string
++
++# the override is the current Fiber's: another thread sees the logger's level
++log2 = Logger.new(nil)
++log2.level = :warn
++seen = nil
++log2.with_level(:debug) do
++  seen = Thread.new { log2.level }.value
++  p log2.level
++end
++p seen, log2.debug?
+diff --git a/packages/logger/test/logger_with_level.rb.expected b/packages/logger/test/logger_with_level.rb.expected
+index ac688c351..b36162327 100644
+--- a/packages/logger/test/logger_with_level.rb.expected
++++ b/packages/logger/test/logger_with_level.rb.expected
+@@ -4,3 +4,6 @@
+ 2
+ 2
+ DEBUG: shown inside
++0
++2
++false
+-- 
+2.43.0
+

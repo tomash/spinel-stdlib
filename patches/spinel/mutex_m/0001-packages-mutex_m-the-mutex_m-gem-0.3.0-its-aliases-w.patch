@@ -1,8 +1,8 @@
 From 97da3ad14d3231ab3ab4d10747ae236c73e63325 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:46:09 +0100
-Subject: [PATCH] packages/mutex_m: the mutex_m gem 0.3.0, its aliases written
- out
+Subject: [PATCH 1/2] packages/mutex_m: the mutex_m gem 0.3.0, its aliases
+ written out
 
 require "mutex_m" was unsatisfiable. This is the bundled gem CRuby 4.0.7
 ships (0.3.0) with two changes (README.md): lock / unlock / try_lock /

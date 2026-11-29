@@ -1,7 +1,7 @@
 From ad74bf35d27e80401260e53d30857bed8e3521d6 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sun, 29 Nov 2026 09:13:12 +0100
-Subject: [PATCH 4/4] A poly reopen is boxed when a program class defines one
+Subject: [PATCH 4/5] A poly reopen is boxed when a program class defines one
 
 $stdout.reopen(x), with $stdout an IO or a StringIO (test/io_reopen_to_io),
 was typed IO alone; with StringIO#reopen in the package's Ruby, the

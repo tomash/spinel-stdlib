@@ -1,0 +1,46 @@
+From 67cffda432efd9c2d981a57b302ed8cd06eea37a Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sun, 29 Nov 2026 09:52:01 +0100
+Subject: [PATCH 3/3] logger: the per-Fiber override Hash is read and written
+ under the logger's monitor
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/logger/logger.rb | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/packages/logger/logger.rb b/packages/logger/logger.rb
+index f19b24e15..1d261de6d 100644
+--- a/packages/logger/logger.rb
++++ b/packages/logger/logger.rb
+@@ -44,7 +44,8 @@ class Logger
+ 
+   # the level, or the current Fiber's override of it (#with_level)
+   def level
+-    @level_override[Fiber.current] || @level
++    o = @mon.synchronize { @level_override[Fiber.current] }
++    o || @level
+   end
+ 
+   def initialize(logdev = nil, shift_age = 0, shift_size = 1048576, level: DEBUG,
+@@ -88,12 +89,15 @@ class Logger
+   def with_level(severity)
+     key = Fiber.current
+     prev = level
+-    @level_override[key] = Logger.coerce_level(severity)
++    sev = Logger.coerce_level(severity)
++    # the Hash is shared between threads: its reads and writes take the
++    # logger's monitor; the block runs outside it
++    @mon.synchronize { @level_override[key] = sev }
+     result = nil
+     begin
+       result = yield
+     ensure
+-      @level_override[key] = prev
++      @mon.synchronize { @level_override[key] = prev }
+     end
+     result
+   end
+-- 
+2.43.0
+

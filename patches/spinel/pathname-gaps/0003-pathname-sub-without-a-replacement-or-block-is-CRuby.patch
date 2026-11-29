@@ -1,0 +1,103 @@
+From e2daf583a7ae5f0cec1b8807e132c480163f7071 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sun, 29 Nov 2026 09:52:50 +0100
+Subject: [PATCH 3/3] pathname: sub without a replacement or block is CRuby's
+ ArgumentError; chown/lchown pass a nil id as -1; birthtime's test checks the
+ Time
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/pathname/pathname.rb                 | 19 +++++++++++++------
+ packages/pathname/test/pathname_file_ops.rb   | 15 +++++++++++----
+ .../test/pathname_file_ops.rb.expected        |  2 ++
+ 3 files changed, 26 insertions(+), 10 deletions(-)
+
+diff --git a/packages/pathname/pathname.rb b/packages/pathname/pathname.rb
+index 6b87a7e22..45c420349 100644
+--- a/packages/pathname/pathname.rb
++++ b/packages/pathname/pathname.rb
+@@ -78,10 +78,16 @@ class Pathname
+ 
+   alias === ==
+ 
+-  # the path with String#sub applied, as a Pathname
+-  def sub(pattern, replacement = nil)
+-    return Pathname.new(@path.sub(pattern, replacement)) if replacement
+-    Pathname.new(@path.sub(pattern) { |m| yield m })
++  # the path with String#sub applied, as a Pathname: a replacement or a
++  # block, as String#sub takes (neither is its ArgumentError)
++  def sub(pattern, *rest)
++    if rest.size == 1
++      Pathname.new(@path.sub(pattern, rest[0]))
++    elsif rest.empty? && block_given?
++      Pathname.new(@path.sub(pattern) { |m| yield m })
++    else
++      raise ArgumentError, "wrong number of arguments (given #{rest.size + 1}, expected 2)"
++    end
+   end
+ 
+   def hash
+@@ -397,12 +403,13 @@ class Pathname
+     File.lchmod(mode, @path)
+   end
+ 
++  # a nil id leaves it as it is: -1 to chown(2), as File.chown's own nil
+   def chown(owner, group)
+-    File.chown(owner, group, @path)
++    File.chown(owner.nil? ? -1 : owner, group.nil? ? -1 : group, @path)
+   end
+ 
+   def lchown(owner, group)
+-    File.lchown(owner, group, @path)
++    File.lchown(owner.nil? ? -1 : owner, group.nil? ? -1 : group, @path)
+   end
+ 
+   def utime(atime, mtime)
+diff --git a/packages/pathname/test/pathname_file_ops.rb b/packages/pathname/test/pathname_file_ops.rb
+index 4845d5f33..69319a604 100644
+--- a/packages/pathname/test/pathname_file_ops.rb
++++ b/packages/pathname/test/pathname_file_ops.rb
+@@ -18,12 +18,12 @@ f.chmod(0600)
+ p f.world_readable?
+ # a filesystem without birth times raises NotImplementedError (not a
+ # StandardError, so it needs its own rescue): either answer prints true
+-bt = begin
+-  f.birthtime
++ok = begin
++  f.birthtime.is_a?(Time)
+ rescue NotImplementedError
+-  nil
++  true
+ end
+-p bt.nil? || bt.is_a?(Time)
++p ok
+ 
+ f.truncate(5)
+ p f.read
+@@ -52,5 +52,12 @@ p Pathname.new("/").mountpoint?, root.mountpoint?
+ p f.sub(/data/, "info").basename.to_s, f.sub(/\.txt\z/) { |m| m.upcase }.basename.to_s
+ p Pathname.new("x") === Pathname.new("x"), Pathname.new("x") === "x"
+ 
++begin
++  f.sub(/data/)
++rescue ArgumentError => e
++  puts "ArgumentError"
++end
++p f.chown(nil, f.stat.gid)
++
+ root.rmtree
+ p root.exist?
+diff --git a/packages/pathname/test/pathname_file_ops.rb.expected b/packages/pathname/test/pathname_file_ops.rb.expected
+index bb683150a..f138ea0bd 100644
+--- a/packages/pathname/test/pathname_file_ops.rb.expected
++++ b/packages/pathname/test/pathname_file_ops.rb.expected
+@@ -39,4 +39,6 @@ false
+ "data.TXT"
+ true
+ false
++ArgumentError
++1
+ false
+-- 
+2.43.0
+

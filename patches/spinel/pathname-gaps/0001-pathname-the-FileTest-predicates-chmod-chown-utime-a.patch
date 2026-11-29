@@ -1,7 +1,7 @@
 From 3e848349d01e1361e3d7ec97ac8e7dcd68bb005b Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:42:43 +0100
-Subject: [PATCH] pathname: the FileTest predicates, chmod/chown/utime and
+Subject: [PATCH 1/3] pathname: the FileTest predicates, chmod/chown/utime and
  links, fnmatch, each_entry, opendir, mountpoint?, sub, ===
 
 Pathname lacked 35 of CRuby's methods, most of them File's or Dir's answer

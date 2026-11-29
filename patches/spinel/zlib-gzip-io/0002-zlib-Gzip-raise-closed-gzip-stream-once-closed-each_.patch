@@ -1,7 +1,7 @@
 From af26d473d1b748b9dda9f2bc689ad628efbc269f Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:44:46 +0100
-Subject: [PATCH 2/3] zlib: Gzip* raise "closed gzip stream" once closed;
+Subject: [PATCH 2/4] zlib: Gzip* raise "closed gzip stream" once closed;
  each_byte/each_char/each answer an Enumerator without a block
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
