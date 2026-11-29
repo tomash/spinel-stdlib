@@ -282,6 +282,26 @@ implicit conversion from nil to integer". `file_stat_nil_call` knew only
 `File.size?`'s class form leaves nil in its Integer slot. Found through
 `Pathname#world_writable?`. The fix adds the two names there.
 
+## 18. A top-level def is unreachable from a method of a reopened Integer or Float (fix: branch `bx-copy-toplevel-call`)
+
+`def helper(v) = v + 1; class Integer; def bumped = helper(self); end;
+3.bumped` raises NoMethodError, where CRuby answers 4. The concrete-receiver
+copy of a reopen's method (`__int_bumped`, analyze_desugar.c
+`bi_self_to_local`) gives every receiverless call `__self` as its receiver
+unless the name is a Kernel/Object method, so `helper(self)` became
+`3.helper(3)`. The class's ordinary compilation (and a String reopen, which
+has no such copy) calls the top-level def. Found through bigdecimal/util's
+`Integer#to_d` (`BigDecimal(self)`); the package calls a class method instead
+until the fix lands.
+
+## 19. `x.round(half: :even)` on a poly of a program class with `round` and a Float: undeclared `_t0` — matz/spinel#12898
+
+The user-class dispatch's round-family fallback (codegen_poly_plan.c,
+`argc == 1`) counts the keyword hash as the digit count and emits
+`sp_poly_round_n(_tN, (sp_int)_t0)`. Found when the bigdecimal package's
+`BigDecimal()` answered nil for `exception: false`, which made every result
+nilable, hence poly. The package now refuses `exception: false` instead.
+
 ## Test-harness observations (not bugs)
 
 * Per example, `cc` takes about 18 s even at `-O0` on a 1.8 GHz core: each
