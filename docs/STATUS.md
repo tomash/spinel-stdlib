@@ -103,10 +103,20 @@ fails the extracted program) is left out. Regenerate the table with
   chained-predicate rewrite (hence 127 skew): 113 of 143. All 13 errors are
   the methods #12860 adds.
 
+* **bigdecimal**: ruby/spec `library/bigdecimal` (shared examples inlined, 271
+  examples plus 74 harness-skew). Upstream master before matz/spinel#12897:
+  0 pass, because every file requires `bigdecimal/util` (status/bigdecimal.before.tsv).
+  With #12897's five feature commits: **230 pass**, 8 fail, 13 reject, 20 error
+  (status/bigdecimal.tsv). What is left: `BigDecimal.mode` / `limit` (11,
+  branch `bigdecimal-modes`), a Rational operand (12, same branch), the
+  `alias` checks, `dup`, `VERSION`, `BASE` (same branch), US-ASCII `to_s` (2),
+  `to_i` / `to_r` past 64 bits (2: Spinel's Integer does not grow by
+  default), `instance_method` (2, refused).
+
 ## Not measured yet
 
 ruby/spec `library/`: strscan, digest, zlib, yaml, etc, base64,
-securerandom (queued), openssl, date, datetime, bigdecimal, socket, uri,
+securerandom (queued), openssl, date, datetime, socket, uri,
 cgi, csv, erb, logger, pathname, tempfile, ipaddr, matrix (no package),
 delegate (no package). Upstream suites: psych (needs a prunable suite
 prelude: its helpers use `Psych.parse(...).transform` and
