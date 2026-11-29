@@ -1,7 +1,7 @@
 From a652911fe06490cbd16c99b12eaaf928620634ec Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sun, 29 Nov 2026 21:14:02 +0100
-Subject: [PATCH 3/3] bigdecimal: BigDecimal.mode refuses an invalid selector;
+Subject: [PATCH 3/4] bigdecimal: BigDecimal.mode refuses an invalid selector;
  BigDecimal(BigDecimal) checks the mode
 
 From review of #12905:

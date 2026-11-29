@@ -1,0 +1,216 @@
+From 59bb2807dd2de1b91aa9465ea50c1c42eefe9303 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sun, 29 Nov 2026 22:09:35 +0100
+Subject: [PATCH 4/4] bigdecimal/math: far-apart terms, huge negative expm1,
+ erf/erfc near overflow, ldexp's exponent
+
+From review of #12909:
+
+- sinh, cosh and tanh add e and 1 / e through __near_sum: when the
+  smaller lies past the working precision of the larger, it becomes one
+  sticky digit below, which rounds every way the exact sum does. The
+  exact sum for BigDecimal("1e9") would be 868 million digits (CRuby
+  builds it); sinh(1e9, 15) is now 0.400149088533049e434294482 as in
+  CRuby, without the allocation.
+- expm1 estimates lg(e) * x in BigDecimal, as the gem's Float *
+  BigDecimal does, and answers -1 below -prec: expm1(-1e400) raised
+  through Float overflow.
+- erf and erfc answer 1 and 0 where e ** (x * x) passes the Integer
+  range (CRuby answers 0.0 at 4.8e9), and the asymptotic series' term
+  search caps its bound inside an Integer.
+- ldexp reads its exponent as CRuby does (1.5 is 1, a String a
+  TypeError).
+
+test/bigdecimal_math.rb and test/bigdecimal_huge.rb cover them.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/bigdecimal/bigdecimal/math.rb        | 56 ++++++++++++++++---
+ packages/bigdecimal/test/bigdecimal_huge.rb   |  3 +
+ .../test/bigdecimal_huge.rb.expected          |  1 +
+ packages/bigdecimal/test/bigdecimal_math.rb   |  4 ++
+ .../test/bigdecimal_math.rb.expected          |  3 +
+ 5 files changed, 60 insertions(+), 7 deletions(-)
+
+diff --git a/packages/bigdecimal/bigdecimal/math.rb b/packages/bigdecimal/bigdecimal/math.rb
+index fbdb9bdb6..85808472a 100644
+--- a/packages/bigdecimal/bigdecimal/math.rb
++++ b/packages/bigdecimal/bigdecimal/math.rb
+@@ -213,7 +213,34 @@ module BigMath
+     prec2 = prec + BigDecimal.double_fig
+     prec2 -= x.exponent if x.exponent < 0
+     e = exp(x, prec2)
+-    (e - BigDecimal(1).div(e, prec2)).div(2, prec)
++    __near_sum(e, BigDecimal(1).div(e, prec2), -1, prec2).div(2, prec)
++  end
++
++  # a + ys * b, exactly when the two overlap within d digits of the larger;
++  # past that the smaller is one sticky digit below the larger's last
++  # digit and d places further, which rounds every way the exact sum does
++  # at d digits or fewer. (e and 1/e for a large x are exponents apart:
++  # the exact sum of BigDecimal("1e9")'s would be 868 million digits.)
++  def self.__near_sum(a, b, ys, d)
++    big = a
++    small = b
++    if a.zero? || b.zero? || !a.finite? || !b.finite?
++      return ys > 0 ? a + b : a - b
++    end
++    flip = b.exponent > a.exponent
++    if flip
++      big = b
++      small = a
++    end
++    low = big.__exp
++    low = big.exponent - d if big.exponent - d < low
++    cut = low - 2
++    if small.exponent < cut
++      small = BigDecimal.new(small.sign < 0 ? -1 : 1, [1], cut - 1)
++      a = flip ? small : big
++      b = flip ? big : small
++    end
++    ys > 0 ? a + b : a - b
+   end
+ 
+   def self.cosh(x, prec)
+@@ -223,7 +250,7 @@ module BigMath
+     return BigDecimal.__inf_result if x.infinite?
+     prec2 = prec + BigDecimal.double_fig
+     e = exp(x, prec2)
+-    (e + BigDecimal(1).div(e, prec2)).div(2, prec)
++    __near_sum(e, BigDecimal(1).div(e, prec2), 1, prec2).div(2, prec)
+   end
+ 
+   def self.tanh(x, prec)
+@@ -234,7 +261,7 @@ module BigMath
+     prec2 = prec + BigDecimal.double_fig + (x.exponent < 0 ? -x.exponent : 0)
+     e = exp(x, prec2)
+     einv = BigDecimal(1).div(e, prec2)
+-    (e - einv).div(e + einv, prec)
++    __near_sum(e, einv, -1, prec2).div(__near_sum(e, einv, 1, prec2), prec)
+   end
+ 
+   def self.asinh(x, prec)
+@@ -300,8 +327,11 @@ module BigMath
+     x = BigDecimal.__coerce_math(x, prec)
+     return BigDecimal(-1) if x.infinite? == -1
+     if x < -1
+-      lg_e = 0.4342944819032518
+-      exp_prec = prec + (lg_e * x.to_f).ceil + BigDecimal.double_fig
++      # lg(e) * x, as the gem's Float * BigDecimal makes it; far enough
++      # below -prec, exp(x) is under the precision and the answer is -1
++      t = BigDecimal(0.4342944819032518) * x
++      return BigDecimal(-1) if t < -(prec + BigDecimal.double_fig)
++      exp_prec = prec + t.ceil + BigDecimal.double_fig
+     elsif x < 1
+       exp_prec = prec - x.exponent + BigDecimal.double_fig
+     else
+@@ -321,6 +351,7 @@ module BigMath
+     return BigDecimal(0) if x == 0
+     return -erf(-x, prec) if x < 0
+     return BigDecimal(1) if x > 5.0e9 # erf(5000000000) > 1 - 1e-10000000000000000000
++    return BigDecimal(1) if __exp_square_overflows(x)
+     if x > 8
+       xf = x.to_f
+       log10_erfc = -(xf * xf) / Math.log(10) - Math.log10(xf * Math::PI**0.5)
+@@ -345,6 +376,7 @@ module BigMath
+     return BigDecimal(x.infinite? == 1 ? 0 : 2) if x.infinite?
+     return BigDecimal(1).sub(erf(x, prec + BigDecimal.double_fig), prec) if x < 0
+     return BigDecimal(0) if x > 5.0e9 # erfc(5000000000) < 1e-10000000000000000000 (underflow)
++    return BigDecimal(0) if __exp_square_overflows(x)
+     if x >= 8
+       y = __erfc_asymptotic(x, prec)
+       return y.mult(1, prec) unless y.nan?
+@@ -355,6 +387,14 @@ module BigMath
+     BigDecimal(1).sub(erf(x, high_prec), prec)
+   end
+ 
++  # Does e ** (x * x) have an exponent past the Integer range? Then erfc(x)
++  # underflows (CRuby answers 0.0 at 4.8e9) and the asymptotic series
++  # could not compute it.
++  def self.__exp_square_overflows(x)
++    xf = x.to_f
++    xf * xf * 0.4342944819032518 > BigDecimal::EXP_MAX.to_f
++  end
++
+   # erf(a + x) from erf(a) by its Taylor series around a
+   def self.__erf_taylor(x, a, erf_a, prec)
+     return erf_a if x.zero?
+@@ -384,7 +424,8 @@ module BigMath
+     xf = x.to_f
+     # Range#bsearch: the least k in 1..xf**2 where the term is small enough
+     lo = 1
+-    hi = (xf * xf).floor
++    sq = xf * xf
++    hi = sq > 1.0e18 ? 1_000_000_000 * 1_000_000_000 : sq.floor
+     kmax = 0
+     while lo <= hi
+       k = (lo + hi) / 2
+@@ -555,7 +596,8 @@ module BigMath
+ 
+   def self.ldexp(x, exponent)
+     x = BigDecimal.__coerce_math(x, 0)
+-    x.finite? ? x._decimal_shift(exponent) : x
++    e = BigDecimal.__precision(exponent)
++    x.finite? ? x._decimal_shift(e) : x
+   end
+ 
+   # pi to prec digits, by Machin's formula
+diff --git a/packages/bigdecimal/test/bigdecimal_huge.rb b/packages/bigdecimal/test/bigdecimal_huge.rb
+index 9ad3e716e..b83c6b027 100644
+--- a/packages/bigdecimal/test/bigdecimal_huge.rb
++++ b/packages/bigdecimal/test/bigdecimal_huge.rb
+@@ -4,6 +4,7 @@
+ # whose operands' precision counts an exponent's zeros (1e1000000000 / 4)
+ # does not pad a billion digits to find it.
+ require "bigdecimal/util"
++require "bigdecimal/math"
+ 
+ p [BigDecimal("1e1000000000000000001"), BigDecimal("1e-1000000000000000001"), BigDecimal("1e99999999999999999999"),
+    BigDecimal("1e-99999999999999999999"), BigDecimal("-1e99999999999999999999"), BigDecimal("0e99999999999999999999"),
+@@ -11,3 +12,5 @@ p [BigDecimal("1e1000000000000000001"), BigDecimal("1e-1000000000000000001"), Bi
+ p [BigDecimal("1e1000000000") / 1, BigDecimal("1e1000000000") / 4, BigDecimal("3e1000000000") / BigDecimal("1.5e-3"),
+    BigDecimal("1e-1000000000") / 8, BigDecimal("1e1000000000").precision]
+ p [BigDecimal("1e100000000000000000").power(64).exponent, BigDecimal("2e100000000000000000").power(3).to_s]
++# erfc where e ** (x * x) nears the Integer range: a tiny value, then 0.0
++p [BigMath.erfc(BigDecimal("3.5e9"), 10), BigMath.erfc(BigDecimal("4.8e9"), 10), BigMath.erf(BigDecimal("4.8e9"), 10)]
+diff --git a/packages/bigdecimal/test/bigdecimal_huge.rb.expected b/packages/bigdecimal/test/bigdecimal_huge.rb.expected
+index 713b42c85..346c62063 100644
+--- a/packages/bigdecimal/test/bigdecimal_huge.rb.expected
++++ b/packages/bigdecimal/test/bigdecimal_huge.rb.expected
+@@ -1,3 +1,4 @@
+ [0.1e1000000000000000002, 0.1e-1000000000000000000, Infinity, 0.0, -Infinity, 0.0, Infinity, Infinity, Infinity]
+ [0.1e1000000001, 0.25e1000000000, 0.2e1000000004, 0.125e-1000000000, 1000000001]
+ [6400000000000000001, "0.8e300000000000000001"]
++[0.3027106932e-5320107403314834898, 0.0, 0.1e1]
+diff --git a/packages/bigdecimal/test/bigdecimal_math.rb b/packages/bigdecimal/test/bigdecimal_math.rb
+index b8baf5590..6c627ff2a 100644
+--- a/packages/bigdecimal/test/bigdecimal_math.rb
++++ b/packages/bigdecimal/test/bigdecimal_math.rb
+@@ -27,6 +27,10 @@ p [BigMath.gamma(b["5"], 15), BigMath.gamma(b["0.5"], 20), BigMath.gamma(b["-1.5
+ p [BigMath.lgamma(b["5"], 15), BigMath.lgamma(b["0.5"], 15), BigMath.lgamma(b["-1.5"], 15), BigMath.lgamma(b["-2.5"], 15), BigMath.lgamma(b["0"], 10)]
+ p [BigMath.frexp(b["123.45"]), BigMath.frexp(b["-0.00123"]), BigMath.ldexp(b["0.12345"], 3), BigMath.frexp(BigDecimal::NAN)]
+ p [BigMath.sin(BigDecimal::NAN, 10), BigMath.cos(BigDecimal::INFINITY, 10), BigMath.sinh(BigDecimal::INFINITY, 10), BigMath.cosh(-BigDecimal::INFINITY, 10)]
++# far from zero: e and 1 / e are exponents apart; huge negative expm1; a Float exponent
++p [BigMath.sinh(b["1e9"], 15), BigMath.cosh(b["-1e9"], 15), BigMath.tanh(b["1e9"], 15), BigMath.tanh(b["-50"], 20), BigMath.sinh(b["60"], 20)]
++p [BigMath.expm1(b["-1e400"], 15), BigMath.expm1(b["-40"], 20), BigMath.ldexp(b["0.01"], 1.5), BigMath.ldexp(b["0.01"], 2)]
++show { BigMath.ldexp(b["0.01"], "1") }
+ show { BigMath.asin(b["2"], 10) }
+ show { BigMath.acosh(b["0.5"], 10) }
+ show { BigMath.atanh(b["1.5"], 10) }
+diff --git a/packages/bigdecimal/test/bigdecimal_math.rb.expected b/packages/bigdecimal/test/bigdecimal_math.rb.expected
+index 0d3f2cb3c..35c65deed 100644
+--- a/packages/bigdecimal/test/bigdecimal_math.rb.expected
++++ b/packages/bigdecimal/test/bigdecimal_math.rb.expected
+@@ -15,6 +15,9 @@
+ [[0.317805383034795e1, 1], [0.5723649429247e0, 1], [0.860047015376481e0, 1], [-0.562437164976741e-1, -1], [Infinity, 1]]
+ [[0.12345e0, 3], [-0.123e0, -2], 0.12345e3, [NaN, 0]]
+ [NaN, NaN, Infinity, Infinity]
++[0.400149088533049e434294482, 0.400149088533049e434294482, 0.1e1, -0.1e1, 0.57100369490784214183e26]
++[-0.1e1, -0.99999999999999999575e0, 0.1e0, 0.1e1]
++TypeError: no implicit conversion of String into Integer
+ Math::DomainError: Out of domain argument for asin
+ Math::DomainError: Out of domain argument for acosh
+ Math::DomainError: Out of domain argument for atanh
+-- 
+2.43.0
+

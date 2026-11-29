@@ -1,7 +1,7 @@
 From fe1055a423bb62e92d2c9dbe3ce58f183f4162ab Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sun, 29 Nov 2026 21:11:09 +0100
-Subject: [PATCH 2/3] bigdecimal: digits as an Array of Integers, and long
+Subject: [PATCH 2/4] bigdecimal: digits as an Array of Integers, and long
  division by estimated digits
 
 callgrind on test/bigdecimal_math.rb put ~80% of the time in poly-array
