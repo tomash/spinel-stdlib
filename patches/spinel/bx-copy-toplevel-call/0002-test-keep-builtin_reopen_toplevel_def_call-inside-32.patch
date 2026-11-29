@@ -1,0 +1,38 @@
+From b0c788b6286df6ba0d8124c107708f1f4a52a828 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sun, 29 Nov 2026 19:07:54 +0100
+Subject: [PATCH 2/2] test: keep builtin_reopen_toplevel_def_call inside 32
+ bits
+
+(2**40).twice passed 2**31 without the int64 marker; (2**20) keeps the
+Integer arm and runs on the 32-bit lane too.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ test/builtin_reopen_toplevel_def_call.rb          | 2 +-
+ test/builtin_reopen_toplevel_def_call.rb.expected | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/test/builtin_reopen_toplevel_def_call.rb b/test/builtin_reopen_toplevel_def_call.rb
+index aed9c5403..53bec965a 100644
+--- a/test/builtin_reopen_toplevel_def_call.rb
++++ b/test/builtin_reopen_toplevel_def_call.rb
+@@ -32,4 +32,4 @@ p 1.5.bumped
+ p 2.25.twice
+ p 9.louder
+ p [1, 2, 3].map(&:bumped)
+-p (2**40).twice
++p (2**20).twice
+diff --git a/test/builtin_reopen_toplevel_def_call.rb.expected b/test/builtin_reopen_toplevel_def_call.rb.expected
+index 19fc083ea..8a64c8307 100644
+--- a/test/builtin_reopen_toplevel_def_call.rb.expected
++++ b/test/builtin_reopen_toplevel_def_call.rb.expected
+@@ -6,4 +6,4 @@
+ 4.5
+ "own 9"
+ [2, 3, 4]
+-2199023255552
++2097152
+-- 
+2.43.0
+
