@@ -17,12 +17,15 @@ One directory per branch of tomash/spinel. The first nine are based on the pinne
 | `stringio-gaps` | stringio: ungetc/ungetbyte, close_read/close_write (+ predicates), lineno=, printf, each_codepoint, write_nonblock, sync=; an encoding of its own for binmode/set_encoding/set_encoding_by_bom | **merged** matz/spinel#12831 | |
 | `english-gvar-alias` | `alias $NEW $special` resolved at parse time (snippets; later ordinary aliases override; dead branches skipped); packages/English | **merged** matz/spinel#12859 | |
 | `strscan-gaps` | strscan: pointer, bol?, size, scan_full, search_full, scan_integer, fixed_anchor?, inspect | **merged** matz/spinel#12860 | |
-| `file-world-pred-nil` | compiler: File.world_readable?/world_writable? returned from a method answer nil; File.chown / File#chown take a nil id from a variable | matz/spinel#12885 | all six below on master 355f03cb3: 78/78 |
-| `pathname-gaps` | pathname: FileTest predicates, chmod/chown/utime, links, fnmatch, each_entry, opendir, mountpoint?, sub, === | matz/spinel#12886 (needs #12885) | 8/8 |
-| `zlib-gzip-io` | zlib: GzipReader's IO surface + header fields; GzipWriter's header fields, crc, pos, printf, putc, finish; options; closed errors | matz/spinel#12887 | 9/9 |
-| `logger-securerandom-gaps` | logger sev_threshold/with_level; securerandom rand/gen_random | matz/spinel#12888 | 6/6, 17/17 |
-| `mutex_m` | new package mutex_m 0.3.0 | matz/spinel#12889 | 1/1 |
-| `stringio-reopen-2` | stringio: reopen; a poly reopen boxed when a program class defines one | matz/spinel#12890 | 34/34 + io_reopen_to_io |
-| `bigdecimal-special` | bigdecimal: NaN, ±Infinity, -0 in CRuby's default mode; nan?/infinite?/finite?/sign; BigDecimal(Float) without precision | matz/spinel#12891 | 5/5 + ffi_nil_numeric_arg |
-| `bigdecimal-introspect` | bigdecimal: exponent, precision, scale, precision_scale, n_significant_digits, split, fix, frac, to_r, to_int, hash/eql? | not yet opened (stacked on #12891) | 6/6 via -I |
-| `bigdecimal-arith` | bigdecimal: CRuby's division precision; add/sub/mult/div/quo with digits; div(v), %, modulo, remainder, divmod | not yet opened (stacked) | 7/7 via -I |
+| `file-world-pred-nil` | compiler: File.world_readable?/world_writable? returned from a method answer nil; File.chown / File#chown take a nil id from a variable | **merged** matz/spinel#12885 | all six below on master 355f03cb3: 78/78 |
+| `pathname-gaps` | pathname: FileTest predicates, chmod/chown/utime, links, fnmatch, each_entry, opendir, mountpoint?, sub, === | **merged** matz/spinel#12886 | 8/8 |
+| `zlib-gzip-io` | zlib: GzipReader's IO surface + header fields; GzipWriter's header fields, crc, pos, printf, putc, finish; options; closed errors | **merged** matz/spinel#12887 | 9/9 |
+| `logger-securerandom-gaps` | logger sev_threshold/with_level; securerandom rand/gen_random | **merged** matz/spinel#12888 | 6/6, 17/17 |
+| `mutex_m` | new package mutex_m 0.3.0 | **merged** matz/spinel#12889 | 1/1 |
+| `stringio-reopen-2` | stringio: reopen; a poly reopen boxed when a program class defines one | **merged** matz/spinel#12890 | 34/34 + io_reopen_to_io |
+| `bigdecimal-special` | bigdecimal: NaN, ±Infinity, -0 in CRuby's default mode; nan?/infinite?/finite?/sign; BigDecimal(Float) without precision | **merged** matz/spinel#12891 | 5/5 + ffi_nil_numeric_arg |
+| `bigdecimal-introspect` | bigdecimal: exponent, precision, scale, precision_scale, n_significant_digits, split, fix, frac, to_r, to_int, hash/eql? | in matz/spinel#12897 | 10/10 via -I |
+| `bigdecimal-arith` | bigdecimal: CRuby's division precision; add/sub/mult/div/quo with digits; div(v), %, modulo, remainder, divmod | in matz/spinel#12897 | |
+| `bigdecimal-format` | bigdecimal: to_s(fmt) with CRuby's formats | in matz/spinel#12897 | |
+| `bigdecimal-power` | bigdecimal: **, power, sqrt, BigMath.log/exp (bigdecimal 4.0's own Ruby) | in matz/spinel#12897 | |
+| `bigdecimal-util` | bigdecimal/util; BigDecimal(v, digits); VpAlloc's String parser; Float to 16 digits | matz/spinel#12897 (the five branches above, stacked) | 10/10 via -I |

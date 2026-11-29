@@ -1,0 +1,506 @@
+From 355d47cb12dda9f7866608e9cbeb2cb75e9949b2 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sun, 29 Nov 2026 14:34:17 +0100
+Subject: [PATCH] bigdecimal: bigdecimal/util, BigDecimal(v, digits), CRuby's
+ String parser, Float to 16 digits
+
+- packages/bigdecimal/bigdecimal/util.rb: the gem's util.rb -- to_d on
+  Integer, Float (with digits), String (BigDecimal.interpret_loosely),
+  Rational (with digits) and nil, and BigDecimal#to_digits and #to_d.
+  Complex#to_d is left out. Every ruby/spec bigdecimal file requires it.
+- BigDecimal(v, digits) and exception: false, as rb_convert_to_BigDecimal:
+  digits rounds a Float (at most 16, else "precision too large.") and is
+  required for a Rational ("can't omit precision for a Rational."); an
+  Integer, a String or a BigDecimal is taken whole; nil, true, false and
+  other objects are "can't convert ... into BigDecimal".
+- The String parser is a port of VpAlloc: a leading "#", d/D exponents,
+  CRuby's underscore rules ("1_000" and "1_" but not "1__0", "_1" or
+  "1._5"), blanks only around the number, and "Infinity"/"NaN" followed
+  only by blanks. The loose mode (String#to_d) reads the longest number
+  at the start and stops at a blank. The regexp accepted "1__0" and
+  "_1", and rejected "#12" and "1d3".
+- A Float converts as rb_float_convert_to_BigDecimal does: the shortest
+  decimal truncated to 16 significant digits, so BigDecimal(0.1 + 0.2)
+  and 1 + (0.1 + 0.2) are 0.3e0 and 0.13e1, as in CRuby, where they kept
+  the 17th digit; with digits, rounded correctly with ties to even.
+
+The util methods call BigDecimal.__convert (the body of BigDecimal())
+rather than BigDecimal(): a method of a reopened Integer cannot reach a
+top-level method in Spinel yet.
+
+test/bigdecimal_util.rb, .expected from CRuby 4.0.7 with bigdecimal
+4.0.1.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/bigdecimal/bigdecimal.rb             | 237 ++++++++++++++++--
+ packages/bigdecimal/bigdecimal/util.rb        |  64 +++++
+ packages/bigdecimal/test/bigdecimal_util.rb   |  66 +++++
+ .../test/bigdecimal_util.rb.expected          |  50 ++++
+ 4 files changed, 394 insertions(+), 23 deletions(-)
+ create mode 100644 packages/bigdecimal/bigdecimal/util.rb
+ create mode 100644 packages/bigdecimal/test/bigdecimal_util.rb
+ create mode 100644 packages/bigdecimal/test/bigdecimal_util.rb.expected
+
+diff --git a/packages/bigdecimal/bigdecimal.rb b/packages/bigdecimal/bigdecimal.rb
+index e0db35e3c..2ddd4a1c5 100644
+--- a/packages/bigdecimal/bigdecimal.rb
++++ b/packages/bigdecimal/bigdecimal.rb
+@@ -215,30 +215,184 @@ class BigDecimal < Numeric
+ 
+   def self.__from(v)
+     return v if v.is_a?(BigDecimal)
+-    return __parse(v.to_s) if v.is_a?(Integer) || v.is_a?(Float)
++    return __parse(v.to_s) if v.is_a?(Integer)
++    return __from_float(v, 0) if v.is_a?(Float)
+     raise TypeError, "#{v.class} can't be coerced into BigDecimal"
+   end
+ 
++  # CRuby's rb_float_convert_to_BigDecimal: digs 0 is the shortest decimal
++  # (Float#to_s), kept to 16 significant digits (BIGDECIMAL_DOUBLE_FIGURES)
++  # by truncation, as CRuby keeps them; digs 1..16 is the Float rounded to
++  # that many digits (dtoa mode 2: correctly rounded, ties to even, which
++  # is what printf's %e does); more is "precision too large.".
++  def self.__from_float(f, digs)
++    return __nan if f.nan?
++    return __inf(f > 0 ? 1 : -1) if f.infinite?
++    return __zero(1.0 / f < 0 ? -1 : 1) if f == 0.0
++    raise ArgumentError, "precision too large." if digs > double_fig
++    b = __parse(digs == 0 ? f.to_s : format("%.#{digs - 1}e", f))
++    b.__truncate_digits(double_fig)
++  end
++
++  # This value with only its first n significant digits (finite values;
++  # the rest are dropped, not rounded).
++  def __truncate_digits(n)
++    return self if @kind != 0 || @digits.length <= n
++    drop = @digits.length - n
++    BigDecimal.new(@sign, @digits[drop, n], @exp + drop)
++  end
++
++  # BigDecimal(String): CRuby's strict parse (VpAlloc), an ArgumentError
++  # for anything else.
+   def self.__parse(s)
+-    str = s.strip
+-    return __nan if str == "NaN"
+-    return __inf(1) if str == "Infinity" || str == "+Infinity"
+-    return __inf(-1) if str == "-Infinity"
+-    str = str.delete("_")
+-    m = /\A([-+]?)(\d*)(?:\.(\d*))?(?:[eE]([-+]?\d+))?\z/.match(str)
+-    raise ArgumentError, "invalid value for BigDecimal(): \"#{s}\"" unless m
+-    whole = m[2]
+-    frac = m[3] || ""
+-    raise ArgumentError, "invalid value for BigDecimal(): \"#{s}\"" if whole.empty? && frac.empty?
+-    all = whole + frac
++    b = __scan(s, true)
++    raise ArgumentError, "invalid value for BigDecimal(): \"#{s}\"" if b.nil?
++    b
++  end
++
++  # String#to_d: the longest number at the start of s, 0.0 for none.
++  def self.interpret_loosely(s)
++    b = __scan(s, false)
++    b.nil? ? __zero(1) : b
++  end
++
++  def self.__space?(c) = c == 32 || (c >= 9 && c <= 13)
++  def self.__digit?(c) = c >= 48 && c <= 57
++
++  # A port of CRuby's VpAlloc. Leading blanks, then "Infinity",
++  # "+Infinity", "-Infinity" or "NaN" followed only by blanks; or an
++  # optional "#", a sign, integer digits, "." and fraction digits, and an
++  # exponent after e, E, d or D. An underscore may stand between two digits
++  # (and end the integer part). Strict, blanks may only trail, anything
++  # else is nil, and so is a number with no digits or an exponent with
++  # none. Not strict, a blank or anything unexpected ends the number, and
++  # nothing valid at the start is nil.
++  def self.__scan(s, strict)
++    n = s.bytesize
++    j = 0
++    j += 1 while j < n && __space?(s.getbyte(j))
++    rest = s.byteslice(j, n - j)
++    ["Infinity", "+Infinity", "-Infinity", "NaN"].each do |w|
++      next unless rest.start_with?(w)
++      k = w.length
++      k += 1 while k < rest.bytesize && __space?(rest.getbyte(k))
++      next if k < rest.bytesize
++      return __nan if w == "NaN"
++      return __inf(w == "-Infinity" ? -1 : 1)
++    end
++    j += 1 if j < n && s.getbyte(j) == 35
++    sign = 1
++    if j < n && (s.getbyte(j) == 45 || s.getbyte(j) == 43)
++      sign = -1 if s.getbyte(j) == 45
++      j += 1
++    end
+     digits = []
+-    i = all.length - 1
+-    while i >= 0
+-      digits << all[i].to_i
+-      i -= 1
++    ni = 0
++    nf = 0
++    ne = 0
++    eval_exp = 0
++    esign = 1
++    exp_seen = false
++    done = false
++    # the integer part
++    while true
++      if j >= n
++        done = true
++        break
++      end
++      c = s.getbyte(j)
++      if !strict && __space?(c)
++        done = true
++        break
++      end
++      if c == 95
++        return nil if ni == 0
++        nx = j + 1 < n ? s.getbyte(j + 1) : 0
++        if nx == 0 || __space?(nx) || __digit?(nx)
++          j += 1
++          next
++        end
++        return nil if strict
++        done = true
++        break
++      end
++      break unless __digit?(c)
++      digits << c - 48
++      ni += 1
++      j += 1
++    end
++    # the fraction
++    if !done && s.getbyte(j) == 46
++      j += 1
++      while true
++        if j >= n
++          done = true
++          break
++        end
++        c = s.getbyte(j)
++        if !strict && __space?(c)
++          done = true
++          break
++        end
++        if c == 95
++          if nf > 0 && j + 1 < n && __digit?(s.getbyte(j + 1))
++            j += 1
++            next
++          end
++          return nil if strict
++          done = true
++          break
++        end
++        break unless __digit?(c)
++        digits << c - 48
++        nf += 1
++        j += 1
++      end
+     end
+-    exp = (m[4] ? m[4].to_i : 0) - frac.length
+-    BigDecimal.new(m[1] == "-" ? -1 : 1, digits, exp)
++    # the exponent
++    if !done
++      c = s.getbyte(j)
++      if c == 101 || c == 69 || c == 100 || c == 68
++        exp_seen = true
++        j += 1
++        if j < n && (s.getbyte(j) == 45 || s.getbyte(j) == 43)
++          esign = -1 if s.getbyte(j) == 45
++          j += 1
++        end
++        while true
++          if j >= n
++            done = true
++            break
++          end
++          c = s.getbyte(j)
++          if !strict && __space?(c)
++            done = true
++            break
++          end
++          if c == 95
++            if ne > 0 && j + 1 < n && __digit?(s.getbyte(j + 1))
++              j += 1
++              next
++            end
++            return nil if strict
++            exp_seen = false if ne == 0
++            done = true
++            break
++          end
++          break unless __digit?(c)
++          eval_exp = eval_exp * 10 + (c - 48) if eval_exp < 100_000_000_000_000_000
++          ne += 1
++          j += 1
++        end
++      end
++    end
++    # trailing blanks; anything after them is invalid when strict
++    if !done
++      j += 1 while j < n && __space?(s.getbyte(j))
++      return nil if strict && j < n
++    end
++    return nil if strict && ((ni == 0 && nf == 0) || (exp_seen && ne == 0))
++    BigDecimal.new(sign, digits.reverse, esign * eval_exp - nf)
+   end
+ 
+   def coerce(other) = [BigDecimal.__from(other), self]
+@@ -984,11 +1138,48 @@ class BigDecimal < Numeric
+   INFINITY = BigDecimal.new(1, [], 0, 2)
+ end
+ 
+-# A Float with no precision is its shortest decimal (Float#to_s), as in
+-# bigdecimal 4.0; NaN, the infinities and -0.0 carry over.
+-def BigDecimal(v)
+-  return BigDecimal.__parse(v) if v.is_a?(String)
+-  BigDecimal.__from(v)
++# BigDecimal(value), BigDecimal(value, digits), as CRuby's
++# rb_convert_to_BigDecimal: a String is parsed strictly, an Integer or a
++# BigDecimal is taken whole (digits does not round it), a Float is its
++# shortest decimal kept to 16 digits or, given digits (at most 16), rounded
++# to them, and a Rational is numerator.div(denominator, digits), which it
++# cannot omit. exception: false answers nil where it would raise.
++def BigDecimal(v, *args, exception: true)
++  raise ArgumentError, "wrong number of arguments (given #{args.length + 1}, expected 1..2)" if args.length > 1
++  BigDecimal.__convert(v, args.length == 1 ? BigDecimal.__digits_arg(args[0]) : -1, exception)
++end
++
++class BigDecimal
++  # The body of BigDecimal(); digs is -1 when omitted. bigdecimal/util's
++  # to_d methods call this rather than BigDecimal(), which a method of a
++  # reopened Integer or String cannot reach in Spinel yet.
++  def self.__convert(v, digs, exception)
++    if v.nil? || v == true || v == false
++      return nil unless exception
++      raise TypeError, "can't convert #{v.inspect} into BigDecimal"
++    end
++    return v if v.is_a?(BigDecimal)
++    return __parse(v.to_s) if v.is_a?(Integer)
++    if v.is_a?(Float)
++      return nil if !exception && digs > double_fig
++      return __from_float(v, digs < 0 ? 0 : digs)
++    end
++    if v.is_a?(Rational)
++      if digs < 0
++        return nil unless exception
++        raise ArgumentError, "can't omit precision for a Rational."
++      end
++      return __from(v.numerator).div(__from(v.denominator), digs)
++    end
++    if v.is_a?(String)
++      b = __scan(v, true)
++      return b unless b.nil?
++      return nil unless exception
++      raise ArgumentError, "invalid value for BigDecimal(): \"#{v}\""
++    end
++    return nil unless exception
++    raise TypeError, "can't convert #{v.class} into BigDecimal"
++  end
+ end
+ 
+ # BigMath.log and BigMath.exp, which require "bigdecimal" defines in
+diff --git a/packages/bigdecimal/bigdecimal/util.rb b/packages/bigdecimal/bigdecimal/util.rb
+new file mode 100644
+index 000000000..abd532940
+--- /dev/null
++++ b/packages/bigdecimal/bigdecimal/util.rb
+@@ -0,0 +1,64 @@
++# bigdecimal/util: to_d for Integer, Float, String, Rational and nil, and
++# BigDecimal#to_digits and #to_d -- bigdecimal 4.0.1's lib/bigdecimal/util.rb
++# (Ruby's license or BSD-2-Clause, as the gem). Complex#to_d is left out,
++# and the to_d methods call BigDecimal.__convert, the body of BigDecimal():
++# a top-level method is not reachable from a method of a reopened builtin
++# class in Spinel yet.
++require "bigdecimal"
++
++class Integer < Numeric
++  # The Integer as a BigDecimal.
++  def to_d
++    BigDecimal.__convert(self, -1, true)
++  end
++end
++
++class Float < Numeric
++  # The Float as a BigDecimal: its shortest decimal (kept to 16 digits),
++  # or rounded to precision significant digits (at most 16).
++  def to_d(precision = 0)
++    BigDecimal.__convert(self, BigDecimal.__digits_arg(precision), true)
++  end
++end
++
++class String
++  # The number at the start of the string, as BigDecimal.interpret_loosely
++  # reads it; 0.0 when there is none.
++  def to_d
++    BigDecimal.interpret_loosely(self)
++  end
++end
++
++class BigDecimal < Numeric
++  # The value in plain notation ("1.5", "-0.000123"); NaN, the infinities
++  # and zeros as to_s spells them.
++  def to_digits
++    if self.nan? || self.infinite? || self.zero?
++      self.to_s
++    else
++      # to_i.to_s, spelled from the integer part so it holds past 64 bits
++      f = self.fix
++      i = f.zero? ? "0" : f.to_s("F").delete_suffix(".0")
++      sp = self.frac.split
++      i + "." + ("0" * -sp[3]) + sp[1]
++    end
++  end
++
++  def to_d
++    self
++  end
++end
++
++class Rational < Numeric
++  # The Rational to precision significant digits (0: as BigDecimal#/
++  # carries them).
++  def to_d(precision = 0)
++    BigDecimal.__convert(self, BigDecimal.__digits_arg(precision), true)
++  end
++end
++
++class NilClass
++  def to_d
++    BigDecimal.__zero(1)
++  end
++end
+diff --git a/packages/bigdecimal/test/bigdecimal_util.rb b/packages/bigdecimal/test/bigdecimal_util.rb
+new file mode 100644
+index 000000000..1c3e0013d
+--- /dev/null
++++ b/packages/bigdecimal/test/bigdecimal_util.rb
+@@ -0,0 +1,66 @@
++# bigdecimal/util's to_d family and to_digits, BigDecimal() with digits
++# and exception: false, CRuby's strict String parse and its loose one
++# (String#to_d), and a Float's conversion: the shortest decimal kept to 16
++# digits, or rounded to the digits given.
++require "bigdecimal/util"
++
++def show
++  x = yield
++  print x.inspect, "\n"
++rescue => e
++  print e.class, ": ", e.message, "\n"
++end
++
++p [1.to_d, (2**40).to_d, -5.to_d, 0.to_d, nil.to_d]
++p [0.1.to_d, 0.1.to_d(5), 1.0.to_d, (1.0 / 3).to_d, (1.0 / 3).to_d(3), -0.0.to_d, Float::NAN.to_d, Float::INFINITY.to_d,
++   1e20.to_d, 1.5e-20.to_d, 123.456.to_d(2), 0.1.to_d(0)]
++show { 0.1.to_d(17) }
++show { 0.1.to_d(-1) }
++
++# a Float: the shortest decimal truncated to 16 digits; with digits, rounded (ties to even)
++p [BigDecimal(0.1 + 0.2), BigDecimal(1.0000000000000002), BigDecimal(123456789.12345679), BigDecimal(5e-324),
++   BigDecimal(1.7976931348623157e308)]
++p [BigDecimal(1) + (0.1 + 0.2), BigDecimal(1) * 1.0000000000000002, BigDecimal(0.1 + 0.2, 16), BigDecimal(0.1 + 0.2, 15)]
++p [BigDecimal(0.1, 16), BigDecimal(2.5, 1), BigDecimal(3.5, 1), BigDecimal(0.125, 2), BigDecimal(1.23456, 0), BigDecimal(2.0 / 3, 5)]
++
++# BigDecimal(v, digits): Integer, String and BigDecimal are whole; a Rational needs digits
++p [BigDecimal(Rational(1, 3), 10), BigDecimal(5, 3), BigDecimal(123456, 3), BigDecimal("1.23456", 3),
++   BigDecimal(BigDecimal("1.23456"), 3), Rational(1, 3).to_d(5), Rational(1, 4).to_d, Rational(1, 3).to_d, Rational(-22, 7).to_d(10)]
++show { BigDecimal(Rational(1, 3)) }
++show { BigDecimal("1.5", -1) }
++show { Rational(1, 3).to_d(-1) }
++show { BigDecimal(nil) }
++show { BigDecimal(true) }
++show { BigDecimal(:a) }
++show { BigDecimal([]) }
++p [BigDecimal("x", exception: false), BigDecimal(nil, exception: false), BigDecimal(1.5, exception: false),
++   BigDecimal(Rational(1, 3), exception: false), BigDecimal(0.1, 20, exception: false), BigDecimal("12", exception: false)]
++
++# the strict parse
++%w[#12 1d3 1D-2 1_ 1_000 1__0 1_.5 1._5 1.5_ 1e1_0 1e_10 1e+ + . 1. .5 -.5e-1 _1 1e 0x1A 1.2.3 Inf nan -NaN].each do |s|
++  begin
++    p [s, BigDecimal(s)]
++  rescue ArgumentError => e
++    p [s, e.message]
++  end
++end
++[" 1 ", "NaN x", "Infinity ", "\t-Infinity\n", "1 2", " -0 "].each do |s|
++  begin
++    p [s, BigDecimal(s)]
++  rescue ArgumentError => e
++    p [s, e.message]
++  end
++end
++
++# the loose one
++p ["1.5", "abc", "1.5abc", " 12 ", "1_000", "1__000", "-0", "Infinity", "NaN", "1e5", "1e", ".5", "5.", "-.5",
++   "1e5x", "0x1A", "", "  -3.14e-2xyz", "+7", "1.2.3", "_1", "1_", "1e_5", "Infinityx", " Infinity",
++   "-Infinity", "-abc", "-", "-_1", "#12", "1d3", "1 2", "1.5 e3"].map(&:to_d)
++p [BigDecimal.interpret_loosely("2.5kg"), BigDecimal.interpret_loosely("kg")]
++
++# to_digits and to_d
++p [BigDecimal("1.5").to_digits, BigDecimal("-0.000123").to_digits, BigDecimal("1e20").to_digits, BigDecimal("NaN").to_digits,
++   BigDecimal("-0").to_digits, BigDecimal("Infinity").to_digits, BigDecimal("12345.6789").to_digits, BigDecimal("-7").to_digits,
++   BigDecimal("-0.5").to_digits, BigDecimal("-12.5").to_digits, BigDecimal("123456789012345678901.5").to_digits]
++b = BigDecimal("1.5")
++p [b.to_d.equal?(b), b.to_d]
+diff --git a/packages/bigdecimal/test/bigdecimal_util.rb.expected b/packages/bigdecimal/test/bigdecimal_util.rb.expected
+new file mode 100644
+index 000000000..e8b63ceb2
+--- /dev/null
++++ b/packages/bigdecimal/test/bigdecimal_util.rb.expected
+@@ -0,0 +1,50 @@
++[0.1e1, 0.1099511627776e13, -0.5e1, 0.0, 0.0]
++[0.1e0, 0.1e0, 0.1e1, 0.3333333333333333e0, 0.333e0, -0.0, NaN, Infinity, 0.1e21, 0.15e-19, 0.12e3, 0.1e0]
++ArgumentError: precision too large.
++ArgumentError: negative precision
++[0.3e0, 0.1e1, 0.1234567891234567e9, 0.5e-323, 0.1797693134862315e309]
++[0.13e1, 0.1e1, 0.3e0, 0.3e0]
++[0.1e0, 0.2e1, 0.4e1, 0.12e0, 0.123456e1, 0.66667e0]
++[0.3333333333e0, 0.5e1, 0.123456e6, 0.123456e1, 0.123456e1, 0.33333e0, 0.25e0, 0.33333333333333333333333333333333e0, -0.3142857143e1]
++ArgumentError: can't omit precision for a Rational.
++ArgumentError: negative precision
++ArgumentError: negative precision
++TypeError: can't convert nil into BigDecimal
++TypeError: can't convert true into BigDecimal
++TypeError: can't convert Symbol into BigDecimal
++TypeError: can't convert Array into BigDecimal
++[nil, nil, 0.15e1, nil, nil, 0.12e2]
++["#12", 0.12e2]
++["1d3", 0.1e4]
++["1D-2", 0.1e-1]
++["1_", 0.1e1]
++["1_000", 0.1e4]
++["1__0", "invalid value for BigDecimal(): \"1__0\""]
++["1_.5", "invalid value for BigDecimal(): \"1_.5\""]
++["1._5", "invalid value for BigDecimal(): \"1._5\""]
++["1.5_", "invalid value for BigDecimal(): \"1.5_\""]
++["1e1_0", 0.1e11]
++["1e_10", "invalid value for BigDecimal(): \"1e_10\""]
++["1e+", "invalid value for BigDecimal(): \"1e+\""]
++["+", "invalid value for BigDecimal(): \"+\""]
++[".", "invalid value for BigDecimal(): \".\""]
++["1.", 0.1e1]
++[".5", 0.5e0]
++["-.5e-1", -0.5e-1]
++["_1", "invalid value for BigDecimal(): \"_1\""]
++["1e", "invalid value for BigDecimal(): \"1e\""]
++["0x1A", "invalid value for BigDecimal(): \"0x1A\""]
++["1.2.3", "invalid value for BigDecimal(): \"1.2.3\""]
++["Inf", "invalid value for BigDecimal(): \"Inf\""]
++["nan", "invalid value for BigDecimal(): \"nan\""]
++["-NaN", "invalid value for BigDecimal(): \"-NaN\""]
++[" 1 ", 0.1e1]
++["NaN x", "invalid value for BigDecimal(): \"NaN x\""]
++["Infinity ", Infinity]
++["\t-Infinity\n", -Infinity]
++["1 2", "invalid value for BigDecimal(): \"1 2\""]
++[" -0 ", -0.0]
++[0.15e1, 0.0, 0.15e1, 0.12e2, 0.1e4, 0.1e1, -0.0, Infinity, NaN, 0.1e6, 0.1e1, 0.5e0, 0.5e1, -0.5e0, 0.1e6, 0.0, 0.0, -0.314e-1, 0.7e1, 0.12e1, 0.0, 0.1e1, 0.1e1, 0.0, Infinity, -Infinity, -0.0, -0.0, 0.0, 0.12e2, 0.1e4, 0.1e1, 0.15e1]
++[0.25e1, 0.0]
++["1.5", "0.000123", "100000000000000000000.0", "NaN", "-0.0", "Infinity", "12345.6789", "-7.0", "0.5", "-12.5", "123456789012345678901.5"]
++[true, 0.15e1]
+-- 
+2.43.0
+
