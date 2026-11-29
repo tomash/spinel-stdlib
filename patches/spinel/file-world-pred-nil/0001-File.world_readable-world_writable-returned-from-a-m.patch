@@ -1,8 +1,8 @@
 From 249c5bc54c511717a59f362eb2efea6898c98408 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:55:22 +0100
-Subject: [PATCH] File.world_readable? / world_writable? returned from a method
- answer nil
+Subject: [PATCH 1/2] File.world_readable? / world_writable? returned from a
+ method answer nil
 
 They answer nil where others may not read / write the file (the runtime's
 sp_file_world_* return an sp_oint), but only File.size?'s class form was

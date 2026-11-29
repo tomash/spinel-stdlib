@@ -1,7 +1,7 @@
 From c9c8034f4b9a3ead3b0dffea3273a8772dc23231 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:47:57 +0100
-Subject: [PATCH 3/4] zlib: GzipReader.new / GzipWriter.new take CRuby's
+Subject: [PATCH 3/5] zlib: GzipReader.new / GzipWriter.new take CRuby's
  options; GzipReader#read(len, outbuf)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

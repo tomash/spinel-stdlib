@@ -1,7 +1,7 @@
 From e308307d8f941bf0a8c3a38aa1151d9ad4b46e72 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:38:13 +0100
-Subject: [PATCH 1/4] zlib: GzipReader's IO surface and header fields;
+Subject: [PATCH 1/5] zlib: GzipReader's IO surface and header fields;
  GzipWriter's header fields
 
 GzipReader had read, eof?, each_line, readlines and close. It now has the

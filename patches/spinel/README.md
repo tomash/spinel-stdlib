@@ -17,7 +17,7 @@ One directory per branch of tomash/spinel, each based on the pinned `862f66d19`.
 | `stringio-gaps` | stringio: ungetc/ungetbyte, close_read/close_write (+ predicates), lineno=, printf, each_codepoint, write_nonblock, sync=; an encoding of its own for binmode/set_encoding/set_encoding_by_bom | **merged** matz/spinel#12831 | |
 | `english-gvar-alias` | `alias $NEW $special` resolved at parse time (snippets; later ordinary aliases override; dead branches skipped); packages/English | **merged** matz/spinel#12859 | |
 | `strscan-gaps` | strscan: pointer, bol?, size, scan_full, search_full, scan_integer, fixed_anchor?, inspect | **merged** matz/spinel#12860 | |
-| `file-world-pred-nil` | compiler: File.world_readable?/world_writable? returned from a method answer nil | matz/spinel#12885 | all six below on master 355f03cb3: 78/78 |
+| `file-world-pred-nil` | compiler: File.world_readable?/world_writable? returned from a method answer nil; File.chown / File#chown take a nil id from a variable | matz/spinel#12885 | all six below on master 355f03cb3: 78/78 |
 | `pathname-gaps` | pathname: FileTest predicates, chmod/chown/utime, links, fnmatch, each_entry, opendir, mountpoint?, sub, === | matz/spinel#12886 (needs #12885) | 8/8 |
 | `zlib-gzip-io` | zlib: GzipReader's IO surface + header fields; GzipWriter's header fields, crc, pos, printf, putc, finish; options; closed errors | matz/spinel#12887 | 9/9 |
 | `logger-securerandom-gaps` | logger sev_threshold/with_level; securerandom rand/gen_random | matz/spinel#12888 | 6/6, 17/17 |

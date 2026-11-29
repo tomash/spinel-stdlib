@@ -1,7 +1,7 @@
 From 11c0360bf8e4db1dacc1ed3bc24db91aae1c6dbc Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sun, 29 Nov 2026 09:50:10 +0100
-Subject: [PATCH 4/4] zlib: Gzip* lifecycle and edge cases as CRuby's
+Subject: [PATCH 4/5] zlib: Gzip* lifecycle and edge cases as CRuby's
 
 GzipReader: readpartial(0) answers "" even at EOF; pos, lineno, rewind and
 the header fields raise "closed gzip stream" once closed (the header

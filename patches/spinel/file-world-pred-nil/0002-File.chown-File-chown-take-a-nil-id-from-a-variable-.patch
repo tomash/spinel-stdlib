@@ -1,0 +1,122 @@
+From c116ed028a6d4e1a86062428cdc113c8b455a06f Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sun, 29 Nov 2026 09:57:22 +0100
+Subject: [PATCH 2/2] File.chown / File#chown take a nil id from a variable as
+ -1, as a literal nil
+
+Only a literal nil id was mapped to -1 (leave it as it is); a nil held in
+a variable or parameter took the Integer path and raised TypeError (no
+implicit conversion from nil to integer). Both forms now go through
+emit_chown_id: a value that may be nil is boxed and its nil mapped at run
+time. Found through Pathname#chown(nil, gid).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/codegen_call_io.c                       |  3 +--
+ src/codegen_call_module.c                   |  3 +--
+ src/codegen_internal.h                      |  1 +
+ src/codegen_util.c                          | 14 ++++++++++++++
+ test/file_chown_nil_id_variable.rb          | 16 ++++++++++++++++
+ test/file_chown_nil_id_variable.rb.expected |  5 +++++
+ 6 files changed, 38 insertions(+), 4 deletions(-)
+ create mode 100644 test/file_chown_nil_id_variable.rb
+ create mode 100644 test/file_chown_nil_id_variable.rb.expected
+
+diff --git a/src/codegen_call_io.c b/src/codegen_call_io.c
+index 83e711fa6..43d4d4b6a 100644
+--- a/src/codegen_call_io.c
++++ b/src/codegen_call_io.c
+@@ -1767,8 +1767,7 @@ int emit_call_io_arms(Compiler *c, int id, Buf *b, const NodeTable *nt, const ch
+       buf_printf(b, "((void)sp_File_chown(%s, ", r);
+       for (int ci = 0; ci < 2; ci++) {
+         if (ci) buf_puts(b, ", ");
+-        if (nt_kind(nt, argv[ci]) == NK_NilNode) buf_puts(b, "-1LL");
+-        else emit_int_expr(c, argv[ci], b);
++        emit_chown_id(c, argv[ci], b);
+       }
+       buf_puts(b, "), (sp_int)0)");
+       free(rb.p); return 1;
+diff --git a/src/codegen_call_module.c b/src/codegen_call_module.c
+index 2857c75aa..1e82adb29 100644
+--- a/src/codegen_call_module.c
++++ b/src/codegen_call_module.c
+@@ -408,8 +408,7 @@ int emit_call_file_dir_time_arms(Compiler *c, int id, Buf *b, const NodeTable *n
+       buf_puts(b, "sp_file_chown("); emit_path_expr(c, argv[2], b); buf_puts(b, ", ");
+       for (int ci = 0; ci < 2; ci++) {
+         if (ci) buf_puts(b, ", ");
+-        if (nt_kind(nt, argv[ci]) == NK_NilNode) buf_puts(b, "-1LL");
+-        else emit_int_expr(c, argv[ci], b);
++        emit_chown_id(c, argv[ci], b);
+       }
+       buf_puts(b, ")"); return 1;
+     }
+diff --git a/src/codegen_internal.h b/src/codegen_internal.h
+index e9b1e20c6..012942dff 100644
+--- a/src/codegen_internal.h
++++ b/src/codegen_internal.h
+@@ -1429,6 +1429,7 @@ int  method_is_void(Scope *s);
+ void emit_index_op_write(Compiler *c, int id, Buf *b, int indent);
+ void emit_index_and_or_write(Compiler *c, int id, Buf *b, int indent, int is_or);
+ void emit_boxed(Compiler *c, int node, Buf *b);
++void emit_chown_id(Compiler *c, int node, Buf *b);
+ int emit_poly_concat_splat(Compiler *c, int t, int splat, Buf *b);   /* `*x` into the PolyArray _t<t> */
+ void emit_recv_rooted(Compiler *c, int recv, int t, const char *rootm, Buf *b);
+ int  push_recv_in_slot(Compiler *c, int recv, int argc, const int *argv, TyKind art);
+diff --git a/src/codegen_util.c b/src/codegen_util.c
+index 9e7682e0d..1809961e5 100644
+--- a/src/codegen_util.c
++++ b/src/codegen_util.c
+@@ -9271,3 +9271,17 @@ int emit_scalar_recv_maybe_nil(Compiler *c, int node, const char *op, Buf *b) {
+ int range_boxes_new(TyKind t) {
+   return t == TY_RANGE || t == TY_FLOAT_RANGE || t == TY_STR_RANGE;
+ }
++
++/* One id of File.chown / File#chown (#2987, #3104): nil leaves it as it is,
++   -1 to chown(2). A literal nil, and a value that may be nil (a variable or
++   parameter holding one, typed poly or optional), alike; an Integer is
++   itself. Only the literal was mapped, so a nil arriving in a variable
++   reached the Integer path and raised TypeError. */
++void emit_chown_id(Compiler *c, int node, Buf *b) {
++  if (nt_kind(c->nt, node) == NK_NilNode) { buf_puts(b, "-1LL"); return; }
++  if (infer_type(c, node) == TY_INT && repr_of(c, node).kind != RK_OPT) { emit_int_expr(c, node, b); return; }
++  int tv = ++g_tmp;
++  buf_printf(b, "({ sp_RbVal _t%d = ", tv);
++  emit_boxed(c, node, b);
++  buf_printf(b, "; sp_poly_nil_p(_t%d) ? (sp_int)-1 : sp_poly_to_int_arg(_t%d); })", tv, tv);
++}
+diff --git a/test/file_chown_nil_id_variable.rb b/test/file_chown_nil_id_variable.rb
+new file mode 100644
+index 000000000..cfe12b6e2
+--- /dev/null
++++ b/test/file_chown_nil_id_variable.rb
+@@ -0,0 +1,16 @@
++# File.chown / File#chown leave an id as it is when it is nil -- a literal,
++# or one a variable or parameter holds (only the literal used to map to -1;
++# a nil arriving in a variable raised TypeError).
++path = "/tmp/spinel_chown_nil_#{Process.pid}"
++File.write(path, "x")
++gid = File.stat(path).gid
++uid = nil
++p File.chown(uid, gid, path)
++def keep_owner(owner, group, file) = File.chown(owner, group, file)
++p keep_owner(nil, gid, path), keep_owner(Process.uid, nil, path)
++File.open(path) do |f|
++  o = nil
++  p f.chown(o, gid)
++end
++p File.stat(path).gid == gid
++File.delete(path)
+diff --git a/test/file_chown_nil_id_variable.rb.expected b/test/file_chown_nil_id_variable.rb.expected
+new file mode 100644
+index 000000000..d6b31576f
+--- /dev/null
++++ b/test/file_chown_nil_id_variable.rb.expected
+@@ -0,0 +1,5 @@
++1
++1
++1
++0
++true
+-- 
+2.43.0
+
