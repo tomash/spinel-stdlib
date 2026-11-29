@@ -14,9 +14,9 @@ One directory per branch of tomash/spinel, each based on the pinned `862f66d19`.
 
 | branch | what | upstream | tested |
 |---|---|---|---|
-| `stringio-gaps` | stringio: ungetc/ungetbyte, close_read/close_write (+ predicates), lineno=, printf, each_codepoint, write_nonblock, sync=; an encoding of its own for binmode/set_encoding/set_encoding_by_bom; merged with master | matz/spinel#12831 | 32/32 stringio pkg tests, 78 StringIO corpus tests (pre-merge) |
-| `english-gvar-alias` | `alias $NEW $special` resolved at parse time (snippets; later ordinary aliases override; dead branches skipped); packages/English | matz/spinel#12859 | English test + 4 global-alias corpus tests |
-| `strscan-gaps` | strscan: pointer, bol?, size, scan_full, search_full, scan_integer, fixed_anchor?, inspect (byte previews) | matz/spinel#12860 | 24/24 strscan pkg tests |
+| `stringio-gaps` | stringio: ungetc/ungetbyte, close_read/close_write (+ predicates), lineno=, printf, each_codepoint, write_nonblock, sync=; an encoding of its own for binmode/set_encoding/set_encoding_by_bom; merged with master | **merged** matz/spinel#12831 (47d64a642) | 32/32 stringio pkg tests, 78 StringIO corpus tests (pre-merge) |
+| `english-gvar-alias` | `alias $NEW $special` resolved at parse time (snippets; later ordinary aliases override; dead branches skipped); packages/English | **merged** matz/spinel#12859 (95783ebb9) | English test + 4 global-alias corpus tests |
+| `strscan-gaps` | strscan: pointer, bol?, size, scan_full, search_full, scan_integer, fixed_anchor?, inspect (byte previews) | **merged** matz/spinel#12860 (be72722fb) | 24/24 strscan pkg tests |
 | `zlib-gzip-io` | zlib: GzipReader's IO surface + header fields; GzipWriter's header fields, crc, pos, printf, putc, finish; options; closed errors | pending PR | 9/9 zlib pkg tests |
 | `pathname-gaps` | pathname: FileTest predicates, chmod/chown/utime, links, fnmatch, each_entry, opendir, mountpoint?, sub, === | pending PR (needs `file-world-pred-nil`) | 7/8 (world_writable? needs the compiler fix) |
 | `file-world-pred-nil` (on master) | compiler: File.world_readable?/world_writable? returned from a method answer nil | pending PR | building |

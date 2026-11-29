@@ -3,8 +3,10 @@
 Compiler bugs and gaps hit on the way, each with the smallest repro found.
 Spinel `862f66d19` (2026-11-28) unless noted.
 
-Upstream so far: StringIO gaps, PR matz/spinel#12831 (patches 0001-0002);
-shared examples in the rubyspec harness, matz/spinel#12832 (#15). Filed with
+Upstream so far: merged matz/spinel#12831 (StringIO gaps), #12859
+(English: special-global aliases), #12860 (strscan); open: #12832 (shared
+examples in the rubyspec harness, #15). Fixed upstream from these reports:
+#12855, #12856, #12857, #12858. Filed with
 a re-verified repro: #1 → matz/spinel#12855, #2 → #12856, #5 → #12854,
 #10 → #12853, #12 → #12857, #14 → #12858. Not filed: #3, #6, #7, #8 (no
 standalone repro yet: they need prime.rb's full context), #9/#11 (gaps,
