@@ -1,0 +1,545 @@
+From 47974c9b62ec39cd4bab8868dec2ac8d7c4d8e0b Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sun, 29 Nov 2026 11:09:49 +0100
+Subject: [PATCH] bigdecimal: to_s(fmt) with CRuby's formats
+
+to_s took no argument. It now takes CRuby's: a positive Integer (digit
+grouping in the 0.xxxen form) or a String parsed as BigDecimal_to_s
+parses it -- an optional leading "+" (positive values get a "+") or
+" " (a space), digits (a space after each group of that many digits,
+counted out from the decimal point: the integer part from the right,
+the fraction and the 0.xxxen mantissa from the left), then "F" for
+plain notation. Blanks after the first character are skipped and any
+other character ends the format ("F3" is "F"). NaN and negative values
+take no "+" or space; zeros and the special values are never grouped;
+to_s(0) and to_s(-1) are "argument must be positive".
+
+test/bigdecimal_format.rb runs 22 formats over 15 values, plus the
+examples in CRuby's to_s documentation; .expected from CRuby 4.0.7
+with bigdecimal 4.0.1.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/bigdecimal/bigdecimal.rb             |  99 ++++-
+ packages/bigdecimal/test/bigdecimal_format.rb |  30 ++
+ .../test/bigdecimal_format.rb.expected        | 352 ++++++++++++++++++
+ 3 files changed, 471 insertions(+), 10 deletions(-)
+ create mode 100644 packages/bigdecimal/test/bigdecimal_format.rb
+ create mode 100644 packages/bigdecimal/test/bigdecimal_format.rb.expected
+
+diff --git a/packages/bigdecimal/bigdecimal.rb b/packages/bigdecimal/bigdecimal.rb
+index 1f34efe9b..8f63e0b0b 100644
+--- a/packages/bigdecimal/bigdecimal.rb
++++ b/packages/bigdecimal/bigdecimal.rb
+@@ -14,12 +14,14 @@
+ # BigDecimal::INFINITY, exponent, precision, scale, precision_scale,
+ # n_significant_digits, split, fix, frac, hash and eql? (so a BigDecimal
+ # is a Hash key, 1.0 and 1 the same one), to_f, to_i / to_int, to_r,
+-# to_s / inspect in CRuby's "0.xxxen" form, Math.sqrt through to_f (a Float, as in CRuby), the seven rounding
+-# constants (ROUND_UP, ROUND_DOWN, ROUND_HALF_UP, ROUND_HALF_DOWN,
+-# ROUND_HALF_EVEN, ROUND_CEILING, ROUND_FLOOR, with CRuby's integer values)
+-# and #round(n) / #round(n, mode) for a constant or its Symbol, and #floor,
+-# #ceil and #truncate with or without n. Every mode is computed on the
+-# digit array, so it is exact and never goes through a Float.
++# to_s / inspect in CRuby's "0.xxxen" form and to_s(fmt) with its formats
++# ("F", "+", " ", digit grouping such as "3F", or an Integer), Math.sqrt
++# through to_f (a Float, as in CRuby), the seven rounding constants
++# (ROUND_UP, ROUND_DOWN, ROUND_HALF_UP, ROUND_HALF_DOWN, ROUND_HALF_EVEN,
++# ROUND_CEILING, ROUND_FLOOR, with CRuby's integer values) and #round(n) /
++# #round(n, mode) for a constant or its Symbol, and #floor, #ceil and
++# #truncate with or without n. Every mode is computed on the digit array,
++# so it is exact and never goes through a Float.
+ #
+ # Division carries as many significant digits as CRuby's: the larger
+ # operand's precision plus 16, and at least 32, rounded half up (CRuby's
+@@ -702,12 +704,89 @@ class BigDecimal < Numeric
+   def eql?(other) = self == other
+   def hash = to_s.hash
+ 
+-  def to_s
++  # to_s, to_s(fmt): the 0.xxxen form, or CRuby's formats. fmt is a
++  # positive Integer (group digits) or a String: an optional leading "+"
++  # (a positive value gets a "+") or " " (a space), then digits (a space
++  # after each group of that many digits, counted out from the decimal
++  # point), then "F" for plain notation. Blanks after the first character
++  # are skipped and any other character ends the format, as in CRuby's
++  # BigDecimal_to_s. NaN and the negative values take no "+" or space, and
++  # zeros and the special values are never grouped.
++  def to_s(*args)
++    raise ArgumentError, "wrong number of arguments (given #{args.length}, expected 0..1)" if args.length > 1
++    fixed = false
++    plus = ""
++    group = 0
++    if args.length == 1
++      f = args[0]
++      if f.is_a?(String)
++        i = 0
++        if f.start_with?(" ")
++          plus = " "
++          i = 1
++        elsif f.start_with?("+")
++          plus = "+"
++          i = 1
++        end
++        while i < f.length
++          c = f[i]
++          i += 1
++          next if c == " " || c == "\t" || c == "\n" || c == "\v" || c == "\f" || c == "\r"
++          if c >= "0" && c <= "9"
++            group = group * 10 + c.to_i
++          else
++            fixed = true if c == "F" || c == "f"
++            break
++          end
++        end
++      else
++        group = BigDecimal.__precision(f)
++        raise ArgumentError, "argument must be positive" if group <= 0
++      end
++    end
+     return "NaN" if @kind == 1
+-    return @sign > 0 ? "Infinity" : "-Infinity" if @kind == 2
+-    return @negz ? "-0.0" : "0.0" if @sign == 0
++    return @sign > 0 ? "#{plus}Infinity" : "-Infinity" if @kind == 2
++    return @negz ? "-0.0" : "#{plus}0.0" if @sign == 0
++    sign = @sign < 0 ? "-" : plus
+     m = __mantissa_s
+-    "#{@sign < 0 ? "-" : ""}0.#{m}e#{m.length + @exp}"
++    e = m.length + @exp
++    unless fixed
++      m = BigDecimal.__group_from_left(m, group) if group > 0
++      return "#{sign}0.#{m}e#{e}"
++    end
++    # e digits before the point: the mantissa's first e, padded with zeros
++    # when it is shorter; none (a "0") when e <= 0
++    int = e <= 0 ? "0" : (e >= m.length ? m + "0" * (e - m.length) : m[0, e])
++    frac = e >= m.length ? "0" : (e > 0 ? m[e, m.length - e] : "0" * -e + m)
++    if group > 0
++      int = BigDecimal.__group_from_right(int, group) if e > 0
++      frac = BigDecimal.__group_from_left(frac, group) if e < m.length
++    end
++    "#{sign}#{int}.#{frac}"
++  end
++
++  # s with a space after every n characters, counted from its start
++  # ("12345 67891") or from its end ("1 234 567").
++  def self.__group_from_left(s, n)
++    out = +""
++    i = 0
++    while i < s.length
++      out << " " if i > 0 && i % n == 0
++      out << s[i]
++      i += 1
++    end
++    out
++  end
++
++  def self.__group_from_right(s, n)
++    out = +""
++    i = 0
++    while i < s.length
++      out << " " if i > 0 && (s.length - i) % n == 0
++      out << s[i]
++      i += 1
++    end
++    out
+   end
+ 
+   def inspect = to_s
+diff --git a/packages/bigdecimal/test/bigdecimal_format.rb b/packages/bigdecimal/test/bigdecimal_format.rb
+new file mode 100644
+index 000000000..77e0d4917
+--- /dev/null
++++ b/packages/bigdecimal/test/bigdecimal_format.rb
+@@ -0,0 +1,30 @@
++# to_s(fmt): "F" plain notation, "+" and " " for positive values, digit
++# grouping ("3F", "5", an Integer), the format parser's leniency, and the
++# special values, which take no grouping.
++require "bigdecimal"
++
++def show
++  x = yield
++  print x.inspect, "\n"
++rescue => e
++  print e.class, ": ", e.message, "\n"
++end
++
++fmts = ["", "F", "E", "+", " ", "3F", "+F", " F", "5", "+3F", "3", "+E", "f", "e", "0F", "2E", "F3", "+ 3F", "_", "1F", "10F", " 4"]
++%w[0 -0 1 -1 1234567.891 -0.000123456 1e20 123.456 0.5 100 1234.5678901234 -1234567890123.4567890123456789
++   NaN Infinity -Infinity].each do |s|
++  b = BigDecimal(s)
++  puts s
++  puts fmts.map { |f| "  #{f.inspect} => #{b.to_s(f).inspect}" }.join("\n")
++end
++
++b = BigDecimal("1234567.891")
++p [b.to_s, b.to_s(3), b.to_s(1), b.to_s(4.9), b.inspect]
++p [BigDecimal("-1234567890123.45678901234567890").to_s("5F"),
++   BigDecimal("1234567890123.45678901234567890").to_s("+8F"),
++   BigDecimal("1234567890123.45678901234567890").to_s(" F")]
++p ["#{BigDecimal("2.5")}", BigDecimal("-7").to_s("F") + "!", BigDecimal("0.001").to_s("F")]
++show { b.to_s(0) }
++show { b.to_s(-1) }
++show { b.to_s(nil) }
++show { b.to_s(:F) }
+diff --git a/packages/bigdecimal/test/bigdecimal_format.rb.expected b/packages/bigdecimal/test/bigdecimal_format.rb.expected
+new file mode 100644
+index 000000000..bb2a2b028
+--- /dev/null
++++ b/packages/bigdecimal/test/bigdecimal_format.rb.expected
+@@ -0,0 +1,352 @@
++0
++  "" => "0.0"
++  "F" => "0.0"
++  "E" => "0.0"
++  "+" => "+0.0"
++  " " => " 0.0"
++  "3F" => "0.0"
++  "+F" => "+0.0"
++  " F" => " 0.0"
++  "5" => "0.0"
++  "+3F" => "+0.0"
++  "3" => "0.0"
++  "+E" => "+0.0"
++  "f" => "0.0"
++  "e" => "0.0"
++  "0F" => "0.0"
++  "2E" => "0.0"
++  "F3" => "0.0"
++  "+ 3F" => "+0.0"
++  "_" => "0.0"
++  "1F" => "0.0"
++  "10F" => "0.0"
++  " 4" => " 0.0"
++-0
++  "" => "-0.0"
++  "F" => "-0.0"
++  "E" => "-0.0"
++  "+" => "-0.0"
++  " " => "-0.0"
++  "3F" => "-0.0"
++  "+F" => "-0.0"
++  " F" => "-0.0"
++  "5" => "-0.0"
++  "+3F" => "-0.0"
++  "3" => "-0.0"
++  "+E" => "-0.0"
++  "f" => "-0.0"
++  "e" => "-0.0"
++  "0F" => "-0.0"
++  "2E" => "-0.0"
++  "F3" => "-0.0"
++  "+ 3F" => "-0.0"
++  "_" => "-0.0"
++  "1F" => "-0.0"
++  "10F" => "-0.0"
++  " 4" => "-0.0"
++1
++  "" => "0.1e1"
++  "F" => "1.0"
++  "E" => "0.1e1"
++  "+" => "+0.1e1"
++  " " => " 0.1e1"
++  "3F" => "1.0"
++  "+F" => "+1.0"
++  " F" => " 1.0"
++  "5" => "0.1e1"
++  "+3F" => "+1.0"
++  "3" => "0.1e1"
++  "+E" => "+0.1e1"
++  "f" => "1.0"
++  "e" => "0.1e1"
++  "0F" => "1.0"
++  "2E" => "0.1e1"
++  "F3" => "1.0"
++  "+ 3F" => "+1.0"
++  "_" => "0.1e1"
++  "1F" => "1.0"
++  "10F" => "1.0"
++  " 4" => " 0.1e1"
++-1
++  "" => "-0.1e1"
++  "F" => "-1.0"
++  "E" => "-0.1e1"
++  "+" => "-0.1e1"
++  " " => "-0.1e1"
++  "3F" => "-1.0"
++  "+F" => "-1.0"
++  " F" => "-1.0"
++  "5" => "-0.1e1"
++  "+3F" => "-1.0"
++  "3" => "-0.1e1"
++  "+E" => "-0.1e1"
++  "f" => "-1.0"
++  "e" => "-0.1e1"
++  "0F" => "-1.0"
++  "2E" => "-0.1e1"
++  "F3" => "-1.0"
++  "+ 3F" => "-1.0"
++  "_" => "-0.1e1"
++  "1F" => "-1.0"
++  "10F" => "-1.0"
++  " 4" => "-0.1e1"
++1234567.891
++  "" => "0.1234567891e7"
++  "F" => "1234567.891"
++  "E" => "0.1234567891e7"
++  "+" => "+0.1234567891e7"
++  " " => " 0.1234567891e7"
++  "3F" => "1 234 567.891"
++  "+F" => "+1234567.891"
++  " F" => " 1234567.891"
++  "5" => "0.12345 67891e7"
++  "+3F" => "+1 234 567.891"
++  "3" => "0.123 456 789 1e7"
++  "+E" => "+0.1234567891e7"
++  "f" => "1234567.891"
++  "e" => "0.1234567891e7"
++  "0F" => "1234567.891"
++  "2E" => "0.12 34 56 78 91e7"
++  "F3" => "1234567.891"
++  "+ 3F" => "+1 234 567.891"
++  "_" => "0.1234567891e7"
++  "1F" => "1 2 3 4 5 6 7.8 9 1"
++  "10F" => "1234567.891"
++  " 4" => " 0.1234 5678 91e7"
++-0.000123456
++  "" => "-0.123456e-3"
++  "F" => "-0.000123456"
++  "E" => "-0.123456e-3"
++  "+" => "-0.123456e-3"
++  " " => "-0.123456e-3"
++  "3F" => "-0.000 123 456"
++  "+F" => "-0.000123456"
++  " F" => "-0.000123456"
++  "5" => "-0.12345 6e-3"
++  "+3F" => "-0.000 123 456"
++  "3" => "-0.123 456e-3"
++  "+E" => "-0.123456e-3"
++  "f" => "-0.000123456"
++  "e" => "-0.123456e-3"
++  "0F" => "-0.000123456"
++  "2E" => "-0.12 34 56e-3"
++  "F3" => "-0.000123456"
++  "+ 3F" => "-0.000 123 456"
++  "_" => "-0.123456e-3"
++  "1F" => "-0.0 0 0 1 2 3 4 5 6"
++  "10F" => "-0.000123456"
++  " 4" => "-0.1234 56e-3"
++1e20
++  "" => "0.1e21"
++  "F" => "100000000000000000000.0"
++  "E" => "0.1e21"
++  "+" => "+0.1e21"
++  " " => " 0.1e21"
++  "3F" => "100 000 000 000 000 000 000.0"
++  "+F" => "+100000000000000000000.0"
++  " F" => " 100000000000000000000.0"
++  "5" => "0.1e21"
++  "+3F" => "+100 000 000 000 000 000 000.0"
++  "3" => "0.1e21"
++  "+E" => "+0.1e21"
++  "f" => "100000000000000000000.0"
++  "e" => "0.1e21"
++  "0F" => "100000000000000000000.0"
++  "2E" => "0.1e21"
++  "F3" => "100000000000000000000.0"
++  "+ 3F" => "+100 000 000 000 000 000 000.0"
++  "_" => "0.1e21"
++  "1F" => "1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.0"
++  "10F" => "1 0000000000 0000000000.0"
++  " 4" => " 0.1e21"
++123.456
++  "" => "0.123456e3"
++  "F" => "123.456"
++  "E" => "0.123456e3"
++  "+" => "+0.123456e3"
++  " " => " 0.123456e3"
++  "3F" => "123.456"
++  "+F" => "+123.456"
++  " F" => " 123.456"
++  "5" => "0.12345 6e3"
++  "+3F" => "+123.456"
++  "3" => "0.123 456e3"
++  "+E" => "+0.123456e3"
++  "f" => "123.456"
++  "e" => "0.123456e3"
++  "0F" => "123.456"
++  "2E" => "0.12 34 56e3"
++  "F3" => "123.456"
++  "+ 3F" => "+123.456"
++  "_" => "0.123456e3"
++  "1F" => "1 2 3.4 5 6"
++  "10F" => "123.456"
++  " 4" => " 0.1234 56e3"
++0.5
++  "" => "0.5e0"
++  "F" => "0.5"
++  "E" => "0.5e0"
++  "+" => "+0.5e0"
++  " " => " 0.5e0"
++  "3F" => "0.5"
++  "+F" => "+0.5"
++  " F" => " 0.5"
++  "5" => "0.5e0"
++  "+3F" => "+0.5"
++  "3" => "0.5e0"
++  "+E" => "+0.5e0"
++  "f" => "0.5"
++  "e" => "0.5e0"
++  "0F" => "0.5"
++  "2E" => "0.5e0"
++  "F3" => "0.5"
++  "+ 3F" => "+0.5"
++  "_" => "0.5e0"
++  "1F" => "0.5"
++  "10F" => "0.5"
++  " 4" => " 0.5e0"
++100
++  "" => "0.1e3"
++  "F" => "100.0"
++  "E" => "0.1e3"
++  "+" => "+0.1e3"
++  " " => " 0.1e3"
++  "3F" => "100.0"
++  "+F" => "+100.0"
++  " F" => " 100.0"
++  "5" => "0.1e3"
++  "+3F" => "+100.0"
++  "3" => "0.1e3"
++  "+E" => "+0.1e3"
++  "f" => "100.0"
++  "e" => "0.1e3"
++  "0F" => "100.0"
++  "2E" => "0.1e3"
++  "F3" => "100.0"
++  "+ 3F" => "+100.0"
++  "_" => "0.1e3"
++  "1F" => "1 0 0.0"
++  "10F" => "100.0"
++  " 4" => " 0.1e3"
++1234.5678901234
++  "" => "0.12345678901234e4"
++  "F" => "1234.5678901234"
++  "E" => "0.12345678901234e4"
++  "+" => "+0.12345678901234e4"
++  " " => " 0.12345678901234e4"
++  "3F" => "1 234.567 890 123 4"
++  "+F" => "+1234.5678901234"
++  " F" => " 1234.5678901234"
++  "5" => "0.12345 67890 1234e4"
++  "+3F" => "+1 234.567 890 123 4"
++  "3" => "0.123 456 789 012 34e4"
++  "+E" => "+0.12345678901234e4"
++  "f" => "1234.5678901234"
++  "e" => "0.12345678901234e4"
++  "0F" => "1234.5678901234"
++  "2E" => "0.12 34 56 78 90 12 34e4"
++  "F3" => "1234.5678901234"
++  "+ 3F" => "+1 234.567 890 123 4"
++  "_" => "0.12345678901234e4"
++  "1F" => "1 2 3 4.5 6 7 8 9 0 1 2 3 4"
++  "10F" => "1234.5678901234"
++  " 4" => " 0.1234 5678 9012 34e4"
++-1234567890123.4567890123456789
++  "" => "-0.12345678901234567890123456789e13"
++  "F" => "-1234567890123.4567890123456789"
++  "E" => "-0.12345678901234567890123456789e13"
++  "+" => "-0.12345678901234567890123456789e13"
++  " " => "-0.12345678901234567890123456789e13"
++  "3F" => "-1 234 567 890 123.456 789 012 345 678 9"
++  "+F" => "-1234567890123.4567890123456789"
++  " F" => "-1234567890123.4567890123456789"
++  "5" => "-0.12345 67890 12345 67890 12345 6789e13"
++  "+3F" => "-1 234 567 890 123.456 789 012 345 678 9"
++  "3" => "-0.123 456 789 012 345 678 901 234 567 89e13"
++  "+E" => "-0.12345678901234567890123456789e13"
++  "f" => "-1234567890123.4567890123456789"
++  "e" => "-0.12345678901234567890123456789e13"
++  "0F" => "-1234567890123.4567890123456789"
++  "2E" => "-0.12 34 56 78 90 12 34 56 78 90 12 34 56 78 9e13"
++  "F3" => "-1234567890123.4567890123456789"
++  "+ 3F" => "-1 234 567 890 123.456 789 012 345 678 9"
++  "_" => "-0.12345678901234567890123456789e13"
++  "1F" => "-1 2 3 4 5 6 7 8 9 0 1 2 3.4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9"
++  "10F" => "-123 4567890123.4567890123 456789"
++  " 4" => "-0.1234 5678 9012 3456 7890 1234 5678 9e13"
++NaN
++  "" => "NaN"
++  "F" => "NaN"
++  "E" => "NaN"
++  "+" => "NaN"
++  " " => "NaN"
++  "3F" => "NaN"
++  "+F" => "NaN"
++  " F" => "NaN"
++  "5" => "NaN"
++  "+3F" => "NaN"
++  "3" => "NaN"
++  "+E" => "NaN"
++  "f" => "NaN"
++  "e" => "NaN"
++  "0F" => "NaN"
++  "2E" => "NaN"
++  "F3" => "NaN"
++  "+ 3F" => "NaN"
++  "_" => "NaN"
++  "1F" => "NaN"
++  "10F" => "NaN"
++  " 4" => "NaN"
++Infinity
++  "" => "Infinity"
++  "F" => "Infinity"
++  "E" => "Infinity"
++  "+" => "+Infinity"
++  " " => " Infinity"
++  "3F" => "Infinity"
++  "+F" => "+Infinity"
++  " F" => " Infinity"
++  "5" => "Infinity"
++  "+3F" => "+Infinity"
++  "3" => "Infinity"
++  "+E" => "+Infinity"
++  "f" => "Infinity"
++  "e" => "Infinity"
++  "0F" => "Infinity"
++  "2E" => "Infinity"
++  "F3" => "Infinity"
++  "+ 3F" => "+Infinity"
++  "_" => "Infinity"
++  "1F" => "Infinity"
++  "10F" => "Infinity"
++  " 4" => " Infinity"
++-Infinity
++  "" => "-Infinity"
++  "F" => "-Infinity"
++  "E" => "-Infinity"
++  "+" => "-Infinity"
++  " " => "-Infinity"
++  "3F" => "-Infinity"
++  "+F" => "-Infinity"
++  " F" => "-Infinity"
++  "5" => "-Infinity"
++  "+3F" => "-Infinity"
++  "3" => "-Infinity"
++  "+E" => "-Infinity"
++  "f" => "-Infinity"
++  "e" => "-Infinity"
++  "0F" => "-Infinity"
++  "2E" => "-Infinity"
++  "F3" => "-Infinity"
++  "+ 3F" => "-Infinity"
++  "_" => "-Infinity"
++  "1F" => "-Infinity"
++  "10F" => "-Infinity"
++  " 4" => "-Infinity"
++["0.1234567891e7", "0.123 456 789 1e7", "0.1 2 3 4 5 6 7 8 9 1e7", "0.1234 5678 91e7", "0.1234567891e7"]
++["-123 45678 90123.45678 90123 45678 9", "+12345 67890123.45678901 23456789", " 1234567890123.4567890123456789"]
++["0.25e1", "-7.0!", "0.001"]
++ArgumentError: argument must be positive
++ArgumentError: argument must be positive
++TypeError: no implicit conversion from nil to integer
++TypeError: no implicit conversion of Symbol into Integer
+-- 
+2.43.0
+

@@ -60,3 +60,31 @@ group above lands with its examples, and with a snapshot test whose
 1 → 4 → 2 → 5 → 3 → 6 → 7 → 8. Special values change every operation, and
 introspection is what the tests read results through. Each group is a
 reviewable PR on its own.
+
+## Progress (2026-11-29)
+
+Each group is a branch of tomash/spinel, stacked in plan order, each with a
+snapshot test whose `.expected` is CRuby 4.0.7 + bigdecimal 4.0.1, matched
+digit for digit:
+
+| group | branch | test | upstream |
+|---|---|---|---|
+| 1 special values | `bigdecimal-special` | bigdecimal_special | matz/spinel#12891 |
+| 4 introspection | `bigdecimal-introspect` | bigdecimal_introspect | after #12891 |
+| 2 precision arithmetic | `bigdecimal-arith` | bigdecimal_arith | stacked |
+| 5 formatting | `bigdecimal-format` | bigdecimal_format | stacked |
+| 3 powers and roots | `bigdecimal-power` | bigdecimal_power | stacked |
+
+Findings on the way:
+
+- bigdecimal 4.0 moved `power`, `sqrt`, `BigMath.log` and `BigMath.exp` to
+  Ruby (`lib/bigdecimal.rb`). They port almost verbatim (loops for
+  `Integer#step`, `&` for `allbits?`), so group 3 is the gem's own code and
+  agrees with CRuby digit for digit.
+- `/` carries max(precision(a), precision(b)) + 16 digits, at least 32
+  (`BigDecimal_div2`), not a fixed count; `divmod` answers
+  `[Integer, BigDecimal]` in 4.0.
+- `BigDecimal(Float)` needs no precision in 4.0 (the shortest decimal).
+- The default exception mode raises nothing: `1 / 0` is Infinity, though
+  `1 % 0` and `1.divmod(0)` raise ZeroDivisionError.
+
