@@ -1,0 +1,81 @@
+From a652911fe06490cbd16c99b12eaaf928620634ec Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sun, 29 Nov 2026 21:14:02 +0100
+Subject: [PATCH 3/3] bigdecimal: BigDecimal.mode refuses an invalid selector;
+ BigDecimal(BigDecimal) checks the mode
+
+From review of #12905:
+
+- BigDecimal.mode(0), mode(512, true) and other selectors with neither an
+  exception bit nor ROUND_MODE raise TypeError ("first argument for
+  BigDecimal.mode invalid"), as bigdecimal 4.0.1 does; they read or
+  changed nothing before.
+- BigDecimal(BigDecimal::NAN) under EXCEPTION_NaN (and an infinity under
+  EXCEPTION_INFINITY) raises FloatDomainError, as BigDecimal("NaN")
+  does; a finite value still comes back as itself.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ packages/bigdecimal/bigdecimal.rb                    | 5 ++++-
+ packages/bigdecimal/test/bigdecimal_mode.rb          | 7 +++++++
+ packages/bigdecimal/test/bigdecimal_mode.rb.expected | 3 +++
+ 3 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/packages/bigdecimal/bigdecimal.rb b/packages/bigdecimal/bigdecimal.rb
+index a22e8b0ad..73ed84238 100644
+--- a/packages/bigdecimal/bigdecimal.rb
++++ b/packages/bigdecimal/bigdecimal.rb
+@@ -148,6 +148,9 @@ class BigDecimal < Numeric
+     raise ArgumentError, "wrong number of arguments (given #{args.length + 1}, expected 1..2)" if args.length > 1
+     w = __precision(which)
+     v = args.length == 1 ? args[0] : nil
++    if w != ROUND_MODE && w & (EXCEPTION_INFINITY | EXCEPTION_NaN | EXCEPTION_UNDERFLOW | EXCEPTION_ZERODIVIDE) == 0
++      raise TypeError, "first argument for BigDecimal.mode invalid"
++    end
+     if w == ROUND_MODE
+       MODES[1] = __round_mode(v) unless v.nil?
+       return MODES[1]
+@@ -1541,7 +1544,7 @@ class BigDecimal
+   # String cannot reach in Spinel yet.
+   def self.__convert(v, digs)
+     raise TypeError, "can't convert #{v.inspect} into BigDecimal" if v.nil? || v == true || v == false
+-    return v if v.is_a?(BigDecimal)
++    return __chk(v, false) if v.is_a?(BigDecimal)
+     return __parse(v.to_s) if v.is_a?(Integer)
+     return __chk(__from_float(v, digs < 0 ? 0 : digs), false) if v.is_a?(Float)
+     if v.is_a?(Rational)
+diff --git a/packages/bigdecimal/test/bigdecimal_mode.rb b/packages/bigdecimal/test/bigdecimal_mode.rb
+index 502c0527d..01907083c 100644
+--- a/packages/bigdecimal/test/bigdecimal_mode.rb
++++ b/packages/bigdecimal/test/bigdecimal_mode.rb
+@@ -51,6 +51,13 @@ p B.mode(B::EXCEPTION_ZERODIVIDE, true)
+ B.mode(B::EXCEPTION_ZERODIVIDE, false)
+ 
+ puts "-- setting"
++p [t { B.mode(0) }, t { B.mode(512, true) }, t { B.mode(512) }, B.mode(256 | 2), B.mode(-1)]
++B.save_exception_mode do
++  B.mode(B::EXCEPTION_NaN, true)
++  p [t { BigDecimal(N) }, BigDecimal(b("1.5"))]
++  B.mode(B::EXCEPTION_INFINITY, true)
++  p t { BigDecimal(I) }
++end
+ p [t { B.mode(B::EXCEPTION_NaN, 1) }, B.mode(B::EXCEPTION_NaN, nil), B.mode(999), B.mode(999, true), B.mode(B::EXCEPTION_ALL, true), B.mode(B::EXCEPTION_ALL, false)]
+ p [B.save_exception_mode { B.mode(B::EXCEPTION_NaN, true); B.mode(B::EXCEPTION_ALL) }, B.mode(B::EXCEPTION_ALL)]
+ 
+diff --git a/packages/bigdecimal/test/bigdecimal_mode.rb.expected b/packages/bigdecimal/test/bigdecimal_mode.rb.expected
+index c44724005..eb59b5ef2 100644
+--- a/packages/bigdecimal/test/bigdecimal_mode.rb.expected
++++ b/packages/bigdecimal/test/bigdecimal_mode.rb.expected
+@@ -83,6 +83,9 @@ N/0: NaN
+ 0**-1: Infinity
+ 1/0.0: FloatDomainError: Divide by zero
+ -- setting
++["TypeError: first argument for BigDecimal.mode invalid", "TypeError: first argument for BigDecimal.mode invalid", "TypeError: first argument for BigDecimal.mode invalid", 0, 0]
++["FloatDomainError: Computation results in 'NaN' (Not a Number)", 0.15e1]
++"FloatDomainError: Computation results in 'Infinity'"
+ ["ArgumentError: second argument must be true or false", 0, 0, 7, 23, 0]
+ [2, 0]
+ -- ROUND_MODE
+-- 
+2.43.0
+

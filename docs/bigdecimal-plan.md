@@ -69,11 +69,14 @@ digit for digit:
 
 | group | branch | test | upstream |
 |---|---|---|---|
-| 1 special values | `bigdecimal-special` | bigdecimal_special | matz/spinel#12891 |
-| 4 introspection | `bigdecimal-introspect` | bigdecimal_introspect | after #12891 |
-| 2 precision arithmetic | `bigdecimal-arith` | bigdecimal_arith | stacked |
-| 5 formatting | `bigdecimal-format` | bigdecimal_format | stacked |
-| 3 powers and roots | `bigdecimal-power` | bigdecimal_power | stacked |
+| 1 special values | `bigdecimal-special` | bigdecimal_special | merged #12891 |
+| 4 introspection | `bigdecimal-introspect` | bigdecimal_introspect | merged in #12897 |
+| 2 precision arithmetic | `bigdecimal-arith` | bigdecimal_arith | merged in #12897 |
+| 5 formatting | `bigdecimal-format` | bigdecimal_format | merged in #12897 |
+| 3 powers and roots | `bigdecimal-power` | bigdecimal_power | merged in #12897 |
+| 7 bigdecimal/util (+ VpAlloc parser) | `bigdecimal-util` | bigdecimal_util, bigdecimal_huge | merged in #12897 |
+| 6 modes, limit, save_*, half:, Rational operands | `bigdecimal-modes` | bigdecimal_mode, bigdecimal_rational | merged #12905 |
+| bigdecimal/math + typed digit arrays (19x) | `bigdecimal-fast` | bigdecimal_math | #12909 |
 
 Findings on the way:
 

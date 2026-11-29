@@ -29,5 +29,6 @@ One directory per branch of tomash/spinel. The first nine are based on the pinne
 | `bigdecimal-format` | bigdecimal: to_s(fmt) with CRuby's formats | **merged** in matz/spinel#12897 | |
 | `bigdecimal-power` | bigdecimal: **, power, sqrt, BigMath.log/exp (bigdecimal 4.0's own Ruby) | **merged** in matz/spinel#12897 | |
 | `bigdecimal-util` | bigdecimal/util; BigDecimal(v, digits); VpAlloc's String parser; Float to 16 digits | **merged** matz/spinel#12897 (the five branches above + review follow-ups on `bigdecimal-util-fix`) | 11/11 via -I |
-| `bx-copy-toplevel-call` | compiler: a top-level def reached from a method of a reopened Integer/Float (analyze_desugar.c bi_keeps_receiverless) | matz/spinel#12904 | 162/162 reopen corpus tests |
-| `bigdecimal-modes` | bigdecimal: BigDecimal.mode / limit / save_*, round(half:), Rational operands, aliases, dup, VERSION | matz/spinel#12905 | 13/13 via -I |
+| `bx-copy-toplevel-call` | compiler: a top-level def reached from a method of a reopened Integer/Float (analyze_desugar.c bi_keeps_receiverless) | **merged** matz/spinel#12904 | 162/162 reopen corpus tests |
+| `bigdecimal-modes` | bigdecimal: BigDecimal.mode / limit / save_*, round(half:), Rational operands, aliases, dup, VERSION | **merged** matz/spinel#12905 | 13/13 via -I |
+| `bigdecimal-fast` (incl. `bigdecimal-math`) | bigdecimal/math (BigMath trig/hyperbolic/log/erf/gamma/PI/E, the gem's Ruby); typed digit arrays + estimated-digit long division (19x); #12905 review fixes | matz/spinel#12909 | 14/14 via -I |
