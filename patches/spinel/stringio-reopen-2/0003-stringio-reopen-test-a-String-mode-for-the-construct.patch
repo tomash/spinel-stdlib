@@ -1,7 +1,7 @@
-From d25c848658285cb740ecb4f3b7484d32e0aade1b Mon Sep 17 00:00:00 2001
+From db10960fb5fc2fef089ec95e3667491eed929e1c Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:54:47 +0100
-Subject: [PATCH 3/3] stringio reopen test: a String mode for the constructor
+Subject: [PATCH 3/4] stringio reopen test: a String mode for the constructor
  (an Integer one isn't modelled)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

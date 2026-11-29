@@ -1,7 +1,7 @@
-From eb45da42d2eae8201c755f63b3cdff06d839e418 Mon Sep 17 00:00:00 2001
+From d77136fe0ef5156f396b4666b628f47212984aa9 Mon Sep 17 00:00:00 2001
 From: Tomash <t.stachewicz@gmail.com>
 Date: Sat, 28 Nov 2026 22:54:12 +0100
-Subject: [PATCH 2/3] stringio: reopen's C helper is sp_StringIO_restart
+Subject: [PATCH 2/4] stringio: reopen's C helper is sp_StringIO_restart
 
 A Ruby method of StringIO compiles to sp_StringIO_<name>, so the helper
 named sp_StringIO_reopen collided with #reopen's own function in any

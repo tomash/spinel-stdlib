@@ -1,0 +1,36 @@
+From ad74bf35d27e80401260e53d30857bed8e3521d6 Mon Sep 17 00:00:00 2001
+From: Tomash <t.stachewicz@gmail.com>
+Date: Sun, 29 Nov 2026 09:13:12 +0100
+Subject: [PATCH 4/4] A poly reopen is boxed when a program class defines one
+
+$stdout.reopen(x), with $stdout an IO or a StringIO (test/io_reopen_to_io),
+was typed IO alone; with StringIO#reopen in the package's Ruby, the
+StringIO arm's answer went into an IO slot and the C did not build. As for
+to_io (580e136fe), a program class defining the name boxes the join.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/analyze_infer.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/src/analyze_infer.c b/src/analyze_infer.c
+index ddc190796..782ca84c5 100644
+--- a/src/analyze_infer.c
++++ b/src/analyze_infer.c
+@@ -4706,9 +4706,11 @@ static int infer_poly_operand_call(Compiler *c, int id, const NodeTable *nt, con
+       if (sp_streq(name, "to_io") && argc == 0)
+         { *out = an_poly_concrete(c, id, name, an_user_defines_or_reads(c, name) ? TY_POLY : TY_IO); return 1; }
+       /* reopen on a stream that may be another object ($stdout once a
+-         StringIO was put there), answering the stream, as the TY_IO arm does */
++         StringIO was put there), answering the stream, as the TY_IO arm does
++         -- boxed when a program class defines its own (StringIO#reopen, in
++         the package's Ruby), as for to_io above: each arm answers its class */
+       if (sp_streq(name, "reopen") && argc == 1 && nt_kind(nt, argv[0]) != NK_SplatNode)
+-        { *out = an_poly_concrete(c, id, name, TY_IO); return 1; }
++        { *out = an_poly_concrete(c, id, name, an_user_defines_or_reads(c, name) ? TY_POLY : TY_IO); return 1; }
+       /* and its reverse-lookup flag, as the TY_IO arm types it */
+       if (sp_streq(name, "do_not_reverse_lookup") && argc == 0 && sp_feature_required("socket"))
+         { *out = an_poly_concrete(c, id, name, TY_BOOL); return 1; }
+-- 
+2.43.0
+
