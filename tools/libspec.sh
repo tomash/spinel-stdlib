@@ -19,11 +19,11 @@
 # written to status/<lib>.only.tsv instead.
 #
 # Env: RUBYSPEC_DIR (default ~/src/ref/ruby-spec, pinned to spinel's
-# RUBYSPEC_REV), REF_RUBY (CRuby 4.0), JOBS (default 2), CORES (taskset list,
+# RUBYSPEC_REV), SPINEL_DIR (spinel checkout, default vendor/spinel), REF_RUBY (CRuby 4.0), JOBS (default 2), CORES (taskset list,
 # default 0-1 -- the machine runs hot).
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SP="$ROOT/vendor/spinel"
+SP="${SPINEL_DIR:-$ROOT/vendor/spinel}"
 SPEC="${RUBYSPEC_DIR:-$HOME/src/ref/ruby-spec}"
 REF_RUBY="${REF_RUBY:-$HOME/.asdf/installs/ruby/4.0.7/bin/ruby}"
 JOBS="${JOBS:-2}"

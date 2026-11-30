@@ -4,4 +4,4 @@
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 args=()
 for p in "$ROOT"/packages/*/; do args+=(-I "${p%/}"); done
-exec "$ROOT/vendor/spinel/bin/spinel" "${args[@]}" "$@"
+exec "${SPINEL_DIR:-$ROOT/vendor/spinel}/bin/spinel" "${args[@]}" "$@"
