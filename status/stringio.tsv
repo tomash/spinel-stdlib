@@ -5,7 +5,7 @@ append_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 append_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 append_spec__006	HARNESS-SKEW	crash
 append_spec__007	PASS	MSPEC-DONE pass=2 fail=0
-append_spec__008	FAIL	MSPEC-DONE pass=1 fail=1
+append_spec__008	PASS	MSPEC-DONE pass=2 fail=0
 append_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 binmode_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 binmode_spec__002	PASS	MSPEC-DONE pass=2 fail=0
@@ -138,7 +138,7 @@ initialize_spec__010	REJECT	Class#allocate on a class whose instances are a nati
 initialize_spec__011	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
 initialize_spec__012	HARNESS-SKEW	crash
 initialize_spec__013	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__014	REJECT	unsupported native constructor `sp_StringIO_new_sm` argument 2 (declared  `new`
+initialize_spec__014	ERROR	rc=1 StringIO.new's keyword options (mode:, binmode:, ...) are not supported here: pass the mode as the second argument (NotImplementedError)
 initialize_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__016	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__017	FAIL	MSPEC-DONE pass=0 fail=1
@@ -170,8 +170,8 @@ open_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
 open_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
 open_spec__007	FAIL	MSPEC-DONE pass=0 fail=1
 open_spec__008	PASS	MSPEC-DONE pass=24 fail=0
-open_spec__009	REJECT	unsupported native constructor `sp_StringIO_new_sm` argument 2 (declared  `new`
-open_spec__010	REJECT	unsupported native constructor `sp_StringIO_new_sm` argument 2 (declared  `new`
+open_spec__009	PASS	MSPEC-DONE pass=14 fail=0
+open_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 open_spec__011	HARNESS-SKEW	crash
 open_spec__012	PASS	MSPEC-DONE pass=3 fail=0
 open_spec__013	PASS	MSPEC-DONE pass=1 fail=0
@@ -307,12 +307,12 @@ read_nonblock_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 read_nonblock_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 read_nonblock_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 read_nonblock_spec__012	HARNESS-SKEW	crash
-read_nonblock_spec__013	FAIL	MSPEC-DONE pass=0 fail=1
+read_nonblock_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 read_nonblock_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 read_nonblock_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 read_nonblock_spec__016	PASS	MSPEC-DONE pass=1 fail=0
-read_nonblock_spec__017	ERROR	rc=1 undefined method '<' for nil (NoMethodError)
-read_nonblock_spec__018	ERROR	rc=1 undefined method '<' for nil (NoMethodError)
+read_nonblock_spec__017	PASS	MSPEC-DONE pass=2 fail=0
+read_nonblock_spec__018	PASS	MSPEC-DONE pass=1 fail=0
 read_nonblock_spec__019	PASS	MSPEC-DONE pass=2 fail=0
 read_nonblock_spec__020	PASS	MSPEC-DONE pass=2 fail=0
 read_nonblock_spec__021	PASS	MSPEC-DONE pass=1 fail=0
@@ -383,7 +383,7 @@ reopen_spec__025	PASS	MSPEC-DONE pass=3 fail=0
 reopen_spec__026	PASS	MSPEC-DONE pass=3 fail=0
 reopen_spec__027	PASS	MSPEC-DONE pass=3 fail=0
 reopen_spec__028	PASS	MSPEC-DONE pass=2 fail=0
-reopen_spec__029	REJECT	unsupported native constructor `sp_StringIO_new_sm` argument 2 (declared  `new`
+reopen_spec__029	PASS	MSPEC-DONE pass=1 fail=0
 rewind_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 rewind_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 rewind_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -397,21 +397,21 @@ seek_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 seek_spec__008	FAIL	MSPEC-DONE pass=0 fail=1
 set_encoding_by_bom_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 set_encoding_by_bom_spec__002	PASS	MSPEC-DONE pass=6 fail=0
-set_encoding_by_bom_spec__003	FAIL	MSPEC-DONE pass=0 fail=6
-set_encoding_by_bom_spec__004	FAIL	MSPEC-DONE pass=0 fail=6
-set_encoding_by_bom_spec__005	FAIL	MSPEC-DONE pass=0 fail=6
-set_encoding_by_bom_spec__006	FAIL	MSPEC-DONE pass=0 fail=6
+set_encoding_by_bom_spec__003	PASS	MSPEC-DONE pass=6 fail=0
+set_encoding_by_bom_spec__004	PASS	MSPEC-DONE pass=6 fail=0
+set_encoding_by_bom_spec__005	PASS	MSPEC-DONE pass=6 fail=0
+set_encoding_by_bom_spec__006	PASS	MSPEC-DONE pass=6 fail=0
 set_encoding_by_bom_spec__007	PASS	MSPEC-DONE pass=2 fail=0
 set_encoding_by_bom_spec__008	PASS	MSPEC-DONE pass=12 fail=0
 set_encoding_by_bom_spec__009	PASS	MSPEC-DONE pass=6 fail=0
 set_encoding_by_bom_spec__010	PASS	MSPEC-DONE pass=6 fail=0
-set_encoding_by_bom_spec__011	FAIL	MSPEC-DONE pass=0 fail=9
+set_encoding_by_bom_spec__011	PASS	MSPEC-DONE pass=9 fail=0
 set_encoding_by_bom_spec__012	PASS	MSPEC-DONE pass=18 fail=0
 set_encoding_by_bom_spec__013	PASS	MSPEC-DONE pass=3 fail=0
 set_encoding_by_bom_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 set_encoding_by_bom_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 set_encoding_by_bom_spec__016	PASS	MSPEC-DONE pass=1 fail=0
-set_encoding_by_bom_spec__017	FAIL	MSPEC-DONE pass=0 fail=1
+set_encoding_by_bom_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 set_encoding_by_bom_spec__018	PASS	MSPEC-DONE pass=1 fail=0
 set_encoding_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 set_encoding_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
@@ -438,34 +438,34 @@ sysread_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 sysread_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 sysread_spec__010	PASS	MSPEC-DONE pass=2 fail=0
 sysread_spec__011	HARNESS-SKEW	crash
-sysread_spec__012	FAIL	MSPEC-DONE pass=0 fail=1
+sysread_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 sysread_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 sysread_spec__014	PASS	MSPEC-DONE pass=1 fail=0
-sysread_spec__015	ERROR	rc=1 wrong number of arguments (given 0, expected 1..2) (ArgumentError)
-sysread_spec__016	ERROR	rc=1 wrong number of arguments (given 0, expected 1..2) (ArgumentError)
-sysread_spec__017	ERROR	rc=1 wrong number of arguments (given 0, expected 1..2) (ArgumentError)
+sysread_spec__015	PASS	MSPEC-DONE pass=2 fail=0
+sysread_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+sysread_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 sysread_spec__018	HARNESS-SKEW	crash
-sysread_spec__019	FAIL	MSPEC-DONE pass=0 fail=2
-sysread_spec__020	ERROR	rc=1 undefined method '<' for nil (NoMethodError)
-sysread_spec__021	ERROR	rc=1 undefined method '<' for nil (NoMethodError)
+sysread_spec__019	PASS	MSPEC-DONE pass=2 fail=0
+sysread_spec__020	PASS	MSPEC-DONE pass=2 fail=0
+sysread_spec__021	PASS	MSPEC-DONE pass=1 fail=0
 sysread_spec__022	HARNESS-SKEW	crash
 sysread_spec__023	PASS	MSPEC-DONE pass=2 fail=0
 sysread_spec__024	PASS	MSPEC-DONE pass=2 fail=0
 sysread_spec__025	PASS	MSPEC-DONE pass=1 fail=0
 sysread_spec__026	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__001	HARNESS-SKEW	crash
-syswrite_spec__002	ERROR	rc=1 undefined method 'syswrite' for an instance of StringIO (NoMethodError)
-syswrite_spec__003	ERROR	rc=1 undefined method 'syswrite' for an instance of StringIO (NoMethodError)
-syswrite_spec__004	ERROR	rc=1 undefined method 'syswrite' for an instance of StringIO (NoMethodError)
-syswrite_spec__005	ERROR	rc=1 undefined method 'syswrite' for an instance of StringIO (NoMethodError)
+syswrite_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+syswrite_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+syswrite_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+syswrite_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__008	PASS	MSPEC-DONE pass=3 fail=0
 syswrite_spec__009	ERROR	rc=1 StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
 syswrite_spec__010	ERROR	rc=1 StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
-syswrite_spec__011	FAIL	MSPEC-DONE pass=0 fail=2
-syswrite_spec__012	ERROR	rc=1 undefined method 'syswrite' for an instance of StringIO (NoMethodError)
-syswrite_spec__013	ERROR	rc=1 undefined method 'syswrite' for an instance of StringIO (NoMethodError)
+syswrite_spec__011	PASS	MSPEC-DONE pass=2 fail=0
+syswrite_spec__012	PASS	MSPEC-DONE pass=2 fail=0
+syswrite_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 tell_spec__001	REJECT	unsupported call `instance_method`
 truncate_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 truncate_spec__002	PASS	MSPEC-DONE pass=1 fail=0
