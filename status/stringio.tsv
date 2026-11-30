@@ -28,19 +28,19 @@ each_byte_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 each_byte_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 each_byte_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 each_byte_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-each_byte_spec__005	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_byte_spec__005	PASS	MSPEC-DONE pass=2 fail=0
 each_byte_spec__006	PASS	MSPEC-DONE pass=2 fail=0
 each_char_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 each_char_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-each_char_spec__003	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_char_spec__003	PASS	MSPEC-DONE pass=2 fail=0
 each_char_spec__004	PASS	MSPEC-DONE pass=2 fail=0
-each_codepoint_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-each_codepoint_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
-each_codepoint_spec__003	ERROR	rc=1 no block given (yield) (LocalJumpError)
-each_codepoint_spec__004	ERROR	rc=1 no block given (yield) (LocalJumpError)
-each_codepoint_spec__005	ERROR	rc=1 no block given (yield) (LocalJumpError)
-each_codepoint_spec__006	ERROR	rc=1 no block given (yield) (LocalJumpError)
-each_codepoint_spec__007	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_codepoint_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+each_codepoint_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+each_codepoint_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+each_codepoint_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+each_codepoint_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+each_codepoint_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+each_codepoint_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -52,12 +52,12 @@ each_line_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__010	FAIL	MSPEC-DONE pass=0 fail=1
 each_line_spec__011	PASS	MSPEC-DONE pass=1 fail=0
-each_line_spec__012	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_line_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 each_line_spec__013	PASS	MSPEC-DONE pass=2 fail=0
 each_line_spec__014	PASS	MSPEC-DONE pass=1 fail=0
-each_line_spec__015	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_line_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__016	PASS	MSPEC-DONE pass=1 fail=0
-each_line_spec__017	ERROR	rc=1 no block given (yield) (LocalJumpError)
+each_line_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__018	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__019	PASS	MSPEC-DONE pass=5 fail=0
 each_line_spec__020	PASS	MSPEC-DONE pass=1 fail=0
@@ -96,15 +96,15 @@ getc_spec__004	PASS	MSPEC-DONE pass=3 fail=0
 getc_spec__005	PASS	MSPEC-DONE pass=2 fail=0
 getpass_spec__001	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
 gets_spec__001	PASS	MSPEC-DONE pass=4 fail=0
-gets_spec__002	FAIL	MSPEC-DONE pass=0 fail=4
-gets_spec__003	FAIL	MSPEC-DONE pass=0 fail=3
+gets_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+gets_spec__003	PASS	MSPEC-DONE pass=3 fail=0
 gets_spec__004	PASS	MSPEC-DONE pass=3 fail=0
 gets_spec__005	PASS	MSPEC-DONE pass=2 fail=0
 gets_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 gets_spec__007	HARNESS-SKEW	crash
 gets_spec__008	PASS	MSPEC-DONE pass=2 fail=0
 gets_spec__009	PASS	MSPEC-DONE pass=4 fail=0
-gets_spec__010	FAIL	MSPEC-DONE pass=0 fail=4
+gets_spec__010	PASS	MSPEC-DONE pass=4 fail=0
 gets_spec__011	PASS	MSPEC-DONE pass=3 fail=0
 gets_spec__012	HARNESS-SKEW	crash
 gets_spec__013	PASS	MSPEC-DONE pass=1 fail=0
@@ -112,14 +112,14 @@ gets_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 gets_spec__015	PASS	MSPEC-DONE pass=2 fail=0
 gets_spec__016	PASS	MSPEC-DONE pass=5 fail=0
 gets_spec__017	PASS	MSPEC-DONE pass=1 fail=0
-gets_spec__018	FAIL	MSPEC-DONE pass=0 fail=5
+gets_spec__018	PASS	MSPEC-DONE pass=5 fail=0
 gets_spec__019	PASS	MSPEC-DONE pass=3 fail=0
 gets_spec__020	HARNESS-SKEW	crash
 gets_spec__021	PASS	MSPEC-DONE pass=1 fail=0
 gets_spec__022	HARNESS-SKEW	crash
 gets_spec__023	PASS	MSPEC-DONE pass=2 fail=0
 gets_spec__024	FAIL	MSPEC-DONE pass=1 fail=3
-gets_spec__025	FAIL	MSPEC-DONE pass=0 fail=3
+gets_spec__025	PASS	MSPEC-DONE pass=3 fail=0
 gets_spec__026	PASS	MSPEC-DONE pass=3 fail=0
 gets_spec__027	PASS	MSPEC-DONE pass=3 fail=0
 gets_spec__028	PASS	MSPEC-DONE pass=2 fail=0
@@ -249,15 +249,15 @@ readchar_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 readchar_spec__003	PASS	MSPEC-DONE pass=2 fail=0
 readchar_spec__004	PASS	MSPEC-DONE pass=2 fail=0
 readline_spec__001	PASS	MSPEC-DONE pass=4 fail=0
-readline_spec__002	FAIL	MSPEC-DONE pass=0 fail=4
-readline_spec__003	FAIL	MSPEC-DONE pass=0 fail=3
+readline_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+readline_spec__003	PASS	MSPEC-DONE pass=3 fail=0
 readline_spec__004	PASS	MSPEC-DONE pass=3 fail=0
 readline_spec__005	PASS	MSPEC-DONE pass=2 fail=0
 readline_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 readline_spec__007	HARNESS-SKEW	crash
 readline_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 readline_spec__009	PASS	MSPEC-DONE pass=4 fail=0
-readline_spec__010	FAIL	MSPEC-DONE pass=0 fail=4
+readline_spec__010	PASS	MSPEC-DONE pass=4 fail=0
 readline_spec__011	PASS	MSPEC-DONE pass=3 fail=0
 readline_spec__012	HARNESS-SKEW	crash
 readline_spec__013	PASS	MSPEC-DONE pass=1 fail=0
@@ -265,14 +265,14 @@ readline_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 readline_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 readline_spec__016	PASS	MSPEC-DONE pass=5 fail=0
 readline_spec__017	PASS	MSPEC-DONE pass=1 fail=0
-readline_spec__018	FAIL	MSPEC-DONE pass=0 fail=5
+readline_spec__018	PASS	MSPEC-DONE pass=5 fail=0
 readline_spec__019	PASS	MSPEC-DONE pass=3 fail=0
 readline_spec__020	HARNESS-SKEW	crash
 readline_spec__021	PASS	MSPEC-DONE pass=1 fail=0
 readline_spec__022	HARNESS-SKEW	crash
 readline_spec__023	PASS	MSPEC-DONE pass=1 fail=0
 readline_spec__024	ERROR	rc=1 MSPEC-FAIL: expected "example\nfor ", got "for StringIO#gets"
-readline_spec__025	FAIL	MSPEC-DONE pass=0 fail=3
+readline_spec__025	PASS	MSPEC-DONE pass=3 fail=0
 readline_spec__026	PASS	MSPEC-DONE pass=3 fail=0
 readline_spec__027	PASS	MSPEC-DONE pass=3 fail=0
 readline_spec__028	PASS	MSPEC-DONE pass=1 fail=0
