@@ -1,349 +1,349 @@
-antisymmetric_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-antisymmetric_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-antisymmetric_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-antisymmetric_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-build_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-build_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-build_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-build_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-build_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-build_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-build_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
+antisymmetric_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+antisymmetric_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+antisymmetric_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+antisymmetric_spec__004	PASS	MSPEC-DONE pass=4 fail=0
+build_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+build_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+build_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+build_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+build_spec__005	PASS	MSPEC-DONE pass=3 fail=0
+build_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+build_spec__007	PASS	MSPEC-DONE pass=4 fail=0
 build_spec__008	HARNESS-SKEW	crash
-build_spec__009	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-build_spec__010	REJECT	cannot load such file 
-clone_spec__001	REJECT	cannot load such file 
-clone_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-coerce_spec__001	REJECT	cannot load such file 
-collect_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_size_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_size_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-columns_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-columns_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-columns_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-columns_spec__004	REJECT	cannot load such file 
-column_vector_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_vector_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_vector_spec__003	REJECT	cannot load such file 
-column_vectors_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_vectors_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_vectors_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-column_vectors_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-conj_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-conjugate_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-conjugate_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-conjugate_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-constructor_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-constructor_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-constructor_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-constructor_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
+build_spec__009	PASS	MSPEC-DONE pass=2 fail=0
+build_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+clone_spec__001	PASS	MSPEC-DONE pass=6 fail=0
+clone_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+coerce_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+collect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+column_size_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+column_size_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+column_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+column_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+column_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+column_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+column_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+column_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+columns_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+columns_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+columns_spec__003	PASS	MSPEC-DONE pass=6 fail=0
+columns_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+column_vector_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+column_vector_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+column_vector_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+column_vectors_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+column_vectors_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+column_vectors_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+column_vectors_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+conj_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+conjugate_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+conjugate_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+conjugate_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+constructor_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+constructor_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+constructor_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+constructor_spec__004	PASS	MSPEC-DONE pass=2 fail=0
 constructor_spec__005	HARNESS-SKEW	crash
-constructor_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-constructor_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-constructor_spec__008	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-constructor_spec__009	REJECT	cannot load such file 
-determinant_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-determinant_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-determinant_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-determinant_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-determinant_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-det_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-diagonal_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-diagonal_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-diagonal_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-diagonal_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-diagonal_spec__005	REJECT	cannot load such file 
-diagonal_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-diagonal_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-diagonal_spec__008	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-diagonal_spec__009	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-diagonal_spec__010	ERROR	rc=1 cannot load such file -- matrix (LoadError)
+constructor_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+constructor_spec__007	PASS	MSPEC-DONE pass=6 fail=0
+constructor_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+constructor_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+determinant_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+determinant_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+determinant_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+determinant_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+determinant_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+det_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+diagonal_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+diagonal_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+diagonal_spec__003	PASS	MSPEC-DONE pass=5 fail=0
+diagonal_spec__004	PASS	MSPEC-DONE pass=20 fail=0
+diagonal_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+diagonal_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+diagonal_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+diagonal_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+diagonal_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+diagonal_spec__010	PASS	MSPEC-DONE pass=4 fail=0
 divide_spec__001	HARNESS-SKEW	crash
-divide_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-divide_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-divide_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-divide_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-divide_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-divide_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-divide_spec__008	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_spec__008	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_spec__009	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_spec__010	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_with_index_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_with_index_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_with_index_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_with_index_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_with_index_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_with_index_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_with_index_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_with_index_spec__008	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_with_index_spec__009	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-each_with_index_spec__010	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-eigenvalue_matrix_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-eigenvalues_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-eigenvalues_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-eigenvalues_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-eigenvector_matrix_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-eigenvector_matrix_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-eigenvectors_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-eigenvectors_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-initialize_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-initialize_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-initialize_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-to_a_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eigenvalue_decomposition-to_a_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-element_reference_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-element_reference_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-empty_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-empty_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-empty_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-empty_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-empty_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-empty_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-empty_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-empty_spec__008	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-empty_spec__009	REJECT	cannot load such file 
-eql_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eql_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eql_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-eql_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
+divide_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+divide_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+divide_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+divide_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+divide_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+divide_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+divide_spec__008	PASS	MSPEC-DONE pass=4 fail=0
+each_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+each_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+each_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+each_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+each_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+each_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+each_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+each_spec__009	PASS	MSPEC-DONE pass=2 fail=0
+each_spec__010	PASS	MSPEC-DONE pass=2 fail=0
+each_with_index_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+each_with_index_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+each_with_index_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+each_with_index_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+each_with_index_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+each_with_index_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+each_with_index_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+each_with_index_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+each_with_index_spec__009	PASS	MSPEC-DONE pass=2 fail=0
+each_with_index_spec__010	PASS	MSPEC-DONE pass=2 fail=0
+eigenvalue_decomposition-eigenvalue_matrix_spec__001	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+eigenvalue_decomposition-eigenvalues_spec__001	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+eigenvalue_decomposition-eigenvalues_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+eigenvalue_decomposition-eigenvalues_spec__003	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+eigenvalue_decomposition-eigenvector_matrix_spec__001	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+eigenvalue_decomposition-eigenvector_matrix_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+eigenvalue_decomposition-eigenvectors_spec__001	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+eigenvalue_decomposition-eigenvectors_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+eigenvalue_decomposition-initialize_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+eigenvalue_decomposition-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+eigenvalue_decomposition-initialize_spec__003	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+eigenvalue_decomposition-to_a_spec__001	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+eigenvalue_decomposition-to_a_spec__002	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+element_reference_spec__001	PASS	MSPEC-DONE pass=12 fail=0
+element_reference_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+empty_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+empty_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+empty_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+empty_spec__004	PASS	MSPEC-DONE pass=4 fail=0
+empty_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+empty_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+empty_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+empty_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+empty_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+eql_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+eql_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+eql_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+eql_spec__004	PASS	MSPEC-DONE pass=4 fail=0
 eql_spec__005	HARNESS-SKEW	crash
-eql_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-equal_value_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-equal_value_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-equal_value_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-equal_value_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
+eql_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+equal_value_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+equal_value_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+equal_value_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+equal_value_spec__004	PASS	MSPEC-DONE pass=4 fail=0
 equal_value_spec__005	HARNESS-SKEW	crash
-equal_value_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-exponent_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-exponent_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-exponent_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-exponent_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-exponent_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-exponent_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-exponent_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-exponent_spec__008	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-find_index_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-find_index_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-find_index_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-find_index_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-find_index_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-find_index_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-find_index_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
+equal_value_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+exponent_spec__001	PASS	MSPEC-DONE pass=6 fail=0
+exponent_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+exponent_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+exponent_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+exponent_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+exponent_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+exponent_spec__007	ERROR	rc=1 undefined method 'each' for nil (NoMethodError)
+exponent_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+find_index_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+find_index_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+find_index_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+find_index_spec__004	PASS	MSPEC-DONE pass=12 fail=0
+find_index_spec__005	PASS	MSPEC-DONE pass=12 fail=0
+find_index_spec__006	PASS	MSPEC-DONE pass=24 fail=0
+find_index_spec__007	PASS	MSPEC-DONE pass=12 fail=0
 find_index_spec__008	HARNESS-SKEW	crash
-find_index_spec__009	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-find_index_spec__010	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-find_index_spec__011	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-find_index_spec__012	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-find_index_spec__013	ERROR	rc=1 cannot load such file -- matrix (LoadError)
+find_index_spec__009	PASS	MSPEC-DONE pass=12 fail=0
+find_index_spec__010	PASS	MSPEC-DONE pass=12 fail=0
+find_index_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+find_index_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+find_index_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 find_index_spec__014	HARNESS-SKEW	MSPEC-DONE pass=0 fail=4
-hash_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-hash_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-hermitian_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-hermitian_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-hermitian_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-hermitian_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-hermitian_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-identity_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-identity_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-identity_spec__003	REJECT	cannot load such file 
-imaginary_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-imaginary_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-imaginary_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-imag_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-inspect_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-inspect_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
+hash_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+hash_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+hermitian_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+hermitian_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+hermitian_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+hermitian_spec__004	PASS	MSPEC-DONE pass=4 fail=0
+hermitian_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+identity_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+identity_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+identity_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+imaginary_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+imaginary_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+imaginary_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+imag_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+inspect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+inspect_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 inspect_spec__003	HARNESS-SKEW	crash
-inspect_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-inverse_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-inverse_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
+inspect_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+inverse_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+inverse_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 inverse_spec__003	HARNESS-SKEW	crash
-inverse_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-inverse_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-inv_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-I_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lower_triangular_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lower_triangular_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lower_triangular_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-determinant_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-determinant_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-initialize_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-l_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-l_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-p_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-p_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-solve_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-solve_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-solve_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-solve_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-solve_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-solve_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-to_a_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-to_a_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-to_a_spec__003	REJECT	cannot load such file 
-lup_decomposition-u_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-lup_decomposition-u_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-map_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-map_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-map_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-map_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minor_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minor_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minor_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minor_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minor_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minor_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minor_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minor_spec__008	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minor_spec__009	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minor_spec__010	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minor_spec__011	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minus_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minus_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minus_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minus_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minus_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-minus_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__008	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__009	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__010	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__011	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-multiply_spec__012	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-new_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-normal_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-normal_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-orthogonal_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-orthogonal_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-orthogonal_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-permutation_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-permutation_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-permutation_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-permutation_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-plus_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-plus_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-plus_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-plus_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-plus_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-plus_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-rank_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-rank_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-rank_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-real_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-real_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-real_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-real_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-real_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-real_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-real_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-rectangular_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-rectangular_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-rect_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-regular_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-regular_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-regular_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-regular_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-round_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-round_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-round_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_size_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_size_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-rows_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-rows_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-rows_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-rows_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-rows_spec__005	REJECT	cannot load such file 
-row_vector_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_vector_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_vector_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_vector_spec__004	REJECT	cannot load such file 
-row_vectors_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_vectors_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_vectors_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-row_vectors_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-scalar_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-scalar_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-scalar_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-scalar_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-scalar_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-scalar_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-scalar_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-scalar_spec__008	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-singular_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-singular_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-singular_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-singular_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-square_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-square_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-square_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-square_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-square_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-symmetric_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-symmetric_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-symmetric_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-symmetric_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-to_a_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-trace_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-trace_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-transpose_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-transpose_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-transpose_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-tr_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-t_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-unitary_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-unitary_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-unitary_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-unitary_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-unit_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-upper_triangular_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-upper_triangular_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-upper_triangular_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-cross_product_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-cross_product_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-each2_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-each2_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-each2_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-each2_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-each2_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-each2_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-each2_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-eql_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-eql_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-inner_product_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-inner_product_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-inner_product_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-inner_product_spec__004	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-normalize_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-vector-normalize_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-zero_spec__001	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-zero_spec__002	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-zero_spec__003	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-zero_spec__004	REJECT	cannot load such file 
-zero_spec__005	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-zero_spec__006	ERROR	rc=1 cannot load such file -- matrix (LoadError)
-zero_spec__007	ERROR	rc=1 cannot load such file -- matrix (LoadError)
+inverse_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+inverse_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+inv_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+I_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+lower_triangular_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+lower_triangular_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+lower_triangular_spec__003	PASS	MSPEC-DONE pass=4 fail=0
+lup_decomposition-determinant_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+lup_decomposition-determinant_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+lup_decomposition-initialize_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+lup_decomposition-l_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+lup_decomposition-l_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+lup_decomposition-p_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+lup_decomposition-p_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+lup_decomposition-solve_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+lup_decomposition-solve_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+lup_decomposition-solve_spec__003	ERROR	rc=1 cannot store Rational into an Array[Integer]: a typed array holds one kind of element (TypeError)
+lup_decomposition-solve_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+lup_decomposition-solve_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+lup_decomposition-solve_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+lup_decomposition-to_a_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+lup_decomposition-to_a_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+lup_decomposition-to_a_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+lup_decomposition-u_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+lup_decomposition-u_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+map_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+map_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+map_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+map_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+minor_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+minor_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+minor_spec__003	PASS	MSPEC-DONE pass=4 fail=0
+minor_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+minor_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+minor_spec__006	PASS	MSPEC-DONE pass=3 fail=0
+minor_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+minor_spec__008	PASS	MSPEC-DONE pass=3 fail=0
+minor_spec__009	PASS	MSPEC-DONE pass=6 fail=0
+minor_spec__010	PASS	MSPEC-DONE pass=4 fail=0
+minor_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+minus_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+minus_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+minus_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+minus_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+minus_spec__005	PASS	MSPEC-DONE pass=4 fail=0
+minus_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+multiply_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+multiply_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+multiply_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+multiply_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+multiply_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+multiply_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+multiply_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+multiply_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+multiply_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+multiply_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+multiply_spec__011	PASS	MSPEC-DONE pass=4 fail=0
+multiply_spec__012	PASS	MSPEC-DONE pass=2 fail=0
+new_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+normal_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+normal_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+orthogonal_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+orthogonal_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+orthogonal_spec__003	PASS	MSPEC-DONE pass=4 fail=0
+permutation_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+permutation_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+permutation_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+permutation_spec__004	PASS	MSPEC-DONE pass=4 fail=0
+plus_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+plus_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+plus_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+plus_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+plus_spec__005	PASS	MSPEC-DONE pass=4 fail=0
+plus_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+rank_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+rank_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+rank_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+real_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+real_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+real_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+real_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+real_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+real_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+real_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+rectangular_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+rectangular_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+rect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+regular_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+regular_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+regular_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+regular_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+round_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+round_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+round_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+row_size_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+row_size_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+row_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+row_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+row_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+row_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+row_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+row_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+rows_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+rows_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+rows_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+rows_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+rows_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+row_vector_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+row_vector_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+row_vector_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+row_vector_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+row_vectors_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+row_vectors_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+row_vectors_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+row_vectors_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+scalar_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+scalar_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+scalar_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+scalar_spec__004	PASS	MSPEC-DONE pass=6 fail=0
+scalar_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+scalar_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+scalar_spec__007	PASS	MSPEC-DONE pass=3 fail=0
+scalar_spec__008	PASS	MSPEC-DONE pass=6 fail=0
+singular_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+singular_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+singular_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+singular_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+square_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+square_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+square_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+square_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+square_spec__005	PASS	MSPEC-DONE pass=3 fail=0
+symmetric_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+symmetric_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+symmetric_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+symmetric_spec__004	PASS	MSPEC-DONE pass=4 fail=0
+to_a_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+trace_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+trace_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+transpose_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+transpose_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+transpose_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+tr_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+t_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+unitary_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+unitary_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+unitary_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+unitary_spec__004	PASS	MSPEC-DONE pass=4 fail=0
+unit_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+upper_triangular_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+upper_triangular_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+upper_triangular_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+vector-cross_product_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+vector-cross_product_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+vector-each2_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+vector-each2_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+vector-each2_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+vector-each2_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+vector-each2_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+vector-each2_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+vector-each2_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+vector-eql_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+vector-eql_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+vector-inner_product_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+vector-inner_product_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+vector-inner_product_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+vector-inner_product_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+vector-normalize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+vector-normalize_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+zero_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+zero_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+zero_spec__003	PASS	MSPEC-DONE pass=100 fail=0
+zero_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+zero_spec__005	PASS	MSPEC-DONE pass=3 fail=0
+zero_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+zero_spec__007	PASS	MSPEC-DONE pass=1 fail=0

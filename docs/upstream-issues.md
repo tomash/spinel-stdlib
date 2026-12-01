@@ -232,7 +232,12 @@ cc: `error: 'sp_StringIO_pool_head' undeclared`: `allocate` on a
 `native_struct` class takes the user-class pool path. 14 of ruby/spec's
 `StringIO#initialize` examples are written this way.
 
-## 13. Analysis of unmodified `matrix` 0.4.3 doesn't finish
+## 13. Analysis of unmodified `matrix` 0.4.3 doesn't finish — matz/spinel#13249, fixed by #13250
+
+Resolved: the time went into codegen, not analysis. A declined operand
+ordering was retried at every nesting level, exponential in the depth of
+nested mixed-type arithmetic. #13250 memoizes the decline.
+
 
 `spinel -I .../matrix-0.4.3/lib mx.rb -c` (a 16-line program using
 `Matrix[]`, `*`, `determinant`, `inverse`, `eigen`, `lup`) was still in the

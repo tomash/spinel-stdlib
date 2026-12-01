@@ -1,6 +1,6 @@
 # Status
 
-Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226. CRuby 4.0.9 is the oracle;
+Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix with matz/spinel#13339 (on master 7b4241d58 + #13338). CRuby 4.0.9 is the oracle;
 ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared examples inlined (`tools/expand_shared.rb`).
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -19,7 +19,7 @@ fails the extracted program) is left out. Regenerate the table with
 | digest | 37 | 0 | 0 | 4 | 33 | 87 | 0% |
 | find | 1 | 1 | 0 | 0 | 0 | 2 | 100% |
 | logger | 1 | 1 | 0 | 0 | 0 | 54 | 100% |
-| matrix | 340 | 0 | 0 | 13 | 327 | 9 | 0% |
+| matrix | 340 | 327 | 3 | 0 | 10 | 9 | 96% |
 | observer | 8 | 8 | 0 | 0 | 0 | 0 | 100% |
 | openstruct | 30 | 16 | 5 | 9 | 0 | 2 | 53% |
 | pathname | 54 | 51 | 1 | 0 | 2 | 17 | 94% |
@@ -77,8 +77,10 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>matrix</b>: top reasons</summary>
 
-- 327 × `ERROR: cannot load such file -- matrix (LoadError)`
-- 13 × `REJECT: cannot load such file `
+- 8 × `ERROR: cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeEr`
+- 3 × `FAIL: assertion failed`
+- 1 × `ERROR: cannot store Rational into an Array[Integer]: a typed array holds one kind of element (Typ`
+- 1 × `ERROR: undefined method 'each' for nil (NoMethodError)`
 
 </details>
 
@@ -215,8 +217,12 @@ form fails under CRuby too (a fixture or helper the extractor drops, or
   `exception: false` (refused by design), 2 `instance_method`, 1 arithmetic
   reject, 2 US-ASCII `to_s`, 3 core interplay (`Rational#coerce`,
   `Time.at`), 1 `clone` alias check.
-* **matrix** (0/340), **delegate** (0/54), **digest** (0/37): no working
-  package or a missing piece -- matrix has no package; delegate is blocked on
+* **matrix** (327/340): `packages/matrix` from matz/spinel#13339, after the
+  compiler fixes #13250, #13300 and #13338. Left: 8 eigenvalue examples and 1
+  LUP `solve` (a Float / Rational into an Integer-only working array), `**`
+  with a non-integer exponent, and 3 assertions (`Matrix.new` not private,
+  `I` / `unit` not the same Method as `identity`).
+* **delegate** (0/54), **digest** (0/37): delegate is blocked on
   matz/spinel#12853 / #12854 and `DelegateClass(X)` as a superclass; digest's
   errors are to be looked at.
 * **unit-json**: ruby/json 2.18.0's own suite through `tools/unit_lite`, an
