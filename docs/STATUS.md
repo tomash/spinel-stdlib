@@ -1,6 +1,7 @@
 # Status
 
-Spinel `862f66d19` (upstream master, 2026-11-28). CRuby 4.0.7 is the oracle.
+Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226. CRuby 4.0.9 is the oracle;
+ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared examples inlined (`tools/expand_shared.rb`).
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
 `ruby tools/status.rb`. The per-example rows are in `status/*.tsv`.
@@ -10,55 +11,147 @@ fails the extracted program) is left out. Regenerate the table with
 <!-- generated: ruby tools/status.rb -->
 | suite | scored | pass | fail | reject | error | skew | pass % |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| prime | 64 | 50 | 1 | 0 | 13 | 4 | 78% |
-| stringio.before | 319 | 141 | 32 | 27 | 119 | 34 | 44% |
-| stringio.only | 79 | 56 | 14 | 0 | 9 | 1 | 71% |
-| stringscanner | 143 | 113 | 6 | 11 | 13 | 127 | 79% |
+| English | 25 | 10 | 6 | 9 | 0 | 1 | 40% |
+| abbrev | 0 | 0 | 0 | 0 | 0 | 2 | - |
+| base64 | 26 | 24 | 2 | 0 | 0 | 0 | 92% |
+| bigdecimal | 271 | 257 | 5 | 2 | 7 | 74 | 95% |
+| delegate | 54 | 0 | 0 | 27 | 27 | 20 | 0% |
+| digest | 37 | 0 | 0 | 4 | 33 | 87 | 0% |
+| find | 1 | 1 | 0 | 0 | 0 | 2 | 100% |
+| logger | 1 | 1 | 0 | 0 | 0 | 54 | 100% |
+| matrix | 340 | 0 | 0 | 13 | 327 | 9 | 0% |
+| observer | 8 | 8 | 0 | 0 | 0 | 0 | 100% |
+| openstruct | 30 | 16 | 5 | 9 | 0 | 2 | 53% |
+| pathname | 54 | 51 | 1 | 0 | 2 | 17 | 94% |
+| prime | 64 | 63 | 1 | 0 | 0 | 4 | 98% |
+| securerandom | 27 | 15 | 1 | 1 | 10 | 3 | 56% |
+| shellwords | 7 | 7 | 0 | 0 | 0 | 0 | 100% |
+| singleton | 14 | 14 | 0 | 0 | 0 | 0 | 100% |
+| stringio | 455 | 392 | 27 | 23 | 13 | 67 | 86% |
+| stringscanner | 163 | 145 | 7 | 11 | 0 | 107 | 89% |
+| tempfile | 36 | 23 | 4 | 0 | 9 | 9 | 64% |
 | unit-json | 152 | 6 | 8 | 111 | 27 | 19 | 4% |
+| weakref | 9 | 3 | 2 | 3 | 1 | 0 | 33% |
+| zlib | 107 | 87 | 11 | 1 | 8 | 55 | 81% |
 
-<details><summary><b>prime</b>: top reasons</summary>
+<details><summary><b>English</b>: top reasons</summary>
 
-- 13 × `ERROR: undefined method 'each' for class Prime (NoMethodError)`
+- 9 × `REJECT: unsupported global variable read`
+- 6 × `FAIL: assertion failed`
+
+</details>
+
+<details><summary><b>base64</b>: top reasons</summary>
+
+- 2 × `FAIL: assertion failed`
+
+</details>
+
+<details><summary><b>bigdecimal</b>: top reasons</summary>
+
+- 5 × `FAIL: assertion failed`
+- 3 × `ERROR: N`
+- 1 × `ERROR: BigDecimal(..., exception: false) is not supported by Spinel's bigdecimal (ArgumentError)`
+- 1 × `ERROR: integer overflow parsing "N`
+- 1 × `ERROR: integer overflow parsing "N" (RangeError)`
+- 1 × `ERROR: undefined method 'coerce' for an instance of Rational (NoMethodError)`
+- 1 × `REJECT: unsupported arithmetic`
+- 1 × `REJECT: unsupported call 'instance_method'`
+
+</details>
+
+<details><summary><b>delegate</b>: top reasons</summary>
+
+- 27 × `ERROR: cannot load such file -- delegate (LoadError)`
+- 23 × `REJECT: unsupported superclass expression (a call other than Struct.new, Data.define, a Struct sub`
+- 4 × `REJECT: cannot load such file `
+
+</details>
+
+<details><summary><b>digest</b>: top reasons</summary>
+
+- 33 × `ERROR: cannot load such file -- digest/bubblebabble (LoadError)`
+- 4 × `REJECT: cannot load such file `
+
+</details>
+
+<details><summary><b>matrix</b>: top reasons</summary>
+
+- 327 × `ERROR: cannot load such file -- matrix (LoadError)`
+- 13 × `REJECT: cannot load such file `
+
+</details>
+
+<details><summary><b>openstruct</b>: top reasons</summary>
+
+- 5 × `FAIL: assertion failed`
+- 2 × `REJECT: class OpenStructSub < OpenStruct`
+- 2 × `REJECT: unsupported call 'delete_field'`
+- 2 × `REJECT: unsupported call 'test'`
+- 1 × `REJECT: unsupported call 'instance_method'`
+- 1 × `REJECT: unsupported call 'marshal_load'`
+- 1 × `REJECT: unsupported call 'private_instance_methods'`
+
+</details>
+
+<details><summary><b>pathname</b>: top reasons</summary>
+
+- 1 × `ERROR: spinel: Kernel#public_methods is not supported (NotImplementedError)`
+- 1 × `ERROR: spinel: Module#private_instance_methods is not supported (NotImplementedError)`
 - 1 × `FAIL: assertion failed`
 
 </details>
 
-<details><summary><b>stringio.before</b>: top reasons</summary>
+<details><summary><b>prime</b>: top reasons</summary>
 
-- 32 × `FAIL: assertion failed`
-- 17 × `ERROR: undefined method 'reopen' for an instance of StringIO (NoMethodError)`
-- 15 × `ERROR: undefined method 'set_encoding_by_bom' for an instance of StringIO (NoMethodError)`
-- 14 × `REJECT: error: ‘sp_StringIO_pool_head’ undeclared `
-- 12 × `ERROR: undefined method 'ungetc' for an instance of StringIO (NoMethodError)`
-- 9 × `ERROR: private method 'printf' called for an instance of StringIO (NoMethodError)`
-- 9 × `ERROR: undefined method 'close_read' for an instance of StringIO (NoMethodError)`
-- 9 × `ERROR: undefined method 'close_write' for an instance of StringIO (NoMethodError)`
-- 8 × `ERROR: undefined method 'set_encoding' for an instance of StringIO (NoMethodError)`
-- 7 × `ERROR: undefined method 'each_codepoint' for an instance of StringIO (NoMethodError)`
-- 6 × `ERROR: undefined method 'external_encoding' for an instance of StringIO (NoMethodError)`
-- 5 × `ERROR: no block given (yield) (LocalJumpError)`
+- 1 × `FAIL: assertion failed`
 
 </details>
 
-<details><summary><b>stringio.only</b>: top reasons</summary>
+<details><summary><b>securerandom</b>: top reasons</summary>
 
-- 14 × `FAIL: assertion failed`
-- 7 × `ERROR: no block given (yield) (LocalJumpError)`
+- 3 × `ERROR: undefined method '<' for nil (NoMethodError)`
+- 2 × `ERROR: SecureRandom.random_number answers a Float for a bound below N, which is not modelled (Not`
+- 2 × `ERROR: undefined method '<' for an instance of Range (NoMethodError)`
+- 2 × `ERROR: wrong number of arguments (given N, expected N) (ArgumentError)`
+- 1 × `ERROR: integer overflow in * (RangeError)`
+- 1 × `FAIL: assertion failed`
+- 1 × `REJECT: cannot be built`
+
+</details>
+
+<details><summary><b>stringio</b>: top reasons</summary>
+
+- 27 × `FAIL: assertion failed`
+- 14 × `REJECT: Class#allocate on a class whose instances are a native struct (StringIO, a package's nativ`
+- 6 × `ERROR: StringIO#set_encoding(UTF-NBE): spinel's Strings are UTF-N or ASCII-NBIT (NotImplementedEr`
+- 5 × `REJECT: unsupported global variable read`
+- 4 × `REJECT: unsupported call 'instance_method'`
+- 2 × `ERROR: StringIO#set_encoding(EUC-JP): spinel's Strings are UTF-N or ASCII-NBIT (NotImplementedErr`
 - 2 × `ERROR: not modifiable string (IOError)`
+- 1 × `ERROR: MSPEC-FAIL: expected "example\nfor ", got "for StringIO#gets"`
+- 1 × `ERROR: StringIO.new's keyword options (mode:, binmode:, ...) are not supported here: pass the mod`
+- 1 × `ERROR: stack level too deep (SystemStackError)`
 
 </details>
 
 <details><summary><b>stringscanner</b>: top reasons</summary>
 
-- 6 × `FAIL: assertion failed`
-- 5 × `ERROR: undefined method 'search_full' for an instance of StringScanner (NoMethodError)`
+- 7 × `FAIL: assertion failed`
 - 5 × `REJECT: Class.new(String) without a block is not supported yet (the call makes its class at run ti`
-- 4 × `ERROR: undefined method 'scan_full' for an instance of StringScanner (NoMethodError)`
 - 4 × `REJECT: unsupported call 'instance_method'`
-- 2 × `ERROR: undefined method 'beginning_of_line?' for an instance of StringScanner (NoMethodError)`
-- 2 × `ERROR: undefined method 'size' for an instance of StringScanner (NoMethodError)`
 - 1 × `REJECT: undefined method 'must_C_version' for a Class`
 - 1 × `REJECT: unsupported native method 'sp_StringScanner_concat' argument N (declared  '<<'`
+
+</details>
+
+<details><summary><b>tempfile</b>: top reasons</summary>
+
+- 4 × `ERROR: unknown keyword: :encoding (ArgumentError)`
+- 4 × `FAIL: assertion failed`
+- 3 × `ERROR: unknown keyword: :anonymous (ArgumentError)`
+- 1 × `ERROR: undefined method '_close' for an instance of Tempfile (NoMethodError)`
+- 1 × `ERROR: unknown keyword: :mode (ArgumentError)`
 
 </details>
 
@@ -79,61 +172,66 @@ fails the extracted program) is left out. Regenerate the table with
 
 </details>
 
+<details><summary><b>weakref</b>: top reasons</summary>
+
+- 3 × `REJECT: error: invalid operands to binary == `
+- 2 × `FAIL: assertion failed`
+- 1 × `ERROR: undefined method 'weakref_alive?' for nil (NoMethodError)`
+
+</details>
+
+<details><summary><b>zlib</b>: top reasons</summary>
+
+- 11 × `FAIL: assertion failed`
+- 1 × `ERROR: undefined method 'adler' for an instance of Zlib::Deflate (NoMethodError)`
+- 1 × `ERROR: undefined method 'avail_in' for an instance of Zlib::Deflate (NoMethodError)`
+- 1 × `ERROR: undefined method 'avail_out' for an instance of Zlib::Deflate (NoMethodError)`
+- 1 × `ERROR: undefined method 'flush_next_out' for an instance of Zlib::Inflate (NoMethodError)`
+- 1 × `ERROR: undefined method 'params' for an instance of Zlib::Deflate (NoMethodError)`
+- 1 × `ERROR: undefined method 'set_dictionary' for an instance of Zlib::Deflate (NoMethodError)`
+- 1 × `ERROR: undefined method 'set_dictionary' for an instance of Zlib::Inflate (NoMethodError)`
+- 1 × `ERROR: uninitialized constant Zlib::ASCII (NameError)`
+- 1 × `REJECT: undefined method 'crc_table' for a Class`
+
+</details>
+
+
 ## Reading it
 
-* **stringio.before**: the full ruby/spec `library/stringio` against
-  upstream's StringIO. Of the 119 errors, most are NoMethodErrors for
-  methods StringIO doesn't have. **stringio.only** is the 80 examples of
-  the methods `patches/spinel/0001` adds, re-run with the patch's first
-  commit applied: 56 pass, 14 fail, 9 error (before: 5 pass, 2 fail, 72
-  error). Upstream as matz/spinel#12831.
-* These runs predate `tools/expand_shared.rb`: without it the shared
-  examples were never extracted (library/stringio has 522 examples with
-  them, 353 without). Re-runs will count them.
-* **unit-json**: ruby/json 2.18.0's own suite through `tools/unit_lite`.
-  This run used the extractor before it pruned guarded fixture classes (the
-  47 `SubOpenStruct` rejects). Re-running it is on the list. The remaining
-  rejects: test setup that calls `obj.extend` (refused by design) and the
-  JSON surface that is codegen in spinel (`JSON::State`, `JSON::Parser`,
-  `JSON::Coder`, generate/parse options).
-* **prime**: ruby/spec `library/prime` against `packages/prime` (shared examples
-  inlined): 50 pass, 1 fail, 13 error. All 13 errors are matz/spinel#12861, and
-  the package now works around it.
-* **stringscanner**: upstream's strscan, before matz/spinel#12860, and before the
-  chained-predicate rewrite (hence 127 skew): 113 of 143. All 13 errors are
-  the methods #12860 adds.
+All rows are one run on upstream master `ab24fa741` (2026-12-01), except
+unit-json (an older run, below). Many "skew" counts are large: the extracted
+form fails under CRuby too (a fixture or helper the extractor drops, or
+`require` of a gem the oracle lacks), so those examples leave the score.
 
-* **bigdecimal**: ruby/spec `library/bigdecimal` (shared examples inlined, 271
-  examples plus 74 harness-skew). Master before matz/spinel#12897: 0 pass
-  (every file requires `bigdecimal/util`; status/bigdecimal.before.tsv). After
-  #12897: 230. After #12905 and #12909 (upstream master, 2026-11-29):
-  **257 pass**, 5 fail, 2 reject, 7 error (status/bigdecimal.tsv). The 14 left:
-  - 5 need an Integer past 64 bits (`to_i`, `to_r`, `ceil`, `floor`,
-    `remainder` via `truncate` of 1e100-sized values): Spinel's Integer does
-    not grow by default;
-  - 1 is `exception: false`, refused by design (it would make every
-    `BigDecimal()` result nilable);
-  - 2 are `instance_method` (refused) and one "unsupported arithmetic" reject;
-  - 2 want `to_s` in US-ASCII encoding;
-  - 3 are core interplay: `Rational#coerce` with a BigDecimal (2),
-    `Time.at(BigDecimal)` (1);
-  - 1 checks `clone` is an alias of `dup`.
+* **stringio** (392/455): after matz/spinel#12831, #12890 and #13099. What is
+  left: `StringIO.allocate` (14 rejects), `$\`/`$/` assignment (7) and
+  `instance_method` (4) -- compiler limits; non-UTF-8 encodings (8); about 30
+  one-offs in `initialize`, `open`, `seek`, `readpartial`, `ungetbyte`.
+* **prime** (63/64): `packages/prime` with matz/spinel#13226 (the class-side
+  `each` gets its arguments). The one failure compares two Method objects.
+* **stringscanner** (145/163): after matz/spinel#12860. Left: `Class.new(String)`
+  and `instance_method` rejects, a few assertions.
+* **bigdecimal** (257/271): the 14 left are 5 Integers past 64 bits, 1
+  `exception: false` (refused by design), 2 `instance_method`, 1 arithmetic
+  reject, 2 US-ASCII `to_s`, 3 core interplay (`Rational#coerce`,
+  `Time.at`), 1 `clone` alias check.
+* **matrix** (0/340), **delegate** (0/54), **digest** (0/37): no working
+  package or a missing piece -- matrix has no package; delegate is blocked on
+  matz/spinel#12853 / #12854 and `DelegateClass(X)` as a superclass; digest's
+  errors are to be looked at.
+* **unit-json**: ruby/json 2.18.0's own suite through `tools/unit_lite`, an
+  older run (before the extractor pruned guarded fixture classes). JSON work
+  is on the `json-hybrid` branch.
 
 ## Not measured yet
 
-ruby/spec `library/`: strscan, digest, zlib, yaml, etc, base64,
-securerandom (queued), openssl, date, datetime, socket, uri,
-cgi, csv, erb, logger, pathname, tempfile, ipaddr, matrix (no package),
-delegate (no package). Upstream suites: psych (needs a prunable suite
-prelude: its helpers use `Psych.parse(...).transform` and
-`Visitors::YAMLTree`), openssl, zlib, digest.
-
-At about 15 s per example on 2 cores at 1.8 GHz, the whole list is a long
-background job:
+ruby/spec `library/`: yaml, etc, openssl, date, datetime, socket, uri, cgi,
+csv, erb, ipaddr, time, timeout, tmpdir. Upstream suites: psych, openssl,
+zlib, digest.
 
 ```sh
-tools/libspec.sh stringscanner digest zlib yaml etc base64 securerandom openssl date datetime bigdecimal
-tools/unitspec.sh json
+REF_RUBY=~/.asdf/installs/ruby/4.0.9/bin/ruby SPINEL_DIR=<spinel checkout> \
+  RUBYSPEC_DIR=<spinel>/build/rubyspec JOBS=6 CORES=0-5 tools/libspec.sh <lib>...
 ruby tools/status.rb
 ```
 

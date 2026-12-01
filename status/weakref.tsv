@@ -1,0 +1,9 @@
+allocate_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+__getobj___spec__001	PASS	MSPEC-DONE pass=1 fail=0
+__getobj___spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+new_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+send_spec__001	REJECT	error: invalid operands to binary == 
+send_spec__002	REJECT	error: invalid operands to binary == 
+send_spec__003	REJECT	error: invalid operands to binary == 
+weakref_alive_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+weakref_alive_spec__002	ERROR	rc=1 undefined method 'weakref_alive?' for nil (NoMethodError)

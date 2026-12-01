@@ -1,0 +1,8 @@
+add_observer_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+count_observers_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+count_observers_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delete_observer_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+delete_observers_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+notify_observers_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+notify_observers_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+notify_observers_spec__003	PASS	MSPEC-DONE pass=2 fail=0

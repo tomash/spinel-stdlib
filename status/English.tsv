@@ -1,0 +1,26 @@
+alias_spec__001	FAIL	MSPEC-DONE pass=1 fail=1
+alias_spec__002	REJECT	unsupported global variable read
+English_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+English_spec__002	REJECT	unsupported global variable read
+English_spec__003	FAIL	MSPEC-DONE pass=1 fail=1
+English_spec__004	FAIL	MSPEC-DONE pass=1 fail=1
+English_spec__005	FAIL	MSPEC-DONE pass=1 fail=1
+English_spec__006	FAIL	MSPEC-DONE pass=1 fail=1
+English_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+English_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+English_spec__009	REJECT	unsupported global variable read
+English_spec__010	REJECT	unsupported global variable read
+English_spec__011	REJECT	unsupported global variable read
+English_spec__012	REJECT	unsupported global variable read
+English_spec__013	REJECT	unsupported global variable read
+English_spec__014	REJECT	unsupported global variable read
+English_spec__015	PASS	MSPEC-DONE pass=2 fail=0
+English_spec__016	PASS	MSPEC-DONE pass=2 fail=0
+English_spec__017	PASS	MSPEC-DONE pass=2 fail=0
+English_spec__018	HARNESS-SKEW	crash
+English_spec__019	FAIL	MSPEC-DONE pass=1 fail=1
+English_spec__020	REJECT	unsupported global variable read
+English_spec__021	PASS	MSPEC-DONE pass=2 fail=0
+English_spec__022	PASS	MSPEC-DONE pass=2 fail=0
+English_spec__023	PASS	MSPEC-DONE pass=2 fail=0
+English_spec__024	PASS	MSPEC-DONE pass=2 fail=0

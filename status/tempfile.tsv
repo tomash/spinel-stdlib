@@ -1,0 +1,45 @@
+_close_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+close_spec__001	HARNESS-SKEW	crash
+_close_spec__002	ERROR	rc=1 undefined method '_close' for an instance of Tempfile (NoMethodError)
+close_spec__002	HARNESS-SKEW	crash
+close_spec__003	HARNESS-SKEW	crash
+close_spec__004	HARNESS-SKEW	crash
+close_spec__005	HARNESS-SKEW	crash
+close_spec__006	HARNESS-SKEW	crash
+create_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+create_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+create_spec__003	PASS	MSPEC-DONE pass=5 fail=0
+create_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+create_spec__005	PASS	MSPEC-DONE pass=4 fail=0
+create_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+create_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+create_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+create_spec__009	PASS	MSPEC-DONE pass=2 fail=0
+create_spec__010	FAIL	MSPEC-DONE pass=0 fail=3
+create_spec__011	FAIL	MSPEC-DONE pass=0 fail=1
+create_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+create_spec__013	ERROR	rc=1 unknown keyword: :mode (ArgumentError)
+create_spec__014	FAIL	MSPEC-DONE pass=0 fail=1
+create_spec__015	ERROR	rc=1 unknown keyword: :anonymous (ArgumentError)
+create_spec__016	ERROR	rc=1 unknown keyword: :anonymous (ArgumentError)
+create_spec__017	ERROR	rc=1 unknown keyword: :anonymous (ArgumentError)
+create_spec__018	ERROR	rc=1 unknown keyword: :encoding (ArgumentError)
+delete_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+initialize_spec__001	HARNESS-SKEW	crash
+initialize_spec__002	HARNESS-SKEW	crash
+initialize_spec__003	ERROR	rc=1 unknown keyword: :encoding (ArgumentError)
+initialize_spec__004	ERROR	rc=1 unknown keyword: :encoding (ArgumentError)
+length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+open_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+open_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+open_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+open_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+open_spec__005	ERROR	rc=1 unknown keyword: :encoding (ArgumentError)
+open_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+open_spec__007	PASS	MSPEC-DONE pass=3 fail=0
+open_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+open_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+path_spec__001	HARNESS-SKEW	crash
+size_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+size_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+unlink_spec__001	PASS	MSPEC-DONE pass=1 fail=0

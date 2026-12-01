@@ -1,0 +1,14 @@
+allocate_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+clone_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+dump_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+dump_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+dup_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+instance_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+instance_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+instance_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+instance_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+instance_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+instance_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+load_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+load_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+new_spec__001	PASS	MSPEC-DONE pass=1 fail=0

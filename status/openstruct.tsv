@@ -1,0 +1,32 @@
+delete_field_spec__001	REJECT	unsupported call `delete_field`
+delete_field_spec__002	REJECT	unsupported call `delete_field`
+element_reference_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+element_set_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+equal_value_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+equal_value_spec__002	REJECT	class OpenStructSub < OpenStruct
+frozen_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+frozen_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+frozen_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+frozen_spec__004	PASS	MSPEC-DONE pass=4 fail=0
+frozen_spec__005	PASS	MSPEC-DONE pass=3 fail=0
+initialize_spec__001	REJECT	unsupported call `private_instance_methods`
+inspect_spec__001	REJECT	unsupported call `instance_method`
+marshal_dump_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+marshal_load_spec__001	REJECT	unsupported call `marshal_load`
+method_missing_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+method_missing_spec__002	REJECT	unsupported call `test`
+method_missing_spec__003	REJECT	unsupported call `test`
+new_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+new_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+to_h_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+to_h_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+to_h_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+to_h_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+to_h_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
+to_h_spec__006	FAIL	MSPEC-DONE pass=0 fail=2
+to_h_spec__007	FAIL	MSPEC-DONE pass=0 fail=1
+to_h_spec__008	HARNESS-SKEW	crash
+to_h_spec__009	HARNESS-SKEW	crash
+to_s_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+to_s_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+to_s_spec__003	REJECT	class OpenStructSub < OpenStruct

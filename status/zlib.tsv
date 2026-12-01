@@ -1,3 +1,30 @@
+adler32_spec__001	PASS	MSPEC-DONE pass=8 fail=0
+adler32_spec__002	FAIL	MSPEC-DONE pass=4 fail=1
+adler32_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+adler32_spec__004	PASS	MSPEC-DONE pass=8 fail=0
+adler32_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+crc32_spec__001	PASS	MSPEC-DONE pass=8 fail=0
+crc32_spec__002	FAIL	MSPEC-DONE pass=6 fail=1
+crc32_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+crc32_spec__004	PASS	MSPEC-DONE pass=8 fail=0
+crc32_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+crc_table_spec__001	REJECT	undefined method 'crc_table' for a Class
+deflate-deflate_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+deflate-deflate_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+deflate-deflate_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
+deflate-deflate_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
+deflate-deflate_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
+deflate-deflate_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+deflate-deflate_spec__007	HARNESS-SKEW	crash
+deflate-deflate_spec__008	HARNESS-SKEW	crash
+deflate-deflate_spec__009	HARNESS-SKEW	crash
+deflate-deflate_spec__010	HARNESS-SKEW	crash
+deflate-deflate_spec__011	HARNESS-SKEW	crash
+deflate-deflate_spec__012	HARNESS-SKEW	crash
+deflate-params_spec__001	ERROR	rc=1 undefined method 'params' for an instance of Zlib::Deflate (NoMethodError)
+deflate-set_dictionary_spec__001	ERROR	rc=1 undefined method 'set_dictionary' for an instance of Zlib::Deflate (NoMethodError)
+deflate_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+gunzip_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 gzipfile-closed_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 gzipfile-close_spec__001	PASS	MSPEC-DONE pass=4 fail=0
 gzipfile-comment_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -10,7 +37,7 @@ gzipreader-each_byte_spec__003	PASS	MSPEC-DONE pass=10 fail=0
 gzipreader-each_char_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-each_char_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-each_char_spec__003	PASS	MSPEC-DONE pass=10 fail=0
-gzipreader-each_line_spec__001	REJECT	error: incompatible type for argument 1 of ‘sp_unbox_oint’
+gzipreader-each_line_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-each_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-each_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-each_spec__003	PASS	MSPEC-DONE pass=4 fail=0
@@ -103,3 +130,33 @@ gzipwriter-mtime_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 gzipwriter-write_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 gzipwriter-write_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 gzipwriter-write_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
+inflate-append_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+inflate-append_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+inflate-append_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+inflate-append_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+inflate-append_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+inflate-append_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+inflate-append_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+inflate-finish_spec__001	HARNESS-SKEW	crash
+inflate-finish_spec__002	HARNESS-SKEW	crash
+inflate-inflate_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+inflate-inflate_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+inflate-inflate_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+inflate-inflate_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+inflate-inflate_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+inflate-inflate_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+inflate-inflate_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+inflate-inflate_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+inflate-inflate_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+inflate-inflate_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+inflate-inflate_spec__011	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+inflate-inflate_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+inflate-inflate_spec__013	HARNESS-SKEW	crash
+inflate-set_dictionary_spec__001	ERROR	rc=1 undefined method 'set_dictionary' for an instance of Zlib::Inflate (NoMethodError)
+inflate_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+zlib_version_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+zstream-adler_spec__001	ERROR	rc=1 undefined method 'adler' for an instance of Zlib::Deflate (NoMethodError)
+zstream-avail_in_spec__001	ERROR	rc=1 undefined method 'avail_in' for an instance of Zlib::Deflate (NoMethodError)
+zstream-avail_out_spec__001	ERROR	rc=1 undefined method 'avail_out' for an instance of Zlib::Deflate (NoMethodError)
+zstream-data_type_spec__001	ERROR	rc=1 uninitialized constant Zlib::ASCII (NameError)
+zstream-flush_next_out_spec__001	ERROR	rc=1 undefined method 'flush_next_out' for an instance of Zlib::Inflate (NoMethodError)

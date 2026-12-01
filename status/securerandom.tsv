@@ -1,0 +1,30 @@
+base64_spec__001	PASS	MSPEC-DONE pass=341 fail=0
+base64_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+base64_spec__003	PASS	MSPEC-DONE pass=256 fail=0
+base64_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+base64_spec__005	ERROR	rc=1 undefined method '<' for nil (NoMethodError)
+base64_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+base64_spec__007	HARNESS-SKEW	crash
+hex_spec__001	PASS	MSPEC-DONE pass=130 fail=0
+hex_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+hex_spec__003	PASS	MSPEC-DONE pass=256 fail=0
+hex_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+hex_spec__005	ERROR	rc=1 undefined method '<' for nil (NoMethodError)
+hex_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+hex_spec__007	HARNESS-SKEW	crash
+random_bytes_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+random_bytes_spec__002	ERROR	rc=1 undefined method '<' for nil (NoMethodError)
+random_bytes_spec__003	PASS	MSPEC-DONE pass=129 fail=0
+random_bytes_spec__004	PASS	MSPEC-DONE pass=256 fail=0
+random_bytes_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+random_bytes_spec__006	HARNESS-SKEW	crash
+random_number_spec__001	PASS	MSPEC-DONE pass=192 fail=0
+random_number_spec__002	ERROR	rc=1 integer overflow in * (RangeError)
+random_number_spec__003	ERROR	rc=1 wrong number of arguments (given 0, expected 1) (ArgumentError)
+random_number_spec__004	ERROR	rc=1 undefined method '<' for an instance of Range (NoMethodError)
+random_number_spec__005	REJECT	cannot be built
+random_number_spec__006	ERROR	rc=1 undefined method '<' for an instance of Range (NoMethodError)
+random_number_spec__007	ERROR	rc=1 SecureRandom.random_number answers a Float for a bound below 1, which is not modelled (NotImplementedError)
+random_number_spec__008	ERROR	rc=1 SecureRandom.random_number answers a Float for a bound below 1, which is not modelled (NotImplementedError)
+random_number_spec__009	ERROR	rc=1 wrong number of arguments (given 0, expected 1) (ArgumentError)
+random_number_spec__010	FAIL	MSPEC-DONE pass=0 fail=1
