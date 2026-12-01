@@ -198,8 +198,12 @@ class Prime
     include Enumerable
   end
 
-  def self.each(ubound = nil, generator = EratosthenesGenerator.new, &block)
-    instance.each(ubound, generator, &block)
+  # (yield, not a forwarded &block: the analysis makes a forwarding class
+  # method yielding only after the clones a Class value's call reaches are
+  # made, so `@k = Prime; @k.each(10) { }` found no method)
+  def self.each(ubound = nil, generator = EratosthenesGenerator.new)
+    return instance.each(ubound, generator) unless block_given?
+    instance.each(ubound, generator) { |p| yield p }
   end
 
   def self.include?(obj)
