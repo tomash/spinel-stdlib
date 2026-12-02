@@ -5,7 +5,7 @@ antisymmetric_spec__004	PASS	MSPEC-DONE pass=4 fail=0
 build_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 build_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 build_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-build_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+build_spec__004	FAIL	MSPEC-DONE pass=1 fail=1
 build_spec__005	PASS	MSPEC-DONE pass=3 fail=0
 build_spec__006	PASS	MSPEC-DONE pass=2 fail=0
 build_spec__007	PASS	MSPEC-DONE pass=4 fail=0
@@ -92,19 +92,19 @@ each_with_index_spec__007	PASS	MSPEC-DONE pass=2 fail=0
 each_with_index_spec__008	PASS	MSPEC-DONE pass=2 fail=0
 each_with_index_spec__009	PASS	MSPEC-DONE pass=2 fail=0
 each_with_index_spec__010	PASS	MSPEC-DONE pass=2 fail=0
-eigenvalue_decomposition-eigenvalue_matrix_spec__001	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
-eigenvalue_decomposition-eigenvalues_spec__001	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+eigenvalue_decomposition-eigenvalue_matrix_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+eigenvalue_decomposition-eigenvalues_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 eigenvalue_decomposition-eigenvalues_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-eigenvalue_decomposition-eigenvalues_spec__003	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
-eigenvalue_decomposition-eigenvector_matrix_spec__001	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+eigenvalue_decomposition-eigenvalues_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+eigenvalue_decomposition-eigenvector_matrix_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 eigenvalue_decomposition-eigenvector_matrix_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-eigenvalue_decomposition-eigenvectors_spec__001	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+eigenvalue_decomposition-eigenvectors_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 eigenvalue_decomposition-eigenvectors_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 eigenvalue_decomposition-initialize_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 eigenvalue_decomposition-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-eigenvalue_decomposition-initialize_spec__003	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
-eigenvalue_decomposition-to_a_spec__001	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
-eigenvalue_decomposition-to_a_spec__002	ERROR	rc=1 cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+eigenvalue_decomposition-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+eigenvalue_decomposition-to_a_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+eigenvalue_decomposition-to_a_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 element_reference_spec__001	PASS	MSPEC-DONE pass=12 fail=0
 element_reference_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 empty_spec__001	PASS	MSPEC-DONE pass=3 fail=0
@@ -134,7 +134,7 @@ exponent_spec__003	PASS	MSPEC-DONE pass=2 fail=0
 exponent_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 exponent_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 exponent_spec__006	PASS	MSPEC-DONE pass=1 fail=0
-exponent_spec__007	ERROR	rc=1 undefined method 'each' for nil (NoMethodError)
+exponent_spec__007	PASS	MSPEC-DONE pass=2 fail=0
 exponent_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 find_index_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 find_index_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -187,7 +187,7 @@ lup_decomposition-p_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 lup_decomposition-p_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 lup_decomposition-solve_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 lup_decomposition-solve_spec__002	PASS	MSPEC-DONE pass=2 fail=0
-lup_decomposition-solve_spec__003	ERROR	rc=1 cannot store Rational into an Array[Integer]: a typed array holds one kind of element (TypeError)
+lup_decomposition-solve_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 lup_decomposition-solve_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 lup_decomposition-solve_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 lup_decomposition-solve_spec__006	PASS	MSPEC-DONE pass=1 fail=0
