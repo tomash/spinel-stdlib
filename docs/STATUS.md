@@ -15,7 +15,7 @@ fails the extracted program) is left out. Regenerate the table with
 | abbrev | 0 | 0 | 0 | 0 | 0 | 2 | - |
 | base64 | 26 | 24 | 2 | 0 | 0 | 0 | 92% |
 | bigdecimal | 271 | 257 | 5 | 2 | 7 | 74 | 95% |
-| delegate | 54 | 0 | 0 | 27 | 27 | 20 | 0% |
+| delegate | 54 | 7 | 0 | 27 | 20 | 20 | 13% |
 | digest | 37 | 0 | 0 | 4 | 33 | 87 | 0% |
 | find | 1 | 1 | 0 | 0 | 0 | 2 | 100% |
 | logger | 1 | 1 | 0 | 0 | 0 | 54 | 100% |
@@ -62,9 +62,10 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>delegate</b>: top reasons</summary>
 
-- 27 × `ERROR: cannot load such file -- delegate (LoadError)`
-- 23 × `REJECT: unsupported superclass expression (a call other than Struct.new, Data.define, a Struct sub`
-- 4 × `REJECT: cannot load such file `
+- 23 × `REJECT: unsupported superclass expression (DelegateClass(X) as a superclass)`
+- 6 × `ERROR: undefined method 'method' for an instance of DelegateSpecs::Delegator (NoMethodError)`
+- 2 × `REJECT: unsupported call `complain``
+- 2 × each `ERROR: undefined method` `public_methods` / `protected_methods` / `private_methods` / `frozen?` / `methods` (on nil)
 
 </details>
 
@@ -219,10 +220,14 @@ form fails under CRuby too (a fixture or helper the extractor drops, or
   `Matrix.private_methods(false)` lacks `:new`, `I` / `unit` not the same
   Method as `identity` (2), and `Matrix.build(2, 1).each { 1 }`, fixed by
   matz/spinel#13440 + #13446.
-* **delegate** (0/54), **digest** (0/37): delegate is blocked on
-  matz/spinel#12853 (fix: #13421), `__send__(m, &b)` dispatching to no
-  builtin arm, and `DelegateClass(X)` as a superclass (#12854 does not block
-  a faithful port); digest's errors are to be looked at.
+* **delegate** (7/54): `packages/delegate` from matz/spinel#13509 (Ruby 4.0.9's
+  delegate.rb 0.6.1, marked changes). Left: 23 `DelegateClass(X)` as a
+  superclass (left out of the package), Kernel reflection on a delegator
+  (`method`, `methods`, `public_methods`, ...), and builtin targets through
+  the boxed `__getobj__` (`SimpleDelegator.new([1]).max`), for which
+  matz/spinel#13510 proposes union splitting. #12853 is fixed (#13421);
+  `__send__(m, *a, &b)` with no arms is #13496.
+* **digest** (0/37): errors to be looked at.
 * **unit-json**: ruby/json 2.18.0's own suite through `tools/unit_lite`, an
   older run (before the extractor pruned guarded fixture classes). JSON work
   is on the `json-hybrid` branch.
