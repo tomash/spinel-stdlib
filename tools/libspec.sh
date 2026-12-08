@@ -49,6 +49,10 @@ for lib in "$@"; do
       { printf '%s\n' "$reqs"; cat "$f"; } > "$f.tmp" && mv "$f.tmp" "$f"
     done
   fi
+  # mspec's temp-file helpers, only where an example names one
+  for f in $(grep -lE '\b(tmp|touch|rm_r)[ (]' "$ex"/*.rb); do
+    { cat "$ROOT/tools/mspec_tmp.rb"; cat "$f"; } > "$f.tmp" && mv "$f.tmp" "$f"
+  done
   out="$ROOT/status/$lib.tsv"
   only=""
   if [ -n "${ONLY_RE:-}" ]; then

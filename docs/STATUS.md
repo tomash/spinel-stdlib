@@ -1,6 +1,6 @@
 # Status
 
-Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate on master dfcb5b443 + matz/spinel#13509. CRuby 4.0.9 is the oracle;
+Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate on master dfcb5b443 + matz/spinel#13509. digest on master c2a490c1f + matz/spinel#14314 (re-measured after the harness learned to inline constants-only shared/*.rb files and add mspec tmp/touch; other suites not re-measured since). CRuby 4.0.9 is the oracle;
 ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared examples inlined (`tools/expand_shared.rb`).
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -16,7 +16,7 @@ fails the extracted program) is left out. Regenerate the table with
 | base64 | 26 | 24 | 2 | 0 | 0 | 0 | 92% |
 | bigdecimal | 271 | 257 | 5 | 2 | 7 | 74 | 95% |
 | delegate | 54 | 7 | 0 | 27 | 20 | 20 | 13% |
-| digest | 37 | 0 | 0 | 4 | 33 | 87 | 0% |
+| digest | 117 | 117 | 0 | 0 | 0 | 12 | 100% |
 | find | 1 | 1 | 0 | 0 | 0 | 2 | 100% |
 | logger | 1 | 1 | 0 | 0 | 0 | 54 | 100% |
 | matrix | 340 | 336 | 4 | 0 | 0 | 9 | 99% |
@@ -66,13 +66,6 @@ fails the extracted program) is left out. Regenerate the table with
 - 6 × `ERROR: undefined method 'method' for an instance of DelegateSpecs::Delegator (NoMethodError)`
 - 2 × `REJECT: unsupported call `complain``
 - 2 × each `ERROR: undefined method` `public_methods` / `protected_methods` / `private_methods` / `frozen?` / `methods` (on nil)
-
-</details>
-
-<details><summary><b>digest</b>: top reasons</summary>
-
-- 33 × `ERROR: cannot load such file -- digest/bubblebabble (LoadError)`
-- 4 × `REJECT: cannot load such file `
 
 </details>
 

@@ -36,6 +36,7 @@ require "fileutils"
 src_dir, out_dir = ARGV
 abort "usage: expand_shared.rb SPEC_DIR OUT_DIR" unless src_dir && out_dir
 src_dir = File.expand_path(src_dir)
+out_dir = File.expand_path(out_dir)
 FileUtils.rm_rf(out_dir)
 FileUtils.mkdir_p(File.dirname(out_dir))
 FileUtils.cp_r(src_dir, out_dir)
@@ -135,12 +136,55 @@ def rewrite_predicates(src)
   [out, n]
 end
 
+# the SPEC_DIR file OUT_DIR's path is a copy of: a require_relative that
+# leaves the library's dir (library/digest/md5/file_spec.rb loads
+# core/file/shared/read) resolves only from there
+def src_path(path, src_dir, out_dir) = File.join(src_dir, path.delete_prefix(out_dir))
+
+# A top-level `require_relative 'shared/constants'` (library/digest's
+# per-algorithm constants) names a file of plain definitions, no shared
+# describe in it. extract.rb inlines only fixtures/ files and drops other
+# require_relative lines, so every example naming a constant there was a
+# NameError under CRuby too (harness skew). Such a file is copied under the
+# spec's fixtures/ and the require pointed at the copy. A file that loads
+# others relatively is left alone (the copy's paths would move).
+def fixture_requires(src, path, src_dir, out_dir)
+  n = 0
+  out = src.gsub(/^require_relative\s+(["'])([^"']+)\1[ \t]*$/) do
+    whole, rel = $&, $2
+    next whole if rel.include?("fixtures/") || rel.include?("spec_helper")
+    target = File.expand_path(rel.delete_suffix(".rb") + ".rb", File.dirname(src_path(path, src_dir, out_dir)))
+    next whole unless File.file?(target)
+    text = File.binread(target)
+    next whole if text.match?(/^\s*(describe|it|context|it_behaves_like|require_relative)\b/)
+    # inlined, the file's `# encoding: binary` is lost and its "\324\035"
+    # constants turn UTF-8; `.b` keeps each such literal what it was
+    if text.match?(/\A#.*coding[:=]\s*(binary|ascii-8bit)\b/in)
+      text = text.gsub(/^(\s*[A-Z]\w*\s*=\s*"(?:\\.|[^"\\])*")[ \t]*$/n, '\1.b')
+    end
+    name = "inlined_" + rel.delete_suffix(".rb").gsub(/[^A-Za-z0-9]+/, "_") + ".rb"
+    dir = File.join(File.dirname(path), "fixtures")
+    FileUtils.mkdir_p(dir)
+    File.binwrite(File.join(dir, name), text)
+    n += 1
+    "require_relative 'fixtures/#{name.delete_suffix(".rb")}'"
+  end
+  [out, n]
+end
+
 n_files = n_calls = 0
-n_preds = 0
+n_preds = n_fixreqs = 0
+Dir[File.join(out_dir, "**", "*_spec.rb")].sort.each do |path|
+  src = File.read(path, encoding: "UTF-8")
+  out, n = fixture_requires(src, path, src_dir, out_dir)
+  next if n.zero?
+  File.write(path, out)
+  n_fixreqs += n
+end
 Dir[File.join(out_dir, "**", "*_spec.rb")].sort.each do |path|
   src = File.read(path, encoding: "UTF-8")
   next unless src.include?("it_behaves_like") || src.include?("shared: true")
-  shared = shared_describes(path)
+  shared = shared_describes(path).merge(shared_describes(src_path(path, src_dir, out_dir))) { |_, mine, _| mine }
   next if shared.empty?
   calls = src.scan(/^\s*it_behaves_like\b/).size
   File.write(path, expand(src, shared, 0))
@@ -154,4 +198,4 @@ Dir[File.join(out_dir, "**", "*_spec.rb")].sort.each do |path|
   File.write(path, out)
   n_preds += n
 end
-puts "expand_shared: #{n_calls} it_behaves_like in #{n_files} files, #{n_preds} chained predicates rewritten"
+puts "expand_shared: #{n_calls} it_behaves_like in #{n_files} files, #{n_preds} chained predicates rewritten, #{n_fixreqs} plain require_relative files inlined as fixtures"

@@ -1,124 +1,129 @@
-bubblebabble_spec__001	REJECT	cannot load such file 
-bubblebabble_spec__002	REJECT	cannot load such file 
+bubblebabble_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+bubblebabble_spec__002	PASS	MSPEC-DONE pass=4 fail=0
 bubblebabble_spec__003	HARNESS-SKEW	crash
-bubblebabble_spec__004	REJECT	cannot load such file 
-bubblebabble_spec__005	REJECT	cannot load such file 
-hexencode_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-hexencode_spec__002	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
+bubblebabble_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+bubblebabble_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+hexencode_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+hexencode_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 hexencode_spec__003	HARNESS-SKEW	crash
-hexencode_spec__004	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-hexencode_spec__005	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-instance-append_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-instance-new_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-instance-new_spec__002	HARNESS-SKEW	crash
-instance-update_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-md5-append_spec__001	HARNESS-SKEW	crash
-md5-block_length_spec__001	HARNESS-SKEW	crash
-md5-digest_bang_spec__001	HARNESS-SKEW	crash
-md5-digest_length_spec__001	HARNESS-SKEW	crash
-md5-digest_spec__001	HARNESS-SKEW	crash
-md5-digest_spec__002	HARNESS-SKEW	crash
-md5-equal_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-md5-equal_spec__002	HARNESS-SKEW	crash
+hexencode_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+hexencode_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+instance-append_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+instance-new_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+instance-new_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+instance-update_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+md5-append_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+md5-block_length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+md5-digest_bang_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+md5-digest_length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+md5-digest_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+md5-digest_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+md5-equal_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+md5-equal_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 md5-equal_spec__003	HARNESS-SKEW	crash
-md5-equal_spec__004	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-md5-file_spec__001	HARNESS-SKEW	crash
-md5-file_spec__002	HARNESS-SKEW	crash
+md5-equal_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+md5-file_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+md5-file_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 md5-file_spec__003	HARNESS-SKEW	crash
-md5-file_spec__004	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-md5-file_spec__005	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-md5-hexdigest_bang_spec__001	HARNESS-SKEW	crash
-md5-hexdigest_spec__001	HARNESS-SKEW	crash
-md5-hexdigest_spec__002	HARNESS-SKEW	crash
-md5-inspect_spec__001	HARNESS-SKEW	crash
-md5-length_spec__001	HARNESS-SKEW	crash
-md5-reset_spec__001	HARNESS-SKEW	crash
-md5-size_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-md5-to_s_spec__001	HARNESS-SKEW	crash
-md5-to_s_spec__002	HARNESS-SKEW	crash
-md5-update_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha1-digest_spec__001	HARNESS-SKEW	crash
-sha1-digest_spec__002	HARNESS-SKEW	crash
-sha1-file_spec__001	HARNESS-SKEW	crash
-sha1-file_spec__002	HARNESS-SKEW	crash
+md5-file_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+md5-file_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+md5-file_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+md5-hexdigest_bang_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+md5-hexdigest_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+md5-hexdigest_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+md5-inspect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+md5-length_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+md5-reset_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+md5-size_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+md5-to_s_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+md5-to_s_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+md5-update_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha1-digest_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha1-digest_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+sha1-file_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha1-file_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 sha1-file_spec__003	HARNESS-SKEW	crash
-sha1-file_spec__004	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha1-file_spec__005	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha256-append_spec__001	HARNESS-SKEW	crash
-sha256-block_length_spec__001	HARNESS-SKEW	crash
-sha256-digest_bang_spec__001	HARNESS-SKEW	crash
-sha256-digest_length_spec__001	HARNESS-SKEW	crash
-sha256-digest_spec__001	HARNESS-SKEW	crash
-sha256-digest_spec__002	HARNESS-SKEW	crash
-sha256-equal_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha256-equal_spec__002	HARNESS-SKEW	crash
+sha1-file_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+sha1-file_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+sha1-file_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+sha256-append_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha256-block_length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha256-digest_bang_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha256-digest_length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha256-digest_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+sha256-digest_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+sha256-equal_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha256-equal_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 sha256-equal_spec__003	HARNESS-SKEW	crash
-sha256-equal_spec__004	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha256-file_spec__001	HARNESS-SKEW	crash
-sha256-file_spec__002	HARNESS-SKEW	crash
+sha256-equal_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+sha256-file_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha256-file_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 sha256-file_spec__003	HARNESS-SKEW	crash
 sha256-file_spec__004	HARNESS-SKEW	crash
-sha256-file_spec__005	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha256-file_spec__006	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha256-hexdigest_bang_spec__001	HARNESS-SKEW	crash
-sha256-hexdigest_spec__001	HARNESS-SKEW	crash
-sha256-hexdigest_spec__002	HARNESS-SKEW	crash
-sha256-inspect_spec__001	HARNESS-SKEW	crash
-sha256-length_spec__001	HARNESS-SKEW	crash
-sha256-reset_spec__001	HARNESS-SKEW	crash
-sha256-size_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha256-to_s_spec__001	HARNESS-SKEW	crash
-sha256-to_s_spec__002	HARNESS-SKEW	crash
-sha256-update_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha2-hexdigest_spec__001	HARNESS-SKEW	crash
-sha2-hexdigest_spec__002	HARNESS-SKEW	crash
-sha384-append_spec__001	HARNESS-SKEW	crash
-sha384-block_length_spec__001	HARNESS-SKEW	crash
-sha384-digest_bang_spec__001	HARNESS-SKEW	crash
-sha384-digest_length_spec__001	HARNESS-SKEW	crash
-sha384-digest_spec__001	HARNESS-SKEW	crash
-sha384-digest_spec__002	HARNESS-SKEW	crash
-sha384-equal_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha384-equal_spec__002	HARNESS-SKEW	crash
+sha256-file_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+sha256-file_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+sha256-file_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+sha256-hexdigest_bang_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha256-hexdigest_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+sha256-hexdigest_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+sha256-inspect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha256-length_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha256-reset_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha256-size_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha256-to_s_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha256-to_s_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+sha256-update_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha2-hexdigest_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+sha2-hexdigest_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+sha384-append_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha384-block_length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha384-digest_bang_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha384-digest_length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha384-digest_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+sha384-digest_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+sha384-equal_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha384-equal_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 sha384-equal_spec__003	HARNESS-SKEW	crash
-sha384-equal_spec__004	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha384-file_spec__001	HARNESS-SKEW	crash
-sha384-file_spec__002	HARNESS-SKEW	crash
+sha384-equal_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+sha384-file_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha384-file_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 sha384-file_spec__003	HARNESS-SKEW	crash
-sha384-file_spec__004	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha384-file_spec__005	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha384-hexdigest_bang_spec__001	HARNESS-SKEW	crash
-sha384-hexdigest_spec__001	HARNESS-SKEW	crash
-sha384-hexdigest_spec__002	HARNESS-SKEW	crash
-sha384-inspect_spec__001	HARNESS-SKEW	crash
-sha384-length_spec__001	HARNESS-SKEW	crash
-sha384-reset_spec__001	HARNESS-SKEW	crash
-sha384-size_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha384-to_s_spec__001	HARNESS-SKEW	crash
-sha384-to_s_spec__002	HARNESS-SKEW	crash
-sha384-update_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha512-append_spec__001	HARNESS-SKEW	crash
-sha512-block_length_spec__001	HARNESS-SKEW	crash
-sha512-digest_bang_spec__001	HARNESS-SKEW	crash
-sha512-digest_length_spec__001	HARNESS-SKEW	crash
-sha512-digest_spec__001	HARNESS-SKEW	crash
-sha512-digest_spec__002	HARNESS-SKEW	crash
-sha512-equal_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha512-equal_spec__002	HARNESS-SKEW	crash
+sha384-file_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+sha384-file_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+sha384-file_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+sha384-hexdigest_bang_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha384-hexdigest_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+sha384-hexdigest_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+sha384-inspect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha384-length_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha384-reset_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha384-size_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha384-to_s_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha384-to_s_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+sha384-update_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha512-append_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha512-block_length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha512-digest_bang_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha512-digest_length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha512-digest_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+sha512-digest_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+sha512-equal_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha512-equal_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 sha512-equal_spec__003	HARNESS-SKEW	crash
-sha512-equal_spec__004	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha512-file_spec__001	HARNESS-SKEW	crash
-sha512-file_spec__002	HARNESS-SKEW	crash
+sha512-equal_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+sha512-file_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha512-file_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 sha512-file_spec__003	HARNESS-SKEW	crash
-sha512-file_spec__004	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha512-file_spec__005	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha512-hexdigest_bang_spec__001	HARNESS-SKEW	crash
-sha512-hexdigest_spec__001	HARNESS-SKEW	crash
-sha512-hexdigest_spec__002	HARNESS-SKEW	crash
-sha512-inspect_spec__001	HARNESS-SKEW	crash
-sha512-length_spec__001	HARNESS-SKEW	crash
-sha512-reset_spec__001	HARNESS-SKEW	crash
-sha512-size_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
-sha512-to_s_spec__001	HARNESS-SKEW	crash
-sha512-to_s_spec__002	HARNESS-SKEW	crash
-sha512-update_spec__001	ERROR	rc=1 cannot load such file -- digest/bubblebabble (LoadError)
+sha512-file_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+sha512-file_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+sha512-file_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+sha512-hexdigest_bang_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha512-hexdigest_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+sha512-hexdigest_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+sha512-inspect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha512-length_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha512-reset_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+sha512-size_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha512-to_s_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sha512-to_s_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+sha512-update_spec__001	PASS	MSPEC-DONE pass=1 fail=0
