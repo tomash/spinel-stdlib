@@ -1,0 +1,59 @@
+cookie-initialize_spec__001	HARNESS-SKEW	crash
+cookie-initialize_spec__002	HARNESS-SKEW	crash
+cookie-initialize_spec__003	HARNESS-SKEW	crash
+cookie-initialize_spec__004	HARNESS-SKEW	crash
+cookie-initialize_spec__005	HARNESS-SKEW	crash
+cookie-initialize_spec__006	HARNESS-SKEW	crash
+cookie-initialize_spec__007	HARNESS-SKEW	crash
+cookie-value_spec__001	HARNESS-SKEW	crash
+cookie-value_spec__002	HARNESS-SKEW	crash
+cookie-value_spec__003	HARNESS-SKEW	crash
+escapeElement_spec__001	ERROR	rc=1 undefined method 'escapeElement' for class CGI (NoMethodError)
+escapeElement_spec__002	ERROR	rc=1 undefined method 'escapeElement' for class CGI (NoMethodError)
+escapeHTML_spec__001	HARNESS-SKEW	crash
+escapeHTML_spec__002	HARNESS-SKEW	crash
+escapeHTML_spec__003	HARNESS-SKEW	crash
+escape_spec__001	HARNESS-SKEW	crash
+escape_spec__002	HARNESS-SKEW	crash
+escapeURIComponent_spec__001	HARNESS-SKEW	crash
+escapeURIComponent_spec__002	HARNESS-SKEW	crash
+escapeURIComponent_spec__003	HARNESS-SKEW	crash
+escapeURIComponent_spec__004	HARNESS-SKEW	crash
+escapeURIComponent_spec__005	HARNESS-SKEW	crash
+escapeURIComponent_spec__006	HARNESS-SKEW	crash
+escapeURIComponent_spec__007	HARNESS-SKEW	crash
+escapeURIComponent_spec__008	HARNESS-SKEW	crash
+escapeURIComponent_spec__009	HARNESS-SKEW	crash
+escapeURIComponent_spec__010	HARNESS-SKEW	crash
+escapeURIComponent_spec__011	HARNESS-SKEW	crash
+escapeURIComponent_spec__012	HARNESS-SKEW	crash
+initialize_spec__001	HARNESS-SKEW	crash
+initialize_spec__002	HARNESS-SKEW	crash
+initialize_spec__003	HARNESS-SKEW	crash
+initialize_spec__004	HARNESS-SKEW	crash
+initialize_spec__005	HARNESS-SKEW	crash
+initialize_spec__006	HARNESS-SKEW	crash
+unescapeElement_spec__001	ERROR	rc=1 undefined method 'unescapeElement' for class CGI (NoMethodError)
+unescapeElement_spec__002	ERROR	rc=1 undefined method 'unescapeElement' for class CGI (NoMethodError)
+unescapeHTML_spec__001	HARNESS-SKEW	crash
+unescapeHTML_spec__002	HARNESS-SKEW	crash
+unescapeHTML_spec__003	HARNESS-SKEW	crash
+unescapeHTML_spec__004	HARNESS-SKEW	crash
+unescapeHTML_spec__005	HARNESS-SKEW	crash
+unescapeHTML_spec__006	HARNESS-SKEW	crash
+unescapeHTML_spec__007	HARNESS-SKEW	crash
+unescape_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+unescapeURIComponent_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+unescapeURIComponent_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+unescapeURIComponent_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+unescapeURIComponent_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+unescapeURIComponent_spec__005	ERROR	rc=1 wrong number of arguments (given 2, expected 1) (ArgumentError)
+unescapeURIComponent_spec__006	ERROR	rc=1 wrong number of arguments (given 2, expected 1) (ArgumentError)
+unescapeURIComponent_spec__007	FAIL	MSPEC-DONE pass=0 fail=1
+unescapeURIComponent_spec__008	HARNESS-SKEW	crash
+unescapeURIComponent_spec__009	PASS	MSPEC-DONE pass=2 fail=0
+unescapeURIComponent_spec__010	ERROR	rc=1 wrong number of arguments (given 2, expected 1) (ArgumentError)
+unescapeURIComponent_spec__011	ERROR	rc=1 wrong number of arguments (given 2, expected 1) (ArgumentError)
+unescapeURIComponent_spec__012	ERROR	rc=1 wrong number of arguments (given 2, expected 1) (ArgumentError)
+unescapeURIComponent_spec__013	FAIL	MSPEC-DONE pass=0 fail=1
+unescapeURIComponent_spec__014	ERROR	rc=1 undefined method 'bytesize' for an instance of Object (NoMethodError)

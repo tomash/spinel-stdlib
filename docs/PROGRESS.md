@@ -81,8 +81,7 @@ argument is fine now *if* its body is a class test on that parameter
 
 ## Ideas / next
 
-- **Next library**: chosen from the 2026-12-11 measurement of unmeasured
-  suites (below).
+- **Next library**: ipaddr, then csv (see the 2026-12-11 measurement below).
 - Integer bound <= 0 for random_number: would need the type clone to key
   on the *value* sign of a literal, or a separate entry point; probably
   not worth it.
@@ -98,4 +97,22 @@ argument is fine now *if* its body is a class test on that parameter
 
 ## Measurement of unmeasured suites, 2026-12-11
 
-(pending -- filled in when the run on master finishes)
+On spinel master `00fe4ed18`, `tools/libspec.sh` (rows in status/*.tsv):
+
+| lib | pass/scored | main cause of the rest |
+|---|---|---|
+| date | 243/259 | 13 FAIL, 3 REJECT (spread) |
+| uri | 89/91 | 2 ERROR |
+| cgi | 6/18 | 41 harness-skew crashes; escapeElement/unescapeElement missing; arity |
+| csv | 22/33 | `liberal_parsing:` unknown (5), private `readlines` (3) |
+| erb | 22/48 | `binding`/eval by design (ERB#result needs eval) -- mostly out of reach |
+| etc | 19/29 | 8 skew crashes; uname, CS_PATH missing |
+| getoptlong | 9/9 | -- |
+| ipaddr | 9/29 | **19 × `integer overflow in <<`**: IPv6's 128-bit values under the default int mode |
+| time | 4/6 | 2 REJECT |
+| open3 | 0/0 | all 4 harness-skew |
+
+Candidates: **ipaddr** (one root cause holds 19 of 20 failures; widely
+used), then **csv** (small package gaps: liberal_parsing, public
+readlines), then cgi's escapeElement after its skew crashes are
+understood. erb is mostly bound by the no-eval design.
