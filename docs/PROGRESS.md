@@ -36,7 +36,7 @@ with spinel's rule against unions that cascade (docs/limitations.md).
 
 1. PoC matz/spinel#14587 (rename a decided class-`case` call to the arm's
    method after the fixpoint) -- review (FrancescoK) found three
-   miscompiles and steered to two general mechanisms; PoC to be closed.
+   miscompiles and steered to two general mechanisms; PoC closed.
 2. matz/spinel#14600: `case v when Integer` narrows `v` in the arm (as
    `is_a?` already did).
 3. matz/spinel#14657: **type clones** -- a small method whose body tests a
