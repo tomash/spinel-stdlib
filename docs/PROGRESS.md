@@ -9,8 +9,8 @@ and keeps the reasoning that the commits don't.
 
 - Spinel upstream master `0d263cc65`-and-later carries everything below;
   all PRs listed here are merged unless marked open.
-- This repo's work lives on branch `digest/measure` (49 commits ahead of
-  `main`; `main` still holds only the first seed commit).
+- This repo's work is on `main` (fast-forwarded from `digest/measure`
+  on 2026-12-11; commit further work to `main`).
 - Measurement: `tools/libspec.sh <lib>` with
   `REF_RUBY=~/.asdf/installs/ruby/4.0.9/bin/ruby`,
   `SPINEL_DIR=<spinel checkout, built>`,
