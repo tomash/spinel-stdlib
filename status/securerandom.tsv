@@ -26,17 +26,17 @@ random_bytes_spec__007	PASS	MSPEC-DONE pass=129 fail=0
 random_bytes_spec__008	PASS	MSPEC-DONE pass=256 fail=0
 random_bytes_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 random_bytes_spec__010	HARNESS-SKEW	crash
-random_number_spec__001	ERROR	rc=1 /home/tomek/worktrees/spinel-srtf/packages/securerandom/securerandom.rb:218:in 'SecureRandom.random_number': SecureRandom.random_number answers a Float for a bound below 1, which is not modelled (NotI
+random_number_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 random_number_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-random_number_spec__003	ERROR	rc=1 /home/tomek/worktrees/spinel-srtf/packages/securerandom/securerandom.rb:218:in 'SecureRandom.random_number': SecureRandom.random_number answers a Float for a bound below 1, which is not modelled (NotI
+random_number_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 random_number_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 random_number_spec__005	PASS	MSPEC-DONE pass=192 fail=0
 random_number_spec__006	ERROR	rc=1 integer overflow in << (RangeError)
-random_number_spec__007	ERROR	rc=1 wrong number of arguments (given 0, expected 1) (ArgumentError)
-random_number_spec__008	ERROR	rc=1 undefined method '<' for an instance of Range (NoMethodError)
+random_number_spec__007	PASS	MSPEC-DONE pass=192 fail=0
+random_number_spec__008	PASS	MSPEC-DONE pass=192 fail=0
 random_number_spec__009	REJECT	cannot be built
-random_number_spec__010	ERROR	rc=1 undefined method '<' for an instance of Range (NoMethodError)
-random_number_spec__011	ERROR	rc=1 /home/tomek/worktrees/spinel-srtf/packages/securerandom/securerandom.rb:218:in 'SecureRandom.random_number': SecureRandom.random_number answers a Float for a bound below 1, which is not modelled (NotI
-random_number_spec__012	ERROR	rc=1 /home/tomek/worktrees/spinel-srtf/packages/securerandom/securerandom.rb:218:in 'SecureRandom.random_number': SecureRandom.random_number answers a Float for a bound below 1, which is not modelled (NotI
-random_number_spec__013	ERROR	rc=1 wrong number of arguments (given 0, expected 1) (ArgumentError)
-random_number_spec__014	FAIL	MSPEC-DONE pass=0 fail=1
+random_number_spec__010	PASS	MSPEC-DONE pass=192 fail=0
+random_number_spec__011	ERROR	rc=1 /home/tomek/worktrees/spinel-srnum/packages/securerandom/securerandom.rb:285:in 'SecureRandom.random_int': SecureRandom.random_number answers a Float for an Integer bound below 1, which is not modelle
+random_number_spec__012	PASS	MSPEC-DONE pass=3 fail=0
+random_number_spec__013	PASS	MSPEC-DONE pass=256 fail=0
+random_number_spec__014	PASS	MSPEC-DONE pass=1 fail=0

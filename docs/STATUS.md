@@ -1,6 +1,6 @@
 # Status
 
-Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate on master dfcb5b443 + matz/spinel#13509. digest on master c2a490c1f + matz/spinel#14314 ; securerandom (#14324, merged) and tempfile (#14323, merged) on master a687c61c2; securerandom 36/39 with the PoC matz/spinel#14587 (re-measured after the harness learned to inline constants-only shared/*.rb files and add mspec tmp/touch; other suites not re-measured since). CRuby 4.0.9 is the oracle;
+Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate on master dfcb5b443 + matz/spinel#13509. digest on master c2a490c1f + matz/spinel#14314 ; securerandom (#14324, merged) and tempfile (#14323, merged) on master a687c61c2; securerandom 36/39 on master 0d263cc65 + matz/spinel#14741 + matz/spinel#14745 (type clones #14657/#14727; re-measured after the harness learned to inline constants-only shared/*.rb files and add mspec tmp/touch; other suites not re-measured since). CRuby 4.0.9 is the oracle;
 ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared examples inlined (`tools/expand_shared.rb`).
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -24,7 +24,7 @@ fails the extracted program) is left out. Regenerate the table with
 | openstruct | 30 | 16 | 5 | 9 | 0 | 2 | 53% |
 | pathname | 54 | 51 | 1 | 0 | 2 | 17 | 94% |
 | prime | 64 | 63 | 1 | 0 | 0 | 4 | 98% |
-| securerandom | 39 | 28 | 1 | 1 | 9 | 3 | 72% |
+| securerandom | 39 | 36 | 0 | 1 | 2 | 3 | 92% |
 | shellwords | 7 | 7 | 0 | 0 | 0 | 0 | 100% |
 | singleton | 14 | 14 | 0 | 0 | 0 | 0 | 100% |
 | stringio | 455 | 392 | 27 | 23 | 13 | 67 | 86% |
@@ -103,11 +103,8 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>securerandom</b>: top reasons</summary>
 
-- 4 × `ERROR: SecureRandom.random_number answers a Float for a bound below N, which is not modelled (NotImplementedError)`
-- 2 × `ERROR: undefined method '<' for an instance of Range (NoMethodError)`
-- 2 × `ERROR: wrong number of arguments (given N, expected N) (ArgumentError)`
-- 1 × `ERROR: integer overflow in << (RangeError)`
-- 1 × `FAIL: assertion failed`
+- 1 × `ERROR: SecureRandom.random_number answers a Float for an Integer bound below N, which is not modelled (NotImplementedError)` (documented divergence)
+- 1 × `ERROR: integer overflow in << (RangeError)` (Bignum bound, default int mode)
 - 1 × `REJECT: cannot be built`
 
 </details>
