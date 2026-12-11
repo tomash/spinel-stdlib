@@ -307,6 +307,25 @@ The user-class dispatch's round-family fallback (codegen_poly_plan.c,
 `BigDecimal()` answered nil for `exception: false`, which made every result
 nilable, hence poly. The package now refuses `exception: false` instead.
 
+## 20. Maybe-unset Symbol/Boolean/Range locals lose their nil (found 2026-12-11, not filed)
+
+```ruby
+y = :s unless ARGV.empty?
+p(y.is_a?(Symbol) ? :sym : :nil)   # CRuby :nil, spinel :sym
+r = (1..2) unless ARGV.empty?
+p(r.is_a?(Range) ? :r : :nil)      # CRuby :nil, spinel :r
+```
+
+A Symbol local starts at the nil sentinel `(sp_sym)-1`, but `is_a?(Symbol)`
+is folded to true; a Boolean or Range local (`sp_Range lv_r = {0}`) has no
+nil at all, so `case b when nil` misses. Maybe-unset tracking covers only
+Integer/Float locals. Present before the type clones; queued as a task.
+
+## 21. `Range#end` of a mixed Range raises NotImplementedError (found 2026-12-11)
+
+`(1..2.5).end` → "this Range's end is a Float, which spinel reads here as
+an Integer". Blocks `SecureRandom.random_number(1..2.5)`.
+
 ## Test-harness observations (not bugs)
 
 * Per example, `cc` takes about 18 s even at `-O0` on a 1.8 GHz core: each

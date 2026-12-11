@@ -58,6 +58,9 @@ generate/parse options are codegen, not Ruby).
 - [ ] stringio: `reopen` (drafted), `StringIO.allocate` (matz/spinel#12857)
 - [ ] strscan: pointer, bol?, size, scan_full, search_full, scan_integer, fixed_anchor?, inspect (branch `strscan-gaps`, testing)
 - [ ] json: re-run with the fixed extractor; State/Parser/Coder are codegen work
+- [x] digest: 117/117 (matz/spinel#14314)
+- [x] securerandom: 36/39 (#14324, #14745 on the type clones #14657/#14727/#14741; see PROGRESS.md)
+- [x] tempfile: 37/43 (matz/spinel#14323)
 
 Missing basics, as new packages:
 
