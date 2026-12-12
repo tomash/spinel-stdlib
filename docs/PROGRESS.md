@@ -168,3 +168,25 @@ the old 392/455 row). Two compiler bugs, two PRs, independent of each other:
 
 Note: the `spinel-ipaddr` worktree now holds branch `stdlib/stringio-send`
 (ipaddr's branch is pushed, #14819).
+
+## tempfile and stringio leftovers, 2026-12-12
+
+- matz/spinel#14863 (branch `stdlib/tempfile-rest`, worktree spinel-tf):
+  `File.new(fd [, mode] [, path:, autoclose:])` (was TypeError) via
+  `sp_File_for_fd_path`; `Tempfile.create(anonymous: true)` rewraps the
+  unlinked fd as `File.new(fd, "w+", path: "#{tmpdir}/")` after
+  `autoclose = false` on the first handle (else its GC finalizer fcloses the
+  shared fd). tempfile **37 -> 39/43**; the other 4 are non-UTF-8 external
+  encodings (Shift_JIS/IBM037/IBM437) -- by design, as IO#set_encoding.
+  Gap: File.new(fd) without path: reads as IO (runtime tells File from IO
+  by the path).
+- matz/spinel#14868 (branch `stdlib/stringio-leftovers`, worktree
+  spinel-ipaddr): fileno/pid nil, fcntl NotImplementedError, open's block
+  closes, seek whence/closed checks, readpartial closed check, `$/` default
+  for gets/readlines/each_line (`sp_rs_default`), recursive puts `[...]`.
+  stringio **359 -> 370** alone; with #14861 (+30) and #14862 (+17) ~417/466.
+- Left in stringio: `Class#allocate` on a native struct (14, design),
+  non-UTF-8 encodings (~15, design), `print` with `$_`/`$\` (sp_ors is
+  static in the program TU -- would need runtime change), StringIO.open's
+  `#string` -> nil after the block (would make #string nilable), ungetbyte
+  on a literal (frozen-literal semantics), instance_method (4 REJECT).
