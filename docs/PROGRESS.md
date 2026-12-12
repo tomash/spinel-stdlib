@@ -118,7 +118,7 @@ used), then **csv** (small package gaps: liberal_parsing, public
 readlines), then cgi's escapeElement after its skew crashes are
 understood. erb is mostly bound by the no-eval design.
 
-## ipaddr and csv, 2026-12-12
+## ipaddr and csv, 2026-12-12 -- both merged (matz/spinel#14819, #14820)
 
 **ipaddr** (branch `stdlib/ipaddr`, worktree ~/worktrees/spinel-ipaddr):
 the 19 `integer overflow in <<` errors are by design. The overflow mode is
