@@ -245,6 +245,10 @@ call `instance_methods` / `public_instance_methods` /
 error). So the order is #22 and #23 first; the superclass feature then
 gets the examples.
 
+**With both fixes** (#14959 + #14971, merged locally on 943f8fdba7) the
+hand-written B expansion passes **23/23** on spinel, as on CRuby: approach 2
+needs nothing else for these examples.
+
 **Approaches**, cheapest first:
 
 1. *Superclass rewrite to a method_missing delegator (A).* In
@@ -387,6 +391,9 @@ an Integer". Blocks `SecureRandom.random_number(1..2.5)`.
 
 ## 22. `instance_methods` and its visibility forms refused on a class below `BasicObject` — matz/spinel#14870
 
+**Fix:** matz/spinel#14959 (gate green). Lists BasicObject's rows at a blank
+slate's root, Kernel's where it surely includes it.
+
 ```ruby
 class B < BasicObject
   def a = 1
@@ -401,6 +408,10 @@ works. Every `Delegator` subclass is one, so this gates 16 of the
 `delegate_class/*` examples whatever `DelegateClass` becomes (#11).
 
 ## 23. `instance_method` of a class held in a variable has no `bind` — matz/spinel#14871
+
+**Fix:** matz/spinel#14971 (gate green): bind dispatches over the per-class
+arms of a boxed class value's capture, tests a boxed argument at run time,
+and binds no address for a target that is not emitted (the C error).
 
 ```ruby
 module NS
