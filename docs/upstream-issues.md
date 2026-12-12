@@ -11,8 +11,8 @@ a re-verified repro: #1 → matz/spinel#12855, #2 → #12856, #5 → #12854,
 #10 → #12853, #12 → #12857, #14 → #12858. Not filed: #3, #6, #7, #8 (no
 standalone repro yet: they need prime.rb's full context), #9/#11 (gaps,
 not bugs), #4 (a PR instead), #13 (unreduced).
-#22, #23, #24 (found 2026-12-12 with the `DelegateClass` experiment in #11):
-not filed yet.
+#22 → matz/spinel#14870, #23 → #14871, #24 → #14872 (found 2026-12-12 with
+the `DelegateClass` experiment in #11).
 
 ## 1. A raising base-class stub + an Integer override → C that doesn't compile — matz/spinel#12855
 
@@ -385,7 +385,7 @@ Integer/Float locals. Present before the type clones; queued as a task.
 `(1..2.5).end` → "this Range's end is a Float, which spinel reads here as
 an Integer". Blocks `SecureRandom.random_number(1..2.5)`.
 
-## 22. `instance_methods` and its visibility forms refused on a class below `BasicObject` (found 2026-12-12)
+## 22. `instance_methods` and its visibility forms refused on a class below `BasicObject` — matz/spinel#14870
 
 ```ruby
 class B < BasicObject
@@ -400,7 +400,7 @@ Same for `public_instance_methods`, `protected_instance_methods` and
 works. Every `Delegator` subclass is one, so this gates 16 of the
 `delegate_class/*` examples whatever `DelegateClass` becomes (#11).
 
-## 23. `instance_method` of a class held in a variable has no `bind` (found 2026-12-12)
+## 23. `instance_method` of a class held in a variable has no `bind` — matz/spinel#14871
 
 ```ruby
 module NS
@@ -421,7 +421,7 @@ through a constant receiver it works. In the `delegate_class` spec's
 context (a Delegator subclass, an `Extra` method of each visibility) the
 same shape is a C error instead: `'sp_Extra_extra' undeclared`.
 
-## 24. `instance_method(...).instance_of?(UnboundMethod)` is false (found 2026-12-12)
+## 24. `instance_method(...).instance_of?(UnboundMethod)` is false — matz/spinel#14872
 
 ```ruby
 class Foo
