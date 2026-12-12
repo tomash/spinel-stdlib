@@ -81,7 +81,8 @@ argument is fine now *if* its body is a class test on that parameter
 
 ## Ideas / next
 
-- **Next library**: ipaddr, then csv (see the 2026-12-11 measurement below).
+- **Next library**: ipaddr, then csv -- in progress, see "ipaddr and csv,
+  2026-12-12" below.
 - Integer bound <= 0 for random_number: would need the type clone to key
   on the *value* sign of a literal, or a separate entry point; probably
   not worth it.
@@ -116,3 +117,31 @@ Candidates: **ipaddr** (one root cause holds 19 of 20 failures; widely
 used), then **csv** (small package gaps: liberal_parsing, public
 readlines), then cgi's escapeElement after its skew crashes are
 understood. erb is mostly bound by the no-eval design.
+
+## ipaddr and csv, 2026-12-12
+
+**ipaddr** (branch `stdlib/ipaddr`, worktree ~/worktrees/spinel-ipaddr):
+the 19 `integer overflow in <<` errors are by design. The overflow mode is
+global (`--int-overflow`, not settable from spin.toml), and in the default
+`raise` mode a boxed Integer that fits is demoted to a machine int, so the
+next `<<` of an IPv6 accumulator raises however the package is written.
+The package README already says IPv6 needs `--int-overflow=promote`.
+Under promote the suite was 27/29; the other 2 were a compiler bug:
+`x.to_i` dispatched by class (user object vs builtin) boxed the sp_int
+`sp_poly_to_i_meth`, raising RangeError for a Bignum (IPAddr#| / #& with a
+128-bit mask). Fix in src/codegen_poly_plan.c (D0_TO_IF uses
+`sp_poly_to_i_meth_v` for a boxed answer) + test/promote_poly_to_i_bignum.rb
+-> **29/29 under promote**. Measure with a SPINEL wrapper adding the flag
+(`exec tools/spinel --int-overflow=promote "$@"`).
+
+**csv** (branch `stdlib/csv`, worktree ~/worktrees/spinel-csv), package only:
+CRuby's MalformedCSVError for a quote inside an unquoted field / text after a
+closing quote (were parsed silently), `liberal_parsing:` on every entry
+point + `#liberal_parsing?`, public `CSV#readlines`, `CSV.generate(str)`
+appends to and answers `str`. foreach under liberal reads the whole file
+(the quote-count record split assumes strict quoting).
+Test packages/csv/test/csv_quoting_liberal.rb -> **33/33** (was 22/33).
+
+Idea: default-mode IPv6 would need either a per-package overflow mode or
+promote leaving Bignum-typed accumulators un-demoted -- a compiler design
+question, not a package change.

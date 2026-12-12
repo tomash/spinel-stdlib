@@ -1,6 +1,6 @@
 # Status
 
-Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate on master dfcb5b443 + matz/spinel#13509. digest on master c2a490c1f + matz/spinel#14314 ; securerandom (#14324, merged) and tempfile (#14323, merged) on master a687c61c2; securerandom 36/39 on master 0d263cc65 + matz/spinel#14741 + matz/spinel#14745 (type clones #14657/#14727; re-measured after the harness learned to inline constants-only shared/*.rb files and add mspec tmp/touch; other suites not re-measured since). cgi, csv, date, erb, etc, getoptlong, ipaddr, open3, time, uri first measured on master 00fe4ed18 (2026-12-11). CRuby 4.0.9 is the oracle;
+Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate on master dfcb5b443 + matz/spinel#13509. digest on master c2a490c1f + matz/spinel#14314 ; securerandom (#14324, merged) and tempfile (#14323, merged) on master a687c61c2; securerandom 36/39 on master 0d263cc65 + matz/spinel#14741 + matz/spinel#14745 (type clones #14657/#14727; re-measured after the harness learned to inline constants-only shared/*.rb files and add mspec tmp/touch; other suites not re-measured since). cgi, csv, date, erb, etc, getoptlong, ipaddr, open3, time, uri first measured on master 00fe4ed18 (2026-12-11); csv 33/33 on branch stdlib/csv and ipaddr 29/29 under --int-overflow=promote on branch stdlib/ipaddr (2026-12-12, table rows still master's). CRuby 4.0.9 is the oracle;
 ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared examples inlined (`tools/expand_shared.rb`).
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -15,7 +15,7 @@ fails the extracted program) is left out. Regenerate the table with
 | base64 | 26 | 24 | 2 | 0 | 0 | 0 | 92% |
 | bigdecimal | 271 | 257 | 5 | 2 | 7 | 74 | 95% |
 | cgi | 18 | 6 | 2 | 0 | 10 | 41 | 33% |
-| csv | 33 | 22 | 3 | 0 | 8 | 0 | 67% |
+| csv | 33 | 22 | 3 | 0 | 8 | 0 | 67%
 | date | 259 | 243 | 13 | 3 | 0 | 1 | 94% |
 | delegate | 54 | 7 | 0 | 27 | 20 | 20 | 13% |
 | digest | 117 | 117 | 0 | 0 | 0 | 12 | 100% |
@@ -24,7 +24,7 @@ fails the extracted program) is left out. Regenerate the table with
 | etc | 29 | 19 | 2 | 1 | 7 | 8 | 66% |
 | find | 1 | 1 | 0 | 0 | 0 | 2 | 100% |
 | getoptlong | 9 | 9 | 0 | 0 | 0 | 18 | 100% |
-| ipaddr | 29 | 9 | 1 | 0 | 19 | 0 | 31% |
+| ipaddr | 29 | 9 | 1 | 0 | 19 | 0 | 31%
 | logger | 1 | 1 | 0 | 0 | 0 | 54 | 100% |
 | matrix | 340 | 336 | 4 | 0 | 0 | 9 | 99% |
 | observer | 8 | 8 | 0 | 0 | 0 | 0 | 100% |
