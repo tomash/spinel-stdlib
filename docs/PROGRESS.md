@@ -190,3 +190,19 @@ Note: the `spinel-ipaddr` worktree now holds branch `stdlib/stringio-send`
   static in the program TU -- would need runtime change), StringIO.open's
   `#string` -> nil after the block (would make #string nilable), ungetbyte
   on a literal (frozen-literal semantics), instance_method (4 REJECT).
+
+## All merged, measured on master 5345bd0106 (2026-12-12)
+
+#14861, #14862, #14863 and #14868 are all merged (#14863 after CodeRabbit
+fixes: dup closed on fdopen failure, path: snapshot via sp_str_keep, is_file
+when named, mode: keyword, autoclose: via emit_kw_flag, mode rooted across
+the path copy). Measured on upstream master:
+
+- stringio **419/466** (18 FAIL / 18 REJECT / 11 ERROR; was 359 before this
+  round). Remaining: Class#allocate on a native struct, non-UTF-8 encodings,
+  print with `$_`/`$\`, StringIO.open's #string -> nil, instance_method.
+- tempfile **39/43**; the 4 left are non-UTF-8 encodings (by design).
+
+Follow-up ideas: release the first anonymous-tempfile handle's FILE* without
+closing the shared fd (needs a runtime primitive); emit_kw_flag drops side
+effects of an always-true literal; encoding: on File.new(fd).
