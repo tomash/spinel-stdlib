@@ -145,3 +145,26 @@ Test packages/csv/test/csv_quoting_liberal.rb -> **33/33** (was 22/33).
 Idea: default-mode IPv6 would need either a per-package overflow mode or
 promote leaving Bignum-typed accumulators un-demoted -- a compiler design
 question, not a package change.
+
+## stringio, 2026-12-12
+
+Master `08c250630` measures **359/466** (+185 skew; the scored set grew since
+the old 392/455 row). Two compiler bugs, two PRs, independent of each other:
+
+- matz/spinel#14861 (branch `stdlib/stringio-send`): `io.send(:gets, ...)`
+  answered nil -- `send_blind_recv_owns` (analyze_util.c) asked only
+  `call_answers`, blind to a package's `native_method` bindings, so the send
+  was taken for Kernel's private gets and the value dropped (`(call,
+  sp_box_nil())`). ruby/spec's shared gets/readline examples call through
+  `@io.send(@method, ...)`: **+30** (389).
+- matz/spinel#14862 (branch `stdlib/stringio-splat-def`, worktree
+  ~/worktrees/spinel-sio2): `io.printf(fmt, *args)` refused -- printf is a
+  Ruby def on the native class, but `native_splat_call` took every splat
+  call on a native class. **+17** (376).
+- Together expected ~406/466. Remaining clusters: `Class#allocate` on a
+  native struct (14 REJECT, initialize_spec -- design limit), `instance_method`
+  (4 REJECT), set_encoding UTF-16/EUC-JP (by design), open/initialize mode
+  details, `ungetbyte` on a frozen string (IOError), scattered seek/print.
+
+Note: the `spinel-ipaddr` worktree now holds branch `stdlib/stringio-send`
+(ipaddr's branch is pushed, #14819).
