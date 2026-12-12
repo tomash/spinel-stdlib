@@ -6,11 +6,13 @@ Spinel `862f66d19` (2026-11-28) unless noted.
 Upstream so far: merged matz/spinel#12831 (StringIO gaps), #12859
 (English: special-global aliases), #12860 (strscan); open: #12832 (shared
 examples in the rubyspec harness, #15). Fixed upstream from these reports:
-#12855, #12856, #12857, #12858. Filed with
+#12855, #12856, #12857, #12858, #12853 and #12854 (both 2026-12-02). Filed with
 a re-verified repro: #1 → matz/spinel#12855, #2 → #12856, #5 → #12854,
 #10 → #12853, #12 → #12857, #14 → #12858. Not filed: #3, #6, #7, #8 (no
 standalone repro yet: they need prime.rb's full context), #9/#11 (gaps,
 not bugs), #4 (a PR instead), #13 (unreduced).
+#22, #23, #24 (found 2026-12-12 with the `DelegateClass` experiment in #11):
+not filed yet.
 
 ## 1. A raising base-class stub + an Integer override → C that doesn't compile — matz/spinel#12855
 
@@ -112,6 +114,8 @@ for the four match globals), and each write as a write of `$special`
 
 ## 5. Forwarding a block through `method_missing` is refused as recursion — matz/spinel#12854
 
+**Fixed** (closed 2026-12-02); `packages/delegate` runs on it.
+
 ```ruby
 class Delegator < BasicObject
   def method_missing(m, *args, &block)
@@ -183,6 +187,9 @@ NotImplementedError ("Infinity on a boxed Enumerator is not an Integer").
 
 ## 10. A block forwarded through `method_missing` → C that doesn't compile — matz/spinel#12853
 
+**Fixed** by #13421 (closed 2026-12-02). On master 00fe4ed18 the repro below
+prints `312` and `[6, 2, 4]`, and `SimpleDelegator.new([3, 1, 2]).max` works.
+
 ```ruby
 class Delegator < BasicObject
   def initialize(obj) = __setobj__(obj)
@@ -210,15 +217,67 @@ only for calls that take no block.
 ## 11. `class X < DelegateClass(Y)` (feature)
 
 `unsupported superclass expression (a call other than Struct.new,
-Data.define, a Struct subclass's new or a blockless Class.new(Constant))`.
-`DelegateClass(Const)` builds its methods by `class_eval` of a string made
-from `superclass.public_instance_methods`, which is runtime reflection.
-For spinel, the superclass position would take `DelegateClass(Const)` the
-way it takes `Struct.new`: a Delegator subclass with `__getobj__` /
-`__setobj__` over `@delegate_dc_obj`, forwarding by `method_missing` (or,
-better, one forwarder per public instance method of `Const`, which the
-compiler knows). Tempfile (`class Tempfile < DelegateClass(File)`) and
-WeakRef need it.
+Data.define, a Struct subclass's new or a blockless Class.new(Constant))`,
+from `refuse_superclass_exprs_at` (src/analyze.c). `DelegateClass(Const)`
+builds its class at run time: `define_method` of a delegating block for
+each of `Const.public_instance_methods` / `protected_instance_methods`
+(less Delegator's public API and `to_s`, `inspect`, `=~`, `!~`, `===`),
+plus singleton overrides of `instance_method`, `instance_methods`,
+`public_instance_methods`, ... that add Const's. WeakRef (`< Delegator`)
+and Tempfile (forwarders written out, as matz/spinel#14323 did) no longer
+need it; the 24 `delegate_class/*` examples and user code do.
+
+**What the superclass alone would buy (2026-12-12, master 00fe4ed18).** The
+23 fixture-dependent examples, with `DelegateClass(Simple)` written out by
+hand as each approach would expand it:
+
+| fixture expansion | CRuby | spinel |
+|---|---:|---:|
+| A: a `Delegator` subclass with `__getobj__`/`__setobj__` over `@delegate_dc_obj`, forwarding by `method_missing` | 17/23 | 2/23 (6 skew) |
+| B: A plus one forwarder per public/protected method of Simple (`def pub(*a, **kw, &b) = __getobj__.__send__(:pub, *a, **kw, &b)`, `prot` protected) | 23/23 | 2/23 |
+
+B is faithful (CRuby passes all 23); A loses the reflection examples even
+on CRuby. On spinel (B) both stop at reflection, not delegation: 16 of the 23
+call `instance_methods` / `public_instance_methods` /
+`protected_instance_methods` / `private_instance_methods` on a class below
+`BasicObject` (#22), and 5 bind an `instance_method` taken through
+`@klass`, an instance variable (#23: 2 as a missing `bind`, 3 as a C
+error). So the order is #22 and #23 first; the superclass feature then
+gets the examples.
+
+**Approaches**, cheapest first:
+
+1. *Superclass rewrite to a method_missing delegator (A).* In
+   `refuse_superclass_exprs_at`, a receiverless `DelegateClass(<constant>)`
+   becomes a hidden class `< Delegator` (one per Const, spliced with
+   `sp_parse_snippet` as `desugar_include_math_methods` splices its defs),
+   with 0.6.1's `__getobj__` / `__setobj__`. Every call goes
+   through `method_missing`, which works since #5/#10. Reflection on the
+   class lists none of Const's methods, so it isn't 0.6.1.
+2. *Compile-time expansion (B), in the registration walk.* As 1, plus a
+   forwarder per public and protected method of Const *at the call's
+   point* (CRuby snapshots the list when `DelegateClass` runs): the walk's
+   record answers `elab_method_at(Const, name, point)` for each name the
+   program defines (`elab_text_names`); a builtin Const (File, Hash, Array)
+   reads its names from the builtin tables. Forwarders are real methods, so
+   the built-in reflection lists them and calls dispatch statically; the
+   singleton overrides 0.6.1 adds are then unneeded. `DelegateClass(X) do
+   ... end` merges the block into the class; `X = DelegateClass(Y)` reuses
+   `struct_new_write_class`'s path. Excluded: Delegator's own public
+   methods, the five above, `method_missing` / `respond_to_missing?`.
+3. *Run 0.6.1's `DelegateClass` in the compile-time evaluator* (ct_eval.c,
+   the class-body macros of analyze_ct.c). Most general (any class-making
+   call in superclass position), most work: the evaluator would need a
+   class-valued call in superclass position, `Class.new(Delegator) do ... end`,
+   `Const.public_instance_methods` answered from the record, and a
+   `define_method` loop inside a macro. Today a macro with one
+   `define_method(m) { |*a| __getobj__.__send__(m, *a) }` expands, but
+   `ms.each { |m| define_method(m) { ... } }` inside the macro is refused
+   ("define_method with a non-literal name"), as is an interpolated
+   `class_eval` text.
+
+Out of reach for all three: `respond_to_missing_spec` (`DelegateClass` of a
+`Class.new` local, then a method added to it at run time by `class_eval`).
 
 ## 12. `NativeStructClass.allocate` → `sp_<Class>_pool_head` undeclared — matz/spinel#12857
 
@@ -325,6 +384,51 @@ Integer/Float locals. Present before the type clones; queued as a task.
 
 `(1..2.5).end` → "this Range's end is a Float, which spinel reads here as
 an Integer". Blocks `SecureRandom.random_number(1..2.5)`.
+
+## 22. `instance_methods` and its visibility forms refused on a class below `BasicObject` (found 2026-12-12)
+
+```ruby
+class B < BasicObject
+  def a = 1
+end
+p B.instance_methods.include?(:a)   # CRuby: true
+```
+
+`unsupported call: ... instance_methods recv=ConstantReadNode/ty48 argc=0`.
+Same for `public_instance_methods`, `protected_instance_methods` and
+`private_instance_methods` with ancestors; `public_instance_methods(false)`
+works. Every `Delegator` subclass is one, so this gates 16 of the
+`delegate_class/*` examples whatever `DelegateClass` becomes (#11).
+
+## 23. `instance_method` of a class held in a variable has no `bind` (found 2026-12-12)
+
+```ruby
+module NS
+  module Extra
+    def extra = :cheese
+  end
+  class Foo
+    include Extra
+  end
+end
+@klass = NS::Foo
+m = @klass.instance_method(:extra)
+p m.bind(NS::Foo.new).call   # CRuby: :cheese
+```
+
+`undefined method 'bind' for an instance of UnboundMethod (NoMethodError)`;
+through a constant receiver it works. In the `delegate_class` spec's
+context (a Delegator subclass, an `Extra` method of each visibility) the
+same shape is a C error instead: `'sp_Extra_extra' undeclared`.
+
+## 24. `instance_method(...).instance_of?(UnboundMethod)` is false (found 2026-12-12)
+
+```ruby
+class Foo
+  def a = 1
+end
+p Foo.instance_method(:a).instance_of?(UnboundMethod)   # CRuby: true
+```
 
 ## Test-harness observations (not bugs)
 

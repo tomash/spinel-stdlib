@@ -67,7 +67,7 @@ Missing basics, as new packages:
 | package | source | size | notes |
 |---|---|---|---|
 | `prime` | prime 0.1.4 | 580 | **done**: 3 snapshot tests pass; 8 rewrites (README); 7 compiler bugs found |
-| `delegate` | delegate 0.6.1 | 460 | **blocked on compiler**: block forwarding through `method_missing` miscompiles (#5, #10); `DelegateClass(X)` superclass not accepted (#11) |
+| `delegate` | delegate 0.6.1 | 460 | **upstream** (`packages/delegate`, Delegator + SimpleDelegator), 20/54; block forwarding through `method_missing` fixed (#5, #10). Left: `DelegateClass(X)` (#11, a compiler proposal) and reflection on a boxed target |
 | `mutex_m` | mutex_m 0.3.0 | 120 | `extend Mutex_m` on objects is by-design out; `include` form |
 | `fcntl` | fcntl 1.3.0 (C) | — | constants only: generate from `<fcntl.h>` |
 | `io/nonblock` | io-nonblock 0.3.2 (C) | — | `IO#nonblock?`/`nonblock=` over `fcntl` |
@@ -85,8 +85,9 @@ Missing basics, as new packages:
 `psych` object (de)serialisation and `Psych.parse`; `erb` with code in
 tags (compile-time template compilation: the template is a literal, so the
 compiler can splice its Ruby); `json` State/Parser/Coder; `uri` scheme
-registry; `net/http` redirects/proxy; `tempfile`'s `Tempfile.new` (needs
-`delegate`); `weakref` (needs `delegate`).
+registry; `net/http` redirects/proxy. (`tempfile` and `weakref` are
+upstream packages now: WeakRef is a `Delegator` subclass, and Tempfile
+writes out its File forwarders instead of `DelegateClass(File)`.)
 
 ### Tier 4 — test frameworks
 

@@ -92,9 +92,11 @@ argument is fine now *if* its body is a class test on that parameter
   mixed arithmetic): look for package methods whose answer boxes today.
 - tempfile 6 failures and stringio 27 failures (STATUS.md top reasons) are
   the cheapest remaining points in already-started suites.
-- `delegate` (13%) stays blocked on `DelegateClass(X)` superclass support
-  and block forwarding through `method_missing`; weakref/tempfile's
-  `Tempfile.new` hang on it too -- a compiler feature worth proposing.
+- `delegate` is 37% (20/54) on master 00fe4ed18: block forwarding through
+  `method_missing` is fixed. The 24 `delegate_class/*` examples wait on
+  `DelegateClass(X)` support, a compiler feature worth proposing
+  (upstream-issues #11 lists the approaches). weakref and tempfile no
+  longer depend on it.
 
 ## Measurement of unmeasured suites, 2026-12-11
 
