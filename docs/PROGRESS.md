@@ -206,3 +206,18 @@ the path copy). Measured on upstream master:
 Follow-up ideas: release the first anonymous-tempfile handle's FILE* without
 closing the shared fd (needs a runtime primitive); emit_kw_flag drops side
 effects of an always-true literal; encoding: on File.new(fd).
+
+## zlib and cgi, 2026-12-13 (both merged)
+
+- matz/spinel#14986 zlib **87 -> 100/107**: Inflate/Deflate#set_dictionary
+  (deflate names the dict in the header, does not match into it), #params,
+  ZStream adler/avail_in/avail_out/data_type/flush_next_out, crc_table,
+  RangeError past unsigned long, block forms of Deflate.deflate /
+  Inflate.inflate, GzipReader#read(0) "", stored fallback in sp_zlib.c
+  (16383-byte blocks, as zlib). Left: 6 byte/size-exact vs libz's dynamic
+  Huffman + lazy matching (a project: dynamic Huffman encoder), 1 UTF-16.
+- matz/spinel#14990 cgi **6 -> 14/18**: escapeElement/unescapeElement as
+  CRuby's (dynamic regexp compiles), unescape encoding arg via
+  Encoding.find, implicit to_str / nil TypeError. Left: 4 non-UTF-8.
+- Found: Random.new(0).bytes differs from CRuby's MT output (core, not
+  pursued).
