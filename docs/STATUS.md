@@ -1,6 +1,6 @@
 # Status
 
-Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate on master 00fe4ed18 (2026-12-12; the package landed from matz/spinel#13509). digest on master c2a490c1f + matz/spinel#14314 ; securerandom (#14324, merged) and tempfile (#14323, merged) on master a687c61c2; securerandom 36/39 on master 0d263cc65 + matz/spinel#14741 + matz/spinel#14745 (type clones #14657/#14727; re-measured after the harness learned to inline constants-only shared/*.rb files and add mspec tmp/touch; other suites not re-measured since). cgi, csv, date, erb, etc, getoptlong, ipaddr, open3, time, uri first measured on master 00fe4ed18 (2026-12-11); csv 33/33 (matz/spinel#14820, merged) and ipaddr 29/29 under --int-overflow=promote (matz/spinel#14819, merged; 9/29 in the default mode, by design), 2026-12-12. CRuby 4.0.9 is the oracle;
+Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate on master 83f314c0a8 + branch delegate-class-superclass (2026-12-13; DelegateClass written out by the compiler, PR pending; master alone 20/54). digest on master c2a490c1f + matz/spinel#14314 ; securerandom (#14324, merged) and tempfile (#14323, merged) on master a687c61c2; securerandom 36/39 on master 0d263cc65 + matz/spinel#14741 + matz/spinel#14745 (type clones #14657/#14727; re-measured after the harness learned to inline constants-only shared/*.rb files and add mspec tmp/touch; other suites not re-measured since). cgi, csv, date, erb, etc, getoptlong, ipaddr, open3, time, uri first measured on master 00fe4ed18 (2026-12-11); csv 33/33 (matz/spinel#14820, merged) and ipaddr 29/29 under --int-overflow=promote (matz/spinel#14819, merged; 9/29 in the default mode, by design), 2026-12-12. CRuby 4.0.9 is the oracle;
 ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared examples inlined (`tools/expand_shared.rb`).
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -17,7 +17,7 @@ fails the extracted program) is left out. Regenerate the table with
 | cgi | 18 | 6 | 2 | 0 | 10 | 41 | 33% |
 | csv | 33 | 22 | 3 | 0 | 8 | 0 | 67%
 | date | 259 | 243 | 13 | 3 | 0 | 1 | 94% |
-| delegate | 54 | 20 | 1 | 27 | 6 | 20 | 37% |
+| delegate | 54 | 43 | 1 | 4 | 6 | 20 | 80% |
 | digest | 117 | 117 | 0 | 0 | 0 | 12 | 100% |
 | English | 25 | 10 | 6 | 9 | 0 | 1 | 40% |
 | erb | 48 | 22 | 2 | 12 | 12 | 7 | 46% |
@@ -72,10 +72,9 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>delegate</b>: top reasons</summary>
 
-- 23 × `REJECT: unsupported superclass expression (DelegateClass(X) as a superclass)`
 - 2 × each `ERROR: undefined method` `public_methods` / `protected_methods` (on the boxed target) / `methods` (on nil: the extractor drops `before :all`)
 - 2 × `REJECT: unsupported call 'complain'`
-- 1 × `REJECT: Class.new with a non-constant superclass is not supported`
+- 1 × `REJECT: Class.new with a non-constant superclass is not supported` (DelegateClass of a `Class.new` local)
 - 1 × `REJECT: unsupported index operator assignment`
 - 1 × `FAIL: assertion failed` (private_methods)
 
@@ -217,21 +216,18 @@ form fails under CRuby too (a fixture or helper the extractor drops, or
   `Matrix.private_methods(false)` lacks `:new`, `I` / `unit` not the same
   Method as `identity` (2), and `Matrix.build(2, 1).each { 1 }`, fixed by
   matz/spinel#13440 + #13446.
-* **delegate** (20/54, was 7 on dfcb5b443 + #13509): `packages/delegate`
-  (Ruby 4.0.9's delegate.rb 0.6.1, marked changes) on master 00fe4ed18.
-  Block forwarding through `method_missing` works (#12853, #12854 and #13496
-  closed); `SimpleDelegator.new([3, 1, 2]).max` and `map { }` run. `method`,
-  `frozen?`/`clone`/`dup`, marshal and `send` now pass. Left: the 24
-  `delegate_class/*` examples, all `DelegateClass(X)` (23 as a superclass in
-  the fixture, 1 `Class.new(dcls)` of a local); `public_methods` /
+* **delegate** (43/54 with `DelegateClass`; 20 on master alone): `packages/delegate`
+  (Ruby 4.0.9's delegate.rb 0.6.1, marked changes) and branch
+  `delegate-class-superclass` on master 83f314c0a8, which writes out the
+  Delegator subclass of `class X < DelegateClass(Y)` at compile time
+  (upstream-issues #11, approach 2). Every `delegate_class/*` example passes
+  but `respond_to_missing_spec` (DelegateClass of a `Class.new` local, a
+  method added at run time). Left, all `delegator/*`: `public_methods` /
   `protected_methods` on the boxed target (4); `nil.methods` (2: the
-  extractor drops `before :all`'s `@simple = ...; class << @simple`, so the
-  target is nil, whose `methods` CRuby answers and spinel lacks); two
+  extractor drops `before :all`'s `@simple = ...; class << @simple`); two
   `complain` warnings; `@delegate[0] += 2`; one `private_methods` assertion.
   The 20 skew are the harness's: 17 use `mock` / `should_receive`, which
   mspec_lite lacks, and 3 are that same lost `before :all`.
-  The extractor prunes the unused `DelegateClass` fixture from `delegator/*`
-  examples, so only `delegate_class/*` waits on the compiler.
 * **digest** (0/37): errors to be looked at.
 * **unit-json**: ruby/json 2.18.0's own suite through `tools/unit_lite`, an
   older run (before the extractor pruned guarded fixture classes). JSON work

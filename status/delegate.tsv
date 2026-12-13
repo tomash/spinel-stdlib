@@ -1,26 +1,26 @@
-delegate_class-instance_method_spec__001	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__002	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__003	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__004	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__005	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__006	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__007	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_methods_spec__001	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_methods_spec__002	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_methods_spec__003	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_methods_spec__004	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-private_instance_methods_spec__001	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-private_instance_methods_spec__002	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-private_instance_methods_spec__003	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-protected_instance_methods_spec__001	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-protected_instance_methods_spec__002	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-protected_instance_methods_spec__003	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-protected_instance_methods_spec__004	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-protected_instance_methods_spec__005	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-public_instance_methods_spec__001	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-public_instance_methods_spec__002	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-public_instance_methods_spec__003	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-public_instance_methods_spec__004	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
+delegate_class-instance_method_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_method_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_method_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-instance_method_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_method_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_method_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_method_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-instance_methods_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-instance_methods_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-instance_methods_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_methods_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-private_instance_methods_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+delegate_class-private_instance_methods_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-private_instance_methods_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-protected_instance_methods_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-protected_instance_methods_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-protected_instance_methods_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-protected_instance_methods_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-protected_instance_methods_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-public_instance_methods_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-public_instance_methods_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-public_instance_methods_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-public_instance_methods_spec__004	PASS	MSPEC-DONE pass=2 fail=0
 delegate_class-respond_to_missing_spec__001	REJECT	Class.new with a non-constant superclass is not supported; use a constant superclass
 delegator-case_compare_spec__001	HARNESS-SKEW	crash
 delegator-compare_spec__001	HARNESS-SKEW	crash

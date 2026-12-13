@@ -245,7 +245,14 @@ call `instance_methods` / `public_instance_methods` /
 error). So the order is #22 and #23 first; the superclass feature then
 gets the examples.
 
-**With both fixes** (#14959 + #14971, merged locally on 943f8fdba7) the
+**Implemented** (2026-12-13) as approach 2: branch `delegate-class-superclass`
+(desugar_delegate_class_superclass), forwarders passing `...`. ruby/spec
+delegate 43/54 on master + the branch; the delegate_class/* examples all pass
+but respond_to_missing_spec. matz fixed #22/#23 on master (c4534ebb5f,
+2e069dfdd6), then landed matz/spinel#14959 as f7a379a711 (a blank slate that
+includes Kernel lists Kernel's methods). Pending: matz/spinel#15016, bind of
+a block-taking method of a class held in a variable by its proc form (not
+needed by DelegateClass, whose delegating methods pass `...`). Earlier, with the hand-written B expansion: **With both fixes** (#14959 + #14971, merged locally on 943f8fdba7) the
 hand-written B expansion passes **23/23** on spinel, as on CRuby: approach 2
 needs nothing else for these examples.
 
@@ -391,8 +398,8 @@ an Integer". Blocks `SecureRandom.random_number(1..2.5)`.
 
 ## 22. `instance_methods` and its visibility forms refused on a class below `BasicObject` — matz/spinel#14870
 
-**Fix:** matz/spinel#14959 (gate green). Lists BasicObject's rows at a blank
-slate's root, Kernel's where it surely includes it.
+**Fixed** on master: c4534ebb5f, then matz/spinel#14959 landed as f7a379a711
+(Kernel's methods where the blank slate includes Kernel).
 
 ```ruby
 class B < BasicObject
@@ -409,9 +416,8 @@ works. Every `Delegator` subclass is one, so this gates 16 of the
 
 ## 23. `instance_method` of a class held in a variable has no `bind` — matz/spinel#14871
 
-**Fix:** matz/spinel#14971 (gate green): bind dispatches over the per-class
-arms of a boxed class value's capture, tests a boxed argument at run time,
-and binds no address for a target that is not emitted (the C error).
+**Fixed** on master: 2e069dfdd6 (matz/spinel#14971 closed as superseded). Left:
+a block-taking method's proc form, matz/spinel#15016.
 
 ```ruby
 module NS
@@ -440,6 +446,33 @@ class Foo
 end
 p Foo.instance_method(:a).instance_of?(UnboundMethod)   # CRuby: true
 ```
+
+## 25. A send with a splat and `**{}` misses an attr reader (found 2026-12-13)
+
+```ruby
+class T
+  attr_accessor :size
+  def initialize = (@size = 3)
+end
+o = [T.new, 1][0]
+args = []
+p o.__send__(:size, *args)         # 3
+p o.__send__(:size, *args, **{})   # CRuby: 3; spinel: NoMethodError
+```
+
+A `def` method takes the same send. Hit by delegating methods written
+`(*args, **kw, &block)`; `DelegateClass`'s pass `...` instead, which works.
+
+## 26. `SimpleDelegator` over a Hash: `s[:k] = v` raises TypeError (found 2026-12-13)
+
+```ruby
+require "delegate"
+s = SimpleDelegator.new({ a: 1 })
+s[:c] = 4   # spinel: no implicit conversion of Symbol into Integer (TypeError)
+```
+
+The index assignment forwarded through `Delegator#method_missing`; a
+delegating method `def []=(...) = __getobj__.__send__(:"[]=", ...)` takes it.
 
 ## Test-harness observations (not bugs)
 
