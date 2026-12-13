@@ -223,7 +223,7 @@ form fails under CRuby too (a fixture or helper the extractor drops, or
   `delegate_class/*` example passes but `respond_to_missing_spec`
   (DelegateClass of a `Class.new` local, a method added at run time). Left,
   all `delegator/*`: method lists (6 on master; 4 with branch
-  `blank-slate-object-methods`, 46/54, which adds `protected_methods` and a
+  `blank-slate-object-methods` (matz/spinel#15124), 46/54, which adds `protected_methods` and a
   blank slate's object lists: the 4 want a Delegator subclass's own methods,
   0.6.1's `| super`, which a blank slate's super does not reach yet); two `complain` warnings (harness);
   `@delegate[0] += 2` (index op-assign refused). The 20 skew are the
