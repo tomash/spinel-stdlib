@@ -55,8 +55,8 @@ delegator-method_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 delegator-methods_spec__001	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
 delegator-methods_spec__002	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
 delegator-methods_spec__003	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-delegator-methods_spec__004	ERROR	rc=1 undefined method 'methods' for nil (NoMethodError)
-delegator-methods_spec__005	ERROR	rc=1 undefined method 'methods' for nil (NoMethodError)
+delegator-methods_spec__004	FAIL	MSPEC-DONE pass=0 fail=2
+delegator-methods_spec__005	PASS	MSPEC-DONE pass=2 fail=0
 delegator-not_equal_spec__001	HARNESS-SKEW	crash
 delegator-not_equal_spec__002	HARNESS-SKEW	crash
 delegator-not_equal_spec__003	HARNESS-SKEW	crash
@@ -65,8 +65,8 @@ delegator-private_methods_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 delegator-private_methods_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
 delegator-protected_methods_spec__001	ERROR	rc=1 undefined method 'protected_methods' for an instance of DelegateSpecs::Simple (NoMethodError)
 delegator-protected_methods_spec__002	ERROR	rc=1 undefined method 'protected_methods' for an instance of DelegateSpecs::Simple (NoMethodError)
-delegator-public_methods_spec__001	ERROR	rc=1 undefined method 'public_methods' for an instance of DelegateSpecs::Simple (NoMethodError)
-delegator-public_methods_spec__002	ERROR	rc=1 undefined method 'public_methods' for an instance of DelegateSpecs::Simple (NoMethodError)
+delegator-public_methods_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+delegator-public_methods_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
 delegator-send_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 delegator-send_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 delegator-send_spec__003	PASS	MSPEC-DONE pass=1 fail=0
