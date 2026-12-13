@@ -224,10 +224,10 @@ form fails under CRuby too (a fixture or helper the extractor drops, or
   (DelegateClass of a `Class.new` local, a method added at run time). Left,
   `delegator/*`: method lists (6 on master; 0 with branches
   `blank-slate-object-methods`, matz/spinel#15124, 46/54, and
-  `blank-slate-super-methods` on top, 50/54, where a blank slate's super
+  `blank-slate-super-methods` on top, matz/spinel#15130, 50/54 (also on master 8ea70b50c8), where a blank slate's super
   reaches Kernel's lists and the package takes 0.6.1's `| super` back); two
   `complain` warnings (harness); `@delegate[0] += 2` (index op-assign
-  refused, #26). The 20 skew are the
+  on an ivar refused; #26's `s[:k] = v` is fixed, this is not). The 20 skew are the
   harness's: 17 use `mock` / `should_receive`, which mspec_lite lacks, and 3
   a lost `before :all`.
 * **digest** (0/37): errors to be looked at.

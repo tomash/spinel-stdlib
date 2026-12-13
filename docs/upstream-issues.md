@@ -449,6 +449,8 @@ p Foo.instance_method(:a).instance_of?(UnboundMethod)   # CRuby: true
 
 ## 25. A send with a splat and `**{}` misses an attr reader — matz/spinel#15049
 
+**Fixed** upstream, matz/spinel#15049 closed 2026-12-13.
+
 ```ruby
 class T
   attr_accessor :size
@@ -464,6 +466,8 @@ A `def` method takes the same send. Hit by delegating methods written
 `(*args, **kw, &block)`; `DelegateClass`'s pass `...` instead, which works.
 
 ## 26. `SimpleDelegator` over a Hash: `s[:k] = v` raises TypeError — matz/spinel#15050
+
+**Fixed** upstream, matz/spinel#15050 closed 2026-12-13.
 
 ```ruby
 require "delegate"
