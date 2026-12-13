@@ -222,9 +222,10 @@ form fails under CRuby too (a fixture or helper the extractor drops, or
   (matz/spinel#15047, merged; upstream-issues #11, approach 2). Every
   `delegate_class/*` example passes but `respond_to_missing_spec`
   (DelegateClass of a `Class.new` local, a method added at run time). Left,
-  all `delegator/*`: method lists on the boxed target (6: `protected_methods`
-  undefined x2, wrong `public_methods` / `methods` x2 / `private_methods`
-  lists; likely one compiler fix); two `complain` warnings (harness);
+  all `delegator/*`: method lists (6 on master; 4 with branch
+  `blank-slate-object-methods`, 46/54, which adds `protected_methods` and a
+  blank slate's object lists: the 4 want a Delegator subclass's own methods,
+  0.6.1's `| super`, which a blank slate's super does not reach yet); two `complain` warnings (harness);
   `@delegate[0] += 2` (index op-assign refused). The 20 skew are the
   harness's: 17 use `mock` / `should_receive`, which mspec_lite lacks, and 3
   a lost `before :all`.
