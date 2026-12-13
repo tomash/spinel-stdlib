@@ -245,7 +245,7 @@ call `instance_methods` / `public_instance_methods` /
 error). So the order is #22 and #23 first; the superclass feature then
 gets the examples.
 
-**Implemented** (2026-12-13) as approach 2: branch `delegate-class-superclass`
+**Implemented** (2026-12-13) as approach 2, matz/spinel#15047, merged as 2105cef523: branch `delegate-class-superclass`
 (desugar_delegate_class_superclass), forwarders passing `...`. ruby/spec
 delegate 43/54 on master + the branch; the delegate_class/* examples all pass
 but respond_to_missing_spec. matz fixed #22/#23 on master (c4534ebb5f,
