@@ -224,7 +224,7 @@ effects of an always-true literal; encoding: on File.new(fd).
   seeded draws are reproducible within spinel but never CRuby's sequence).
   Specs that compare seeded output with CRuby's can only pass on lengths.
 
-## zlib exact deflate, 2026-12-13
+## zlib exact deflate, 2026-12-13 (merged)
 
 - matz/spinel#15053 (branch `stdlib/zlib-exact`, worktree spinel-zexact):
   sp_zlib.c's encoder replaced by a separate implementation of zlib's
@@ -239,3 +239,11 @@ effects of an always-true literal; encoding: on File.new(fd).
   an LCG (high bits) since spinel's Random is PCG, not CRuby's MT.
 - Next if wanted: byte-exact streams with flushes (C-side encoder state
   kept across calls via a native object); level 0 as libz's stored.
+
+Review round on #15053 (CodeRabbit, all answered): CRuby has two gzip
+header rules -- Zlib.gzip = GzipWriter's (mtime now, XFL 4 only at level
+1, 2 at 9, OS 3), gzip-wrapped Deflate = libz's (mtime 0, XFL 4 below
+level 2, 2 at 9, OS 3); window_bits validated as CRuby (8..15, -9..-15,
+25..31); piecewise deflate now uses the stream's window. Found: spinel's
+inflater accepts distances past the declared window (libz rejects "invalid
+distance too far back") -- a follow-up candidate.
