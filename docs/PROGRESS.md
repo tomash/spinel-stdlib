@@ -223,3 +223,19 @@ effects of an always-true literal; encoding: on File.new(fd).
   PRNG is PCG-XSH-RR, not MT19937 (lib/sp_random.h, docs/limitations.md:
   seeded draws are reproducible within spinel but never CRuby's sequence).
   Specs that compare seeded output with CRuby's can only pass on lengths.
+
+## zlib exact deflate, 2026-12-13
+
+- matz/spinel#15053 (branch `stdlib/zlib-exact`, worktree spinel-zexact):
+  sp_zlib.c's encoder replaced by a separate implementation of zlib's
+  deflate (Gailly/Adler credited): config table, deflate_fast (1-3) and
+  lazy deflate_slow (4-9), longest_match, window slide, 16383-symbol
+  blocks, trees.c's heap/overflow repair/code-length RLE, stored/fixed/
+  dynamic choice, zlib FLG level bits. One-shot output byte-identical to
+  libz 1.4 on 224 inputs x levels 1-9 + gzip (first try). zlib **100 ->
+  106/107** (left: UTF-16). 12-18% smaller output, libz speed (L6 ~2x old).
+- Method that worked: same Ruby program (size + crc32 per level) under
+  CRuby and spinel, diffed -- no libz harness needed. Committed test uses
+  an LCG (high bits) since spinel's Random is PCG, not CRuby's MT.
+- Next if wanted: byte-exact streams with flushes (C-side encoder state
+  kept across calls via a native object); level 0 as libz's stored.
