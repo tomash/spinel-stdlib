@@ -219,5 +219,7 @@ effects of an always-true literal; encoding: on File.new(fd).
 - matz/spinel#14990 cgi **6 -> 14/18**: escapeElement/unescapeElement as
   CRuby's (dynamic regexp compiles), unescape encoding arg via
   Encoding.find, implicit to_str / nil TypeError. Left: 4 non-UTF-8.
-- Found: Random.new(0).bytes differs from CRuby's MT output (core, not
-  pursued).
+- Random.new(0).bytes differs from CRuby: by design, not a bug -- spinel's
+  PRNG is PCG-XSH-RR, not MT19937 (lib/sp_random.h, docs/limitations.md:
+  seeded draws are reproducible within spinel but never CRuby's sequence).
+  Specs that compare seeded output with CRuby's can only pass on lengths.
