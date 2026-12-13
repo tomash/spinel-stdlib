@@ -447,7 +447,7 @@ end
 p Foo.instance_method(:a).instance_of?(UnboundMethod)   # CRuby: true
 ```
 
-## 25. A send with a splat and `**{}` misses an attr reader (found 2026-12-13)
+## 25. A send with a splat and `**{}` misses an attr reader — matz/spinel#15049
 
 ```ruby
 class T
@@ -463,7 +463,7 @@ p o.__send__(:size, *args, **{})   # CRuby: 3; spinel: NoMethodError
 A `def` method takes the same send. Hit by delegating methods written
 `(*args, **kw, &block)`; `DelegateClass`'s pass `...` instead, which works.
 
-## 26. `SimpleDelegator` over a Hash: `s[:k] = v` raises TypeError (found 2026-12-13)
+## 26. `SimpleDelegator` over a Hash: `s[:k] = v` raises TypeError — matz/spinel#15050
 
 ```ruby
 require "delegate"
