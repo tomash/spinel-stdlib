@@ -247,11 +247,11 @@ gets the examples.
 
 **Implemented** (2026-12-13) as approach 2, matz/spinel#15047, merged as 2105cef523: branch `delegate-class-superclass`
 (desugar_delegate_class_superclass), forwarders passing `...`. ruby/spec
-delegate 43/54 on master + the branch; the delegate_class/* examples all pass
+delegate 43/54 on master + the branch, 45/54 on master bd2862f41c after the merge; the delegate_class/* examples all pass
 but respond_to_missing_spec. matz fixed #22/#23 on master (c4534ebb5f,
 2e069dfdd6), then landed matz/spinel#14959 as f7a379a711 (a blank slate that
-includes Kernel lists Kernel's methods). Pending: matz/spinel#15016, bind of
-a block-taking method of a class held in a variable by its proc form (not
+includes Kernel lists Kernel's methods). matz/spinel#15016 (bind of a block-taking method of a class held in a
+variable by its proc form) was closed: master has it as ceddc43e27 (not
 needed by DelegateClass, whose delegating methods pass `...`). Earlier, with the hand-written B expansion: **With both fixes** (#14959 + #14971, merged locally on 943f8fdba7) the
 hand-written B expansion passes **23/23** on spinel, as on CRuby: approach 2
 needs nothing else for these examples.
@@ -416,8 +416,8 @@ works. Every `Delegator` subclass is one, so this gates 16 of the
 
 ## 23. `instance_method` of a class held in a variable has no `bind` — matz/spinel#14871
 
-**Fixed** on master: 2e069dfdd6 (matz/spinel#14971 closed as superseded). Left:
-a block-taking method's proc form, matz/spinel#15016.
+**Fixed** on master: 2e069dfdd6 (matz/spinel#14971 closed as superseded). The
+block-taking proc form (our matz/spinel#15016) landed as ceddc43e27; #15016 closed.
 
 ```ruby
 module NS

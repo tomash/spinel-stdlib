@@ -216,18 +216,18 @@ form fails under CRuby too (a fixture or helper the extractor drops, or
   `Matrix.private_methods(false)` lacks `:new`, `I` / `unit` not the same
   Method as `identity` (2), and `Matrix.build(2, 1).each { 1 }`, fixed by
   matz/spinel#13440 + #13446.
-* **delegate** (45/54 on master bd2862f41c; 43 when first measured with the branch): `packages/delegate`
-  (Ruby 4.0.9's delegate.rb 0.6.1, marked changes) and branch
-  `delegate-class-superclass` on master 83f314c0a8, which writes out the
+* **delegate** (45/54 on master bd2862f41c): `packages/delegate` (Ruby
+  4.0.9's delegate.rb 0.6.1, marked changes) on a spinel that writes out the
   Delegator subclass of `class X < DelegateClass(Y)` at compile time
-  (upstream-issues #11, approach 2). Every `delegate_class/*` example passes
-  but `respond_to_missing_spec` (DelegateClass of a `Class.new` local, a
-  method added at run time). Left, all `delegator/*`: `public_methods` /
-  `protected_methods` on the boxed target (4); `nil.methods` (2: the
-  extractor drops `before :all`'s `@simple = ...; class << @simple`); two
-  `complain` warnings; `@delegate[0] += 2`; one `private_methods` assertion.
-  The 20 skew are the harness's: 17 use `mock` / `should_receive`, which
-  mspec_lite lacks, and 3 are that same lost `before :all`.
+  (matz/spinel#15047, merged; upstream-issues #11, approach 2). Every
+  `delegate_class/*` example passes but `respond_to_missing_spec`
+  (DelegateClass of a `Class.new` local, a method added at run time). Left,
+  all `delegator/*`: method lists on the boxed target (6: `protected_methods`
+  undefined x2, wrong `public_methods` / `methods` x2 / `private_methods`
+  lists; likely one compiler fix); two `complain` warnings (harness);
+  `@delegate[0] += 2` (index op-assign refused). The 20 skew are the
+  harness's: 17 use `mock` / `should_receive`, which mspec_lite lacks, and 3
+  a lost `before :all`.
 * **digest** (0/37): errors to be looked at.
 * **unit-json**: ruby/json 2.18.0's own suite through `tools/unit_lite`, an
   older run (before the extractor pruned guarded fixture classes). JSON work

@@ -92,11 +92,11 @@ argument is fine now *if* its body is a class test on that parameter
   mixed arithmetic): look for package methods whose answer boxes today.
 - tempfile 6 failures and stringio 27 failures (STATUS.md top reasons) are
   the cheapest remaining points in already-started suites.
-- `delegate` is 37% (20/54) on master 00fe4ed18: block forwarding through
-  `method_missing` is fixed. The 24 `delegate_class/*` examples wait on
-  `DelegateClass(X)` support, a compiler feature worth proposing
-  (upstream-issues #11 lists the approaches). weakref and tempfile no
-  longer depend on it.
+- `delegate` is 83% (45/54) on master bd2862f41c: `DelegateClass(X)` landed
+  (matz/spinel#15047). Left: method lists on a boxed target (6, likely one
+  compiler fix), `@delegate[0] += 2`, `complain` (harness) and
+  respond_to_missing (run-time class_eval). weakref and tempfile no longer
+  depend on it.
 
 ## Measurement of unmeasured suites, 2026-12-11
 

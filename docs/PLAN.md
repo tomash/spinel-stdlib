@@ -67,7 +67,7 @@ Missing basics, as new packages:
 | package | source | size | notes |
 |---|---|---|---|
 | `prime` | prime 0.1.4 | 580 | **done**: 3 snapshot tests pass; 8 rewrites (README); 7 compiler bugs found |
-| `delegate` | delegate 0.6.1 | 460 | **upstream** (`packages/delegate`, Delegator + SimpleDelegator), 20/54; block forwarding through `method_missing` fixed (#5, #10). Left: `DelegateClass(X)` (#11, a compiler proposal) and reflection on a boxed target |
+| `delegate` | delegate 0.6.1 | 460 | **upstream** (`packages/delegate`, Delegator + SimpleDelegator), 45/54; `DelegateClass(X)` merged (#11, matz/spinel#15047). Left: method lists on a boxed target, `@delegate[0] += 2` (#26) |
 | `mutex_m` | mutex_m 0.3.0 | 120 | `extend Mutex_m` on objects is by-design out; `include` form |
 | `fcntl` | fcntl 1.3.0 (C) | — | constants only: generate from `<fcntl.h>` |
 | `io/nonblock` | io-nonblock 0.3.2 (C) | — | `IO#nonblock?`/`nonblock=` over `fcntl` |
