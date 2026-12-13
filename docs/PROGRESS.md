@@ -247,3 +247,6 @@ level 2, 2 at 9, OS 3); window_bits validated as CRuby (8..15, -9..-15,
 25..31); piecewise deflate now uses the stream's window. Found: spinel's
 inflater accepts distances past the declared window (libz rejects "invalid
 distance too far back") -- a follow-up candidate.
+
+See docs/handover-zlib-followups.md for the zlib follow-ups (strict inflate
+window, byte-exact flushed streams, level 0) and the verification method.
