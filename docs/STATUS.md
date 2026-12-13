@@ -227,7 +227,7 @@ form fails under CRuby too (a fixture or helper the extractor drops, or
   `blank-slate-super-methods` on top, matz/spinel#15130, 50/54 (also on master 8ea70b50c8), where a blank slate's super
   reaches Kernel's lists and the package takes 0.6.1's `| super` back); two
   `complain` warnings (harness); `@delegate[0] += 2` (index op-assign
-  on an ivar refused; #26's `s[:k] = v` is fixed, this is not). The 20 skew are the
+  refused through method_missing, #27, matz/spinel#15133). The 20 skew are the
   harness's: 17 use `mock` / `should_receive`, which mspec_lite lacks, and 3
   a lost `before :all`.
 * **digest** (0/37): errors to be looked at.

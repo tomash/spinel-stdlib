@@ -485,3 +485,11 @@ delegating method `def []=(...) = __getobj__.__send__(:"[]=", ...)` takes it.
   `sp_poly_*` dispatch and runtime helpers). Spinel's own parse and analysis
   take about 1 s. ruby/spec measurement on a small machine runs at about
   8 examples a minute on 2 cores.
+
+## 27. `x[i] += v` is refused when `[]` and `[]=` go through `method_missing` — matz/spinel#15133
+
+`w[0] += 2` on an object whose `[]` / `[]=` come from `method_missing`
+(SimpleDelegator, or any hand-written forwarder) is refused at compile time
+("unsupported index operator assignment"). `w[0] = w[0] + 2` and real
+`[]`/`[]=` methods both work. Holds back ruby/spec delegate
+`delegator/frozen_spec` "can be modified" (`@delegate[0] += 2`).
