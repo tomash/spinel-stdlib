@@ -85,6 +85,11 @@ Spinel returns all of it at once.
 
 ## 2. Byte-exact streams with flushes (medium-large)
 
+**Status (2026-12-14):** done as matz/spinel#15365 (branch
+`zlib-deflate-stream`). 805 differential scenarios match CRuby except level-0
+transitions; CRuby's output buffer is modelled for the doubled empty block.
+The notes below are the plan it followed.
+
 **What:** today a stream written in pieces (`Deflate#deflate(...,
 SYNC_FLUSH)`, `#flush`, `GzipWriter#flush` / `sync`, `#params`) restarts
 the window at each piece. libz keeps the window, the hash chains and the

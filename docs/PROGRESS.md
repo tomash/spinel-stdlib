@@ -250,4 +250,4 @@ distance too far back") -- a follow-up candidate, dropped 2026-12-14: libz's
 check depends on CRuby's output-buffer chunks (see the handover).
 
 See docs/handover-zlib-followups.md for the zlib follow-ups (strict inflate
-window -- dropped, byte-exact flushed streams, level 0) and the verification method.
+window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0) and the verification method.
