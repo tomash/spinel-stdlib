@@ -140,6 +140,11 @@ differential method, using a sequence of `(chunk, flush)` calls.
 
 ## 3. Level 0 as libz writes it (small, low value)
 
+**Status (2026-12-14):** done as matz/spinel#15400, stacked on #15365: a port
+of zlib 1.4's `deflate_stored` run call by call against #15365's model of
+CRuby's buffer (one-shot `Zlib.gzip` is CRuby's two runs, NO_FLUSH then
+FINISH). 92 level-0 scenarios and a 98-size sweep match CRuby.
+
 **What:** libz level 0 (`deflate_stored`) sizes its stored blocks by the
 output space the caller gives (`avail_out`) and by `pending_buf_size`.
 CRuby grows its output buffer in its own steps (zstream's
