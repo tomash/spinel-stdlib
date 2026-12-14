@@ -1,6 +1,6 @@
 # Status
 
-Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate 45/54 on master bd2862f41c (2026-12-13; DelegateClass, matz/spinel#15047, merged). digest on master c2a490c1f + matz/spinel#14314 ; securerandom (#14324, merged) and tempfile (#14323, merged) on master a687c61c2; securerandom 36/39 on master 0d263cc65 + matz/spinel#14741 + matz/spinel#14745 (type clones #14657/#14727; re-measured after the harness learned to inline constants-only shared/*.rb files and add mspec tmp/touch; other suites not re-measured since). cgi, csv, date, erb, etc, getoptlong, ipaddr, open3, time, uri first measured on master 00fe4ed18 (2026-12-11); csv 33/33 (matz/spinel#14820, merged) and ipaddr 29/29 under --int-overflow=promote (matz/spinel#14819, merged; 9/29 in the default mode, by design), 2026-12-12. CRuby 4.0.9 is the oracle;
+Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate 50/54 on master 866cbbd527 (2026-12-14; DelegateClass #15047, method lists #15124 and #15130, all merged). digest on master c2a490c1f + matz/spinel#14314 ; securerandom (#14324, merged) and tempfile (#14323, merged) on master a687c61c2; securerandom 36/39 on master 0d263cc65 + matz/spinel#14741 + matz/spinel#14745 (type clones #14657/#14727; re-measured after the harness learned to inline constants-only shared/*.rb files and add mspec tmp/touch; other suites not re-measured since). cgi, csv, date, erb, etc, getoptlong, ipaddr, open3, time, uri first measured on master 00fe4ed18 (2026-12-11); csv 33/33 (matz/spinel#14820, merged) and ipaddr 29/29 under --int-overflow=promote (matz/spinel#14819, merged; 9/29 in the default mode, by design), 2026-12-12. CRuby 4.0.9 is the oracle;
 ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared examples inlined (`tools/expand_shared.rb`).
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -216,20 +216,16 @@ form fails under CRuby too (a fixture or helper the extractor drops, or
   `Matrix.private_methods(false)` lacks `:new`, `I` / `unit` not the same
   Method as `identity` (2), and `Matrix.build(2, 1).each { 1 }`, fixed by
   matz/spinel#13440 + #13446.
-* **delegate** (45/54 on master bd2862f41c): `packages/delegate` (Ruby
-  4.0.9's delegate.rb 0.6.1, marked changes) on a spinel that writes out the
-  Delegator subclass of `class X < DelegateClass(Y)` at compile time
-  (matz/spinel#15047, merged; upstream-issues #11, approach 2). Every
-  `delegate_class/*` example passes but `respond_to_missing_spec`
-  (DelegateClass of a `Class.new` local, a method added at run time). Left,
-  `delegator/*`: method lists (6 on master; 0 with branches
-  `blank-slate-object-methods`, matz/spinel#15124, 46/54, and
-  `blank-slate-super-methods` on top, matz/spinel#15130, 50/54 (also on master 8ea70b50c8), where a blank slate's super
-  reaches Kernel's lists and the package takes 0.6.1's `| super` back); two
-  `complain` warnings (harness); `@delegate[0] += 2` (index op-assign
-  refused through method_missing, #27, matz/spinel#15133). The 20 skew are the
-  harness's: 17 use `mock` / `should_receive`, which mspec_lite lacks, and 3
-  a lost `before :all`.
+* **delegate** (50/54 on master 866cbbd527, 0 fail / 0 error): `packages/delegate`
+  (Ruby 4.0.9's delegate.rb 0.6.1, marked changes; `| super` in the method
+  lists as 0.6.1 has it). Merged upstream: `DelegateClass(Y)` written out at
+  compile time (matz/spinel#15047), `protected_methods` and a blank slate's
+  object lists (#15124), a blank slate's super into Kernel's lists (#15130).
+  Left, 4 refusals: `respond_to_missing_spec` (DelegateClass of a `Class.new`
+  local, a method added at run time); two `complain` warnings (harness);
+  `@delegate[0] += 2` (index op-assign through method_missing, #27,
+  matz/spinel#15133). The 20 skew are the harness's: 17 use `mock` /
+  `should_receive`, which mspec_lite lacks, and 3 a lost `before :all`.
 * **digest** (0/37): errors to be looked at.
 * **unit-json**: ruby/json 2.18.0's own suite through `tools/unit_lite`, an
   older run (before the extractor pruned guarded fixture classes). JSON work
