@@ -246,7 +246,8 @@ header rules -- Zlib.gzip = GzipWriter's (mtime now, XFL 4 only at level
 level 2, 2 at 9, OS 3); window_bits validated as CRuby (8..15, -9..-15,
 25..31); piecewise deflate now uses the stream's window. Found: spinel's
 inflater accepts distances past the declared window (libz rejects "invalid
-distance too far back") -- a follow-up candidate.
+distance too far back") -- a follow-up candidate, dropped 2026-12-14: libz's
+check depends on CRuby's output-buffer chunks (see the handover).
 
 See docs/handover-zlib-followups.md for the zlib follow-ups (strict inflate
-window, byte-exact flushed streams, level 0) and the verification method.
+window -- dropped, byte-exact flushed streams, level 0) and the verification method.

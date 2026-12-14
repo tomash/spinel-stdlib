@@ -4,7 +4,8 @@ This picks up where zlib was left. On upstream master (after
 matz/spinel#14986, #14990 and #15053) zlib passes **106/107** specs; the
 one left needs UTF-16 strings, which Spinel does not have by design. Each
 follow-up below is a separate PR. They are listed smallest first and do
-not depend on each other.
+not depend on each other. Follow-up 1 was dropped on 2026-12-14 (see
+its section for why).
 
 Code (upstream master, `packages/zlib/`):
 
@@ -41,40 +42,46 @@ This method found every bug quickly, so reuse it:
 5. Check a stream's validity with **CRuby's** inflater. Spinel's inflater
    is lenient (see follow-up 1).
 
-## 1. Strict window check in inflate (small)
+## 1. Window check in inflate: dropped (2026-12-14)
 
-**What:** libz rejects a back-reference that reaches past the window the
-stream declares, with `Zlib::DataError` "invalid distance too far back".
-Spinel only rejects a distance past the output so far
-(`sp_zlib_out_repeat`: `dist > o->len`).
+The plan here was to reject a back-reference past the stream's window, as
+libz does with "invalid distance too far back". Probing CRuby 4.0.9 and
+reading ruby/zlib v3.2.3's `zstream_run_func` showed the plan was wrong,
+so Spinel's inflater stays lenient (it only rejects a distance past the
+start of the output).
 
-**Window size:**
+**What libz really checks:**
 
-- zlib streams: from CMF, `1 << ((cmf >> 4) + 8)`.
-- raw and gzip streams: from the `window_bits` given to `Inflate.new`
-  (`Zlib.inflate` uses 15).
-- libz also rejects a stream whose CMF declares more than the caller's
-  `window_bits`. `Inflate#zlib_header` already raises "invalid window size"
-  for that.
+- The limit is the caller's `window_bits`, not the header's CINFO.
+  `Inflate.new(15)` accepts a zlib stream whose header declares a 512-byte
+  window. CINFO is used only when `window_bits` is 0, and a CINFO above
+  `window_bits` is "invalid window size" (already done in
+  `Inflate#zlib_header`).
+- The check is not `dist > window`. It is a memory-safety check: a match
+  may reach back over the window **plus everything the current `inflate()`
+  call has written**. CRuby calls `inflate()` once per output-buffer chunk
+  (1024 bytes, then `max(len / 2, 2048)` capped at 16384 per call; a fresh
+  buffer per `Inflate#inflate` call). So with `window_bits` -9:
+  - a 600-byte distance inside a 650-byte output is accepted (one chunk);
+  - a 1000-byte distance at offset 1000 with a 50-byte match fails, but
+    only for the part of the match past the 1024 boundary. `#inflate`
+    returns 1024 bytes and `#finish` raises.
 
-**Where:**
+**Why it was dropped:**
 
-- Pass the limit into `sp_zlib_inflate` and `sp_zlib_inflate_part` (new
-  `native_func` argument), and check it in `sp_zlib_block_code` before
-  `sp_zlib_out_repeat`.
-- In the piecewise path the history is `window + output`, so the check is
-  `dist > limit`, not `dist > history`.
+- Matching CRuby means replaying its buffer growth, which is CRuby
+  internals (as in follow-up 3), and splitting matches at chunk boundaries.
+- A plain `dist > 1 << window_bits` rule would reject streams CRuby
+  decodes, which is worse than today's leniency.
+- It can only matter for `Zlib::Inflate.new(wb)` with `wb` below 15 (or 0
+  with a small CINFO) fed a stream written with a bigger window. With 15
+  (`Zlib.inflate`, `gunzip`, `GzipReader`) 32768 is already the largest
+  distance deflate can encode.
 
-**Test:** take streams CRuby rejects, for example a small-window stream
-holding a 1000-byte back-reference (make one by hand, or with the
-pre-#15053 bug). Raw deflate `-9` with distances over 512 is an easy case.
-Expect the same message as CRuby.
-
-**Watch:**
-
-- Update package tests that stub `Native.inflate*` when the signature
-  changes (see `zlib_deflate_finish_retry.rb` for how stubs look).
-- Keep `Zlib.inflate` speed; it is one compare per match.
+**Related quirk, not copied:** when `Inflate#inflate` fills its output
+buffer exactly as the input runs out, CRuby returns only that buffer
+(e.g. 1024 bytes) and the rest comes out of the next call or `#finish`.
+Spinel returns all of it at once.
 
 ## 2. Byte-exact streams with flushes (medium-large)
 
@@ -121,6 +128,10 @@ differential method, using a sequence of `(chunk, flush)` calls.
   libz's too.
 - The Ruby side currently keeps `@buf` until a flush. With state in C,
   `<<` can feed the encoder directly.
+- Output space matters at one edge: if `avail_out` runs out right as a
+  `SYNC_FLUSH`/`FULL_FLUSH` marker is written, the repeat call writes a
+  second empty stored block (zlib.h asks for `avail_out` > 6 to avoid it).
+  CRuby's buffer chunks (see follow-up 1) decide when that happens.
 
 ## 3. Level 0 as libz writes it (small, low value)
 
