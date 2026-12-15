@@ -169,3 +169,86 @@ the old 392/455 row). Two compiler bugs, two PRs, independent of each other:
 
 Note: the `spinel-ipaddr` worktree now holds branch `stdlib/stringio-send`
 (ipaddr's branch is pushed, #14819).
+
+## tempfile and stringio leftovers, 2026-12-12
+
+- matz/spinel#14863 (branch `stdlib/tempfile-rest`, worktree spinel-tf):
+  `File.new(fd [, mode] [, path:, autoclose:])` (was TypeError) via
+  `sp_File_for_fd_path`; `Tempfile.create(anonymous: true)` rewraps the
+  unlinked fd as `File.new(fd, "w+", path: "#{tmpdir}/")` after
+  `autoclose = false` on the first handle (else its GC finalizer fcloses the
+  shared fd). tempfile **37 -> 39/43**; the other 4 are non-UTF-8 external
+  encodings (Shift_JIS/IBM037/IBM437) -- by design, as IO#set_encoding.
+  Gap: File.new(fd) without path: reads as IO (runtime tells File from IO
+  by the path).
+- matz/spinel#14868 (branch `stdlib/stringio-leftovers`, worktree
+  spinel-ipaddr): fileno/pid nil, fcntl NotImplementedError, open's block
+  closes, seek whence/closed checks, readpartial closed check, `$/` default
+  for gets/readlines/each_line (`sp_rs_default`), recursive puts `[...]`.
+  stringio **359 -> 370** alone; with #14861 (+30) and #14862 (+17) ~417/466.
+- Left in stringio: `Class#allocate` on a native struct (14, design),
+  non-UTF-8 encodings (~15, design), `print` with `$_`/`$\` (sp_ors is
+  static in the program TU -- would need runtime change), StringIO.open's
+  `#string` -> nil after the block (would make #string nilable), ungetbyte
+  on a literal (frozen-literal semantics), instance_method (4 REJECT).
+
+## All merged, measured on master 5345bd0106 (2026-12-12)
+
+#14861, #14862, #14863 and #14868 are all merged (#14863 after CodeRabbit
+fixes: dup closed on fdopen failure, path: snapshot via sp_str_keep, is_file
+when named, mode: keyword, autoclose: via emit_kw_flag, mode rooted across
+the path copy). Measured on upstream master:
+
+- stringio **419/466** (18 FAIL / 18 REJECT / 11 ERROR; was 359 before this
+  round). Remaining: Class#allocate on a native struct, non-UTF-8 encodings,
+  print with `$_`/`$\`, StringIO.open's #string -> nil, instance_method.
+- tempfile **39/43**; the 4 left are non-UTF-8 encodings (by design).
+
+Follow-up ideas: release the first anonymous-tempfile handle's FILE* without
+closing the shared fd (needs a runtime primitive); emit_kw_flag drops side
+effects of an always-true literal; encoding: on File.new(fd).
+
+## zlib and cgi, 2026-12-13 (both merged)
+
+- matz/spinel#14986 zlib **87 -> 100/107**: Inflate/Deflate#set_dictionary
+  (deflate names the dict in the header, does not match into it), #params,
+  ZStream adler/avail_in/avail_out/data_type/flush_next_out, crc_table,
+  RangeError past unsigned long, block forms of Deflate.deflate /
+  Inflate.inflate, GzipReader#read(0) "", stored fallback in sp_zlib.c
+  (16383-byte blocks, as zlib). Left: 6 byte/size-exact vs libz's dynamic
+  Huffman + lazy matching (a project: dynamic Huffman encoder), 1 UTF-16.
+- matz/spinel#14990 cgi **6 -> 14/18**: escapeElement/unescapeElement as
+  CRuby's (dynamic regexp compiles), unescape encoding arg via
+  Encoding.find, implicit to_str / nil TypeError. Left: 4 non-UTF-8.
+- Random.new(0).bytes differs from CRuby: by design, not a bug -- spinel's
+  PRNG is PCG-XSH-RR, not MT19937 (lib/sp_random.h, docs/limitations.md:
+  seeded draws are reproducible within spinel but never CRuby's sequence).
+  Specs that compare seeded output with CRuby's can only pass on lengths.
+
+## zlib exact deflate, 2026-12-13 (merged)
+
+- matz/spinel#15053 (branch `stdlib/zlib-exact`, worktree spinel-zexact):
+  sp_zlib.c's encoder replaced by a separate implementation of zlib's
+  deflate (Gailly/Adler credited): config table, deflate_fast (1-3) and
+  lazy deflate_slow (4-9), longest_match, window slide, 16383-symbol
+  blocks, trees.c's heap/overflow repair/code-length RLE, stored/fixed/
+  dynamic choice, zlib FLG level bits. One-shot output byte-identical to
+  libz 1.4 on 224 inputs x levels 1-9 + gzip (first try). zlib **100 ->
+  106/107** (left: UTF-16). 12-18% smaller output, libz speed (L6 ~2x old).
+- Method that worked: same Ruby program (size + crc32 per level) under
+  CRuby and spinel, diffed -- no libz harness needed. Committed test uses
+  an LCG (high bits) since spinel's Random is PCG, not CRuby's MT.
+- Next if wanted: byte-exact streams with flushes (C-side encoder state
+  kept across calls via a native object); level 0 as libz's stored.
+
+Review round on #15053 (CodeRabbit, all answered): CRuby has two gzip
+header rules -- Zlib.gzip = GzipWriter's (mtime now, XFL 4 only at level
+1, 2 at 9, OS 3), gzip-wrapped Deflate = libz's (mtime 0, XFL 4 below
+level 2, 2 at 9, OS 3); window_bits validated as CRuby (8..15, -9..-15,
+25..31); piecewise deflate now uses the stream's window. Found: spinel's
+inflater accepts distances past the declared window (libz rejects "invalid
+distance too far back") -- a follow-up candidate, dropped 2026-12-14: libz's
+check depends on CRuby's output-buffer chunks (see the handover).
+
+See docs/handover-zlib-followups.md for the zlib follow-ups (strict inflate
+window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- matz/spinel#15400) and the verification method.
