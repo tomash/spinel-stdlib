@@ -286,3 +286,7 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   the tsv and the prose but not the table row. Left: 4 refusals (`complain`
   ×2, a `Class.new` superclass, index op-assign through method_missing,
   matz/spinel#15133, still open).
+- ruby/json 2.18.0's suite (`unit-json`) re-measured: **94/154** on master
+  f034a994f9 (the row read 6/152, from before spinel's json package; 92 at
+  matz/spinel#13368). `tools/unitspec.sh` now honours `SPINEL_DIR` like
+  libspec.sh (it always used vendor/spinel, which is empty here).

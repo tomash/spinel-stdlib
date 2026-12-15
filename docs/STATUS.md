@@ -41,7 +41,7 @@ fails the extracted program) is left out. Regenerate the table with
 | stringscanner | 163 | 145 | 7 | 11 | 0 | 107 | 89% |
 | tempfile | 43 | 39 | 4 | 0 | 0 | 2 | 91% |
 | time | 6 | 4 | 0 | 2 | 0 | 1 | 67% |
-| unit-json | 152 | 6 | 8 | 111 | 27 | 19 | 4% |
+| unit-json | 154 | 94 | 6 | 33 | 21 | 19 | 61% |
 | uri | 91 | 89 | 0 | 0 | 2 | 10 | 98% |
 | weakref | 9 | 3 | 2 | 3 | 1 | 0 | 33% |
 | zlib | 107 | 106 | 1 | 0 | 0 | 55 | 99% |
@@ -153,18 +153,13 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>unit-json</b>: top reasons</summary>
 
-- 47 × `REJECT: class SubOpenStruct < OpenStruct`
-- 19 × `REJECT: Object#extend is not supported by AOT compilation`
-- 11 × `ERROR: uninitialized constant Coder (NameError)`
-- 11 × `REJECT: unsupported call 'generate'`
-- 8 × `FAIL: assertion failed`
-- 8 × `REJECT: undefined method 'state' for a Class`
-- 7 × `REJECT: unsupported call 'parse'`
-- 3 × `ERROR: String#encode from UTF-N to UTF-NBE: spinel has UTF-N, ASCII-NBIT and US-ASCII only (NotIm`
-- 3 × `ERROR: uninitialized constant State (NameError)`
-- 3 × `REJECT: unsupported call operator write (unsupported receiver/attr)`
-- 2 × `ERROR: undefined method 'new' for class JSONGeneratorTest::SpinelAnonClassN (NoMethodError)`
-- 2 × `REJECT: cannot trace to one `
+- 20 × `REJECT: Object#extend is not supported by AOT compilation`
+- 15 × `ERROR: String#encode` to UTF-16/UTF-32 (Spinel has UTF-8, ASCII-8BIT and US-ASCII only)
+- 6 × `FAIL: assertion failed`
+- 3 × `REJECT: eval of a runtime string`
+- 3 × `REJECT: cannot trace to one ...`
+- 3 × `REJECT: undefined method 'stress' / 'stress=' for a Class` (GC.stress)
+- 1 × each: `singleton_class`, `remove_method` in a block, `class SubOpenStruct < OpenStruct`, a call of initialize, `JSON::GenericObject`, `JSON::Ext::Parser`
 
 </details>
 
@@ -218,9 +213,11 @@ form fails under CRuby too (a fixture or helper the extractor drops, or
   matz/spinel#15133). The 20 skew are the harness's: 17 use `mock` /
   `should_receive`, which mspec_lite lacks, and 3 a lost `before :all`.
 * **digest** (0/37): errors to be looked at.
-* **unit-json**: ruby/json 2.18.0's own suite through `tools/unit_lite`, an
-  older run (before the extractor pruned guarded fixture classes). JSON work
-  is on the `json-hybrid` branch.
+* **unit-json** (94/154 on master f034a994f9, 2026-12-15): ruby/json 2.18.0's
+  own suite through `tools/unit_lite`, against spinel's `packages/json`
+  (matz/spinel#13108 .. #13368, merged; 92 at #13368). The old 6/152 row was
+  a run from before that package. Left: mostly `Object#extend` and UTF-16/32
+  `String#encode`, both by design for now.
 
 ## Not measured yet
 

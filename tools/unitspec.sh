@@ -11,7 +11,7 @@
 # CRuby itself fails the extracted form).
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SP="$ROOT/vendor/spinel"
+SP="${SPINEL_DIR:-$ROOT/vendor/spinel}"
 REF="${REF_DIR:-$HOME/src/ref}"
 REF_RUBY="${REF_RUBY:-$HOME/.asdf/installs/ruby/4.0.7/bin/ruby}"
 JOBS="${JOBS:-2}"
