@@ -1,26 +1,26 @@
-delegate_class-instance_method_spec__001	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__002	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__003	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__004	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__005	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__006	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_method_spec__007	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_methods_spec__001	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_methods_spec__002	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_methods_spec__003	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-instance_methods_spec__004	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-private_instance_methods_spec__001	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-private_instance_methods_spec__002	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-private_instance_methods_spec__003	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-protected_instance_methods_spec__001	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-protected_instance_methods_spec__002	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-protected_instance_methods_spec__003	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-protected_instance_methods_spec__004	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-protected_instance_methods_spec__005	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-public_instance_methods_spec__001	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-public_instance_methods_spec__002	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-public_instance_methods_spec__003	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
-delegate_class-public_instance_methods_spec__004	REJECT	unsupported superclass expression (a call other than Struct.new, Data.define, a Struct subclass's new or a blockless Class.new(Constant))
+delegate_class-instance_method_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_method_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_method_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-instance_method_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_method_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_method_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_method_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-instance_methods_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-instance_methods_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-instance_methods_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-instance_methods_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-private_instance_methods_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+delegate_class-private_instance_methods_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-private_instance_methods_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-protected_instance_methods_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-protected_instance_methods_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-protected_instance_methods_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-protected_instance_methods_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-protected_instance_methods_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+delegate_class-public_instance_methods_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-public_instance_methods_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-public_instance_methods_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+delegate_class-public_instance_methods_spec__004	PASS	MSPEC-DONE pass=2 fail=0
 delegate_class-respond_to_missing_spec__001	REJECT	Class.new with a non-constant superclass is not supported; use a constant superclass
 delegator-case_compare_spec__001	HARNESS-SKEW	crash
 delegator-compare_spec__001	HARNESS-SKEW	crash
@@ -33,40 +33,40 @@ delegator-equal_spec__001	HARNESS-SKEW	crash
 delegator-equal_value_spec__001	HARNESS-SKEW	crash
 delegator-equal_value_spec__002	HARNESS-SKEW	crash
 delegator-equal_value_spec__003	HARNESS-SKEW	crash
-delegator-frozen_spec__001	ERROR	rc=1 undefined method 'include?' for an instance of Array (NoMethodError)
-delegator-frozen_spec__002	ERROR	rc=1 undefined method 'frozen?' for an instance of DelegateSpecs::Delegator (NoMethodError)
+delegator-frozen_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+delegator-frozen_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 delegator-frozen_spec__003	REJECT	unsupported index operator assignment
-delegator-frozen_spec__004	ERROR	rc=1 undefined method 'clone' for an instance of DelegateSpecs::Delegator (NoMethodError)
-delegator-frozen_spec__005	ERROR	rc=1 undefined method 'dup' for an instance of DelegateSpecs::Delegator (NoMethodError)
+delegator-frozen_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+delegator-frozen_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 delegator-frozen_spec__006	PASS	MSPEC-DONE pass=1 fail=0
-delegator-frozen_spec__007	ERROR	rc=1 undefined method 'frozen?' for an instance of DelegateSpecs::Delegator (NoMethodError)
+delegator-frozen_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 delegator-hash_spec__001	HARNESS-SKEW	crash
 delegator-marshal_spec__001	PASS	MSPEC-DONE pass=2 fail=0
-delegator-marshal_spec__002	ERROR	rc=1 undefined method 'instance_variable_set' for an instance of SimpleDelegator (NoMethodError)
-delegator-method_spec__001	ERROR	rc=1 undefined method 'method' for an instance of DelegateSpecs::Delegator (NoMethodError)
+delegator-marshal_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delegator-method_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 delegator-method_spec__002	REJECT	unsupported call `complain`
 delegator-method_spec__003	REJECT	unsupported call `complain`
-delegator-method_spec__004	ERROR	rc=1 undefined method 'method' for an instance of DelegateSpecs::Delegator (NoMethodError)
-delegator-method_spec__005	ERROR	rc=1 undefined method 'method' for an instance of DelegateSpecs::Delegator (NoMethodError)
-delegator-method_spec__006	ERROR	rc=1 undefined method 'method' for an instance of DelegateSpecs::Delegator (NoMethodError)
+delegator-method_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+delegator-method_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+delegator-method_spec__006	PASS	MSPEC-DONE pass=2 fail=0
 delegator-method_spec__007	PASS	MSPEC-DONE pass=1 fail=0
-delegator-method_spec__008	ERROR	rc=1 undefined method 'method' for an instance of DelegateSpecs::Delegator (NoMethodError)
-delegator-method_spec__009	ERROR	rc=1 undefined method 'method' for an instance of DelegateSpecs::Delegator (NoMethodError)
+delegator-method_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+delegator-method_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 delegator-methods_spec__001	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
 delegator-methods_spec__002	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
 delegator-methods_spec__003	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-delegator-methods_spec__004	ERROR	rc=1 undefined method 'methods' for nil (NoMethodError)
-delegator-methods_spec__005	ERROR	rc=1 undefined method 'methods' for nil (NoMethodError)
+delegator-methods_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+delegator-methods_spec__005	PASS	MSPEC-DONE pass=2 fail=0
 delegator-not_equal_spec__001	HARNESS-SKEW	crash
 delegator-not_equal_spec__002	HARNESS-SKEW	crash
 delegator-not_equal_spec__003	HARNESS-SKEW	crash
 delegator-not_spec__001	HARNESS-SKEW	crash
-delegator-private_methods_spec__001	ERROR	rc=1 undefined method 'private_methods' for an instance of DelegateSpecs::Delegator (NoMethodError)
-delegator-private_methods_spec__002	ERROR	rc=1 undefined method 'private_methods' for an instance of DelegateSpecs::Delegator (NoMethodError)
-delegator-protected_methods_spec__001	ERROR	rc=1 undefined method 'protected_methods' for an instance of DelegateSpecs::Simple (NoMethodError)
-delegator-protected_methods_spec__002	ERROR	rc=1 undefined method 'protected_methods' for an instance of DelegateSpecs::Simple (NoMethodError)
-delegator-public_methods_spec__001	ERROR	rc=1 undefined method 'public_methods' for an instance of DelegateSpecs::Simple (NoMethodError)
-delegator-public_methods_spec__002	ERROR	rc=1 undefined method 'public_methods' for an instance of DelegateSpecs::Simple (NoMethodError)
+delegator-private_methods_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+delegator-private_methods_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delegator-protected_methods_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+delegator-protected_methods_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+delegator-public_methods_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+delegator-public_methods_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 delegator-send_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 delegator-send_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 delegator-send_spec__003	PASS	MSPEC-DONE pass=1 fail=0

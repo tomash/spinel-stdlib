@@ -146,9 +146,9 @@ upstream spinel does for its bundled packages.
   works as a bug finder: 13 issues in docs/upstream-issues.md, most with a
   repro of 30 lines or fewer.
 * **Some basics are blocked on the compiler, not on code:** `English` (an
-  alias of a special global reads nil), `delegate` (a block forwarded
-  through `method_missing` miscompiles; `DelegateClass(X)` as a superclass
-  isn't accepted), `matrix` (the front end doesn't finish).
+  alias of a special global reads nil), `delegate` (`DelegateClass(X)` as a
+  superclass isn't accepted; block forwarding through `method_missing`
+  was fixed upstream in December), `matrix` (the front end doesn't finish).
 * **Measuring is slow on a small machine:** about 18 s of `cc` per
   extracted example (each translation unit carries about 1,900 static
   functions of program-specific dispatch). A full library pass is hours on

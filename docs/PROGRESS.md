@@ -92,9 +92,10 @@ argument is fine now *if* its body is a class test on that parameter
   mixed arithmetic): look for package methods whose answer boxes today.
 - tempfile 6 failures and stringio 27 failures (STATUS.md top reasons) are
   the cheapest remaining points in already-started suites.
-- `delegate` (13%) stays blocked on `DelegateClass(X)` superclass support
-  and block forwarding through `method_missing`; weakref/tempfile's
-  `Tempfile.new` hang on it too -- a compiler feature worth proposing.
+- `delegate` is 93% (50/54) on master 866cbbd527, no failures: DelegateClass
+  (#15047) and the method lists (#15124, #15130) are merged. Left: refusals
+  only (`complain`, run-time class_eval, index op-assign via method_missing,
+  matz/spinel#15133).
 
 ## Measurement of unmeasured suites, 2026-12-11
 
