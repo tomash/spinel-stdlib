@@ -7,7 +7,23 @@ follow-up below is a separate PR. They are listed smallest first and do
 not depend on each other. Follow-up 1 was dropped on 2026-12-14 (see
 its section for why).
 
-Code (upstream master, `packages/zlib/`):
+**Closed (2026-12-15).** Follow-ups 2 and 3 merged as matz/spinel#15365 and
+#15400. Their last review fixes, and the rest of CRuby's ZStream
+accessors, are in matz/spinel#15541 (open):
+- a flush mode's `to_int` must return an Integer;
+- an IO flush that GzipWriter owes stays owed when `sync` is toggled;
+- `data_type` (libz's `detect_data_type`; Inflate's 0 / 64);
+- `total_out`, `avail_out` / `avail_out=`, `avail_in` / `flush_next_in`;
+- `stream_end?`, `ended?` and `end`;
+- Inflate passing input after the end of the stream through to its output
+  buffer.
+
+With #15541, every Deflate and Inflate method CRuby has is defined except
+`Inflate#add_dictionary`, `#sync` and `#sync_point?`. The code locations
+below are from before #15365; the deflate side has since moved into a
+native `Zlib::DeflateState`.
+
+Code (upstream master before #15365, `packages/zlib/`):
 
 - `sp_zlib.c`:
   - inflate: `sp_zlib_inflate` ~911; in pieces `sp_zlib_inflate_part`
@@ -85,9 +101,10 @@ Spinel returns all of it at once.
 
 ## 2. Byte-exact streams with flushes (medium-large)
 
-**Status (2026-12-14):** done as matz/spinel#15365 (branch
-`zlib-deflate-stream`). 805 differential scenarios match CRuby except level-0
-transitions; CRuby's output buffer is modelled for the doubled empty block.
+**Status:** merged as matz/spinel#15365 (2026-12-15; branch
+`zlib-deflate-stream`). 805 differential scenarios match CRuby; the level-0
+transitions came with #15400. CRuby's output buffer is modelled for the
+doubled empty block.
 The notes below are the plan it followed.
 
 **What:** today a stream written in pieces (`Deflate#deflate(...,
@@ -140,7 +157,7 @@ differential method, using a sequence of `(chunk, flush)` calls.
 
 ## 3. Level 0 as libz writes it (small, low value)
 
-**Status (2026-12-14):** done as matz/spinel#15400, stacked on #15365: a port
+**Status:** merged as matz/spinel#15400 (2026-12-15), stacked on #15365: a port
 of zlib 1.4's `deflate_stored` run call by call against #15365's model of
 CRuby's buffer (one-shot `Zlib.gzip` is CRuby's two runs, NO_FLUSH then
 FINISH). 92 level-0 scenarios and a 98-size sweep match CRuby.

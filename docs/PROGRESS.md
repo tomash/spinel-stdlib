@@ -252,3 +252,37 @@ check depends on CRuby's output-buffer chunks (see the handover).
 
 See docs/handover-zlib-followups.md for the zlib follow-ups (strict inflate
 window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- matz/spinel#15400) and the verification method.
+
+## zlib streams merged; delegate re-measured, 2026-12-15
+
+- matz/spinel#15365 (byte-exact streams with flushes) and #15400 (level 0
+  as libz writes it) are merged. #15365 merged one commit short: its last
+  review fix (a `to_int` that does not return an Integer is a TypeError;
+  an owed IO flush survives toggling `sync`) is in matz/spinel#15541 (open).
+  That PR also adds:
+  - `data_type`: Deflate's is libz's `detect_data_type`; Inflate's is 0
+    before the stream and 64 at its end;
+  - CRuby's remaining ZStream accessors: `total_out`, `avail_out` and
+    `avail_out=` (on the modelled output buffer), `avail_in` and
+    `flush_next_in`, `stream_end?`, `ended?` and `end`;
+  - Inflate passing input after the end of the stream through to its
+    output buffer.
+  With it, `Zlib::Deflate` has all of CRuby's methods. `Zlib::Inflate`
+  lacks `add_dictionary`, `sync` and `sync_point?`.
+- zlib is **106/107**, unchanged on master f034a994f9 + #15541: no spec
+  compares flushed or level-0 bytes. The one failure is a UTF-16LE external
+  encoding (by design). The 55 skews are the harness's: the extractor drops
+  nested `before` blocks (inflate/finish, deflate/deflate), and some
+  gzipreader ungetc/ungetbyte examples fail under CRuby as extracted.
+- CodeRabbit asks closed without a change, after comparing with CRuby 4.0.9:
+  - a committed native fault-injection test (no package has a test-only
+    allocation-failure hook);
+  - a retried `GzipWriter#flush` raising BufError (CRuby raises it too and
+    loses the bytes, which Spinel keeps);
+  - an IO that accepts some bytes and then raises (unrecoverable in both,
+    since the exception does not say how many were taken).
+- delegate is **50/54** on master f034a994f9, each example as on
+  866cbbd527. The STATUS row read 43/54: commit 4fb1c46 in PR #2 updated
+  the tsv and the prose but not the table row. Left: 4 refusals (`complain`
+  ×2, a `Class.new` superclass, index op-assign through method_missing,
+  matz/spinel#15133, still open).

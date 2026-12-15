@@ -1,7 +1,7 @@
 # Status
 
 
-Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate 50/54 on master 866cbbd527 (2026-12-14; DelegateClass #15047, method lists #15124 and #15130, all merged). digest on master c2a490c1f + matz/spinel#14314 ; securerandom (#14324, merged) and tempfile (#14323, merged) on master a687c61c2; securerandom 36/39 on master 0d263cc65 + matz/spinel#14741 + matz/spinel#14745 (type clones #14657/#14727; re-measured after the harness learned to inline constants-only shared/*.rb files and add mspec tmp/touch; other suites not re-measured since). cgi, csv, date, erb, etc, getoptlong, ipaddr, open3, time, uri first measured on master 00fe4ed18 (2026-12-11); csv 33/33 (matz/spinel#14820, merged) and ipaddr 29/29 under --int-overflow=promote (matz/spinel#14819, merged; 9/29 in the default mode, by design), 2026-12-12. CRuby 4.0.9 is the oracle;
+Spinel `ab24fa741` (upstream master, 2026-12-01); prime with matz/spinel#13226; matrix on master 13ec4862e (#13339 merged) + matz/spinel#13448; delegate 50/54 on master 866cbbd527 (2026-12-14; DelegateClass #15047, method lists #15124 and #15130, all merged), the same on f034a994f9 (2026-12-15). zlib 106/107 on master f034a994f9 + matz/spinel#15541 (2026-12-15; byte-exact flushed streams #15365 and level 0 #15400 merged; the spec score is unchanged, as no spec compares their bytes). digest on master c2a490c1f + matz/spinel#14314 ; securerandom (#14324, merged) and tempfile (#14323, merged) on master a687c61c2; securerandom 36/39 on master 0d263cc65 + matz/spinel#14741 + matz/spinel#14745 (type clones #14657/#14727; re-measured after the harness learned to inline constants-only shared/*.rb files and add mspec tmp/touch; other suites not re-measured since). cgi, csv, date, erb, etc, getoptlong, ipaddr, open3, time, uri first measured on master 00fe4ed18 (2026-12-11); csv 33/33 (matz/spinel#14820, merged) and ipaddr 29/29 under --int-overflow=promote (matz/spinel#14819, merged; 9/29 in the default mode, by design), 2026-12-12. CRuby 4.0.9 is the oracle;
 
 ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared examples inlined (`tools/expand_shared.rb`).
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
@@ -19,7 +19,7 @@ fails the extracted program) is left out. Regenerate the table with
 | cgi | 18 | 14 | 1 | 0 | 3 | 41 | 78% |
 | csv | 33 | 22 | 3 | 0 | 8 | 0 | 67%
 | date | 259 | 243 | 13 | 3 | 0 | 1 | 94% |
-| delegate | 54 | 43 | 1 | 4 | 6 | 20 | 80% |
+| delegate | 54 | 50 | 0 | 4 | 0 | 20 | 93% |
 | digest | 117 | 117 | 0 | 0 | 0 | 12 | 100% |
 | English | 25 | 10 | 6 | 9 | 0 | 1 | 40% |
 | erb | 48 | 22 | 2 | 12 | 12 | 7 | 46% |
@@ -74,11 +74,9 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>delegate</b>: top reasons</summary>
 
-- 2 × each `ERROR: undefined method` `public_methods` / `protected_methods` (on the boxed target) / `methods` (on nil: the extractor drops `before :all`)
 - 2 × `REJECT: unsupported call 'complain'`
 - 1 × `REJECT: Class.new with a non-constant superclass is not supported` (DelegateClass of a `Class.new` local)
-- 1 × `REJECT: unsupported index operator assignment`
-- 1 × `FAIL: assertion failed` (private_methods)
+- 1 × `REJECT: unsupported index operator assignment` (matz/spinel#15133)
 
 </details>
 
@@ -180,16 +178,7 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>zlib</b>: top reasons</summary>
 
-- 11 × `FAIL: assertion failed`
-- 1 × `ERROR: undefined method 'adler' for an instance of Zlib::Deflate (NoMethodError)`
-- 1 × `ERROR: undefined method 'avail_in' for an instance of Zlib::Deflate (NoMethodError)`
-- 1 × `ERROR: undefined method 'avail_out' for an instance of Zlib::Deflate (NoMethodError)`
-- 1 × `ERROR: undefined method 'flush_next_out' for an instance of Zlib::Inflate (NoMethodError)`
-- 1 × `ERROR: undefined method 'params' for an instance of Zlib::Deflate (NoMethodError)`
-- 1 × `ERROR: undefined method 'set_dictionary' for an instance of Zlib::Deflate (NoMethodError)`
-- 1 × `ERROR: undefined method 'set_dictionary' for an instance of Zlib::Inflate (NoMethodError)`
-- 1 × `ERROR: uninitialized constant Zlib::ASCII (NameError)`
-- 1 × `REJECT: undefined method 'crc_table' for a Class`
+- 1 × `FAIL: assertion failed` (`gzipreader/read_spec`: a UTF-16LE external encoding; Spinel's strings are UTF-8 or binary, by design)
 
 </details>
 
@@ -218,7 +207,7 @@ form fails under CRuby too (a fixture or helper the extractor drops, or
   `Matrix.private_methods(false)` lacks `:new`, `I` / `unit` not the same
   Method as `identity` (2), and `Matrix.build(2, 1).each { 1 }`, fixed by
   matz/spinel#13440 + #13446.
-* **delegate** (50/54 on master 866cbbd527, 0 fail / 0 error): `packages/delegate`
+* **delegate** (50/54 on master 866cbbd527 and f034a994f9, 0 fail / 0 error): `packages/delegate`
   (Ruby 4.0.9's delegate.rb 0.6.1, marked changes; `| super` in the method
   lists as 0.6.1 has it). Merged upstream: `DelegateClass(Y)` written out at
   compile time (matz/spinel#15047), `protected_methods` and a blank slate's
@@ -247,16 +236,16 @@ ruby tools/status.rb
 
 ## Method surface (static)
 
-`ruby tools/surface.rb` (CRuby 4.0.7): public methods CRuby has that the package does not define. This includes `patches/spinel/0001`. Time is core, compiled by spinel itself, and Prime's class-level Enumerable comes from `class << self; include Enumerable`, so their rows overcount.
+`ruby tools/surface.rb` (CRuby 4.0.7): public methods CRuby has that the package does not define. The Zlib rows are from master + matz/spinel#15541 (2026-12-15). The check is by name across the package, so `Zlib::Inflate#sync` counts as present because GzipReader defines `sync`; Inflate really lacks it. This includes `patches/spinel/0001`. Time is core, compiled by spinel itself, and Prime's class-level Enumerable comes from `class << self; include Enumerable`, so their rows overcount.
 
 ```
 StringIO                     4 of  63 missing  fcntl pread reopen syswrite
 StringScanner               11 of  47 missing  beginning_of_line? bol? fixed_anchor? inspect pointer pointer= scan_full scan_integer search_full size  | self.: must_C_version
-Zlib                         3 of  10 missing    | self.: adler32_combine crc32_combine crc_table
-Zlib::Deflate               14 of  23 missing  adler avail_in avail_out avail_out= data_type end ended? flush_next_in flush_next_out params reset set_dictionary stream_end? total_out
-Zlib::Inflate               16 of  24 missing  add_dictionary adler avail_in avail_out avail_out= data_type end ended? flush_next_in flush_next_out reset set_dictionary stream_end? sync sync_point? total_out
-Zlib::GzipReader            31 of  39 missing  comment crc each each_byte each_char eof external_encoding getbyte getc gets level lineno lineno= mtime orig_name os_code pos readbyte readchar readline readpartial rewind sync sync= 
-Zlib::GzipWriter            17 of  26 missing  comment comment= crc level mtime mtime= orig_name orig_name= os_code pos printf putc sync sync= tell to_io  | self.: wrap
+Zlib                         2 of  10 missing    | self.: adler32_combine crc32_combine
+Zlib::Deflate                0 of  23 missing  
+Zlib::Inflate                2 of  24 missing  add_dictionary sync_point?
+Zlib::GzipReader             3 of  39 missing  external_encoding unused  | self.: zcat
+Zlib::GzipWriter             0 of  26 missing  
 Digest::SHA256               0 of  19 missing  
 Digest::MD5                  0 of  19 missing  
 Digest::SHA1                 0 of  19 missing  
