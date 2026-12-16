@@ -3,7 +3,8 @@
 Every row is one run on upstream spinel master `c043505d9b` (2026-12-15),
 with this repo's `packages/` on the require path, except etc (master `ab6991cda4`, after matz/spinel#15670) and bigdecimal,
 matrix and prime (master `9a972a1e49`, after matz/spinel#15680) and delegate (master `5e46f98322`, after
-matz/spinel#15133's fix 3f7e247feb), 2026-12-16; ipaddr runs under
+matz/spinel#15133's fix 3f7e247feb), 2026-12-16, and socket (master `c5557f86c8`, after
+matz/spinel#15716), 2026-12-17; ipaddr runs under
 `--int-overflow=promote` (9/29 in the default mode, by design). CRuby 4.0.9
 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
@@ -52,7 +53,7 @@ fails the extracted program) is left out. Regenerate the table with
 | securerandom | 39 | 36 | 0 | 1 | 2 | 3 | 92% |
 | shellwords | 7 | 7 | 0 | 0 | 0 | 0 | 100% |
 | singleton | 14 | 14 | 0 | 0 | 0 | 0 | 100% |
-| socket | 708 | 299 | 38 | 149 | 222 | 651 | 42% |
+| socket | 708 | 508 | 37 | 57 | 106 | 651 | 72% |
 | stringio | 466 | 421 | 17 | 18 | 10 | 185 | 90% |
 | stringscanner | 163 | 149 | 3 | 11 | 0 | 107 | 91% |
 | syslog | 0 | 0 | 0 | 0 | 0 | 78 | - |
@@ -245,18 +246,18 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>socket</b>: top reasons</summary>
 
-- 79 × `ERROR: uninitialized constant Addrinfo (NameError)`
-- 38 × `FAIL: assertion failed`
-- 29 × `REJECT: unsupported call 'connect_address'`
-- 25 × `ERROR: no implicit conversion of String into Integer (TypeError)`
+- 37 × `FAIL: assertion failed`
 - 20 × `ERROR: uninitialized constant Socket::Option (NameError)`
-- 18 × `ERROR: undefined method 'gethostbyname' for class Socket (NoMethodError)`
-- 17 × `REJECT: unsupported call 'family_addrinfo'`
+- 17 × `ERROR: uninitialized constant Addrinfo (NameError)`
 - 13 × `ERROR: undefined method 'getifaddrs' for class Socket (NoMethodError)`
-- 10 × `ERROR: uninitialized constant Socket::Constants (NameError)`
-- 10 × `REJECT: unsupported call 'ipvN_loopback?'`
-- 9 × `REJECT: unsupported call 'ipvN_multicast?'`
-- 6 × `ERROR: undefined method 'getservbyname' for class Socket (NoMethodError)`
+- 9 × `ERROR: undefined method 'getnameinfo' for class Socket (NoMethodError)`
+- 7 × `ERROR: undefined method 'marshal_dump' for an instance of Addrinfo (NoMethodError)`
+- 6 × `ERROR: undefined method 'ip_address_list' for class Socket (NoMethodError)`
+- 6 × `REJECT: unsupported call 'inspect_sockaddr'`
+- 6 × `REJECT: unsupported call 'marshal_dump'`
+- 5 × `REJECT: Socket.tcp with a block, a local address or options; use TCPSocket.new(host, port)`
+- 4 × `ERROR: undefined method 'send_io' for an instance of UNIXSocket (NoMethodError)`
+- 4 × `REJECT: a String operand given a value of another class, which no conversion keeps in its const ch`
 
 </details>
 
@@ -358,9 +359,13 @@ Where the next points are:
 * **net-http** (72/287; matz/spinel#15683, open, takes it to 194): `Net::HTTPHeader` is missing (81 errors from
   `initialize_http_header`, 7 more from the constant), then
   `Net::HTTP.Proxy` (18 rejects) and `newobj` (8).
-* **socket** (299/708; branch `socket-addrinfo` takes it to 504, being gated): `Addrinfo` is missing (79), then `connect_address`
-  (29), `Socket::Option` (20), `Socket.gethostbyname` (18), a String port
-  where an Integer is wanted (25).
+* **socket** (508/708 on `c5557f86c8`, was 299; matz/spinel#15716 merged, matz/spinel#15810
+  open, takes it to 571): #15716 added `Addrinfo.new`, `connect_address`, `family_addrinfo`,
+  `gethostbyname` / `getservbyname`, service-name ports and the rest of the constants. #15810 adds
+  `Socket::Option` with its bytes (20), `instance_of?(Addrinfo)` (17), `getnameinfo` (9),
+  `ip_address_list` (6) and `inspect_sockaddr` (6). Left after that: `getifaddrs` (13,
+  matz/spinel#15811, needs a new handle type), Addrinfo marshal (13), `send_io` (4), and the
+  `Socket.tcp` block and options form (5).
 * **rbconfig** (0/19): every example needs `rbconfig/sizeof`
   (`RbConfig::SIZEOF` / `RbConfig::LIMITS`).
 * **etc** (28/29 on `ab6991cda4`, was 19): matz/spinel#15670 (merged) added
