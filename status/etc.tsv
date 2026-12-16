@@ -1,12 +1,12 @@
-confstr_spec__001	ERROR	rc=1 uninitialized constant Etc::CS_PATH (NameError)
-confstr_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+confstr_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+confstr_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 getgrgid_spec__001	HARNESS-SKEW	crash
 getgrgid_spec__002	HARNESS-SKEW	crash
 getgrgid_spec__003	HARNESS-SKEW	crash
 getgrgid_spec__004	HARNESS-SKEW	crash
 getgrgid_spec__005	HARNESS-SKEW	crash
 getgrgid_spec__006	HARNESS-SKEW	crash
-getgrnam_spec__001	ERROR	rc=1 undefined method 'getgrent' for module Etc (NoMethodError)
+getgrnam_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 getgrnam_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 getlogin_spec__001	REJECT	unsupported multiple assignment index target non-array/hash
 getpwnam_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -14,10 +14,10 @@ getpwnam_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 getpwuid_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 getpwuid_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 getpwuid_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-group_spec__001	ERROR	rc=1 /home/tomek/projects/spinel/packages/etc/etc.rb:91:in 'Etc.group': Etc.group needs a block in spinel (ArgumentError)
-group_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+group_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+group_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 nprocessors_spec__001	PASS	MSPEC-DONE pass=2 fail=0
-passwd_spec__001	ERROR	rc=1 /home/tomek/projects/spinel/packages/etc/etc.rb:84:in 'Etc.passwd': Etc.passwd needs a block in spinel (ArgumentError)
+passwd_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 struct_group_spec__001	HARNESS-SKEW	crash
 struct_group_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 struct_group_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -31,7 +31,7 @@ struct_passwd_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 struct_passwd_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 struct_passwd_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 struct_passwd_spec__008	PASS	MSPEC-DONE pass=2 fail=0
-sysconfdir_spec__001	ERROR	rc=1 undefined method 'sysconfdir' for module Etc (NoMethodError)
+sysconfdir_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 sysconf_spec__001	HARNESS-SKEW	crash
-systmpdir_spec__001	ERROR	rc=1 undefined method 'systmpdir' for module Etc (NoMethodError)
-uname_spec__001	ERROR	rc=1 undefined method 'uname' for module Etc (NoMethodError)
+systmpdir_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+uname_spec__001	PASS	MSPEC-DONE pass=6 fail=0

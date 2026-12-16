@@ -1,7 +1,8 @@
 # Status
 
 Every row is one run on upstream spinel master `c043505d9b` (2026-12-15),
-with this repo's `packages/` on the require path; ipaddr runs under
+with this repo's `packages/` on the require path, except etc, re-measured
+on master `ab6991cda4` (2026-12-16) after matz/spinel#15670; ipaddr runs under
 `--int-overflow=promote` (9/29 in the default mode, by design). CRuby 4.0.9
 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
@@ -27,7 +28,7 @@ fails the extracted program) is left out. Regenerate the table with
 | delegate | 54 | 50 | 0 | 4 | 0 | 20 | 93% |
 | digest | 117 | 117 | 0 | 0 | 0 | 12 | 100% |
 | erb | 48 | 22 | 2 | 12 | 12 | 7 | 46% |
-| etc | 29 | 19 | 2 | 1 | 7 | 8 | 66% |
+| etc | 29 | 28 | 0 | 1 | 0 | 8 | 97% |
 | find | 1 | 1 | 0 | 0 | 0 | 2 | 100% |
 | getoptlong | 9 | 9 | 0 | 0 | 0 | 18 | 100% |
 | io-wait | 6 | 6 | 0 | 0 | 0 | 22 | 100% |
@@ -142,14 +143,6 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>etc</b>: top reasons</summary>
 
-- 2 × `FAIL: assertion failed`
-- 1 × `ERROR: /home/tomek/projects/spinel/packages/etc/etc.rb:N:in 'Etc.group': Etc.group needs a block `
-- 1 × `ERROR: /home/tomek/projects/spinel/packages/etc/etc.rb:N:in 'Etc.passwd': Etc.passwd needs a bloc`
-- 1 × `ERROR: undefined method 'getgrent' for module Etc (NoMethodError)`
-- 1 × `ERROR: undefined method 'sysconfdir' for module Etc (NoMethodError)`
-- 1 × `ERROR: undefined method 'systmpdir' for module Etc (NoMethodError)`
-- 1 × `ERROR: undefined method 'uname' for module Etc (NoMethodError)`
-- 1 × `ERROR: uninitialized constant Etc::CS_PATH (NameError)`
 - 1 × `REJECT: unsupported multiple assignment index target non-array/hash`
 
 </details>
@@ -362,17 +355,18 @@ harness lacks).
 
 Where the next points are:
 
-* **net-http** (72/287): `Net::HTTPHeader` is missing (81 errors from
+* **net-http** (72/287; matz/spinel#15683, open, takes it to 194): `Net::HTTPHeader` is missing (81 errors from
   `initialize_http_header`, 7 more from the constant), then
   `Net::HTTP.Proxy` (18 rejects) and `newobj` (8).
-* **socket** (299/708): `Addrinfo` is missing (79), then `connect_address`
+* **socket** (299/708; branch `socket-addrinfo` takes it to 504, being gated): `Addrinfo` is missing (79), then `connect_address`
   (29), `Socket::Option` (20), `Socket.gethostbyname` (18), a String port
   where an Integer is wanted (25).
 * **rbconfig** (0/19): every example needs `rbconfig/sizeof`
   (`RbConfig::SIZEOF` / `RbConfig::LIMITS`).
-* **etc** (19/29): uname, sysconf, confstr, the SC_/CS_/PC_ constants,
-  systmpdir, sysconfdir and getpwent/getgrent are missing; a branch
-  (`etc-sysconf`) takes it to 28/29.
+* **etc** (28/29 on `ab6991cda4`, was 19): matz/spinel#15670 (merged) added
+  uname, sysconf, confstr, the SC_/CS_/PC_ constants, systmpdir, sysconfdir
+  and getpwent/getgrent. The one left is a getlogin spec the compiler
+  rejects (a multiple assignment to an index target).
 * **logger** (43/50): `Logger::LogDevice` (5).
 * **erb** (22/48): `binding` (8 rejects), template eval (3) -- by design,
   unless a compile-time path for `result_with_hash` is added.
@@ -382,8 +376,8 @@ Where the next points are:
 * **stringio** (421/466): `StringIO.allocate` (14 rejects), non-UTF-8
   encodings, `$/` and `$\` assignment, `instance_method`.
 * **bigdecimal** (258/271): Integers past 64 bits (5), `exception: false`
-  (by design), `instance_method`, US-ASCII `to_s`; a branch
-  (`numeric-protocol`) gives Numeric subclasses, BigDecimal among them,
+  (by design), `instance_method`, US-ASCII `to_s`; matz/spinel#15680
+  (open) gives Numeric subclasses, BigDecimal among them,
   CRuby's abs2/real/imag/div/divmod/step and the rest.
 * **unit-json** (94/154): `Object#extend` and UTF-16/32 `String#encode`,
   by design for now.
@@ -432,7 +426,7 @@ CSV                         56 of  82 missing  binmode binmode? close close_read
 Shellwords                   0 of   7 missing  
 SecureRandom                 0 of  12 missing  
 Base64                       0 of   6 missing  
-Etc                         11 of  19 missing    | self.: confstr endgrent endpwent getgrent getpwent setgrent setpwent sysconf sysconfdir systmpdir uname
+Etc                          0 of  19 missing  
 Prime                        4 of  73 missing  _dump  | self.: _load instance method_added
 Prime::PseudoPrimeGenerator   0 of   9 missing
 ```
