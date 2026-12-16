@@ -25,7 +25,7 @@ BigDecimal_spec__009	PASS	MSPEC-DONE pass=2 fail=0
 BigDecimal_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 BigDecimal_spec__011	PASS	MSPEC-DONE pass=3 fail=0
 BigDecimal_spec__012	PASS	MSPEC-DONE pass=6 fail=0
-BigDecimal_spec__013	ERROR	rc=1 BigDecimal(..., exception: false) is not supported by Spinel's bigdecimal (ArgumentError)
+BigDecimal_spec__013	PASS	MSPEC-DONE pass=4 fail=0
 BigDecimal_spec__014	PASS	MSPEC-DONE pass=6 fail=0
 BigDecimal_spec__015	PASS	MSPEC-DONE pass=6 fail=0
 BigDecimal_spec__016	PASS	MSPEC-DONE pass=4 fail=0

@@ -50,7 +50,7 @@ each_line_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__009	PASS	MSPEC-DONE pass=1 fail=0
-each_line_spec__010	FAIL	MSPEC-DONE pass=0 fail=1
+each_line_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 each_line_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 each_line_spec__013	PASS	MSPEC-DONE pass=2 fail=0
@@ -70,11 +70,11 @@ each_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 eof_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 eof_spec__002	PASS	MSPEC-DONE pass=3 fail=0
 eof_spec__003	REJECT	unsupported call `instance_method`
-external_encoding_spec__001	ERROR	rc=1 StringIO#set_encoding(EUC-JP): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+external_encoding_spec__001	ERROR	rc=1 /home/tomek/projects/spinel/packages/stringio/stringio.rb:371:in 'StringIO#set_encoding': StringIO#set_encoding(EUC-JP): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
 external_encoding_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
-external_encoding_spec__003	ERROR	rc=1 StringIO#set_encoding(EUC-JP): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
-fcntl_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
-fileno_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+external_encoding_spec__003	ERROR	rc=1 /home/tomek/projects/spinel/packages/stringio/stringio.rb:371:in 'StringIO#set_encoding': StringIO#set_encoding(EUC-JP): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+fcntl_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+fileno_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 flush_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 fsync_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 getbyte_spec__001	PASS	MSPEC-DONE pass=3 fail=0
@@ -118,7 +118,7 @@ gets_spec__020	HARNESS-SKEW	crash
 gets_spec__021	PASS	MSPEC-DONE pass=1 fail=0
 gets_spec__022	HARNESS-SKEW	crash
 gets_spec__023	PASS	MSPEC-DONE pass=2 fail=0
-gets_spec__024	FAIL	MSPEC-DONE pass=1 fail=3
+gets_spec__024	PASS	MSPEC-DONE pass=4 fail=0
 gets_spec__025	PASS	MSPEC-DONE pass=3 fail=0
 gets_spec__026	PASS	MSPEC-DONE pass=3 fail=0
 gets_spec__027	PASS	MSPEC-DONE pass=3 fail=0
@@ -138,10 +138,10 @@ initialize_spec__010	REJECT	Class#allocate on a class whose instances are a nati
 initialize_spec__011	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
 initialize_spec__012	HARNESS-SKEW	crash
 initialize_spec__013	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__014	ERROR	rc=1 StringIO.new's keyword options (mode:, binmode:, ...) are not supported here: pass the mode as the second argument (NotImplementedError)
+initialize_spec__014	PASS	MSPEC-DONE pass=2 fail=0
 initialize_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__016	PASS	MSPEC-DONE pass=1 fail=0
-initialize_spec__017	FAIL	MSPEC-DONE pass=0 fail=1
+initialize_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__018	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__019	FAIL	MSPEC-DONE pass=0 fail=3
 initialize_spec__020	FAIL	MSPEC-DONE pass=0 fail=4
@@ -165,8 +165,8 @@ new_spec__001	HARNESS-SKEW	crash
 open_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 open_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 open_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-open_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
-open_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
+open_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+open_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 open_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
 open_spec__007	FAIL	MSPEC-DONE pass=0 fail=1
 open_spec__008	PASS	MSPEC-DONE pass=24 fail=0
@@ -183,7 +183,7 @@ open_spec__018	PASS	MSPEC-DONE pass=1 fail=0
 open_spec__019	PASS	MSPEC-DONE pass=3 fail=0
 open_spec__020	PASS	MSPEC-DONE pass=1 fail=0
 path_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-pid_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+pid_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 pos_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 pos_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 pos_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -192,20 +192,149 @@ printf_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 printf_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 printf_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 printf_spec__004	PASS	MSPEC-DONE pass=2 fail=0
-printf_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-printf_spec__006	PASS	MSPEC-DONE pass=1 fail=0
-printf_spec__007	PASS	MSPEC-DONE pass=1 fail=0
-printf_spec__008	PASS	MSPEC-DONE pass=2 fail=0
-printf_spec__009	PASS	MSPEC-DONE pass=1 fail=0
-printf_spec__010	PASS	MSPEC-DONE pass=2 fail=0
+printf_spec__005	HARNESS-SKEW	crash
+printf_spec__006	HARNESS-SKEW	crash
+printf_spec__007	PASS	MSPEC-DONE pass=5 fail=0
+printf_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__009	HARNESS-SKEW	crash
+printf_spec__010	HARNESS-SKEW	crash
+printf_spec__011	HARNESS-SKEW	crash
+printf_spec__012	HARNESS-SKEW	crash
+printf_spec__013	HARNESS-SKEW	crash
+printf_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__016	PASS	MSPEC-DONE pass=2 fail=0
+printf_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__019	PASS	MSPEC-DONE pass=2 fail=0
+printf_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__022	PASS	MSPEC-DONE pass=2 fail=0
+printf_spec__023	HARNESS-SKEW	crash
+printf_spec__024	HARNESS-SKEW	crash
+printf_spec__025	HARNESS-SKEW	crash
+printf_spec__026	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__027	HARNESS-SKEW	crash
+printf_spec__028	HARNESS-SKEW	crash
+printf_spec__029	HARNESS-SKEW	crash
+printf_spec__030	HARNESS-SKEW	crash
+printf_spec__031	HARNESS-SKEW	crash
+printf_spec__032	PASS	MSPEC-DONE pass=2 fail=0
+printf_spec__033	PASS	MSPEC-DONE pass=1 fail=0
+printf_spec__034	PASS	MSPEC-DONE pass=3 fail=0
+printf_spec__035	PASS	MSPEC-DONE pass=2 fail=0
+printf_spec__036	PASS	MSPEC-DONE pass=2 fail=0
+printf_spec__037	HARNESS-SKEW	crash
+printf_spec__038	HARNESS-SKEW	crash
+printf_spec__039	HARNESS-SKEW	crash
+printf_spec__040	HARNESS-SKEW	crash
+printf_spec__041	HARNESS-SKEW	crash
+printf_spec__042	HARNESS-SKEW	crash
+printf_spec__043	HARNESS-SKEW	crash
+printf_spec__044	HARNESS-SKEW	crash
+printf_spec__045	HARNESS-SKEW	crash
+printf_spec__046	HARNESS-SKEW	crash
+printf_spec__047	HARNESS-SKEW	crash
+printf_spec__048	HARNESS-SKEW	crash
+printf_spec__049	HARNESS-SKEW	crash
+printf_spec__050	HARNESS-SKEW	crash
+printf_spec__051	HARNESS-SKEW	crash
+printf_spec__052	HARNESS-SKEW	crash
+printf_spec__053	HARNESS-SKEW	crash
+printf_spec__054	HARNESS-SKEW	crash
+printf_spec__055	HARNESS-SKEW	crash
+printf_spec__056	HARNESS-SKEW	crash
+printf_spec__057	HARNESS-SKEW	crash
+printf_spec__058	HARNESS-SKEW	crash
+printf_spec__059	HARNESS-SKEW	crash
+printf_spec__060	HARNESS-SKEW	crash
+printf_spec__061	HARNESS-SKEW	crash
+printf_spec__062	HARNESS-SKEW	crash
+printf_spec__063	HARNESS-SKEW	crash
+printf_spec__064	HARNESS-SKEW	crash
+printf_spec__065	HARNESS-SKEW	crash
+printf_spec__066	HARNESS-SKEW	crash
+printf_spec__067	HARNESS-SKEW	crash
+printf_spec__068	HARNESS-SKEW	crash
+printf_spec__069	HARNESS-SKEW	crash
+printf_spec__070	HARNESS-SKEW	crash
+printf_spec__071	HARNESS-SKEW	crash
+printf_spec__072	HARNESS-SKEW	crash
+printf_spec__073	HARNESS-SKEW	crash
+printf_spec__074	HARNESS-SKEW	crash
+printf_spec__075	HARNESS-SKEW	crash
+printf_spec__076	HARNESS-SKEW	crash
+printf_spec__077	HARNESS-SKEW	crash
+printf_spec__078	HARNESS-SKEW	crash
+printf_spec__079	HARNESS-SKEW	crash
+printf_spec__080	HARNESS-SKEW	crash
+printf_spec__081	HARNESS-SKEW	crash
+printf_spec__082	HARNESS-SKEW	crash
+printf_spec__083	HARNESS-SKEW	crash
+printf_spec__084	HARNESS-SKEW	crash
+printf_spec__085	HARNESS-SKEW	crash
+printf_spec__086	HARNESS-SKEW	crash
+printf_spec__087	HARNESS-SKEW	crash
+printf_spec__088	HARNESS-SKEW	crash
+printf_spec__089	HARNESS-SKEW	crash
+printf_spec__090	HARNESS-SKEW	crash
+printf_spec__091	HARNESS-SKEW	crash
+printf_spec__092	HARNESS-SKEW	crash
+printf_spec__093	HARNESS-SKEW	crash
+printf_spec__094	HARNESS-SKEW	crash
+printf_spec__095	HARNESS-SKEW	crash
+printf_spec__096	HARNESS-SKEW	crash
+printf_spec__097	HARNESS-SKEW	crash
+printf_spec__098	HARNESS-SKEW	crash
+printf_spec__099	HARNESS-SKEW	crash
+printf_spec__100	HARNESS-SKEW	crash
+printf_spec__101	HARNESS-SKEW	crash
+printf_spec__102	HARNESS-SKEW	crash
+printf_spec__103	HARNESS-SKEW	crash
+printf_spec__104	HARNESS-SKEW	crash
+printf_spec__105	HARNESS-SKEW	crash
+printf_spec__106	HARNESS-SKEW	crash
+printf_spec__107	HARNESS-SKEW	crash
+printf_spec__108	HARNESS-SKEW	crash
+printf_spec__109	HARNESS-SKEW	crash
+printf_spec__110	HARNESS-SKEW	crash
+printf_spec__111	HARNESS-SKEW	crash
+printf_spec__112	HARNESS-SKEW	crash
+printf_spec__113	HARNESS-SKEW	crash
+printf_spec__114	HARNESS-SKEW	crash
+printf_spec__115	HARNESS-SKEW	crash
+printf_spec__116	HARNESS-SKEW	crash
+printf_spec__117	HARNESS-SKEW	crash
+printf_spec__118	HARNESS-SKEW	crash
+printf_spec__119	HARNESS-SKEW	crash
+printf_spec__120	HARNESS-SKEW	crash
+printf_spec__121	HARNESS-SKEW	crash
+printf_spec__122	HARNESS-SKEW	crash
+printf_spec__123	HARNESS-SKEW	crash
+printf_spec__124	HARNESS-SKEW	crash
+printf_spec__125	HARNESS-SKEW	crash
+printf_spec__126	HARNESS-SKEW	crash
+printf_spec__127	HARNESS-SKEW	crash
+printf_spec__128	HARNESS-SKEW	crash
+printf_spec__129	HARNESS-SKEW	crash
+printf_spec__130	HARNESS-SKEW	crash
+printf_spec__131	HARNESS-SKEW	crash
+printf_spec__132	HARNESS-SKEW	crash
+printf_spec__133	HARNESS-SKEW	crash
+printf_spec__134	HARNESS-SKEW	crash
+printf_spec__135	HARNESS-SKEW	crash
+printf_spec__136	HARNESS-SKEW	crash
+printf_spec__137	HARNESS-SKEW	crash
+printf_spec__138	HARNESS-SKEW	crash
+printf_spec__139	HARNESS-SKEW	crash
 print_spec__001	FAIL	MSPEC-DONE pass=1 fail=1
 print_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 print_spec__003	HARNESS-SKEW	crash
 print_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 print_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-print_spec__006	REJECT	unsupported global variable read
+print_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
 print_spec__007	PASS	MSPEC-DONE pass=2 fail=0
-print_spec__008	REJECT	unsupported global variable read
+print_spec__008	FAIL	MSPEC-DONE pass=0 fail=1
 print_spec__009	PASS	MSPEC-DONE pass=2 fail=0
 print_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 print_spec__011	PASS	MSPEC-DONE pass=2 fail=0
@@ -222,12 +351,12 @@ putc_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 putc_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 puts_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 puts_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-puts_spec__003	ERROR	rc=1 stack level too deep (SystemStackError)
-puts_spec__004	REJECT	unsupported global variable read
+puts_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+puts_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 puts_spec__005	HARNESS-SKEW	crash
 puts_spec__006	HARNESS-SKEW	crash
 puts_spec__007	HARNESS-SKEW	crash
-puts_spec__008	REJECT	unsupported global variable read
+puts_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 puts_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 puts_spec__010	HARNESS-SKEW	crash
 puts_spec__011	HARNESS-SKEW	crash
@@ -235,7 +364,7 @@ puts_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 puts_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 puts_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 puts_spec__015	PASS	MSPEC-DONE pass=1 fail=0
-puts_spec__016	REJECT	unsupported global variable read
+puts_spec__016	PASS	MSPEC-DONE pass=1 fail=0
 puts_spec__017	PASS	MSPEC-DONE pass=2 fail=0
 puts_spec__018	PASS	MSPEC-DONE pass=1 fail=0
 puts_spec__019	PASS	MSPEC-DONE pass=2 fail=0
@@ -271,7 +400,7 @@ readline_spec__020	HARNESS-SKEW	crash
 readline_spec__021	PASS	MSPEC-DONE pass=1 fail=0
 readline_spec__022	HARNESS-SKEW	crash
 readline_spec__023	PASS	MSPEC-DONE pass=1 fail=0
-readline_spec__024	ERROR	rc=1 MSPEC-FAIL: expected "example\nfor ", got "for StringIO#gets"
+readline_spec__024	PASS	MSPEC-DONE pass=4 fail=0
 readline_spec__025	PASS	MSPEC-DONE pass=3 fail=0
 readline_spec__026	PASS	MSPEC-DONE pass=3 fail=0
 readline_spec__027	PASS	MSPEC-DONE pass=3 fail=0
@@ -285,7 +414,7 @@ readlines_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 readlines_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 readlines_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 readlines_spec__007	HARNESS-SKEW	crash
-readlines_spec__008	FAIL	MSPEC-DONE pass=0 fail=1
+readlines_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 readlines_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 readlines_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 readlines_spec__011	PASS	MSPEC-DONE pass=1 fail=0
@@ -327,7 +456,7 @@ readpartial_spec__007	PASS	MSPEC-DONE pass=2 fail=0
 readpartial_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 readpartial_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 readpartial_spec__010	PASS	MSPEC-DONE pass=1 fail=0
-readpartial_spec__011	FAIL	MSPEC-DONE pass=0 fail=1
+readpartial_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 readpartial_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 readpartial_spec__013	FAIL	MSPEC-DONE pass=0 fail=1
 read_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -391,10 +520,10 @@ seek_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 seek_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 seek_spec__003	PASS	MSPEC-DONE pass=2 fail=0
 seek_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-seek_spec__005	FAIL	MSPEC-DONE pass=0 fail=4
+seek_spec__005	PASS	MSPEC-DONE pass=4 fail=0
 seek_spec__006	HARNESS-SKEW	crash
 seek_spec__007	PASS	MSPEC-DONE pass=1 fail=0
-seek_spec__008	FAIL	MSPEC-DONE pass=0 fail=1
+seek_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 set_encoding_by_bom_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 set_encoding_by_bom_spec__002	PASS	MSPEC-DONE pass=6 fail=0
 set_encoding_by_bom_spec__003	PASS	MSPEC-DONE pass=6 fail=0
@@ -461,8 +590,8 @@ syswrite_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__008	PASS	MSPEC-DONE pass=3 fail=0
-syswrite_spec__009	ERROR	rc=1 StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
-syswrite_spec__010	ERROR	rc=1 StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+syswrite_spec__009	ERROR	rc=1 /home/tomek/projects/spinel/packages/stringio/stringio.rb:371:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+syswrite_spec__010	ERROR	rc=1 /home/tomek/projects/spinel/packages/stringio/stringio.rb:371:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
 syswrite_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 syswrite_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 syswrite_spec__013	PASS	MSPEC-DONE pass=1 fail=0
@@ -501,8 +630,8 @@ write_nonblock_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__008	PASS	MSPEC-DONE pass=3 fail=0
-write_nonblock_spec__009	ERROR	rc=1 StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
-write_nonblock_spec__010	ERROR	rc=1 StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+write_nonblock_spec__009	ERROR	rc=1 /home/tomek/projects/spinel/packages/stringio/stringio.rb:371:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+write_nonblock_spec__010	ERROR	rc=1 /home/tomek/projects/spinel/packages/stringio/stringio.rb:371:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
 write_nonblock_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 write_nonblock_spec__013	PASS	MSPEC-DONE pass=2 fail=0
@@ -515,8 +644,8 @@ write_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 write_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 write_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 write_spec__008	PASS	MSPEC-DONE pass=3 fail=0
-write_spec__009	ERROR	rc=1 StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
-write_spec__010	ERROR	rc=1 StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+write_spec__009	ERROR	rc=1 /home/tomek/projects/spinel/packages/stringio/stringio.rb:371:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+write_spec__010	ERROR	rc=1 /home/tomek/projects/spinel/packages/stringio/stringio.rb:371:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
 write_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 write_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 write_spec__013	PASS	MSPEC-DONE pass=1 fail=0

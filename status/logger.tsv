@@ -1,55 +1,55 @@
 device-close_spec__001	HARNESS-SKEW	crash
-device-new_spec__001	HARNESS-SKEW	crash
-device-new_spec__002	HARNESS-SKEW	crash
-device-new_spec__003	HARNESS-SKEW	crash
-device-new_spec__004	HARNESS-SKEW	crash
-device-write_spec__001	HARNESS-SKEW	crash
-device-write_spec__002	HARNESS-SKEW	crash
+device-new_spec__001	ERROR	rc=1 uninitialized constant Logger::LogDevice (NameError)
+device-new_spec__002	ERROR	rc=1 uninitialized constant Logger::LogDevice (NameError)
+device-new_spec__003	ERROR	rc=1 uninitialized constant Logger::LogDevice (NameError)
+device-new_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
+device-write_spec__001	ERROR	rc=1 uninitialized constant Logger::LogDevice (NameError)
+device-write_spec__002	ERROR	rc=1 uninitialized constant Logger::LogDevice (NameError)
 device-write_spec__003	HARNESS-SKEW	crash
-logger-add_spec__001	HARNESS-SKEW	crash
-logger-add_spec__002	HARNESS-SKEW	crash
-logger-add_spec__003	HARNESS-SKEW	crash
-logger-add_spec__004	HARNESS-SKEW	crash
-logger-add_spec__005	HARNESS-SKEW	crash
-logger-add_spec__006	HARNESS-SKEW	crash
-logger-add_spec__007	HARNESS-SKEW	crash
+logger-add_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+logger-add_spec__002	PASS	MSPEC-DONE pass=5 fail=0
+logger-add_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+logger-add_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+logger-add_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+logger-add_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+logger-add_spec__007	PASS	MSPEC-DONE pass=2 fail=0
 logger-close_spec__001	HARNESS-SKEW	crash
-logger-datetime_format_spec__001	HARNESS-SKEW	crash
-logger-datetime_format_spec__002	HARNESS-SKEW	crash
-logger-datetime_format_spec__003	HARNESS-SKEW	crash
-logger-datetime_format_spec__004	HARNESS-SKEW	crash
-logger-debug_spec__001	HARNESS-SKEW	crash
-logger-debug_spec__002	HARNESS-SKEW	crash
-logger-debug_spec__003	HARNESS-SKEW	crash
-logger-debug_spec__004	HARNESS-SKEW	crash
-logger-error_spec__001	HARNESS-SKEW	crash
-logger-error_spec__002	HARNESS-SKEW	crash
-logger-error_spec__003	HARNESS-SKEW	crash
-logger-error_spec__004	HARNESS-SKEW	crash
-logger-fatal_spec__001	HARNESS-SKEW	crash
-logger-fatal_spec__002	HARNESS-SKEW	crash
-logger-fatal_spec__003	HARNESS-SKEW	crash
-logger-fatal_spec__004	HARNESS-SKEW	crash
-logger-info_spec__001	HARNESS-SKEW	crash
-logger-info_spec__002	HARNESS-SKEW	crash
-logger-info_spec__003	HARNESS-SKEW	crash
-logger-info_spec__004	HARNESS-SKEW	crash
+logger-datetime_format_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+logger-datetime_format_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+logger-datetime_format_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+logger-datetime_format_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+logger-debug_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+logger-debug_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+logger-debug_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+logger-debug_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+logger-error_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+logger-error_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+logger-error_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+logger-error_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+logger-fatal_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+logger-fatal_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+logger-fatal_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+logger-fatal_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+logger-info_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+logger-info_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+logger-info_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+logger-info_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 logger-new_spec__001	HARNESS-SKEW	crash
-logger-new_spec__002	HARNESS-SKEW	crash
-logger-new_spec__003	HARNESS-SKEW	crash
-logger-new_spec__004	HARNESS-SKEW	crash
-logger-new_spec__005	HARNESS-SKEW	crash
-logger-new_spec__006	HARNESS-SKEW	crash
-logger-new_spec__007	HARNESS-SKEW	crash
-logger-new_spec__008	HARNESS-SKEW	crash
-logger-new_spec__009	HARNESS-SKEW	crash
-logger-new_spec__010	HARNESS-SKEW	crash
+logger-new_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+logger-new_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+logger-new_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+logger-new_spec__005	ERROR	rc=1 MSPEC-FAIL: expected true, got false
+logger-new_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+logger-new_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+logger-new_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+logger-new_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+logger-new_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 logger-new_spec__011	HARNESS-SKEW	crash
-logger-unknown_spec__001	HARNESS-SKEW	crash
-logger-unknown_spec__002	HARNESS-SKEW	crash
-logger-unknown_spec__003	HARNESS-SKEW	crash
-logger-warn_spec__001	HARNESS-SKEW	crash
-logger-warn_spec__002	HARNESS-SKEW	crash
-logger-warn_spec__003	HARNESS-SKEW	crash
-logger-warn_spec__004	HARNESS-SKEW	crash
+logger-unknown_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+logger-unknown_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+logger-unknown_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+logger-warn_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+logger-warn_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+logger-warn_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+logger-warn_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 severity_spec__001	PASS	MSPEC-DONE pass=6 fail=0

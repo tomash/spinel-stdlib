@@ -11,7 +11,7 @@
 # package's Ruby files. A name missing here can still be answered by the
 # compiler (an intrinsic, like most of JSON) -- the measured scoreboard is
 # the authority; this is the to-do list it starts from.
-SP = File.expand_path("../vendor/spinel/packages", __dir__)
+SP = File.join(ENV["SPINEL_DIR"] || File.expand_path("../vendor/spinel", __dir__), "packages")
 OURS = File.expand_path("../packages", __dir__)
 
 TARGETS = {

@@ -1,0 +1,6 @@
+get_addresses_spec__001	HARNESS-SKEW	crash
+get_address_spec__001	HARNESS-SKEW	crash
+get_address_spec__002	ERROR	rc=1 wrong number of arguments (given 1, expected 0) (ArgumentError)
+get_name_spec__001	HARNESS-SKEW	crash
+get_name_spec__002	ERROR	rc=1 wrong number of arguments (given 1, expected 0) (ArgumentError)
+get_names_spec__001	HARNESS-SKEW	crash

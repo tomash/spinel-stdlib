@@ -1,0 +1,173 @@
+cipher_spec__001	REJECT	unsupported call `const_defined?`
+digest-append_spec__001	HARNESS-SKEW	crash
+digest-append_spec__002	HARNESS-SKEW	crash
+digest-append_spec__003	HARNESS-SKEW	crash
+digest-append_spec__004	HARNESS-SKEW	crash
+digest-append_spec__005	HARNESS-SKEW	crash
+digest-append_spec__006	HARNESS-SKEW	crash
+digest-append_spec__007	HARNESS-SKEW	crash
+digest-append_spec__008	HARNESS-SKEW	crash
+digest-append_spec__009	HARNESS-SKEW	crash
+digest-append_spec__010	HARNESS-SKEW	crash
+digest-append_spec__011	HARNESS-SKEW	crash
+digest-append_spec__012	HARNESS-SKEW	crash
+digest-append_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+digest-append_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+digest-append_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+digest-append_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+digest-block_length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+digest-block_length_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+digest-block_length_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+digest-block_length_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+digest-block_length_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+digest-block_length_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+digest-block_length_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+digest-block_length_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_length_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_length_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_length_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_length_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_length_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_length_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_length_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+digest-digest_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
+digest-initialize_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
+digest-initialize_spec__007	ERROR	rc=1 unsupported digest algorithm: DA39A3EE5E6B4B0D3255BFEF95601890AFD80709: unsupported (Global default library context, Algorithm (DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 : 0), Properties (<null>)) (Ope
+digest-initialize_spec__008	ERROR	rc=1 unsupported digest algorithm: E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855: unsupported (Global default library context, Algorithm (E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934C
+digest-initialize_spec__009	ERROR	rc=1 unsupported digest algorithm: 38B060A751AC96384CD9327EB1B1E36A21FDB71114BE07434C0CC7BF63F6E1DA274EDEBFE76F65FBD51AD2F14898B95B: unsupported (Global default library context, Algorithm (38B060A751AC9638
+digest-initialize_spec__010	ERROR	rc=1 unsupported digest algorithm: CF83E1357EEFB8BDF1542850D66D8007D620E4050B5715DC83F4A921D36CE9CE47D0D13C5D85F2B0FF8318D2877EEC2F63B931BD47417A81A538327AF927DA3E: unsupported (Global default library cont
+digest-initialize_spec__011	ERROR	rc=1 unsupported digest algorithm: 5821AD62D31DEACC617C71E42BFECFF15639D4E3: unsupported (Global default library context, Algorithm (5821AD62D31DEACC617C71E42BFECFF15639D4E3 : 0), Properties (<null>)) (Ope
+digest-initialize_spec__012	FAIL	MSPEC-DONE pass=0 fail=1
+digest-initialize_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__022	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__023	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__024	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__025	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__026	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__027	PASS	MSPEC-DONE pass=1 fail=0
+digest-initialize_spec__028	PASS	MSPEC-DONE pass=1 fail=0
+digest-name_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+digest-name_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+digest-name_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+digest-reset_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+digest-reset_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+digest-reset_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+digest-reset_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+digest-update_spec__001	HARNESS-SKEW	crash
+digest-update_spec__002	HARNESS-SKEW	crash
+digest-update_spec__003	HARNESS-SKEW	crash
+digest-update_spec__004	HARNESS-SKEW	crash
+digest-update_spec__005	HARNESS-SKEW	crash
+digest-update_spec__006	HARNESS-SKEW	crash
+digest-update_spec__007	HARNESS-SKEW	crash
+digest-update_spec__008	HARNESS-SKEW	crash
+digest-update_spec__009	HARNESS-SKEW	crash
+digest-update_spec__010	HARNESS-SKEW	crash
+digest-update_spec__011	HARNESS-SKEW	crash
+digest-update_spec__012	HARNESS-SKEW	crash
+digest-update_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+digest-update_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+digest-update_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+digest-update_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+fixed_length_secure_compare_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+fixed_length_secure_compare_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+fixed_length_secure_compare_spec__003	HARNESS-SKEW	crash
+fixed_length_secure_compare_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+fixed_length_secure_compare_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+hmac-digest_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+hmac-hexdigest_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+kdf-pbkdf2_hmac_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__003	HARNESS-SKEW	crash
+kdf-pbkdf2_hmac_spec__004	HARNESS-SKEW	crash
+kdf-pbkdf2_hmac_spec__005	HARNESS-SKEW	crash
+kdf-pbkdf2_hmac_spec__006	HARNESS-SKEW	crash
+kdf-pbkdf2_hmac_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__012	ERROR	rc=1 /home/tomek/projects/spinel/packages/openssl/openssl/kdf.rb:50:in 'OpenSSL::KDF.pbkdf2_hmac': unsupported digest algorithm: sha512 (OpenSSL::Digest::DigestError)
+kdf-pbkdf2_hmac_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__014	FAIL	MSPEC-DONE pass=0 fail=1
+kdf-pbkdf2_hmac_spec__015	FAIL	MSPEC-DONE pass=0 fail=1
+kdf-pbkdf2_hmac_spec__016	FAIL	MSPEC-DONE pass=0 fail=1
+kdf-pbkdf2_hmac_spec__017	FAIL	MSPEC-DONE pass=0 fail=1
+kdf-pbkdf2_hmac_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__019	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+kdf-pbkdf2_hmac_spec__020	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+kdf-pbkdf2_hmac_spec__021	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+kdf-pbkdf2_hmac_spec__022	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+kdf-pbkdf2_hmac_spec__023	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__024	HARNESS-SKEW	crash
+kdf-scrypt_spec__001	HARNESS-SKEW	crash
+kdf-scrypt_spec__002	HARNESS-SKEW	crash
+kdf-scrypt_spec__003	HARNESS-SKEW	crash
+kdf-scrypt_spec__004	HARNESS-SKEW	crash
+kdf-scrypt_spec__005	HARNESS-SKEW	crash
+kdf-scrypt_spec__006	HARNESS-SKEW	crash
+kdf-scrypt_spec__007	HARNESS-SKEW	crash
+kdf-scrypt_spec__008	HARNESS-SKEW	crash
+kdf-scrypt_spec__009	HARNESS-SKEW	crash
+kdf-scrypt_spec__010	HARNESS-SKEW	crash
+kdf-scrypt_spec__011	HARNESS-SKEW	crash
+kdf-scrypt_spec__012	HARNESS-SKEW	crash
+kdf-scrypt_spec__013	HARNESS-SKEW	crash
+kdf-scrypt_spec__014	HARNESS-SKEW	crash
+kdf-scrypt_spec__015	HARNESS-SKEW	crash
+kdf-scrypt_spec__016	HARNESS-SKEW	crash
+kdf-scrypt_spec__017	HARNESS-SKEW	crash
+kdf-scrypt_spec__018	HARNESS-SKEW	crash
+kdf-scrypt_spec__019	HARNESS-SKEW	crash
+kdf-scrypt_spec__020	HARNESS-SKEW	crash
+kdf-scrypt_spec__021	HARNESS-SKEW	crash
+kdf-scrypt_spec__022	HARNESS-SKEW	crash
+kdf-scrypt_spec__023	HARNESS-SKEW	crash
+kdf-scrypt_spec__024	HARNESS-SKEW	crash
+kdf-scrypt_spec__025	HARNESS-SKEW	crash
+kdf-scrypt_spec__026	HARNESS-SKEW	crash
+kdf-scrypt_spec__027	HARNESS-SKEW	crash
+kdf-scrypt_spec__028	HARNESS-SKEW	crash
+kdf-scrypt_spec__029	HARNESS-SKEW	crash
+random-pseudo_bytes_spec__001	HARNESS-SKEW	crash
+random-pseudo_bytes_spec__002	HARNESS-SKEW	crash
+random-pseudo_bytes_spec__003	HARNESS-SKEW	crash
+random-random_bytes_spec__001	PASS	MSPEC-DONE pass=128 fail=0
+random-random_bytes_spec__002	PASS	MSPEC-DONE pass=256 fail=0
+random-random_bytes_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+secure_compare_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+secure_compare_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+secure_compare_spec__003	HARNESS-SKEW	crash
+secure_compare_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+x509-name-parse_spec__001	PASS	MSPEC-DONE pass=10 fail=0
+x509-name-parse_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+x509-name-parse_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+x509-name-parse_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+x509-store-verify_spec__001	ERROR	rc=1 /home/tomek/projects/spinel/packages/openssl/openssl.rb:66:in 'OpenSSL.comparison_string': no implicit conversion of Integer into String (TypeError)
+x509-store-verify_spec__002	ERROR	rc=1 /home/tomek/projects/spinel/packages/openssl/openssl.rb:66:in 'OpenSSL.comparison_string': no implicit conversion of Integer into String (TypeError)
+x509-store-verify_spec__003	ERROR	rc=1 /home/tomek/projects/spinel/packages/openssl/openssl.rb:66:in 'OpenSSL.comparison_string': no implicit conversion of Integer into String (TypeError)

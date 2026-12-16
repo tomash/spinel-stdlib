@@ -1,0 +1,10 @@
+dir-mktmpdir_spec__001	HARNESS-SKEW	crash
+dir-mktmpdir_spec__002	HARNESS-SKEW	crash
+dir-mktmpdir_spec__003	HARNESS-SKEW	crash
+dir-mktmpdir_spec__004	HARNESS-SKEW	crash
+dir-mktmpdir_spec__005	HARNESS-SKEW	crash
+dir-mktmpdir_spec__006	HARNESS-SKEW	crash
+dir-mktmpdir_spec__007	HARNESS-SKEW	crash
+dir-mktmpdir_spec__008	HARNESS-SKEW	crash
+dir-mktmpdir_spec__009	PASS	MSPEC-DONE pass=3 fail=0
+dir-tmpdir_spec__001	PASS	MSPEC-DONE pass=2 fail=0

@@ -20,8 +20,8 @@ create_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 create_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 create_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 create_spec__014	PASS	MSPEC-DONE pass=1 fail=0
-create_spec__015	FAIL	MSPEC-DONE pass=2 fail=1
-create_spec__016	FAIL	MSPEC-DONE pass=3 fail=1
+create_spec__015	PASS	MSPEC-DONE pass=3 fail=0
+create_spec__016	PASS	MSPEC-DONE pass=4 fail=0
 create_spec__017	PASS	MSPEC-DONE pass=3 fail=0
 create_spec__018	FAIL	MSPEC-DONE pass=1 fail=1
 delete_spec__001	PASS	MSPEC-DONE pass=1 fail=0

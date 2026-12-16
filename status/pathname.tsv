@@ -4,10 +4,10 @@ absolute_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 absolute_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 case_compare_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 divide_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
-empty_spec__001	HARNESS-SKEW	crash
-empty_spec__002	HARNESS-SKEW	crash
-empty_spec__003	HARNESS-SKEW	crash
-empty_spec__004	HARNESS-SKEW	crash
+empty_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+empty_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+empty_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+empty_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 equal_value_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 equal_value_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 glob_spec__001	HARNESS-SKEW	crash
@@ -41,7 +41,7 @@ new_spec__004	HARNESS-SKEW	crash
 parent_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 parent_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 parent_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-pathname_spec__001	ERROR	rc=1 spinel: Module#private_instance_methods is not supported (NotImplementedError)
+pathname_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 pathname_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 pathname_spec__003	ERROR	rc=1 spinel: Kernel#public_methods is not supported (NotImplementedError)
 plus_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -67,5 +67,5 @@ root_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 root_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 root_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 root_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-sub_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-sub_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+sub_spec__001	REJECT	error: incompatible type for argument 2 of ‘sp_String_append_bin’
+sub_spec__002	REJECT	error: incompatible type for argument 2 of ‘sp_String_append_bin’

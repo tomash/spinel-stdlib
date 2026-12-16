@@ -36,7 +36,7 @@ random_number_spec__007	PASS	MSPEC-DONE pass=192 fail=0
 random_number_spec__008	PASS	MSPEC-DONE pass=192 fail=0
 random_number_spec__009	REJECT	cannot be built
 random_number_spec__010	PASS	MSPEC-DONE pass=192 fail=0
-random_number_spec__011	ERROR	rc=1 /home/tomek/worktrees/spinel-srnum/packages/securerandom/securerandom.rb:285:in 'SecureRandom.random_int': SecureRandom.random_number answers a Float for an Integer bound below 1, which is not modelle
+random_number_spec__011	ERROR	rc=1 /home/tomek/projects/spinel/packages/securerandom/securerandom.rb:285:in 'SecureRandom.random_int': SecureRandom.random_number answers a Float for an Integer bound below 1, which is not modelled (NotI
 random_number_spec__012	PASS	MSPEC-DONE pass=3 fail=0
 random_number_spec__013	PASS	MSPEC-DONE pass=256 fail=0
 random_number_spec__014	PASS	MSPEC-DONE pass=1 fail=0

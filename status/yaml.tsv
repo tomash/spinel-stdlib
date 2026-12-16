@@ -1,0 +1,66 @@
+dump_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+dump_spec__002	HARNESS-SKEW	crash
+dump_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+dump_spec__004	HARNESS-SKEW	crash
+dump_spec__005	HARNESS-SKEW	crash
+dump_spec__006	HARNESS-SKEW	crash
+dump_spec__007	HARNESS-SKEW	crash
+dump_spec__008	HARNESS-SKEW	crash
+dump_stream_spec__001	HARNESS-SKEW	crash
+load_file_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+load_spec__001	HARNESS-SKEW	crash
+load_spec__002	PASS	MSPEC-DONE pass=13 fail=0
+load_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+load_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+load_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+load_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+load_spec__007	PASS	MSPEC-DONE pass=3 fail=0
+load_spec__008	PASS	MSPEC-DONE pass=3 fail=0
+load_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+load_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+load_spec__011	HARNESS-SKEW	crash
+load_spec__012	HARNESS-SKEW	crash
+load_spec__013	HARNESS-SKEW	crash
+load_spec__014	HARNESS-SKEW	crash
+load_spec__015	HARNESS-SKEW	crash
+load_stream_spec__001	HARNESS-SKEW	crash
+load_stream_spec__002	HARNESS-SKEW	crash
+parse_file_spec__001	HARNESS-SKEW	crash
+parse_spec__001	REJECT	undefined method 'parse' for a Class
+parse_spec__002	REJECT	undefined method 'parse' for a Class
+to_yaml_spec__001	HARNESS-SKEW	crash
+to_yaml_spec__002	HARNESS-SKEW	crash
+to_yaml_spec__003	HARNESS-SKEW	crash
+to_yaml_spec__004	HARNESS-SKEW	crash
+to_yaml_spec__005	HARNESS-SKEW	crash
+to_yaml_spec__006	HARNESS-SKEW	crash
+to_yaml_spec__007	HARNESS-SKEW	crash
+to_yaml_spec__008	HARNESS-SKEW	crash
+to_yaml_spec__009	HARNESS-SKEW	crash
+to_yaml_spec__010	HARNESS-SKEW	crash
+to_yaml_spec__011	HARNESS-SKEW	crash
+to_yaml_spec__012	HARNESS-SKEW	crash
+to_yaml_spec__013	HARNESS-SKEW	crash
+to_yaml_spec__014	HARNESS-SKEW	crash
+to_yaml_spec__015	HARNESS-SKEW	crash
+to_yaml_spec__016	HARNESS-SKEW	crash
+to_yaml_spec__017	HARNESS-SKEW	crash
+to_yaml_spec__018	HARNESS-SKEW	crash
+to_yaml_spec__019	ERROR	rc=1 /home/tomek/projects/spinel/packages/psych/psych.rb:1467:in 'Psych::SpEmitter#scalar_node': Psych.dump of a Range is not supported in Spinel's psych (NotImplementedError)
+to_yaml_spec__020	HARNESS-SKEW	crash
+to_yaml_spec__021	HARNESS-SKEW	crash
+unsafe_load_spec__001	HARNESS-SKEW	crash
+unsafe_load_spec__002	HARNESS-SKEW	crash
+unsafe_load_spec__003	HARNESS-SKEW	crash
+unsafe_load_spec__004	HARNESS-SKEW	crash
+unsafe_load_spec__005	HARNESS-SKEW	crash
+unsafe_load_spec__006	HARNESS-SKEW	crash
+unsafe_load_spec__007	HARNESS-SKEW	crash
+unsafe_load_spec__008	HARNESS-SKEW	crash
+unsafe_load_spec__009	HARNESS-SKEW	crash
+unsafe_load_spec__010	HARNESS-SKEW	crash
+unsafe_load_spec__011	HARNESS-SKEW	crash
+unsafe_load_spec__012	HARNESS-SKEW	crash
+unsafe_load_spec__013	HARNESS-SKEW	crash
+unsafe_load_spec__014	HARNESS-SKEW	crash
+unsafe_load_spec__015	HARNESS-SKEW	crash

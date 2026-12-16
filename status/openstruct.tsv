@@ -1,5 +1,5 @@
-delete_field_spec__001	REJECT	unsupported call `delete_field`
-delete_field_spec__002	REJECT	unsupported call `delete_field`
+delete_field_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+delete_field_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 element_reference_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 element_set_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 equal_value_spec__001	PASS	MSPEC-DONE pass=4 fail=0

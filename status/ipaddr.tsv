@@ -1,29 +1,29 @@
-hton_spec__001	ERROR	rc=1 integer overflow in << (RangeError)
-hton_spec__002	ERROR	rc=1 integer overflow in << (RangeError)
+hton_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+hton_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 ipv4_conversion_spec__001	PASS	MSPEC-DONE pass=9 fail=0
 ipv4_conversion_spec__002	PASS	MSPEC-DONE pass=9 fail=0
-new_spec__001	FAIL	MSPEC-DONE pass=0 fail=3
+new_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 new_spec__002	PASS	MSPEC-DONE pass=3 fail=0
-new_spec__003	ERROR	rc=1 integer overflow in << (RangeError)
-new_spec__004	ERROR	rc=1 integer overflow in << (RangeError)
-new_spec__005	ERROR	rc=1 integer overflow in << (RangeError)
+new_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+new_spec__004	PASS	MSPEC-DONE pass=6 fail=0
+new_spec__005	PASS	MSPEC-DONE pass=3 fail=0
 new_spec__006	PASS	MSPEC-DONE pass=3 fail=0
 new_spec__007	PASS	MSPEC-DONE pass=5 fail=0
 new_spec__008	PASS	MSPEC-DONE pass=4 fail=0
 new_spec__009	PASS	MSPEC-DONE pass=3 fail=0
 new_spec__010	PASS	MSPEC-DONE pass=3 fail=0
 new_spec__011	PASS	MSPEC-DONE pass=4 fail=0
-operator_spec__001	ERROR	rc=1 integer overflow in << (RangeError)
-operator_spec__002	ERROR	rc=1 integer overflow in << (RangeError)
-operator_spec__003	ERROR	rc=1 integer overflow in << (RangeError)
-operator_spec__004	ERROR	rc=1 integer overflow in << (RangeError)
-operator_spec__005	ERROR	rc=1 integer overflow in << (RangeError)
-operator_spec__006	ERROR	rc=1 integer overflow in << (RangeError)
-operator_spec__007	ERROR	rc=1 integer overflow in << (RangeError)
-operator_spec__008	ERROR	rc=1 integer overflow in << (RangeError)
-operator_spec__009	ERROR	rc=1 integer overflow in << (RangeError)
-reverse_spec__001	ERROR	rc=1 integer overflow in << (RangeError)
-reverse_spec__002	ERROR	rc=1 integer overflow in << (RangeError)
-reverse_spec__003	ERROR	rc=1 integer overflow in << (RangeError)
-to_s_spec__001	ERROR	rc=1 integer overflow in << (RangeError)
-to_s_spec__002	ERROR	rc=1 integer overflow in << (RangeError)
+operator_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+operator_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+operator_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+operator_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+operator_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+operator_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+operator_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+operator_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+operator_spec__009	PASS	MSPEC-DONE pass=8 fail=0
+reverse_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+reverse_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+reverse_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+to_s_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+to_s_spec__002	PASS	MSPEC-DONE pass=1 fail=0

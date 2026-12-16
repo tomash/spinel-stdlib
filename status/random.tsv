@@ -1,0 +1,8 @@
+formatter-alphanumeric_spec__001	HARNESS-SKEW	crash
+formatter-alphanumeric_spec__002	HARNESS-SKEW	crash
+formatter-alphanumeric_spec__003	HARNESS-SKEW	crash
+formatter-alphanumeric_spec__004	HARNESS-SKEW	crash
+formatter-alphanumeric_spec__005	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+formatter-alphanumeric_spec__006	HARNESS-SKEW	crash
+formatter-alphanumeric_spec__007	HARNESS-SKEW	crash
+formatter-alphanumeric_spec__008	HARNESS-SKEW	crash

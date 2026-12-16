@@ -1,0 +1,12 @@
+enter_spec__001	PASS	MSPEC-DONE pass=20 fail=0
+exit_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+mon_initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+new_cond_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+new_cond_spec__002	PASS	MSPEC-DONE pass=10 fail=0
+new_cond_spec__003	PASS	MSPEC-DONE pass=10 fail=0
+new_cond_spec__004	PASS	MSPEC-DONE pass=10 fail=0
+synchronize_spec__001	PASS	MSPEC-DONE pass=20 fail=0
+synchronize_spec__002	REJECT	unsupported call `synchronize`
+synchronize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+try_enter_spec__001	PASS	MSPEC-DONE pass=10 fail=0
+try_enter_spec__002	PASS	MSPEC-DONE pass=20 fail=0

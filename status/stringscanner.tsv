@@ -67,7 +67,7 @@ exist_spec__012	HARNESS-SKEW	crash
 exist_spec__013	HARNESS-SKEW	crash
 exist_spec__014	HARNESS-SKEW	crash
 exist_spec__015	HARNESS-SKEW	crash
-fixed_anchor_spec__001	FAIL	MSPEC-DONE pass=1 fail=1
+fixed_anchor_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 fixed_anchor_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 get_byte_spec__001	PASS	MSPEC-DONE pass=5 fail=0
 get_byte_spec__002	PASS	MSPEC-DONE pass=2 fail=0
@@ -90,7 +90,7 @@ getch_spec__010	HARNESS-SKEW	crash
 initialize_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 initialize_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 initialize_spec__003	HARNESS-SKEW	crash
-initialize_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
+initialize_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 inspect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 inspect_spec__002	PASS	MSPEC-DONE pass=3 fail=0
 matched_size_spec__001	PASS	MSPEC-DONE pass=3 fail=0
@@ -195,8 +195,8 @@ scan_spec__010	HARNESS-SKEW	MSPEC-DONE pass=2 fail=1
 scan_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 scan_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 scan_spec__013	PASS	MSPEC-DONE pass=4 fail=0
-scan_spec__014	FAIL	MSPEC-DONE pass=2 fail=1
-scan_spec__015	FAIL	MSPEC-DONE pass=1 fail=1
+scan_spec__014	PASS	MSPEC-DONE pass=3 fail=0
+scan_spec__015	PASS	MSPEC-DONE pass=2 fail=0
 scan_until_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 scan_until_spec__002	PASS	MSPEC-DONE pass=3 fail=0
 scan_until_spec__003	PASS	MSPEC-DONE pass=1 fail=0

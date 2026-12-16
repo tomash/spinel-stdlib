@@ -1,0 +1,177 @@
+add_spec__001	ERROR	rc=1 Rational out of sp_int range (RangeError)
+deconstruct_keys_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+deconstruct_keys_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+deconstruct_keys_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+deconstruct_keys_spec__004	FAIL	MSPEC-DONE pass=0 fail=4
+deconstruct_keys_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+deconstruct_keys_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+deconstruct_keys_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+hour_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+hour_spec__002	HARNESS-SKEW	crash
+hour_spec__003	HARNESS-SKEW	crash
+hour_spec__004	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+hour_spec__005	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+hour_spec__006	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+hour_spec__007	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+hour_spec__008	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+hour_spec__009	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+hour_spec__010	HARNESS-SKEW	crash
+iso8601_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+min_spec__001	REJECT	unsupported call `instance_method`
+minute_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+minute_spec__002	HARNESS-SKEW	crash
+minute_spec__003	HARNESS-SKEW	crash
+minute_spec__004	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+minute_spec__005	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+minute_spec__006	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+minute_spec__007	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+minute_spec__008	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+minute_spec__009	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+new_spec__001	PASS	MSPEC-DONE pass=8 fail=0
+new_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+new_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+new_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+new_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+new_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+new_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+new_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+new_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+new_spec__010	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+now_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+now_spec__002	HARNESS-SKEW	crash
+now_spec__003	HARNESS-SKEW	crash
+now_spec__004	HARNESS-SKEW	crash
+parse_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+parse_spec__019	PASS	MSPEC-DONE pass=3 fail=0
+parse_spec__020	PASS	MSPEC-DONE pass=3 fail=0
+parse_spec__021	PASS	MSPEC-DONE pass=3 fail=0
+parse_spec__022	PASS	MSPEC-DONE pass=3 fail=0
+rfc2822_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+second_fraction_spec__001	REJECT	unsupported call `instance_method`
+second_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+second_spec__002	HARNESS-SKEW	crash
+second_spec__003	HARNESS-SKEW	crash
+second_spec__004	HARNESS-SKEW	crash
+second_spec__005	HARNESS-SKEW	crash
+second_spec__006	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+second_spec__007	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+second_spec__008	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+second_spec__009	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+second_spec__010	HARNESS-SKEW	crash
+sec_spec__001	REJECT	unsupported call `instance_method`
+strftime_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__004	PASS	MSPEC-DONE pass=4 fail=0
+strftime_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__009	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__012	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__016	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__022	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__023	PASS	MSPEC-DONE pass=26 fail=0
+strftime_spec__024	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__025	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__026	PASS	MSPEC-DONE pass=3 fail=0
+strftime_spec__027	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__028	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__029	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__030	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__031	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__032	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__033	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__034	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__035	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__036	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__037	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__038	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__039	PASS	MSPEC-DONE pass=14 fail=0
+strftime_spec__040	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__041	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__042	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__043	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__044	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__045	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__046	PASS	MSPEC-DONE pass=4 fail=0
+strftime_spec__047	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__048	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__049	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__050	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__051	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__052	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__053	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__054	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__055	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__056	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__057	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__058	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__059	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__060	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__061	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__062	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__063	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__064	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__065	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__066	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__067	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__068	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__069	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__070	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__071	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__072	PASS	MSPEC-DONE pass=3 fail=0
+strftime_spec__073	PASS	MSPEC-DONE pass=4 fail=0
+strftime_spec__074	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__075	PASS	MSPEC-DONE pass=1 fail=0
+strftime_spec__076	PASS	MSPEC-DONE pass=2 fail=0
+strftime_spec__077	PASS	MSPEC-DONE pass=3 fail=0
+strftime_spec__078	PASS	MSPEC-DONE pass=2 fail=0
+subtract_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+subtract_spec__002	ERROR	rc=1 integer overflow in * (RangeError)
+time-to_datetime_spec__001	PASS	MSPEC-DONE pass=6 fail=0
+time-to_datetime_spec__002	PASS	MSPEC-DONE pass=6 fail=0
+time-to_datetime_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+time-to_datetime_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+to_date_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+to_date_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+to_date_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+to_date_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+to_date_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+to_date_spec__006	HARNESS-SKEW	crash
+to_datetime_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+to_s_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+to_s_spec__002	HARNESS-SKEW	crash
+to_time_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+to_time_spec__002	PASS	MSPEC-DONE pass=6 fail=0
+to_time_spec__003	PASS	MSPEC-DONE pass=6 fail=0
+to_time_spec__004	HARNESS-SKEW	crash
+yday_spec__001	PASS	MSPEC-DONE pass=365 fail=0
+yday_spec__002	PASS	MSPEC-DONE pass=2 fail=0
