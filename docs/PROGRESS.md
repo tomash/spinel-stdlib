@@ -92,10 +92,10 @@ argument is fine now *if* its body is a class test on that parameter
   mixed arithmetic): look for package methods whose answer boxes today.
 - tempfile 6 failures and stringio 27 failures (STATUS.md top reasons) are
   the cheapest remaining points in already-started suites.
-- `delegate` is 93% (50/54) on master 866cbbd527, no failures: DelegateClass
-  (#15047) and the method lists (#15124, #15130) are merged. Left: refusals
-  only (`complain`, run-time class_eval, index op-assign via method_missing,
-  matz/spinel#15133).
+- `delegate` is 94% (51/54) on master 5e46f98322, no failures: DelegateClass
+  (#15047), the method lists (#15124, #15130) and index op-assign through
+  method_missing (matz/spinel#15133, fixed by 3f7e247feb) are upstream. Left:
+  refusals only (`complain` x2, harness; run-time class_eval).
 
 ## Measurement of unmeasured suites, 2026-12-11
 

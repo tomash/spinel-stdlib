@@ -67,7 +67,7 @@ Missing basics, as new packages:
 | package | source | size | notes |
 |---|---|---|---|
 | `prime` | prime 0.1.4 | 580 | **done**: 3 snapshot tests pass; 8 rewrites (README); 7 compiler bugs found |
-| `delegate` | delegate 0.6.1 | 460 | **upstream** (`packages/delegate`, Delegator + SimpleDelegator), 50/54; `DelegateClass(X)` and the method lists merged (#11, matz/spinel#15047, #15124, #15130). Left: `@delegate[0] += 2` (#27, matz/spinel#15133) and harness gaps |
+| `delegate` | delegate 0.6.1 | 460 | **upstream** (`packages/delegate`, Delegator + SimpleDelegator), 51/54; `DelegateClass(X)`, the method lists and index op-assign via method_missing merged (#11, matz/spinel#15047, #15124, #15130, #15133). Left: harness gaps (`complain`) and run-time class_eval |
 | `mutex_m` | mutex_m 0.3.0 | 120 | `extend Mutex_m` on objects is by-design out; `include` form |
 | `fcntl` | fcntl 1.3.0 (C) | — | constants only: generate from `<fcntl.h>` |
 | `io/nonblock` | io-nonblock 0.3.2 (C) | — | `IO#nonblock?`/`nonblock=` over `fcntl` |

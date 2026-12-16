@@ -488,6 +488,8 @@ delegating method `def []=(...) = __getobj__.__send__(:"[]=", ...)` takes it.
 
 ## 27. `x[i] += v` is refused when `[]` and `[]=` go through `method_missing` — matz/spinel#15133
 
+**Fixed** upstream by 3f7e247feb (issue closed); delegate 51/54 on master 5e46f98322.
+
 `w[0] += 2` on an object whose `[]` / `[]=` come from `method_missing`
 (SimpleDelegator, or any hand-written forwarder) is refused at compile time
 ("unsupported index operator assignment"). `w[0] = w[0] + 2` and real

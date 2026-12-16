@@ -35,7 +35,7 @@ delegator-equal_value_spec__002	HARNESS-SKEW	crash
 delegator-equal_value_spec__003	HARNESS-SKEW	crash
 delegator-frozen_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 delegator-frozen_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-delegator-frozen_spec__003	REJECT	unsupported index operator assignment
+delegator-frozen_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 delegator-frozen_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 delegator-frozen_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 delegator-frozen_spec__006	PASS	MSPEC-DONE pass=1 fail=0
