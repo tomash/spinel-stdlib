@@ -4,7 +4,7 @@ HTTPBadResponse_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPClientExcepton_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPClientExcepton_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-copy_spec__001	HARNESS-SKEW	crash
-http-default_port_spec__001	REJECT	undefined method 'http_default_port' for a Class
+http-default_port_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-delete_spec__001	HARNESS-SKEW	crash
 HTTPError_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPError_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -45,133 +45,133 @@ http-get_spec__002	HARNESS-SKEW	crash
 http-get_spec__003	HARNESS-SKEW	crash
 http-get_spec__004	HARNESS-SKEW	crash
 http-head2_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-httpheader-add_field_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-add_field_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-basic_auth_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-canonical_each_spec__001	ERROR	rc=1 uninitialized constant Net::HTTPHeader (NameError)
-httpheader-chunked_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_length_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_length_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_length_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_length_spec__004	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_length_spec__005	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_length_spec__006	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_range_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_range_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_range_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_type_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_type_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-content_type_spec__003	ERROR	rc=1 uninitialized constant Net::HTTPHeader (NameError)
-httpheader-delete_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-delete_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-delete_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-each_capitalized_name_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-each_capitalized_name_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-each_capitalized_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-each_capitalized_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-each_header_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-each_header_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-each_key_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-each_key_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-each_name_spec__001	ERROR	rc=1 uninitialized constant Net::HTTPHeader (NameError)
-httpheader-each_spec__001	ERROR	rc=1 uninitialized constant Net::HTTPHeader (NameError)
-httpheader-each_value_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-each_value_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-element_reference_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-element_reference_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-element_reference_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-element_reference_spec__004	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-element_set_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-element_set_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-element_set_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-fetch_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-fetch_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-fetch_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-fetch_spec__004	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-fetch_spec__005	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
+httpheader-add_field_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-add_field_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-basic_auth_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-canonical_each_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+httpheader-chunked_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+httpheader-content_length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-content_length_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-content_length_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-content_length_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-content_length_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-content_length_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-content_range_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-content_range_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-content_range_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-content_type_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-content_type_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-content_type_spec__003	REJECT	error: implicit declaration of function ‘sp_HTTPHeader___set_field’; did you mean ‘sp_HTTPHeader__gc_scan’? [-Wimplicit-function-declaration]
+httpheader-delete_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-delete_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-delete_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-each_capitalized_name_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-each_capitalized_name_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-each_capitalized_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-each_capitalized_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-each_header_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-each_header_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-each_key_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-each_key_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-each_name_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+httpheader-each_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+httpheader-each_value_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-each_value_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-element_reference_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-element_reference_spec__002	PASS	MSPEC-DONE pass=5 fail=0
+httpheader-element_reference_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-element_reference_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-element_set_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-element_set_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-element_set_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-fetch_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-fetch_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-fetch_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-fetch_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-fetch_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-fetch_spec__006	HARNESS-SKEW	crash
-httpheader-fetch_spec__007	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-form_data_spec__001	ERROR	rc=1 uninitialized constant Net::HTTPHeader (NameError)
-httpheader-get_fields_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-get_fields_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-get_fields_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-get_fields_spec__004	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-initialize_http_header_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
+httpheader-fetch_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-form_data_spec__001	REJECT	error: implicit declaration of function ‘sp_HTTPHeader_set_content_type’; did you mean ‘sp_HTTPHeader_set_form_data’? [-Wimplicit-function-declaration]
+httpheader-get_fields_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-get_fields_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-get_fields_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-get_fields_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-initialize_http_header_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-initialize_http_header_spec__002	HARNESS-SKEW	crash
-httpheader-key_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-key_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-length_spec__001	ERROR	rc=1 uninitialized constant Net::HTTPHeader (NameError)
-httpheader-main_type_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-main_type_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-proxy_basic_auth_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-range_length_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-range_length_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-range_length_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-range_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-range_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-range_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-range_spec__004	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-range_spec__005	ERROR	rc=1 uninitialized constant Net::HTTPHeader (NameError)
-httpheader-set_content_type_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_form_data_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_form_data_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_form_data_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_range_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_range_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_range_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_range_spec__004	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_range_spec__005	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_range_spec__006	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_range_spec__007	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_range_spec__008	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_range_spec__009	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_range_spec__010	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-set_range_spec__011	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-size_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-sub_type_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-sub_type_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-sub_type_spec__003	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
+httpheader-key_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-key_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-main_type_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-main_type_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-proxy_basic_auth_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-range_length_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-range_length_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-range_length_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-range_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+httpheader-range_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-range_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-range_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-range_spec__005	REJECT	error: implicit declaration of function ‘sp_HTTPHeader___range_spec’; did you mean ‘sp_HTTPHeader_set_range’? [-Wimplicit-function-declaration]
+httpheader-set_content_type_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-set_form_data_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-set_form_data_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-set_form_data_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-set_range_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-set_range_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-set_range_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-set_range_spec__004	PASS	MSPEC-DONE pass=6 fail=0
+httpheader-set_range_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-set_range_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-set_range_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-set_range_spec__008	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-set_range_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-set_range_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-set_range_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+httpheader-size_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+httpheader-sub_type_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-sub_type_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-sub_type_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 HTTPHeaderSyntaxError_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-httpheader-to_hash_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-to_hash_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-type_params_spec__001	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
-httpheader-type_params_spec__002	ERROR	rc=1 undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (NoMethodError)
+httpheader-to_hash_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+httpheader-to_hash_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-type_params_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+httpheader-type_params_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 http-head_spec__001	HARNESS-SKEW	crash
 http-head_spec__002	HARNESS-SKEW	crash
-http-http_default_port_spec__001	REJECT	undefined method 'http_default_port' for a Class
-http-https_default_port_spec__001	REJECT	undefined method 'https_default_port' for a Class
+http-http_default_port_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-https_default_port_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-http-initialize_spec__003	REJECT	unsupported call `default_port`
+http-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 http-initialize_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 http-initialize_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 http-initialize_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 http-initialize_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 http-inspect_spec__001	HARNESS-SKEW	crash
-http-is_version_1_1_spec__001	ERROR	rc=1 undefined method 'is_version_1_1?' for class '#<Class:Net::HTTP>' (NameError)
-http-is_version_1_2_spec__001	ERROR	rc=1 undefined method 'is_version_1_2?' for class '#<Class:Net::HTTP>' (NameError)
+http-is_version_1_1_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+http-is_version_1_2_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 http-lock_spec__001	HARNESS-SKEW	crash
 http-mkcol_spec__001	HARNESS-SKEW	crash
 http-move_spec__001	HARNESS-SKEW	crash
 http-move_spec__002	HARNESS-SKEW	crash
-http-newobj_spec__001	REJECT	undefined method 'newobj' for a Class
-http-newobj_spec__002	REJECT	undefined method 'newobj' for a Class
-http-newobj_spec__003	REJECT	undefined method 'newobj' for a Class
-http-newobj_spec__004	REJECT	undefined method 'newobj' for a Class
-http-newobj_spec__005	REJECT	undefined method 'newobj' for a Class
-http-newobj_spec__006	REJECT	undefined method 'newobj' for a Class
-http-newobj_spec__007	REJECT	undefined method 'newobj' for a Class
-http-newobj_spec__008	REJECT	undefined method 'newobj' for a Class
-http-new_spec__001	ERROR	rc=1 undefined method 'proxy?' for an instance of Net::HTTP (NoMethodError)
+http-newobj_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-newobj_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-newobj_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+http-newobj_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+http-newobj_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+http-newobj_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+http-newobj_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+http-newobj_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+http-new_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 http-new_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-http-new_spec__003	REJECT	unsupported call `default_port`
+http-new_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 http-new_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-http-new_spec__005	ERROR	rc=1 undefined method 'proxy?' for an instance of Net::HTTP (NoMethodError)
+http-new_spec__005	PASS	MSPEC-DONE pass=2 fail=0
 http-new_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 http-new_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 http-new_spec__008	PASS	MSPEC-DONE pass=1 fail=0
-http-new_spec__009	ERROR	rc=1 /home/tomek/projects/spinel/packages/net/net/http.rb:819:in 'Net::HTTP#initialize': net/http: proxies are not supported (Net::HTTP.new given proxy localhost) (NotImplementedError)
-http-new_spec__010	ERROR	rc=1 /home/tomek/projects/spinel/packages/net/net/http.rb:819:in 'Net::HTTP#initialize': net/http: proxies are not supported (Net::HTTP.new given proxy localhost) (NotImplementedError)
+http-new_spec__009	ERROR	rc=1 /home/tomek/worktrees/spinel-up-master/packages/net/net/http.rb:977:in 'Net::HTTP#initialize': net/http: proxies are not supported (Net::HTTP.new given proxy localhost) (NotImplementedError)
+http-new_spec__010	ERROR	rc=1 /home/tomek/worktrees/spinel-up-master/packages/net/net/http.rb:977:in 'Net::HTTP#initialize': net/http: proxies are not supported (Net::HTTP.new given proxy localhost) (NotImplementedError)
 http-open_timeout_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 http-open_timeout_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-open_timeout_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -191,32 +191,32 @@ http-propfind_spec__001	HARNESS-SKEW	crash
 http-propfind_spec__002	HARNESS-SKEW	crash
 http-proppatch_spec__001	HARNESS-SKEW	crash
 http-proppatch_spec__002	HARNESS-SKEW	crash
-http-proxy_address_spec__001	REJECT	undefined method 'proxy_address' for a Class
+http-proxy_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_address_spec__002	REJECT	undefined method 'Proxy' for a Class
-http-proxy_address_spec__003	ERROR	rc=1 undefined method 'proxy_address' for an instance of Net::HTTP (NoMethodError)
+http-proxy_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_address_spec__004	REJECT	undefined method 'Proxy' for a Class
-http-proxy_class_spec__001	REJECT	undefined method 'proxy_class?' for a Class
-http-proxy_pass_spec__001	REJECT	undefined method 'proxy_pass' for a Class
+http-proxy_class_spec__001	REJECT	undefined method 'Proxy' for a Class
+http-proxy_pass_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_pass_spec__002	REJECT	undefined method 'Proxy' for a Class
 http-proxy_pass_spec__003	REJECT	undefined method 'Proxy' for a Class
-http-proxy_pass_spec__004	ERROR	rc=1 undefined method 'proxy_pass' for an instance of Net::HTTP (NoMethodError)
+http-proxy_pass_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_pass_spec__005	REJECT	undefined method 'Proxy' for a Class
 http-proxy_pass_spec__006	REJECT	undefined method 'Proxy' for a Class
-http-proxy_port_spec__001	REJECT	undefined method 'proxy_port' for a Class
+http-proxy_port_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_port_spec__002	REJECT	undefined method 'Proxy' for a Class
 http-proxy_port_spec__003	REJECT	undefined method 'Proxy' for a Class
-http-proxy_port_spec__004	ERROR	rc=1 undefined method 'proxy_port' for an instance of Net::HTTP (NoMethodError)
+http-proxy_port_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_port_spec__005	REJECT	undefined method 'Proxy' for a Class
 http-proxy_port_spec__006	REJECT	undefined method 'Proxy' for a Class
 http-Proxy_spec__001	REJECT	undefined method 'Proxy' for a Class
 http-Proxy_spec__002	REJECT	undefined method 'Proxy' for a Class
 http-Proxy_spec__003	REJECT	undefined method 'Proxy' for a Class
-http-Proxy_spec__004	ERROR	rc=1 undefined method 'proxy?' for an instance of Net::HTTP (NoMethodError)
+http-Proxy_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 http-Proxy_spec__005	REJECT	undefined method 'Proxy' for a Class
-http-proxy_user_spec__001	REJECT	undefined method 'proxy_user' for a Class
+http-proxy_user_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_user_spec__002	REJECT	undefined method 'Proxy' for a Class
 http-proxy_user_spec__003	REJECT	undefined method 'Proxy' for a Class
-http-proxy_user_spec__004	ERROR	rc=1 undefined method 'proxy_user' for an instance of Net::HTTP (NoMethodError)
+http-proxy_user_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_user_spec__005	REJECT	undefined method 'Proxy' for a Class
 http-proxy_user_spec__006	REJECT	undefined method 'Proxy' for a Class
 http-put2_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -280,34 +280,34 @@ http-request_types_spec__025	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__026	ERROR	rc=1 uninitialized constant Net::HTTP::Trace::METHOD (NameError)
 http-request_types_spec__027	ERROR	rc=1 uninitialized constant Net::HTTP::Trace::REQUEST_HAS_BODY (NameError)
 http-request_types_spec__028	ERROR	rc=1 uninitialized constant Net::HTTP::Trace::RESPONSE_HAS_BODY (NameError)
-http-request_types_spec__029	ERROR	rc=1 uninitialized constant Net::HTTP::Propfind (NameError)
-http-request_types_spec__030	ERROR	rc=1 uninitialized constant Net::HTTP::Propfind (NameError)
-http-request_types_spec__031	ERROR	rc=1 uninitialized constant Net::HTTP::Propfind (NameError)
-http-request_types_spec__032	ERROR	rc=1 uninitialized constant Net::HTTP::Propfind (NameError)
-http-request_types_spec__033	ERROR	rc=1 uninitialized constant Net::HTTP::Proppatch (NameError)
-http-request_types_spec__034	ERROR	rc=1 uninitialized constant Net::HTTP::Proppatch (NameError)
-http-request_types_spec__035	ERROR	rc=1 uninitialized constant Net::HTTP::Proppatch (NameError)
-http-request_types_spec__036	ERROR	rc=1 uninitialized constant Net::HTTP::Proppatch (NameError)
-http-request_types_spec__037	ERROR	rc=1 uninitialized constant Net::HTTP::Mkcol (NameError)
-http-request_types_spec__038	ERROR	rc=1 uninitialized constant Net::HTTP::Mkcol (NameError)
-http-request_types_spec__039	ERROR	rc=1 uninitialized constant Net::HTTP::Mkcol (NameError)
-http-request_types_spec__040	ERROR	rc=1 uninitialized constant Net::HTTP::Mkcol (NameError)
-http-request_types_spec__041	ERROR	rc=1 uninitialized constant Net::HTTP::Copy (NameError)
-http-request_types_spec__042	ERROR	rc=1 uninitialized constant Net::HTTP::Copy (NameError)
-http-request_types_spec__043	ERROR	rc=1 uninitialized constant Net::HTTP::Copy (NameError)
-http-request_types_spec__044	ERROR	rc=1 uninitialized constant Net::HTTP::Copy (NameError)
-http-request_types_spec__045	ERROR	rc=1 uninitialized constant Net::HTTP::Move (NameError)
-http-request_types_spec__046	ERROR	rc=1 uninitialized constant Net::HTTP::Move (NameError)
-http-request_types_spec__047	ERROR	rc=1 uninitialized constant Net::HTTP::Move (NameError)
-http-request_types_spec__048	ERROR	rc=1 uninitialized constant Net::HTTP::Move (NameError)
-http-request_types_spec__049	ERROR	rc=1 uninitialized constant Net::HTTP::Lock (NameError)
-http-request_types_spec__050	ERROR	rc=1 uninitialized constant Net::HTTP::Lock (NameError)
-http-request_types_spec__051	ERROR	rc=1 uninitialized constant Net::HTTP::Lock (NameError)
-http-request_types_spec__052	ERROR	rc=1 uninitialized constant Net::HTTP::Lock (NameError)
-http-request_types_spec__053	ERROR	rc=1 uninitialized constant Net::HTTP::Unlock (NameError)
-http-request_types_spec__054	ERROR	rc=1 uninitialized constant Net::HTTP::Unlock (NameError)
-http-request_types_spec__055	ERROR	rc=1 uninitialized constant Net::HTTP::Unlock (NameError)
-http-request_types_spec__056	ERROR	rc=1 uninitialized constant Net::HTTP::Unlock (NameError)
+http-request_types_spec__029	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__030	ERROR	rc=1 uninitialized constant Net::HTTP::Propfind::METHOD (NameError)
+http-request_types_spec__031	ERROR	rc=1 uninitialized constant Net::HTTP::Propfind::REQUEST_HAS_BODY (NameError)
+http-request_types_spec__032	ERROR	rc=1 uninitialized constant Net::HTTP::Propfind::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__033	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__034	ERROR	rc=1 uninitialized constant Net::HTTP::Proppatch::METHOD (NameError)
+http-request_types_spec__035	ERROR	rc=1 uninitialized constant Net::HTTP::Proppatch::REQUEST_HAS_BODY (NameError)
+http-request_types_spec__036	ERROR	rc=1 uninitialized constant Net::HTTP::Proppatch::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__037	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__038	ERROR	rc=1 uninitialized constant Net::HTTP::Mkcol::METHOD (NameError)
+http-request_types_spec__039	ERROR	rc=1 uninitialized constant Net::HTTP::Mkcol::REQUEST_HAS_BODY (NameError)
+http-request_types_spec__040	ERROR	rc=1 uninitialized constant Net::HTTP::Mkcol::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__041	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__042	ERROR	rc=1 uninitialized constant Net::HTTP::Copy::METHOD (NameError)
+http-request_types_spec__043	ERROR	rc=1 uninitialized constant Net::HTTP::Copy::REQUEST_HAS_BODY (NameError)
+http-request_types_spec__044	ERROR	rc=1 uninitialized constant Net::HTTP::Copy::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__045	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__046	ERROR	rc=1 uninitialized constant Net::HTTP::Move::METHOD (NameError)
+http-request_types_spec__047	ERROR	rc=1 uninitialized constant Net::HTTP::Move::REQUEST_HAS_BODY (NameError)
+http-request_types_spec__048	ERROR	rc=1 uninitialized constant Net::HTTP::Move::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__049	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__050	ERROR	rc=1 uninitialized constant Net::HTTP::Lock::METHOD (NameError)
+http-request_types_spec__051	ERROR	rc=1 uninitialized constant Net::HTTP::Lock::REQUEST_HAS_BODY (NameError)
+http-request_types_spec__052	ERROR	rc=1 uninitialized constant Net::HTTP::Lock::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__053	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__054	ERROR	rc=1 uninitialized constant Net::HTTP::Unlock::METHOD (NameError)
+http-request_types_spec__055	ERROR	rc=1 uninitialized constant Net::HTTP::Unlock::REQUEST_HAS_BODY (NameError)
+http-request_types_spec__056	ERROR	rc=1 uninitialized constant Net::HTTP::Unlock::RESPONSE_HAS_BODY (NameError)
 httpresponse-body_permitted_spec__001	REJECT	undefined method 'body_permitted?' for a Class
 httpresponse-body_spec__001	PASS	MSPEC-DONE pass=0 fail=0
 httpresponse-body_spec__002	PASS	MSPEC-DONE pass=0 fail=0
@@ -317,7 +317,7 @@ httpresponse-entity_spec__001	REJECT	unsupported call `instance_method`
 httpresponse-error_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 httpresponse-error_type_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 httpresponse-exception_type_spec__001	REJECT	undefined method 'exception_type' for a Class
-httpresponse-header_spec__001	ERROR	rc=1 undefined method 'response' for an instance of Net::HTTPUnknownResponse (NoMethodError)
+httpresponse-header_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 httpresponse-http_version_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpresponse-initialize_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 httpresponse-inspect_spec__001	FAIL	MSPEC-DONE pass=0 fail=2
@@ -332,7 +332,7 @@ httpresponse-read_body_spec__006	PASS	MSPEC-DONE pass=0 fail=0
 httpresponse-read_body_spec__007	PASS	MSPEC-DONE pass=0 fail=0
 httpresponse-read_body_spec__008	PASS	MSPEC-DONE pass=0 fail=0
 httpresponse-read_body_spec__009	PASS	MSPEC-DONE pass=0 fail=0
-httpresponse-read_header_spec__001	ERROR	rc=1 undefined method 'response' for an instance of Net::HTTPUnknownResponse (NoMethodError)
+httpresponse-read_header_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 httpresponse-reading_body_spec__001	ERROR	rc=1 MSPEC-FAIL: expected "test body", got false
 httpresponse-reading_body_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
 httpresponse-reading_body_spec__003	ERROR	rc=1 MSPEC-FAIL: expected nil, got false
@@ -340,7 +340,7 @@ httpresponse-reading_body_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
 httpresponse-reading_body_spec__005	ERROR	rc=1 MSPEC-FAIL: expected nil, got false
 httpresponse-reading_body_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
 httpresponse-read_new_spec__001	PASS	MSPEC-DONE pass=3 fail=0
-httpresponse-response_spec__001	ERROR	rc=1 undefined method 'response' for an instance of Net::HTTPUnknownResponse (NoMethodError)
+httpresponse-response_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 httpresponse-value_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 HTTPRetriableError_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPRetriableError_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -351,7 +351,7 @@ HTTPServerException_spec__001	HARNESS-SKEW	crash
 HTTPServerException_spec__002	HARNESS-SKEW	crash
 http-set_debug_output_spec__001	HARNESS-SKEW	crash
 http-set_debug_output_spec__002	HARNESS-SKEW	crash
-http-socket_type_spec__001	REJECT	undefined method 'socket_type' for a Class
+http-socket_type_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-started_spec__001	HARNESS-SKEW	crash
 http-started_spec__002	HARNESS-SKEW	crash
 http-started_spec__003	HARNESS-SKEW	crash
@@ -373,7 +373,7 @@ http-trace_spec__002	HARNESS-SKEW	crash
 http-unlock_spec__001	HARNESS-SKEW	crash
 http-unlock_spec__002	HARNESS-SKEW	crash
 http-use_ssl_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-http-version_1_1_spec__001	REJECT	undefined method 'version_1_2' for a Class
-http-version_1_2_spec__001	REJECT	undefined method 'version_1_2' for a Class
-http-version_1_2_spec__002	REJECT	undefined method 'version_1_2' for a Class
-http-version_1_2_spec__003	REJECT	undefined method 'version_1_2' for a Class
+http-version_1_1_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-version_1_2_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+http-version_1_2_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-version_1_2_spec__003	PASS	MSPEC-DONE pass=1 fail=0

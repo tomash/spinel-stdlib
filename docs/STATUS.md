@@ -3,8 +3,8 @@
 Every row is one run on upstream spinel master `c043505d9b` (2026-12-15),
 with this repo's `packages/` on the require path, except etc (master `ab6991cda4`, after matz/spinel#15670) and bigdecimal,
 matrix and prime (master `9a972a1e49`, after matz/spinel#15680) and delegate (master `5e46f98322`, after
-matz/spinel#15133's fix 3f7e247feb), 2026-12-16, and socket (master `c5557f86c8`, after
-matz/spinel#15716), 2026-12-17; ipaddr runs under
+matz/spinel#15133's fix 3f7e247feb), 2026-12-16, and socket and net-http (master `58dd1bce61`,
+after matz/spinel#15810 and matz/spinel#15683), 2026-12-18; ipaddr runs under
 `--int-overflow=promote` (9/29 in the default mode, by design). CRuby 4.0.9
 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
@@ -38,7 +38,7 @@ fails the extracted program) is left out. Regenerate the table with
 | logger | 50 | 43 | 1 | 0 | 6 | 5 | 86% |
 | matrix | 340 | 337 | 3 | 0 | 0 | 9 | 99% |
 | monitor | 12 | 11 | 0 | 1 | 0 | 0 | 92% |
-| net-http | 287 | 72 | 9 | 45 | 161 | 92 | 25% |
+| net-http | 287 | 193 | 14 | 26 | 54 | 92 | 67% |
 | observer | 8 | 8 | 0 | 0 | 0 | 0 | 100% |
 | open3 | 0 | 0 | 0 | 0 | 0 | 4 | - |
 | openssl | 106 | 89 | 7 | 1 | 9 | 67 | 84% |
@@ -53,7 +53,7 @@ fails the extracted program) is left out. Regenerate the table with
 | securerandom | 39 | 36 | 0 | 1 | 2 | 3 | 92% |
 | shellwords | 7 | 7 | 0 | 0 | 0 | 0 | 100% |
 | singleton | 14 | 14 | 0 | 0 | 0 | 0 | 100% |
-| socket | 708 | 508 | 37 | 57 | 106 | 651 | 72% |
+| socket | 708 | 571 | 27 | 48 | 62 | 651 | 81% |
 | stringio | 466 | 421 | 17 | 18 | 10 | 185 | 90% |
 | stringscanner | 163 | 149 | 3 | 11 | 0 | 107 | 91% |
 | syslog | 0 | 0 | 0 | 0 | 0 | 78 | - |
@@ -170,18 +170,18 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>net-http</b>: top reasons</summary>
 
-- 81 × `ERROR: undefined method 'initialize_http_header' for an instance of NetHTTPHeaderSpecs::Example (`
-- 18 × `REJECT: undefined method 'Proxy' for a Class`
-- 9 × `FAIL: assertion failed`
-- 8 × `REJECT: undefined method 'newobj' for a Class`
-- 7 × `ERROR: uninitialized constant Net::HTTPHeader (NameError)`
+- 19 × `REJECT: undefined method 'Proxy' for a Class`
+- 14 × `FAIL: assertion failed`
 - 4 × `ERROR: private method 'exec' called for an instance of Net::HTTPGenericRequest (NoMethodError)`
-- 4 × `ERROR: uninitialized constant Net::HTTP::Copy (NameError)`
-- 4 × `ERROR: uninitialized constant Net::HTTP::Lock (NameError)`
-- 4 × `ERROR: uninitialized constant Net::HTTP::Mkcol (NameError)`
-- 4 × `ERROR: uninitialized constant Net::HTTP::Move (NameError)`
-- 4 × `ERROR: uninitialized constant Net::HTTP::Propfind (NameError)`
-- 4 × `ERROR: uninitialized constant Net::HTTP::Proppatch (NameError)`
+- 2 × `ERROR: /home/tomek/worktrees/spinel-up-master/packages/net/net/http.rb:N:in 'Net::HTTP#initialize`
+- 2 × `ERROR: MSPEC-FAIL: expected nil, got false`
+- 2 × `REJECT: unsupported call 'instance_method'`
+- 1 × `ERROR: MSPEC-FAIL: expected "test body", got false`
+- 1 × `ERROR: undefined method 'body_exist?' for an instance of Net::HTTPGenericRequest (NoMethodError)`
+- 1 × `ERROR: undefined method 'code_type' for an instance of Net::HTTPUnknownResponse (NoMethodError)`
+- 1 × `ERROR: undefined method 'set_body_internal' for an instance of Net::HTTPGenericRequest (NoMethodE`
+- 1 × `ERROR: uninitialized constant Net::HTTP::Copy::METHOD (NameError)`
+- 1 × `ERROR: uninitialized constant Net::HTTP::Copy::REQUEST_HAS_BODY (NameError)`
 
 </details>
 
@@ -246,18 +246,18 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>socket</b>: top reasons</summary>
 
-- 37 × `FAIL: assertion failed`
-- 20 × `ERROR: uninitialized constant Socket::Option (NameError)`
-- 17 × `ERROR: uninitialized constant Addrinfo (NameError)`
+- 27 × `FAIL: assertion failed`
 - 13 × `ERROR: undefined method 'getifaddrs' for class Socket (NoMethodError)`
-- 9 × `ERROR: undefined method 'getnameinfo' for class Socket (NoMethodError)`
+- 8 × `ERROR: uninitialized constant Addrinfo (NameError)`
 - 7 × `ERROR: undefined method 'marshal_dump' for an instance of Addrinfo (NoMethodError)`
-- 6 × `ERROR: undefined method 'ip_address_list' for class Socket (NoMethodError)`
-- 6 × `REJECT: unsupported call 'inspect_sockaddr'`
 - 6 × `REJECT: unsupported call 'marshal_dump'`
 - 5 × `REJECT: Socket.tcp with a block, a local address or options; use TCPSocket.new(host, port)`
 - 4 × `ERROR: undefined method 'send_io' for an instance of UNIXSocket (NoMethodError)`
 - 4 × `REJECT: a String operand given a value of another class, which no conversion keeps in its const ch`
+- 3 × `ERROR: undefined method 'udp_server_sockets' for class Socket (NoMethodError)`
+- 3 × `ERROR: undefined method 'unix_server_socket' for class Socket (NoMethodError)`
+- 3 × `REJECT: unsupported call 'ip_unpack'`
+- 3 × `REJECT: unsupported call 'listen'`
 
 </details>
 
@@ -356,16 +356,20 @@ harness lacks).
 
 Where the next points are:
 
-* **net-http** (72/287; matz/spinel#15683, open, takes it to 194): `Net::HTTPHeader` is missing (81 errors from
-  `initialize_http_header`, 7 more from the constant), then
-  `Net::HTTP.Proxy` (18 rejects) and `newobj` (8).
-* **socket** (508/708 on `c5557f86c8`, was 299; matz/spinel#15716 merged, matz/spinel#15810
-  open, takes it to 571): #15716 added `Addrinfo.new`, `connect_address`, `family_addrinfo`,
-  `gethostbyname` / `getservbyname`, service-name ports and the rest of the constants. #15810 adds
-  `Socket::Option` with its bytes (20), `instance_of?(Addrinfo)` (17), `getnameinfo` (9),
-  `ip_address_list` (6) and `inspect_sockaddr` (6). Left after that: `getifaddrs` (13,
-  matz/spinel#15811, needs a new handle type), Addrinfo marshal (13), `send_io` (4), and the
-  `Socket.tcp` block and options form (5).
+* **net-http** (193/287 on `58dd1bce61`, was 72; matz/spinel#15683 merged): `Net::HTTPHeader`
+  as a module, the WebDAV requests (`Copy`, `Lock`, `Mkcol`, `Move`, `Propfind`, `Proppatch`,
+  `Unlock`) and the compatibility methods. Left: `Net::HTTP.Proxy` (19 rejects), then a tail of
+  one or two each (`Net::HTTPGenericRequest#exec` being private, `body_exist?`,
+  `set_body_internal`, `code_type`, a request class's `METHOD` / `REQUEST_HAS_BODY`).
+* **socket** (571/708 on `58dd1bce61`, was 508; matz/spinel#15716 and matz/spinel#15810
+  merged): #15716 added `Addrinfo.new`, `connect_address`, `family_addrinfo`,
+  `gethostbyname` / `getservbyname`, service-name ports and the rest of the constants; #15810
+  `Socket::Option` with its bytes, `instance_of?(Addrinfo)`, `getnameinfo`,
+  `ip_address_list` and `inspect_sockaddr`. Left: `getifaddrs` (13, matz/spinel#15811, needs a
+  new handle type), Addrinfo marshal (13), `Addrinfo` still unresolved in 8 examples
+  (`foreach`, `getaddrinfo`, `to_s`, `local_address` / `remote_address`), the `Socket.tcp`
+  block and options form (5), `send_io` (4), `udp_server_sockets` / `unix_server_socket` (3
+  each).
 * **rbconfig** (0/19): every example needs `rbconfig/sizeof`
   (`RbConfig::SIZEOF` / `RbConfig::LIMITS`).
 * **etc** (28/29 on `ab6991cda4`, was 19): matz/spinel#15670 (merged) added

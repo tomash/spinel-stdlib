@@ -290,3 +290,17 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   f034a994f9 (the row read 6/152, from before spinel's json package; 92 at
   matz/spinel#13368). `tools/unitspec.sh` now honours `SPINEL_DIR` like
   libspec.sh (it always used vendor/spinel, which is empty here).
+
+## socket and net-http merged, 2026-12-18
+
+- matz/spinel#15810 (socket: `Socket::Option`, `ip_address_list`,
+  `getnameinfo`, `inspect_sockaddr`) and #15683 (net/http: `Net::HTTPHeader`
+  as a module, WebDAV requests, compatibility methods) are merged. On master
+  58dd1bce61: socket **571/708** (was 508), net-http **193/287** (was 72;
+  the PR said 194).
+- Across the 42 scored suites: **3362/3880 (86.7%)**, was 3178 (81.9%).
+- matz/spinel#15541 (zlib follow-ups) is still open: the data_type test no
+  longer asks Inflate right after `#reset`, whose answer depends on the libz
+  version (zlib 1.4: 0, older: 64). zlib stays 106/107 either way.
+- ruby/spec is no longer at ~/src/ref/ruby-spec here; spinel's own checkout
+  (`build/rubyspec`, at RUBYSPEC_REV 79e2dee) serves as `RUBYSPEC_DIR`.

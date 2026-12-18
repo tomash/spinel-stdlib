@@ -27,13 +27,13 @@ addrinfo-connect_to_spec__008	HARNESS-SKEW	crash
 addrinfo-family_addrinfo_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-family_addrinfo_spec__004	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+addrinfo-family_addrinfo_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__009	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-family_addrinfo_spec__010	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+addrinfo-family_addrinfo_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__013	PASS	MSPEC-DONE pass=1 fail=0
@@ -137,12 +137,12 @@ addrinfo-initialize_spec__077	HARNESS-SKEW	crash
 addrinfo-initialize_spec__078	HARNESS-SKEW	crash
 addrinfo-initialize_spec__079	HARNESS-SKEW	crash
 addrinfo-initialize_spec__080	HARNESS-SKEW	crash
-addrinfo-inspect_sockaddr_spec__001	REJECT	unsupported call `inspect_sockaddr`
-addrinfo-inspect_sockaddr_spec__002	REJECT	unsupported call `inspect_sockaddr`
-addrinfo-inspect_sockaddr_spec__003	REJECT	unsupported call `inspect_sockaddr`
-addrinfo-inspect_sockaddr_spec__004	REJECT	unsupported call `inspect_sockaddr`
-addrinfo-inspect_sockaddr_spec__005	REJECT	unsupported call `inspect_sockaddr`
-addrinfo-inspect_sockaddr_spec__006	REJECT	unsupported call `inspect_sockaddr`
+addrinfo-inspect_sockaddr_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-inspect_sockaddr_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-inspect_sockaddr_spec__003	FAIL	MSPEC-DONE pass=1 fail=1
+addrinfo-inspect_sockaddr_spec__004	FAIL	MSPEC-DONE pass=1 fail=1
+addrinfo-inspect_sockaddr_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-inspect_sockaddr_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-inspect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-inspect_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-inspect_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -297,7 +297,7 @@ addrinfo-udp_spec__007	HARNESS-SKEW	crash
 addrinfo-unix_path_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 addrinfo-unix_path_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
 addrinfo-unix_path_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-unix_spec__001	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+addrinfo-unix_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_spec__004	PASS	MSPEC-DONE pass=1 fail=0
@@ -422,14 +422,14 @@ basicsocket-close_write_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-close_write_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-close_write_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-connect_address_spec__002	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+basicsocket-connect_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__008	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-connect_address_spec__009	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+basicsocket-connect_address_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
@@ -437,7 +437,7 @@ basicsocket-connect_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__016	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-connect_address_spec__017	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+basicsocket-connect_address_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__018	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__019	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-connect_address_spec__020	PASS	MSPEC-DONE pass=1 fail=0
@@ -465,15 +465,15 @@ basicsocket-getpeername_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-getsockname_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-getsockname_spec__002	PASS	MSPEC-DONE pass=3 fail=0
 basicsocket-getsockname_spec__003	PASS	MSPEC-DONE pass=2 fail=0
-basicsocket-getsockopt_spec__001	FAIL	MSPEC-DONE pass=1 fail=1
-basicsocket-getsockopt_spec__002	FAIL	MSPEC-DONE pass=1 fail=1
-basicsocket-getsockopt_spec__003	FAIL	MSPEC-DONE pass=1 fail=1
+basicsocket-getsockopt_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-getsockopt_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-getsockopt_spec__003	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-getsockopt_spec__004	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-getsockopt_spec__005	PASS	MSPEC-DONE pass=2 fail=0
-basicsocket-getsockopt_spec__006	REJECT	unsupported call `instance_of?`
+basicsocket-getsockopt_spec__006	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-getsockopt_spec__007	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-getsockopt_spec__008	PASS	MSPEC-DONE pass=2 fail=0
-basicsocket-getsockopt_spec__009	REJECT	unsupported call `linger`
+basicsocket-getsockopt_spec__009	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-getsockopt_spec__010	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-getsockopt_spec__011	PASS	MSPEC-DONE pass=3 fail=0
 basicsocket-getsockopt_spec__012	PASS	MSPEC-DONE pass=3 fail=0
@@ -756,35 +756,35 @@ ipsocket-recvfrom_spec__005	HARNESS-SKEW	crash
 ipsocket-recvfrom_spec__006	HARNESS-SKEW	crash
 ipsocket-recvfrom_spec__007	HARNESS-SKEW	crash
 ipsocket-recvfrom_spec__008	HARNESS-SKEW	crash
-option-bool_spec__001	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-bool_spec__002	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-bool_spec__003	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-initialize_spec__001	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-initialize_spec__002	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-initialize_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
-option-initialize_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
-option-initialize_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
-option-initialize_spec__006	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-initialize_spec__007	FAIL	MSPEC-DONE pass=0 fail=1
-option-initialize_spec__008	FAIL	MSPEC-DONE pass=0 fail=1
-option-initialize_spec__009	FAIL	MSPEC-DONE pass=0 fail=1
-option-inspect_spec__001	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-int_spec__001	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-int_spec__002	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-int_spec__003	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-int_spec__004	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-linger_spec__001	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-linger_spec__002	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-linger_spec__003	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-linger_spec__004	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-linger_spec__005	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-linger_spec__006	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-linger_spec__007	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-new_spec__001	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-new_spec__002	ERROR	rc=1 uninitialized constant Socket::Option (NameError)
-option-new_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
-option-new_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
-option-new_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
+option-bool_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+option-bool_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+option-bool_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+option-initialize_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+option-initialize_spec__002	PASS	MSPEC-DONE pass=5 fail=0
+option-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+option-initialize_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+option-initialize_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+option-initialize_spec__006	PASS	MSPEC-DONE pass=5 fail=0
+option-initialize_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+option-initialize_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+option-initialize_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+option-inspect_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+option-int_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+option-int_spec__002	PASS	MSPEC-DONE pass=5 fail=0
+option-int_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+option-int_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+option-linger_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+option-linger_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+option-linger_spec__003	PASS	MSPEC-DONE pass=8 fail=0
+option-linger_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+option-linger_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+option-linger_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+option-linger_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+option-new_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+option-new_spec__002	PASS	MSPEC-DONE pass=6 fail=0
+option-new_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+option-new_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+option-new_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 socket-accept_loop_spec__001	HARNESS-SKEW	crash
 socket-accept_loop_spec__002	ERROR	rc=1 undefined method 'accept_loop' for class Socket (NoMethodError)
 socket-accept_loop_spec__003	HARNESS-SKEW	crash
@@ -919,17 +919,17 @@ socket-getifaddrs_spec__010	ERROR	rc=1 undefined method 'getifaddrs' for class S
 socket-getifaddrs_spec__011	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
 socket-getifaddrs_spec__012	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
 socket-getifaddrs_spec__013	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getnameinfo_spec__001	ERROR	rc=1 undefined method 'getnameinfo' for class Socket (NoMethodError)
-socket-getnameinfo_spec__002	ERROR	rc=1 undefined method 'getnameinfo' for class Socket (NoMethodError)
-socket-getnameinfo_spec__003	ERROR	rc=1 undefined method 'getnameinfo' for class Socket (NoMethodError)
-socket-getnameinfo_spec__004	ERROR	rc=1 undefined method 'getnameinfo' for class Socket (NoMethodError)
-socket-getnameinfo_spec__005	ERROR	rc=1 undefined method 'getnameinfo' for class Socket (NoMethodError)
-socket-getnameinfo_spec__006	ERROR	rc=1 undefined method 'getnameinfo' for class Socket (NoMethodError)
-socket-getnameinfo_spec__007	ERROR	rc=1 undefined method 'getnameinfo' for class Socket (NoMethodError)
-socket-getnameinfo_spec__008	FAIL	MSPEC-DONE pass=0 fail=1
+socket-getnameinfo_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+socket-getnameinfo_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+socket-getnameinfo_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+socket-getnameinfo_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+socket-getnameinfo_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+socket-getnameinfo_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+socket-getnameinfo_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+socket-getnameinfo_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 socket-getnameinfo_spec__009	PASS	MSPEC-DONE pass=1 fail=0
-socket-getnameinfo_spec__010	ERROR	rc=1 undefined method 'getnameinfo' for class Socket (NoMethodError)
-socket-getnameinfo_spec__011	ERROR	rc=1 undefined method 'getnameinfo' for class Socket (NoMethodError)
+socket-getnameinfo_spec__010	FAIL	MSPEC-DONE pass=0 fail=1
+socket-getnameinfo_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 socket-getnameinfo_spec__012	HARNESS-SKEW	crash
 socket-getnameinfo_spec__013	HARNESS-SKEW	crash
 socket-getnameinfo_spec__014	HARNESS-SKEW	crash
@@ -955,18 +955,18 @@ socket-initialize_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 socket-initialize_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 socket-initialize_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 socket-initialize_spec__010	PASS	MSPEC-DONE pass=1 fail=0
-socket-ip_address_list_spec__001	ERROR	rc=1 undefined method 'ip_address_list' for class Socket (NoMethodError)
-socket-ip_address_list_spec__002	ERROR	rc=1 undefined method 'ip_address_list' for class Socket (NoMethodError)
-socket-ip_address_list_spec__003	ERROR	rc=1 undefined method 'ip_address_list' for class Socket (NoMethodError)
-socket-ip_address_list_spec__004	ERROR	rc=1 undefined method 'ip_address_list' for class Socket (NoMethodError)
-socket-ip_address_list_spec__005	ERROR	rc=1 undefined method 'ip_address_list' for class Socket (NoMethodError)
-socket-ip_address_list_spec__006	ERROR	rc=1 undefined method 'ip_address_list' for class Socket (NoMethodError)
+socket-ip_address_list_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+socket-ip_address_list_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+socket-ip_address_list_spec__003	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+socket-ip_address_list_spec__004	PASS	MSPEC-DONE pass=28 fail=0
+socket-ip_address_list_spec__005	PASS	MSPEC-DONE pass=14 fail=0
+socket-ip_address_list_spec__006	PASS	MSPEC-DONE pass=14 fail=0
 socket-ipv6only_bang_spec__001	HARNESS-SKEW	crash
 socket-listen_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 socket-listen_spec__002	HARNESS-SKEW	crash
 socket-listen_spec__003	HARNESS-SKEW	crash
 socket-listen_spec__004	HARNESS-SKEW	crash
-socket-local_address_spec__001	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+socket-local_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 socket-local_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 socket-local_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 socket-local_address_spec__004	PASS	MSPEC-DONE pass=1 fail=0
@@ -1126,7 +1126,7 @@ tcpserver-new_spec__010	HARNESS-SKEW	crash
 tcpserver-new_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-new_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-new_spec__013	PASS	MSPEC-DONE pass=1 fail=0
-tcpserver-new_spec__014	REJECT	unsupported call `data`
+tcpserver-new_spec__014	PASS	MSPEC-DONE pass=2 fail=0
 tcpserver-sysaccept_spec__001	HARNESS-SKEW	crash
 tcpserver-sysaccept_spec__002	REJECT	unsupported call `sysaccept`
 tcpserver-sysaccept_spec__003	HARNESS-SKEW	crash
@@ -1306,13 +1306,13 @@ unixsocket-initialize_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-initialize_spec__005	HARNESS-SKEW	crash
 unixsocket-initialize_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-inspect_spec__001	FAIL	MSPEC-DONE pass=0 fail=2
-unixsocket-local_address_spec__001	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+unixsocket-local_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__006	PASS	MSPEC-DONE pass=1 fail=0
-unixsocket-local_address_spec__007	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+unixsocket-local_address_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
@@ -1348,7 +1348,7 @@ unixsocket-recv_io_spec__002	HARNESS-SKEW	crash
 unixsocket-recv_io_spec__003	ERROR	rc=1 undefined method 'send_io' for an instance of UNIXSocket (NoMethodError)
 unixsocket-recv_io_spec__004	ERROR	rc=1 undefined method 'send_io' for an instance of UNIXSocket (NoMethodError)
 unixsocket-recv_io_spec__005	ERROR	rc=1 undefined method 'send_io' for an instance of UNIXSocket (NoMethodError)
-unixsocket-remote_address_spec__001	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+unixsocket-remote_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-remote_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-remote_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-remote_address_spec__004	PASS	MSPEC-DONE pass=1 fail=0
