@@ -298,7 +298,7 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   as a module, WebDAV requests, compatibility methods) are merged. On master
   58dd1bce61: socket **571/708** (was 508), net-http **193/287** (was 72;
   the PR said 194).
-- Across the 42 scored suites: **3362/3880 (86.7%)**, was 3178 (81.9%).
+- Across the 42 scored suites: **3362/3880 (86.6%)**, was 3178 (81.9%).
 - matz/spinel#15541 (zlib follow-ups) is still open: the data_type test no
   longer asks Inflate right after `#reset`, whose answer depends on the libz
   version (zlib 1.4: 0, older: 64). zlib stays 106/107 either way.
