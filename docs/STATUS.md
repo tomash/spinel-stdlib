@@ -4,7 +4,8 @@ Every row is one run on upstream spinel master `c043505d9b` (2026-12-15),
 with this repo's `packages/` on the require path, except etc (master `ab6991cda4`, after matz/spinel#15670) and bigdecimal,
 matrix and prime (master `9a972a1e49`, after matz/spinel#15680) and delegate (master `5e46f98322`, after
 matz/spinel#15133's fix 3f7e247feb), 2026-12-16, and socket and net-http (master `58dd1bce61`,
-after matz/spinel#15810 and matz/spinel#15683), 2026-12-18; ipaddr runs under
+after matz/spinel#15810 and matz/spinel#15683) and zlib (master `b76a07a32d`, after
+matz/spinel#15541), 2026-12-18; ipaddr runs under
 `--int-overflow=promote` (9/29 in the default mode, by design). CRuby 4.0.9
 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's

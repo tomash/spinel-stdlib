@@ -9,7 +9,7 @@ its section for why).
 
 **Closed (2026-12-15).** Follow-ups 2 and 3 merged as matz/spinel#15365 and
 #15400. Their last review fixes, and the rest of CRuby's ZStream
-accessors, are in matz/spinel#15541 (open):
+accessors, are in matz/spinel#15541 (merged 2026-12-18):
 - a flush mode's `to_int` must return an Integer;
 - an IO flush that GzipWriter owes stays owed when `sync` is toggled;
 - `data_type` (libz's `detect_data_type`; Inflate's 0 / 64);

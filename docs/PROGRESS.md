@@ -258,7 +258,7 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
 - matz/spinel#15365 (byte-exact streams with flushes) and #15400 (level 0
   as libz writes it) are merged. #15365 merged one commit short: its last
   review fix (a `to_int` that does not return an Integer is a TypeError;
-  an owed IO flush survives toggling `sync`) is in matz/spinel#15541 (open).
+  an owed IO flush survives toggling `sync`) is in matz/spinel#15541 (merged 2026-12-18).
   That PR also adds:
   - `data_type`: Deflate's is libz's `detect_data_type`; Inflate's is 0
     before the stream and 64 at its end;
@@ -299,8 +299,9 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   58dd1bce61: socket **571/708** (was 508), net-http **193/287** (was 72;
   the PR said 194).
 - Across the 42 scored suites: **3362/3880 (86.6%)**, was 3178 (81.9%).
-- matz/spinel#15541 (zlib follow-ups) is still open: the data_type test no
-  longer asks Inflate right after `#reset`, whose answer depends on the libz
-  version (zlib 1.4: 0, older: 64). zlib stays 106/107 either way.
+- matz/spinel#15541 (zlib follow-ups) is merged (baf57dfad7), after its
+  data_type test stopped asking Inflate right after `#reset`, whose answer
+  depends on the libz version (zlib 1.4: 0, older: 64). zlib is 106/107 on
+  master b76a07a32d, unchanged: no spec reaches what it adds.
 - ruby/spec is no longer at ~/src/ref/ruby-spec here; spinel's own checkout
   (`build/rubyspec`, at RUBYSPEC_REV 79e2dee) serves as `RUBYSPEC_DIR`.
