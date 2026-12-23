@@ -7,10 +7,10 @@ and keeps the reasoning that the commits don't.
 
 ## State (2026-12-23)
 
-- Spinel upstream master `9271acaa9c` carries everything below: every PR
+- Spinel upstream master `a8b548aaa9` carries everything below: every PR
   listed here is merged, or was closed without merging (#14587, which
-  became #14657; #14959, #14971 and #15016). None is open.
-- 3554/3949 (90.0%) across the 42 scored suites (STATUS.md).
+  became #14657; #14959, #14971 and #15016), except #17929, which is open.
+- 3562/3949 (90.2%) across the 42 scored suites (STATUS.md).
 - This repo's work is on `main` (fast-forwarded from `digest/measure`
   on 2026-12-11; commit further work to `main`).
 - Measurement: `tools/libspec.sh <lib>` with
@@ -348,3 +348,24 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   `tools/plan_check.sh --from-results build/test-results`, which it skips.
 - Cheapest next: `OpenSSL::Digest.new` of a Digest object (5 examples);
   `valid_date?` as an alias in packages/date (1).
+
+## `OpenSSL::Digest.new` of a Digest merged, 2026-12-23
+
+- matz/spinel#17889 is merged (a8b548aaa9). The algorithm argument went
+  through `to_s`, so a Digest object was read as its own hex digest. `Digest.new`
+  and `HMAC` now share `Digest.algorithm`: a Digest object, or a String by
+  `to_str`; a Symbol, a class or nil raises TypeError.
+- openssl re-measured on master a8b548aaa9: 117 -> **125/129**, the 8 of
+  `digest/initialize`. Total **3562/3949 (90.2%)**.
+- Not done: `Digest.new("sha-256")` is refused where CRuby takes it, and `PKey`
+  and X509 signing still take their digest through `to_s`. No spec covers them.
+- `no-bigint-test`'s failure on this machine is gcc 16, and is
+  matz/spinel#17929 (open). At -O2 `-fspeculatively-call-stored-functions`
+  makes a call through a stored pointer a direct reference, which keeps unused
+  runtime code in the link: the 75 benchmark binaries are 46.6 MB with it and
+  30.6 MB without. CI has gcc 15.2, which has no such option. Until it is
+  merged the note above on `make -k gate` holds.
+- CI's environment can be had without Docker or root: the Ubuntu base image
+  unpacked, and entered with `bwrap --unshare-user --uid 0 --gid 0`.
+- Cheapest next: `valid_date?` as an alias in packages/date (1);
+  `X509::Store#verify` (2).
