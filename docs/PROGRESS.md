@@ -358,7 +358,7 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
 - openssl re-measured on master a8b548aaa9: 117 -> **125/129**, the 8 of
   `digest/initialize`. Total **3562/3949 (90.2%)**.
 - Not done: `Digest.new("sha-256")` is refused where CRuby takes it, and `PKey`
-  and X509 signing still take their digest through `to_s`. No spec covers them.
+  signing still takes its digest through `to_s`. No spec covers them.
 - `no-bigint-test`'s failure on this machine is gcc 16, and is
   matz/spinel#17929 (open). At -O2 `-fspeculatively-call-stored-functions`
   makes a call through a stored pointer a direct reference, which keeps unused
