@@ -15,12 +15,12 @@ deflate-deflate_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 deflate-deflate_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 deflate-deflate_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 deflate-deflate_spec__006	PASS	MSPEC-DONE pass=2 fail=0
-deflate-deflate_spec__007	HARNESS-SKEW	crash
-deflate-deflate_spec__008	HARNESS-SKEW	crash
-deflate-deflate_spec__009	HARNESS-SKEW	crash
-deflate-deflate_spec__010	HARNESS-SKEW	crash
-deflate-deflate_spec__011	HARNESS-SKEW	crash
-deflate-deflate_spec__012	HARNESS-SKEW	crash
+deflate-deflate_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+deflate-deflate_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+deflate-deflate_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+deflate-deflate_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+deflate-deflate_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+deflate-deflate_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 deflate-params_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 deflate-set_dictionary_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 deflate_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -70,13 +70,13 @@ gzipreader-ungetbyte_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-ungetbyte_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-ungetbyte_spec__003	HARNESS-SKEW	crash
 gzipreader-ungetbyte_spec__004	HARNESS-SKEW	crash
-gzipreader-ungetbyte_spec__005	HARNESS-SKEW	crash
-gzipreader-ungetbyte_spec__006	HARNESS-SKEW	crash
+gzipreader-ungetbyte_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetbyte_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-ungetbyte_spec__007	HARNESS-SKEW	crash
 gzipreader-ungetbyte_spec__008	HARNESS-SKEW	crash
-gzipreader-ungetbyte_spec__009	HARNESS-SKEW	crash
-gzipreader-ungetbyte_spec__010	HARNESS-SKEW	crash
-gzipreader-ungetbyte_spec__011	HARNESS-SKEW	crash
+gzipreader-ungetbyte_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetbyte_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetbyte_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-ungetbyte_spec__012	HARNESS-SKEW	crash
 gzipreader-ungetbyte_spec__013	HARNESS-SKEW	crash
 gzipreader-ungetbyte_spec__014	HARNESS-SKEW	crash
@@ -92,33 +92,33 @@ gzipreader-ungetc_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-ungetc_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-ungetc_spec__011	HARNESS-SKEW	crash
 gzipreader-ungetc_spec__012	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__013	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__014	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__015	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__016	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__017	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__018	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__019	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__020	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__021	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__022	HARNESS-SKEW	crash
+gzipreader-ungetc_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__022	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-ungetc_spec__023	HARNESS-SKEW	crash
 gzipreader-ungetc_spec__024	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__025	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__026	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__027	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__028	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__029	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__030	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__031	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__032	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__033	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__034	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__035	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__036	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__037	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__038	HARNESS-SKEW	crash
-gzipreader-ungetc_spec__039	HARNESS-SKEW	crash
+gzipreader-ungetc_spec__025	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__026	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__027	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__028	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__029	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__030	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__031	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__032	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__033	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__034	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__035	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__036	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__037	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__038	PASS	MSPEC-DONE pass=1 fail=0
+gzipreader-ungetc_spec__039	PASS	MSPEC-DONE pass=1 fail=0
 gzipreader-ungetc_spec__040	HARNESS-SKEW	crash
 gzipreader-ungetc_spec__041	HARNESS-SKEW	crash
 gzipreader-ungetc_spec__042	HARNESS-SKEW	crash
@@ -137,8 +137,8 @@ inflate-append_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 inflate-append_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 inflate-append_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 inflate-append_spec__007	PASS	MSPEC-DONE pass=1 fail=0
-inflate-finish_spec__001	HARNESS-SKEW	crash
-inflate-finish_spec__002	HARNESS-SKEW	crash
+inflate-finish_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+inflate-finish_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 inflate-inflate_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 inflate-inflate_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 inflate-inflate_spec__003	PASS	MSPEC-DONE pass=2 fail=0
@@ -149,9 +149,9 @@ inflate-inflate_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 inflate-inflate_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 inflate-inflate_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 inflate-inflate_spec__010	PASS	MSPEC-DONE pass=1 fail=0
-inflate-inflate_spec__011	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+inflate-inflate_spec__011	FAIL	MSPEC-DONE pass=0 fail=1
 inflate-inflate_spec__012	PASS	MSPEC-DONE pass=1 fail=0
-inflate-inflate_spec__013	HARNESS-SKEW	crash
+inflate-inflate_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 inflate-set_dictionary_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 inflate_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 zlib_version_spec__001	PASS	MSPEC-DONE pass=1 fail=0

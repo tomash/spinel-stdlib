@@ -51,18 +51,36 @@ ceil_spec__005	PASS	MSPEC-DONE pass=74 fail=0
 ceil_spec__006	PASS	MSPEC-DONE pass=6 fail=0
 clone_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 coerce_spec__001	PASS	MSPEC-DONE pass=10 fail=0
-comparison_spec__001	PASS	MSPEC-DONE pass=7 fail=0
-comparison_spec__002	HARNESS-SKEW	MSPEC-DONE pass=14 fail=12
-comparison_spec__003	HARNESS-SKEW	MSPEC-DONE pass=14 fail=12
-comparison_spec__004	PASS	MSPEC-DONE pass=28 fail=0
-comparison_spec__005	HARNESS-SKEW	MSPEC-DONE pass=2 fail=4
+comparison_spec__001	HARNESS-SKEW	crash
+comparison_spec__002	HARNESS-SKEW	crash
+comparison_spec__003	HARNESS-SKEW	crash
+comparison_spec__004	HARNESS-SKEW	crash
+comparison_spec__005	HARNESS-SKEW	crash
 constants_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 constants_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 constants_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 constants_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-constants_spec__005	HARNESS-SKEW	crash
-constants_spec__006	HARNESS-SKEW	crash
-constants_spec__007	HARNESS-SKEW	crash
+constants_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__022	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__023	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__024	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__025	PASS	MSPEC-DONE pass=1 fail=0
 core_spec__001	PASS	MSPEC-DONE pass=4 fail=0
 core_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
 core_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -88,17 +106,6 @@ divmod_spec__006	HARNESS-SKEW	crash
 divmod_spec__007	HARNESS-SKEW	crash
 divmod_spec__008	HARNESS-SKEW	crash
 divmod_spec__009	HARNESS-SKEW	crash
-divmod_spec__010	HARNESS-SKEW	crash
-divmod_spec__011	HARNESS-SKEW	crash
-divmod_spec__012	HARNESS-SKEW	crash
-divmod_spec__013	HARNESS-SKEW	crash
-divmod_spec__014	HARNESS-SKEW	crash
-divmod_spec__015	HARNESS-SKEW	crash
-divmod_spec__016	HARNESS-SKEW	crash
-divmod_spec__017	HARNESS-SKEW	crash
-divmod_spec__018	HARNESS-SKEW	crash
-divmod_spec__019	HARNESS-SKEW	crash
-divmod_spec__020	HARNESS-SKEW	crash
 div_spec__001	PASS	MSPEC-DONE pass=9 fail=0
 div_spec__002	HARNESS-SKEW	crash
 div_spec__003	PASS	MSPEC-DONE pass=2 fail=0
@@ -156,12 +163,12 @@ gte_spec__001	HARNESS-SKEW	crash
 gte_spec__002	HARNESS-SKEW	crash
 gte_spec__003	HARNESS-SKEW	crash
 gte_spec__004	HARNESS-SKEW	crash
-gte_spec__005	HARNESS-SKEW	MSPEC-DONE pass=2 fail=4
+gte_spec__005	HARNESS-SKEW	crash
 gt_spec__001	HARNESS-SKEW	crash
 gt_spec__002	HARNESS-SKEW	crash
 gt_spec__003	HARNESS-SKEW	crash
 gt_spec__004	HARNESS-SKEW	crash
-gt_spec__005	HARNESS-SKEW	MSPEC-DONE pass=2 fail=4
+gt_spec__005	HARNESS-SKEW	crash
 hash_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 hash_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 hash_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -183,12 +190,12 @@ lte_spec__001	HARNESS-SKEW	crash
 lte_spec__002	HARNESS-SKEW	crash
 lte_spec__003	HARNESS-SKEW	crash
 lte_spec__004	HARNESS-SKEW	crash
-lte_spec__005	HARNESS-SKEW	MSPEC-DONE pass=2 fail=4
+lte_spec__005	HARNESS-SKEW	crash
 lt_spec__001	HARNESS-SKEW	crash
 lt_spec__002	HARNESS-SKEW	crash
 lt_spec__003	HARNESS-SKEW	crash
 lt_spec__004	HARNESS-SKEW	crash
-lt_spec__005	HARNESS-SKEW	MSPEC-DONE pass=2 fail=4
+lt_spec__005	HARNESS-SKEW	crash
 minus_spec__001	PASS	MSPEC-DONE pass=7 fail=0
 minus_spec__002	PASS	MSPEC-DONE pass=7 fail=0
 minus_spec__003	PASS	MSPEC-DONE pass=2 fail=0
@@ -204,7 +211,7 @@ modulo_spec__004	PASS	MSPEC-DONE pass=5 fail=0
 modulo_spec__005	PASS	MSPEC-DONE pass=9 fail=0
 modulo_spec__006	PASS	MSPEC-DONE pass=2 fail=0
 modulo_spec__007	PASS	MSPEC-DONE pass=2 fail=0
-modulo_spec__008	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+modulo_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 modulo_spec__009	HARNESS-SKEW	MSPEC-DONE pass=2 fail=1
 modulo_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 multiply_spec__001	PASS	MSPEC-DONE pass=10 fail=0
@@ -249,22 +256,33 @@ quo_spec__008	PASS	MSPEC-DONE pass=2 fail=0
 remainder_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 remainder_spec__002	ERROR	rc=1 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 remainder_spec__003	PASS	MSPEC-DONE pass=2 fail=0
-remainder_spec__004	HARNESS-SKEW	crash
-remainder_spec__005	HARNESS-SKEW	crash
-remainder_spec__006	HARNESS-SKEW	crash
+remainder_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+remainder_spec__005	PASS	MSPEC-DONE pass=5 fail=0
+remainder_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 remainder_spec__007	HARNESS-SKEW	crash
-remainder_spec__008	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+remainder_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 round_spec__001	PASS	MSPEC-DONE pass=24 fail=0
-round_spec__002	HARNESS-SKEW	crash
-round_spec__003	HARNESS-SKEW	crash
-round_spec__004	HARNESS-SKEW	crash
-round_spec__005	HARNESS-SKEW	crash
-round_spec__006	HARNESS-SKEW	crash
-round_spec__007	HARNESS-SKEW	crash
-round_spec__008	HARNESS-SKEW	crash
-round_spec__009	HARNESS-SKEW	crash
-round_spec__010	HARNESS-SKEW	crash
-round_spec__011	HARNESS-SKEW	crash
+round_spec__002	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__003	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__004	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__005	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__006	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__007	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__008	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__009	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__010	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__011	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__012	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__013	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__014	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__015	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__016	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__017	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__018	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__019	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
+round_spec__020	PASS	MSPEC-DONE pass=3 fail=0
+round_spec__021	PASS	MSPEC-DONE pass=3 fail=0
+round_spec__022	PASS	MSPEC-DONE pass=1 fail=0
 sign_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 sign_spec__002	PASS	MSPEC-DONE pass=4 fail=0
 sign_spec__003	PASS	MSPEC-DONE pass=4 fail=0

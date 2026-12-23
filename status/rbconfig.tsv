@@ -1,4 +1,4 @@
-rbconfig_spec__001	PASS	MSPEC-DONE pass=68 fail=0
+rbconfig_spec__001	PASS	MSPEC-DONE pass=72 fail=0
 rbconfig_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 rbconfig_spec__003	PASS	MSPEC-DONE pass=0 fail=0
 rbconfig_spec__004	PASS	MSPEC-DONE pass=0 fail=0
@@ -8,11 +8,11 @@ rbconfig_spec__007	PASS	MSPEC-DONE pass=0 fail=0
 rbconfig_spec__008	PASS	MSPEC-DONE pass=0 fail=0
 rbconfig_spec__009	PASS	MSPEC-DONE pass=2 fail=0
 rbconfig_spec__010	HARNESS-SKEW	crash
-rbconfig_spec__011	REJECT	unsupported call `platform_is`
-rbconfig_spec__012	HARNESS-SKEW	crash
+rbconfig_spec__011	PASS	MSPEC-DONE pass=0 fail=0
+rbconfig_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 rbconfig_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 rbconfig_spec__014	PASS	MSPEC-DONE pass=1 fail=0
-rbconfig_spec__015	HARNESS-SKEW	crash
+rbconfig_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 rbconfig_spec__016	PASS	MSPEC-DONE pass=1 fail=0
 rbconfig_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 sizeof-limits_spec__001	PASS	MSPEC-DONE pass=1 fail=0

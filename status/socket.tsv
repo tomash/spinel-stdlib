@@ -5,25 +5,44 @@ addrinfo-bind_spec__001	REJECT	unsupported call `bind`
 addrinfo-bind_spec__002	REJECT	unsupported call `bind`
 addrinfo-canonname_spec__001	ERROR	rc=1 undefined method 'canonname' for an instance of Addrinfo (NoMethodError)
 addrinfo-canonname_spec__002	REJECT	unsupported call `canonname`
-addrinfo-connect_from_spec__001	HARNESS-SKEW	crash
-addrinfo-connect_from_spec__002	HARNESS-SKEW	crash
-addrinfo-connect_from_spec__003	HARNESS-SKEW	crash
-addrinfo-connect_from_spec__004	HARNESS-SKEW	crash
-addrinfo-connect_from_spec__005	HARNESS-SKEW	crash
-addrinfo-connect_from_spec__006	HARNESS-SKEW	crash
-addrinfo-connect_from_spec__007	HARNESS-SKEW	crash
-addrinfo-connect_from_spec__008	HARNESS-SKEW	crash
-addrinfo-connect_spec__001	HARNESS-SKEW	crash
-addrinfo-connect_spec__002	HARNESS-SKEW	crash
-addrinfo-connect_spec__003	HARNESS-SKEW	crash
-addrinfo-connect_to_spec__001	HARNESS-SKEW	crash
-addrinfo-connect_to_spec__002	HARNESS-SKEW	crash
-addrinfo-connect_to_spec__003	HARNESS-SKEW	crash
-addrinfo-connect_to_spec__004	HARNESS-SKEW	crash
-addrinfo-connect_to_spec__005	HARNESS-SKEW	crash
-addrinfo-connect_to_spec__006	HARNESS-SKEW	crash
-addrinfo-connect_to_spec__007	HARNESS-SKEW	crash
-addrinfo-connect_to_spec__008	HARNESS-SKEW	crash
+addrinfo-connect_from_spec__001	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__002	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__003	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__004	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__005	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__006	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__007	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__008	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__009	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__010	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__011	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__012	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__013	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__014	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__015	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__016	REJECT	unsupported call `connect_from`
+addrinfo-connect_spec__001	REJECT	unsupported call `connect`
+addrinfo-connect_spec__002	REJECT	unsupported call `connect`
+addrinfo-connect_spec__003	REJECT	unsupported call `connect`
+addrinfo-connect_spec__004	REJECT	unsupported call `connect`
+addrinfo-connect_spec__005	REJECT	unsupported call `connect`
+addrinfo-connect_spec__006	REJECT	unsupported call `connect`
+addrinfo-connect_to_spec__001	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__002	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__003	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__004	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__005	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__006	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__007	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__008	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__009	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__010	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__011	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__012	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__013	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__014	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__015	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__016	REJECT	unsupported call `connect_to`
 addrinfo-family_addrinfo_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -43,20 +62,26 @@ addrinfo-family_addrinfo_spec__016	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-foreach_spec__001	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
 addrinfo-getaddrinfo_spec__001	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
-addrinfo-getaddrinfo_spec__002	HARNESS-SKEW	crash
-addrinfo-getaddrinfo_spec__003	HARNESS-SKEW	crash
-addrinfo-getaddrinfo_spec__004	HARNESS-SKEW	crash
-addrinfo-getaddrinfo_spec__005	HARNESS-SKEW	crash
+addrinfo-getaddrinfo_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-getaddrinfo_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-getaddrinfo_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-getaddrinfo_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-getaddrinfo_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-getaddrinfo_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-getaddrinfo_spec__011	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-getaddrinfo_spec__012	ERROR	rc=1 undefined method 'canonname' for an instance of Addrinfo (NoMethodError)
-addrinfo-getnameinfo_spec__001	HARNESS-SKEW	crash
-addrinfo-getnameinfo_spec__002	HARNESS-SKEW	crash
+addrinfo-getaddrinfo_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__016	ERROR	rc=1 undefined method 'canonname' for an instance of Addrinfo (NoMethodError)
+addrinfo-getnameinfo_spec__001	REJECT	unsupported call `getnameinfo`
+addrinfo-getnameinfo_spec__002	REJECT	unsupported call `getnameinfo`
 addrinfo-getnameinfo_spec__003	REJECT	unsupported call `getnameinfo`
+addrinfo-getnameinfo_spec__004	REJECT	unsupported call `getnameinfo`
+addrinfo-getnameinfo_spec__005	REJECT	unsupported call `getnameinfo`
 addrinfo-initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -105,38 +130,47 @@ addrinfo-initialize_spec__045	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-initialize_spec__046	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-initialize_spec__047	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-initialize_spec__048	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-initialize_spec__049	HARNESS-SKEW	crash
-addrinfo-initialize_spec__050	HARNESS-SKEW	crash
-addrinfo-initialize_spec__051	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-initialize_spec__052	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__049	ERROR	rc=1 uninitialized constant Socket::SOCK_STREAM (NameError)
+addrinfo-initialize_spec__050	ERROR	rc=1 uninitialized constant Socket::SOCK_DGRAM (NameError)
+addrinfo-initialize_spec__051	ERROR	rc=1 uninitialized constant Socket::SOCK_RAW (NameError)
+addrinfo-initialize_spec__052	ERROR	rc=1 uninitialized constant Socket::SOCK_SEQPACKET (NameError)
 addrinfo-initialize_spec__053	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-initialize_spec__054	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-initialize_spec__055	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-initialize_spec__056	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-initialize_spec__057	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-initialize_spec__058	ERROR	rc=1 spinel: Module#constants is not supported (NotImplementedError)
-addrinfo-initialize_spec__059	HARNESS-SKEW	crash
-addrinfo-initialize_spec__060	HARNESS-SKEW	crash
-addrinfo-initialize_spec__061	HARNESS-SKEW	crash
-addrinfo-initialize_spec__062	HARNESS-SKEW	crash
-addrinfo-initialize_spec__063	HARNESS-SKEW	crash
+addrinfo-initialize_spec__058	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__059	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__060	ERROR	rc=1 spinel: Module#constants is not supported (NotImplementedError)
+addrinfo-initialize_spec__061	ERROR	rc=1 uninitialized constant Socket::IPPROTO_IP (NameError)
+addrinfo-initialize_spec__062	ERROR	rc=1 uninitialized constant Socket::IPPROTO_UDP (NameError)
+addrinfo-initialize_spec__063	ERROR	rc=1 uninitialized constant Socket::IPPROTO_HOPOPTS (NameError)
 addrinfo-initialize_spec__064	HARNESS-SKEW	crash
-addrinfo-initialize_spec__065	HARNESS-SKEW	crash
-addrinfo-initialize_spec__066	HARNESS-SKEW	crash
-addrinfo-initialize_spec__067	HARNESS-SKEW	crash
+addrinfo-initialize_spec__065	ERROR	rc=1 uninitialized constant Socket::IPPROTO_IP (NameError)
+addrinfo-initialize_spec__066	ERROR	rc=1 uninitialized constant Socket::IPPROTO_UDP (NameError)
+addrinfo-initialize_spec__067	ERROR	rc=1 uninitialized constant Socket::IPPROTO_HOPOPTS (NameError)
 addrinfo-initialize_spec__068	HARNESS-SKEW	crash
 addrinfo-initialize_spec__069	HARNESS-SKEW	crash
 addrinfo-initialize_spec__070	HARNESS-SKEW	crash
 addrinfo-initialize_spec__071	HARNESS-SKEW	crash
-addrinfo-initialize_spec__072	HARNESS-SKEW	crash
-addrinfo-initialize_spec__073	HARNESS-SKEW	crash
+addrinfo-initialize_spec__072	ERROR	rc=1 uninitialized constant Socket::IPPROTO_IP (NameError)
+addrinfo-initialize_spec__073	ERROR	rc=1 uninitialized constant Socket::IPPROTO_HOPOPTS (NameError)
 addrinfo-initialize_spec__074	HARNESS-SKEW	crash
-addrinfo-initialize_spec__075	HARNESS-SKEW	crash
-addrinfo-initialize_spec__076	HARNESS-SKEW	crash
-addrinfo-initialize_spec__077	HARNESS-SKEW	crash
+addrinfo-initialize_spec__075	ERROR	rc=1 uninitialized constant Socket::IPPROTO_IP (NameError)
+addrinfo-initialize_spec__076	ERROR	rc=1 uninitialized constant Socket::IPPROTO_TCP (NameError)
+addrinfo-initialize_spec__077	ERROR	rc=1 uninitialized constant Socket::IPPROTO_HOPOPTS (NameError)
 addrinfo-initialize_spec__078	HARNESS-SKEW	crash
-addrinfo-initialize_spec__079	HARNESS-SKEW	crash
-addrinfo-initialize_spec__080	HARNESS-SKEW	crash
+addrinfo-initialize_spec__079	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__080	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__081	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__082	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__083	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__084	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__085	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__086	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__087	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__088	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-initialize_spec__089	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-inspect_sockaddr_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-inspect_sockaddr_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-inspect_sockaddr_spec__003	FAIL	MSPEC-DONE pass=1 fail=1
@@ -164,12 +198,18 @@ addrinfo-ip_port_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-ip_spec__004	HARNESS-SKEW	crash
-addrinfo-ip_spec__005	HARNESS-SKEW	crash
-addrinfo-ip_spec__006	HARNESS-SKEW	crash
-addrinfo-ip_spec__007	HARNESS-SKEW	crash
-addrinfo-ip_spec__008	HARNESS-SKEW	crash
-addrinfo-ip_spec__009	HARNESS-SKEW	crash
+addrinfo-ip_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_unpack_spec__001	REJECT	unsupported call `ip_unpack`
 addrinfo-ip_unpack_spec__002	REJECT	unsupported call `ip_unpack`
 addrinfo-ip_unpack_spec__003	REJECT	unsupported call `ip_unpack`
@@ -274,26 +314,40 @@ addrinfo-protocol_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-socktype_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-socktype_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-socktype_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-tcp_spec__001	HARNESS-SKEW	crash
-addrinfo-tcp_spec__002	HARNESS-SKEW	crash
-addrinfo-tcp_spec__003	HARNESS-SKEW	crash
-addrinfo-tcp_spec__004	HARNESS-SKEW	crash
-addrinfo-tcp_spec__005	HARNESS-SKEW	crash
-addrinfo-tcp_spec__006	HARNESS-SKEW	crash
-addrinfo-tcp_spec__007	HARNESS-SKEW	crash
+addrinfo-tcp_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-tcp_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-to_sockaddr_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-to_sockaddr_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-to_sockaddr_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-to_sockaddr_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-to_sockaddr_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
 addrinfo-to_s_spec__001	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
-addrinfo-udp_spec__001	HARNESS-SKEW	crash
-addrinfo-udp_spec__002	HARNESS-SKEW	crash
-addrinfo-udp_spec__003	HARNESS-SKEW	crash
-addrinfo-udp_spec__004	HARNESS-SKEW	crash
-addrinfo-udp_spec__005	HARNESS-SKEW	crash
-addrinfo-udp_spec__006	HARNESS-SKEW	crash
-addrinfo-udp_spec__007	HARNESS-SKEW	crash
+addrinfo-udp_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-udp_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_path_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_path_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_path_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -307,107 +361,107 @@ addrinfo-unix_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_spec__010	PASS	MSPEC-DONE pass=1 fail=0
-ancillarydata-cmsg_is_spec__001	HARNESS-SKEW	crash
-ancillarydata-cmsg_is_spec__002	HARNESS-SKEW	crash
-ancillarydata-cmsg_is_spec__003	HARNESS-SKEW	crash
-ancillarydata-cmsg_is_spec__004	HARNESS-SKEW	crash
-ancillarydata-cmsg_is_spec__005	HARNESS-SKEW	crash
-ancillarydata-data_spec__001	HARNESS-SKEW	crash
-ancillarydata-family_spec__001	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__001	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__002	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__003	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__004	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__005	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__006	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__007	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__008	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__009	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__010	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__011	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__012	HARNESS-SKEW	crash
+ancillarydata-cmsg_is_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-cmsg_is_spec__002	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-cmsg_is_spec__003	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-cmsg_is_spec__004	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-cmsg_is_spec__005	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-data_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-family_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__002	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__003	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__004	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__005	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__006	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__007	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__008	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__009	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__010	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__011	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__012	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
 ancillarydata-initialize_spec__013	HARNESS-SKEW	crash
 ancillarydata-initialize_spec__014	HARNESS-SKEW	crash
 ancillarydata-initialize_spec__015	HARNESS-SKEW	crash
 ancillarydata-initialize_spec__016	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__017	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__018	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__019	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__020	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__021	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__022	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__023	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__024	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__025	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__026	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__027	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__028	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__029	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__030	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__031	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__032	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__033	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__034	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__035	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__036	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__037	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__038	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__039	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__040	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__041	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__042	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__043	HARNESS-SKEW	crash
-ancillarydata-initialize_spec__044	HARNESS-SKEW	crash
-ancillarydata-int_spec__001	HARNESS-SKEW	crash
-ancillarydata-int_spec__002	HARNESS-SKEW	crash
-ancillarydata-int_spec__003	HARNESS-SKEW	crash
-ancillarydata-int_spec__004	HARNESS-SKEW	crash
-ancillarydata-int_spec__005	HARNESS-SKEW	crash
-ancillarydata-int_spec__006	HARNESS-SKEW	crash
-ancillarydata-int_spec__007	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__001	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__002	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__003	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__004	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__005	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__006	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__007	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__008	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__009	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__010	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__011	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__012	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__013	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__014	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__015	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__016	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__017	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__018	HARNESS-SKEW	crash
-ancillarydata-ip_pktinfo_spec__019	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_addr_spec__001	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_ifindex_spec__001	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_spec__001	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_spec__002	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_spec__003	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_spec__004	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_spec__005	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_spec__006	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_spec__007	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_spec__008	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_spec__009	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_spec__010	HARNESS-SKEW	crash
-ancillarydata-ipv6_pktinfo_spec__011	HARNESS-SKEW	crash
-ancillarydata-level_spec__001	HARNESS-SKEW	crash
-ancillarydata-type_spec__001	HARNESS-SKEW	crash
-ancillarydata-unix_rights_spec__001	HARNESS-SKEW	crash
-ancillarydata-unix_rights_spec__002	HARNESS-SKEW	crash
-ancillarydata-unix_rights_spec__003	HARNESS-SKEW	crash
-ancillarydata-unix_rights_spec__004	HARNESS-SKEW	crash
-ancillarydata-unix_rights_spec__005	HARNESS-SKEW	crash
-ancillarydata-unix_rights_spec__006	HARNESS-SKEW	crash
-ancillarydata-unix_rights_spec__007	HARNESS-SKEW	crash
-ancillarydata-unix_rights_spec__008	HARNESS-SKEW	crash
-ancillarydata-unix_rights_spec__009	HARNESS-SKEW	crash
+ancillarydata-initialize_spec__017	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__018	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__019	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__020	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__021	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__022	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__023	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__024	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__025	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__026	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__027	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__028	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__029	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__030	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__031	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__032	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__033	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__034	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__035	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__036	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__037	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__038	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__039	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-initialize_spec__040	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__041	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__042	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__043	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-initialize_spec__044	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-int_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-int_spec__002	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-int_spec__003	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-int_spec__004	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-int_spec__005	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-int_spec__006	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-int_spec__007	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__002	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__003	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__004	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__005	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__006	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__007	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__008	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__009	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__010	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__011	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__012	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__013	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__014	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__015	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__016	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__017	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__018	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ip_pktinfo_spec__019	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_addr_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_ifindex_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_spec__002	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_spec__003	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_spec__004	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_spec__005	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_spec__006	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_spec__007	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_spec__008	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_spec__009	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_spec__010	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-ipv6_pktinfo_spec__011	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-level_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-type_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-unix_rights_spec__001	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-unix_rights_spec__002	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-unix_rights_spec__003	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-unix_rights_spec__004	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-unix_rights_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
+ancillarydata-unix_rights_spec__006	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-unix_rights_spec__007	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-unix_rights_spec__008	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
+ancillarydata-unix_rights_spec__009	ERROR	rc=1 uninitialized constant Socket::AncillaryData (NameError)
 basicsocket-close_read_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-close_read_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-close_read_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -458,8 +512,8 @@ basicsocket-do_not_reverse_lookup_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-for_fd_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-for_fd_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-for_fd_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-getpeereid_spec__001	REJECT	unsupported call `getpeereid`
-basicsocket-getpeereid_spec__002	REJECT	unsupported call `getpeereid`
+basicsocket-getpeereid_spec__001	ERROR	rc=1 undefined method 'getpeereid' for an instance of UNIXSocket (NoMethodError)
+basicsocket-getpeereid_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-getpeername_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-getpeername_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-getsockname_spec__001	PASS	MSPEC-DONE pass=2 fail=0
@@ -480,14 +534,14 @@ basicsocket-getsockopt_spec__012	PASS	MSPEC-DONE pass=3 fail=0
 basicsocket-getsockopt_spec__013	PASS	MSPEC-DONE pass=3 fail=0
 basicsocket-getsockopt_spec__014	PASS	MSPEC-DONE pass=3 fail=0
 basicsocket-getsockopt_spec__015	PASS	MSPEC-DONE pass=3 fail=0
-basicsocket-getsockopt_spec__016	HARNESS-SKEW	crash
-basicsocket-getsockopt_spec__017	HARNESS-SKEW	crash
-basicsocket-getsockopt_spec__018	HARNESS-SKEW	crash
-basicsocket-getsockopt_spec__019	HARNESS-SKEW	crash
-basicsocket-getsockopt_spec__020	PASS	MSPEC-DONE pass=2 fail=0
-basicsocket-getsockopt_spec__021	HARNESS-SKEW	crash
-basicsocket-getsockopt_spec__022	HARNESS-SKEW	crash
-basicsocket-getsockopt_spec__023	HARNESS-SKEW	crash
+basicsocket-getsockopt_spec__016	PASS	MSPEC-DONE pass=3 fail=0
+basicsocket-getsockopt_spec__017	PASS	MSPEC-DONE pass=3 fail=0
+basicsocket-getsockopt_spec__018	PASS	MSPEC-DONE pass=3 fail=0
+basicsocket-getsockopt_spec__019	PASS	MSPEC-DONE pass=3 fail=0
+basicsocket-getsockopt_spec__020	PASS	MSPEC-DONE pass=3 fail=0
+basicsocket-getsockopt_spec__021	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-getsockopt_spec__022	PASS	MSPEC-DONE pass=3 fail=0
+basicsocket-getsockopt_spec__023	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-ioctl_spec__001	REJECT	unsupported call `ioctl`
 basicsocket-local_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-local_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -498,113 +552,185 @@ basicsocket-local_address_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-local_address_spec__007	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
 basicsocket-local_address_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-local_address_spec__009	HARNESS-SKEW	crash
-basicsocket-local_address_spec__010	HARNESS-SKEW	crash
-basicsocket-local_address_spec__011	HARNESS-SKEW	crash
-basicsocket-local_address_spec__012	HARNESS-SKEW	crash
-basicsocket-local_address_spec__013	HARNESS-SKEW	crash
-basicsocket-local_address_spec__014	HARNESS-SKEW	crash
-basicsocket-local_address_spec__015	HARNESS-SKEW	crash
-basicsocket-local_address_spec__016	HARNESS-SKEW	crash
-basicsocket-local_address_spec__017	HARNESS-SKEW	crash
+basicsocket-local_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__016	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+basicsocket-local_address_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-local_address_spec__018	HARNESS-SKEW	crash
-basicsocket-local_address_spec__019	HARNESS-SKEW	crash
-basicsocket-local_address_spec__020	HARNESS-SKEW	crash
-basicsocket-local_address_spec__021	HARNESS-SKEW	crash
-basicsocket-local_address_spec__022	HARNESS-SKEW	crash
-basicsocket-local_address_spec__023	HARNESS-SKEW	crash
-basicsocket-local_address_spec__024	HARNESS-SKEW	crash
-basicsocket-local_address_spec__025	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-basicsocket-local_address_spec__026	HARNESS-SKEW	crash
+basicsocket-local_address_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__022	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__023	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__024	PASS	MSPEC-DONE pass=0 fail=0
+basicsocket-local_address_spec__025	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+basicsocket-local_address_spec__026	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-local_address_spec__027	HARNESS-SKEW	crash
-basicsocket-local_address_spec__028	HARNESS-SKEW	crash
-basicsocket-local_address_spec__029	HARNESS-SKEW	crash
-basicsocket-local_address_spec__030	HARNESS-SKEW	crash
-basicsocket-local_address_spec__031	HARNESS-SKEW	crash
-basicsocket-local_address_spec__032	HARNESS-SKEW	crash
-basicsocket-local_address_spec__033	HARNESS-SKEW	crash
-basicsocket-local_address_spec__034	HARNESS-SKEW	crash
-basicsocket-local_address_spec__035	HARNESS-SKEW	crash
-basicsocket-read_nonblock_spec__001	HARNESS-SKEW	crash
-basicsocket-read_nonblock_spec__002	HARNESS-SKEW	crash
-basicsocket-read_nonblock_spec__003	HARNESS-SKEW	crash
-basicsocket-read_nonblock_spec__004	HARNESS-SKEW	crash
+basicsocket-local_address_spec__028	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__029	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__030	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__031	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__032	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__033	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+basicsocket-local_address_spec__034	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__035	ERROR	rc=1 undefined method 'connect' for an instance of Addrinfo (NoMethodError)
+basicsocket-read_nonblock_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-read_nonblock_spec__002	ERROR	rc=1 IO#set_encoding to ISO-8859-1: spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+basicsocket-read_nonblock_spec__003	ERROR	rc=1 IO#set_encoding to ISO-8859-1: spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+basicsocket-read_nonblock_spec__004	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-read_nonblock_spec__005	HARNESS-SKEW	crash
-basicsocket-read_spec__001	HARNESS-SKEW	crash
-basicsocket-read_spec__002	HARNESS-SKEW	crash
-basicsocket-read_spec__003	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__001	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__002	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__003	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__004	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__005	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__006	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__007	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__008	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__009	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__010	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__011	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__012	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__013	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__014	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__015	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__016	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__017	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__018	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__019	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__020	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__021	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__022	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__023	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__024	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__025	HARNESS-SKEW	crash
-basicsocket-recvmsg_nonblock_spec__026	REJECT	unsupported call `recvmsg_nonblock`
-basicsocket-recvmsg_spec__001	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__002	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__003	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__004	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__005	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__006	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__007	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__008	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__009	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__010	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__011	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__012	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__013	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__014	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__015	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__016	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__017	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__018	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__019	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__020	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__021	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__022	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__023	HARNESS-SKEW	crash
-basicsocket-recvmsg_spec__024	REJECT	unsupported call `recvmsg`
-basicsocket-recvmsg_spec__025	HARNESS-SKEW	crash
-basicsocket-recv_nonblock_spec__001	HARNESS-SKEW	crash
-basicsocket-recv_nonblock_spec__002	HARNESS-SKEW	crash
-basicsocket-recv_nonblock_spec__003	HARNESS-SKEW	crash
-basicsocket-recv_nonblock_spec__004	HARNESS-SKEW	crash
-basicsocket-recv_nonblock_spec__005	HARNESS-SKEW	crash
-basicsocket-recv_nonblock_spec__006	HARNESS-SKEW	crash
-basicsocket-recv_nonblock_spec__007	HARNESS-SKEW	crash
-basicsocket-recv_nonblock_spec__008	HARNESS-SKEW	crash
-basicsocket-recv_nonblock_spec__009	HARNESS-SKEW	crash
+basicsocket-read_nonblock_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-read_nonblock_spec__007	ERROR	rc=1 IO#set_encoding to ISO-8859-1: spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+basicsocket-read_nonblock_spec__008	ERROR	rc=1 IO#set_encoding to ISO-8859-1: spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+basicsocket-read_nonblock_spec__009	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-read_nonblock_spec__010	HARNESS-SKEW	crash
+basicsocket-read_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-read_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+basicsocket-read_spec__003	ERROR	rc=1 IO#set_encoding to ISO-8859-1: spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+basicsocket-read_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-read_spec__005	PASS	MSPEC-DONE pass=3 fail=0
+basicsocket-read_spec__006	ERROR	rc=1 IO#set_encoding to ISO-8859-1: spinel's Strings are UTF-8 or ASCII-8BIT (NotImplementedError)
+basicsocket-recvmsg_nonblock_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_nonblock_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_nonblock_spec__003	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__004	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__005	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__006	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__007	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__008	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__009	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__010	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__011	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__012	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__013	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__014	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__015	FAIL	MSPEC-DONE pass=0 fail=2
+basicsocket-recvmsg_nonblock_spec__016	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_nonblock_spec__017	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__018	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__019	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__020	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__021	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__022	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__023	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__024	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__025	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__026	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_nonblock_spec__027	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_nonblock_spec__028	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__029	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__030	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__031	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__032	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__033	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__034	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__035	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__036	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__037	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__038	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__039	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__040	FAIL	MSPEC-DONE pass=0 fail=2
+basicsocket-recvmsg_nonblock_spec__041	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_nonblock_spec__042	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__043	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__044	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__045	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__046	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__047	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__048	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__049	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__050	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_nonblock_spec__051	ERROR	rc=1 undefined method 'recvmsg_nonblock' for an instance of TCPSocket (NoMethodError)
+basicsocket-recvmsg_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_spec__003	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__004	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__005	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__006	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__007	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__008	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__009	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__010	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__011	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__012	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__013	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__014	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_spec__015	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__016	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__017	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__018	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__019	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__020	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__021	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__022	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__023	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__024	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_spec__025	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_spec__026	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__027	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__028	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__029	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__030	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__031	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__032	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__033	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__034	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__035	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__036	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__037	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-recvmsg_spec__038	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__039	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__040	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__041	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__042	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__043	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__044	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__045	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__046	ERROR	rc=1 undefined method 'recvmsg' for an instance of Socket (NoMethodError)
+basicsocket-recvmsg_spec__047	ERROR	rc=1 undefined method 'recvmsg' for an instance of TCPSocket (NoMethodError)
+basicsocket-recvmsg_spec__048	ERROR	rc=1 undefined method 'recvmsg' for an instance of UDPSocket (NoMethodError)
+basicsocket-recvmsg_spec__049	ERROR	rc=1 undefined method 'recvmsg' for an instance of UDPSocket (NoMethodError)
+basicsocket-recv_nonblock_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_nonblock_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_nonblock_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_nonblock_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_nonblock_spec__005	ERROR	rc=1 undefined method 'recv_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recv_nonblock_spec__006	ERROR	rc=1 undefined method 'recv_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recv_nonblock_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-recv_nonblock_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_nonblock_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_nonblock_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_nonblock_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_nonblock_spec__012	ERROR	rc=1 undefined method 'recv_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recv_nonblock_spec__013	ERROR	rc=1 undefined method 'recv_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-recv_nonblock_spec__014	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-recv_nonblock_spec__015	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-recv_nonblock_spec__016	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-recv_nonblock_spec__017	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-recv_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-recv_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-recv_spec__003	HARNESS-SKEW	crash
-basicsocket-recv_spec__004	REJECT	unsupported call `recv`
-basicsocket-recv_spec__005	REJECT	unsupported call `recv`
-basicsocket-recv_spec__006	HARNESS-SKEW	crash
-basicsocket-recv_spec__007	HARNESS-SKEW	crash
-basicsocket-recv_spec__008	HARNESS-SKEW	crash
-basicsocket-recv_spec__009	HARNESS-SKEW	crash
-basicsocket-recv_spec__010	HARNESS-SKEW	crash
-basicsocket-recv_spec__011	HARNESS-SKEW	crash
-basicsocket-recv_spec__012	PASS	MSPEC-DONE pass=2 fail=0
-basicsocket-recv_spec__013	HARNESS-SKEW	crash
+basicsocket-recv_spec__004	ERROR	rc=1 undefined method 'recv' for an instance of TCPSocket (NoMethodError)
+basicsocket-recv_spec__005	ERROR	rc=1 undefined method 'recv' for an instance of TCPSocket (NoMethodError)
+basicsocket-recv_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_spec__010	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-recv_spec__011	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-recv_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_spec__016	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-recv_spec__017	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-recv_spec__018	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-recv_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-recv_spec__020	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-remote_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-remote_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-remote_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -614,65 +740,87 @@ basicsocket-remote_address_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-remote_address_spec__007	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
 basicsocket-remote_address_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-remote_address_spec__009	ERROR	rc=1 undefined method 'connect' for an instance of Addrinfo (NoMethodError)
-basicsocket-remote_address_spec__010	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__011	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__012	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__013	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__014	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__015	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__016	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__017	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__018	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__019	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__020	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__021	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__022	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__023	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__024	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__025	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-basicsocket-remote_address_spec__026	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__027	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__028	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__029	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__030	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__031	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__032	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__033	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__034	HARNESS-SKEW	crash
-basicsocket-remote_address_spec__035	HARNESS-SKEW	crash
-basicsocket-sendmsg_nonblock_spec__001	HARNESS-SKEW	crash
-basicsocket-sendmsg_nonblock_spec__002	HARNESS-SKEW	crash
-basicsocket-sendmsg_nonblock_spec__003	HARNESS-SKEW	crash
-basicsocket-sendmsg_nonblock_spec__004	HARNESS-SKEW	crash
-basicsocket-sendmsg_nonblock_spec__005	HARNESS-SKEW	crash
-basicsocket-sendmsg_nonblock_spec__006	HARNESS-SKEW	crash
-basicsocket-sendmsg_nonblock_spec__007	HARNESS-SKEW	crash
-basicsocket-sendmsg_spec__001	HARNESS-SKEW	crash
-basicsocket-sendmsg_spec__002	HARNESS-SKEW	crash
-basicsocket-sendmsg_spec__003	HARNESS-SKEW	crash
-basicsocket-sendmsg_spec__004	HARNESS-SKEW	crash
-basicsocket-sendmsg_spec__005	HARNESS-SKEW	crash
+basicsocket-remote_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__016	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+basicsocket-remote_address_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__018	ERROR	rc=1 undefined method 'connect' for an instance of Addrinfo (NoMethodError)
+basicsocket-remote_address_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__022	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__023	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__024	PASS	MSPEC-DONE pass=0 fail=0
+basicsocket-remote_address_spec__025	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+basicsocket-remote_address_spec__026	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__027	ERROR	rc=1 undefined method 'connect' for an instance of Addrinfo (NoMethodError)
+basicsocket-remote_address_spec__028	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__029	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__030	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__031	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__032	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__033	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+basicsocket-remote_address_spec__034	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-remote_address_spec__035	ERROR	rc=1 undefined method 'connect' for an instance of Addrinfo (NoMethodError)
+basicsocket-sendmsg_nonblock_spec__001	FAIL	MSPEC-DONE pass=0 fail=2
+basicsocket-sendmsg_nonblock_spec__002	ERROR	rc=1 undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_nonblock_spec__003	ERROR	rc=1 undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_nonblock_spec__004	ERROR	rc=1 undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_nonblock_spec__005	ERROR	rc=1 undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_nonblock_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-sendmsg_nonblock_spec__007	ERROR	rc=1 undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_nonblock_spec__008	FAIL	MSPEC-DONE pass=0 fail=2
+basicsocket-sendmsg_nonblock_spec__009	ERROR	rc=1 undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_nonblock_spec__010	ERROR	rc=1 undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_nonblock_spec__011	ERROR	rc=1 undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_nonblock_spec__012	ERROR	rc=1 undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_nonblock_spec__013	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-sendmsg_nonblock_spec__014	ERROR	rc=1 undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-sendmsg_spec__002	ERROR	rc=1 undefined method 'sendmsg' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_spec__003	ERROR	rc=1 undefined method 'sendmsg' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_spec__004	ERROR	rc=1 undefined method 'sendmsg' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_spec__005	ERROR	rc=1 undefined method 'sendmsg' for an instance of Socket (NoMethodError)
 basicsocket-sendmsg_spec__006	HARNESS-SKEW	crash
+basicsocket-sendmsg_spec__007	FAIL	MSPEC-DONE pass=0 fail=1
+basicsocket-sendmsg_spec__008	ERROR	rc=1 undefined method 'sendmsg' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_spec__009	ERROR	rc=1 undefined method 'sendmsg' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_spec__010	ERROR	rc=1 undefined method 'sendmsg' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_spec__011	ERROR	rc=1 undefined method 'sendmsg' for an instance of Socket (NoMethodError)
+basicsocket-sendmsg_spec__012	HARNESS-SKEW	crash
 basicsocket-send_spec__001	PASS	MSPEC-DONE pass=5 fail=0
-basicsocket-send_spec__002	REJECT	unsupported call `helloU`
+basicsocket-send_spec__002	ERROR	rc=1 undefined method 'helloU' for an instance of TCPSocket (NoMethodError)
 basicsocket-send_spec__003	PASS	MSPEC-DONE pass=5 fail=0
 basicsocket-send_spec__004	HARNESS-SKEW	crash
-basicsocket-send_spec__005	HARNESS-SKEW	crash
-basicsocket-send_spec__006	HARNESS-SKEW	crash
-basicsocket-send_spec__007	HARNESS-SKEW	crash
-basicsocket-send_spec__008	HARNESS-SKEW	crash
-basicsocket-send_spec__009	HARNESS-SKEW	crash
-basicsocket-send_spec__010	HARNESS-SKEW	crash
-basicsocket-send_spec__011	HARNESS-SKEW	crash
-basicsocket-send_spec__012	HARNESS-SKEW	crash
+basicsocket-send_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-send_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-send_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-send_spec__008	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+basicsocket-send_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-send_spec__010	PASS	MSPEC-DONE pass=3 fail=0
+basicsocket-send_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-send_spec__012	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-send_spec__013	HARNESS-SKEW	crash
+basicsocket-send_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-send_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-send_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-send_spec__017	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+basicsocket-send_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-send_spec__019	PASS	MSPEC-DONE pass=3 fail=0
+basicsocket-send_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-send_spec__021	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-setsockopt_spec__001	ERROR	rc=1 only an int-sized packed option value is supported (ArgumentError)
 basicsocket-setsockopt_spec__002	ERROR	rc=1 only an int-sized packed option value is supported (ArgumentError)
 basicsocket-setsockopt_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-setsockopt_spec__004	HARNESS-SKEW	crash
+basicsocket-setsockopt_spec__004	FAIL	MSPEC-DONE pass=20 fail=4
 basicsocket-setsockopt_spec__005	FAIL	MSPEC-DONE pass=15 fail=5
-basicsocket-setsockopt_spec__006	REJECT	unsupported call `setsockopt`
-basicsocket-setsockopt_spec__007	REJECT	unsupported call `setsockopt`
-basicsocket-setsockopt_spec__008	REJECT	unsupported call `setsockopt`
+basicsocket-setsockopt_spec__006	ERROR	rc=1 undefined method 'setsockopt' for an instance of Socket (NoMethodError)
+basicsocket-setsockopt_spec__007	ERROR	rc=1 undefined method 'setsockopt' for an instance of Socket (NoMethodError)
+basicsocket-setsockopt_spec__008	ERROR	rc=1 undefined method 'setsockopt' for an instance of Socket (NoMethodError)
 basicsocket-setsockopt_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-setsockopt_spec__010	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-setsockopt_spec__011	PASS	MSPEC-DONE pass=2 fail=0
@@ -683,33 +831,55 @@ basicsocket-setsockopt_spec__015	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-setsockopt_spec__016	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-setsockopt_spec__017	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-setsockopt_spec__018	HARNESS-SKEW	crash
-basicsocket-setsockopt_spec__019	REJECT	unsupported call `setsockopt`
-basicsocket-setsockopt_spec__020	REJECT	unsupported call `setsockopt`
-basicsocket-setsockopt_spec__021	REJECT	unsupported call `setsockopt`
+basicsocket-setsockopt_spec__019	ERROR	rc=1 undefined method 'setsockopt' for an instance of Socket (NoMethodError)
+basicsocket-setsockopt_spec__020	ERROR	rc=1 undefined method 'setsockopt' for an instance of Socket (NoMethodError)
+basicsocket-setsockopt_spec__021	FAIL	MSPEC-DONE pass=0 fail=1
 basicsocket-setsockopt_spec__022	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-setsockopt_spec__023	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-shutdown_spec__001	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__002	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__003	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__004	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__005	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__006	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__007	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__008	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__009	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__010	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__011	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__012	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__013	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__014	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__015	HARNESS-SKEW	crash
+basicsocket-shutdown_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-shutdown_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__009	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-shutdown_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-shutdown_spec__016	HARNESS-SKEW	crash
 basicsocket-shutdown_spec__017	HARNESS-SKEW	crash
 basicsocket-shutdown_spec__018	HARNESS-SKEW	crash
-basicsocket-shutdown_spec__019	HARNESS-SKEW	crash
-basicsocket-write_nonblock_spec__001	HARNESS-SKEW	crash
-basicsocket-write_nonblock_spec__002	HARNESS-SKEW	crash
+basicsocket-shutdown_spec__019	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+basicsocket-shutdown_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__022	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-shutdown_spec__023	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__024	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__025	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__026	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__027	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__028	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-shutdown_spec__029	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__030	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__031	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__032	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__033	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__034	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-shutdown_spec__035	HARNESS-SKEW	crash
+basicsocket-shutdown_spec__036	HARNESS-SKEW	crash
+basicsocket-shutdown_spec__037	HARNESS-SKEW	crash
+basicsocket-shutdown_spec__038	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+basicsocket-write_nonblock_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-write_nonblock_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-write_nonblock_spec__003	HARNESS-SKEW	crash
+basicsocket-write_nonblock_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-write_nonblock_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-write_nonblock_spec__006	HARNESS-SKEW	crash
 constants-constants_spec__001	PASS	MSPEC-DONE pass=5 fail=0
 constants-constants_spec__002	PASS	MSPEC-DONE pass=4 fail=0
 constants-constants_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -718,44 +888,58 @@ constants-constants_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 constants-constants_spec__006	PASS	MSPEC-DONE pass=3 fail=0
 constants-constants_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 constants-constants_spec__008	PASS	MSPEC-DONE pass=11 fail=0
-constants-constants_spec__009	HARNESS-SKEW	crash
+constants-constants_spec__009	PASS	MSPEC-DONE pass=5 fail=0
 constants-constants_spec__010	PASS	MSPEC-DONE pass=1 fail=0
-constants-constants_spec__011	HARNESS-SKEW	crash
+constants-constants_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 constants-constants_spec__012	PASS	MSPEC-DONE pass=1 fail=0
-constants-constants_spec__013	HARNESS-SKEW	crash
+constants-constants_spec__013	PASS	MSPEC-DONE pass=2 fail=0
 ipsocket-addr_spec__001	FAIL	MSPEC-DONE pass=3 fail=1
 ipsocket-addr_spec__002	PASS	MSPEC-DONE pass=4 fail=0
 ipsocket-addr_spec__003	PASS	MSPEC-DONE pass=4 fail=0
-ipsocket-addr_spec__004	HARNESS-SKEW	crash
-ipsocket-addr_spec__005	HARNESS-SKEW	crash
-ipsocket-addr_spec__006	HARNESS-SKEW	crash
-ipsocket-addr_spec__007	HARNESS-SKEW	crash
-ipsocket-addr_spec__008	HARNESS-SKEW	crash
+ipsocket-addr_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+ipsocket-addr_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-addr_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-addr_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+ipsocket-addr_spec__008	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-addr_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+ipsocket-addr_spec__010	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-addr_spec__011	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-addr_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+ipsocket-addr_spec__013	FAIL	MSPEC-DONE pass=0 fail=1
 ipsocket-getaddress_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 ipsocket-getaddress_spec__002	PASS	MSPEC-DONE pass=3 fail=0
 ipsocket-getaddress_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 ipsocket-getaddress_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-ipsocket-inspect_spec__001	HARNESS-SKEW	crash
-ipsocket-inspect_spec__002	HARNESS-SKEW	crash
-ipsocket-inspect_spec__003	HARNESS-SKEW	crash
+ipsocket-inspect_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-inspect_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-inspect_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
 ipsocket-inspect_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
 ipsocket-peeraddr_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 ipsocket-peeraddr_spec__002	FAIL	MSPEC-DONE pass=3 fail=1
 ipsocket-peeraddr_spec__003	PASS	MSPEC-DONE pass=4 fail=0
 ipsocket-peeraddr_spec__004	PASS	MSPEC-DONE pass=4 fail=0
-ipsocket-peeraddr_spec__005	HARNESS-SKEW	crash
-ipsocket-peeraddr_spec__006	HARNESS-SKEW	crash
-ipsocket-peeraddr_spec__007	HARNESS-SKEW	crash
-ipsocket-peeraddr_spec__008	HARNESS-SKEW	crash
-ipsocket-peeraddr_spec__009	HARNESS-SKEW	crash
+ipsocket-peeraddr_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+ipsocket-peeraddr_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-peeraddr_spec__007	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-peeraddr_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+ipsocket-peeraddr_spec__009	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-peeraddr_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+ipsocket-peeraddr_spec__011	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-peeraddr_spec__012	FAIL	MSPEC-DONE pass=0 fail=1
+ipsocket-peeraddr_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+ipsocket-peeraddr_spec__014	FAIL	MSPEC-DONE pass=0 fail=1
 ipsocket-recvfrom_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 ipsocket-recvfrom_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 ipsocket-recvfrom_spec__003	PASS	MSPEC-DONE pass=2 fail=0
 ipsocket-recvfrom_spec__004	PASS	MSPEC-DONE pass=2 fail=0
-ipsocket-recvfrom_spec__005	HARNESS-SKEW	crash
-ipsocket-recvfrom_spec__006	HARNESS-SKEW	crash
-ipsocket-recvfrom_spec__007	HARNESS-SKEW	crash
-ipsocket-recvfrom_spec__008	HARNESS-SKEW	crash
+ipsocket-recvfrom_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+ipsocket-recvfrom_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+ipsocket-recvfrom_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+ipsocket-recvfrom_spec__008	PASS	MSPEC-DONE pass=2 fail=0
+ipsocket-recvfrom_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+ipsocket-recvfrom_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+ipsocket-recvfrom_spec__011	PASS	MSPEC-DONE pass=2 fail=0
+ipsocket-recvfrom_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 option-bool_spec__001	PASS	MSPEC-DONE pass=5 fail=0
 option-bool_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 option-bool_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -785,34 +969,56 @@ option-new_spec__002	PASS	MSPEC-DONE pass=6 fail=0
 option-new_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 option-new_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 option-new_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-socket-accept_loop_spec__001	HARNESS-SKEW	crash
+socket-accept_loop_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 socket-accept_loop_spec__002	ERROR	rc=1 undefined method 'accept_loop' for class Socket (NoMethodError)
-socket-accept_loop_spec__003	HARNESS-SKEW	crash
+socket-accept_loop_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
 socket-accept_loop_spec__004	ERROR	rc=1 undefined method 'accept_loop' for class Socket (NoMethodError)
 socket-accept_nonblock_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 socket-accept_nonblock_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-socket-accept_nonblock_spec__003	HARNESS-SKEW	crash
-socket-accept_nonblock_spec__004	HARNESS-SKEW	crash
-socket-accept_nonblock_spec__005	HARNESS-SKEW	crash
-socket-accept_nonblock_spec__006	HARNESS-SKEW	crash
-socket-accept_nonblock_spec__007	HARNESS-SKEW	crash
-socket-accept_nonblock_spec__008	HARNESS-SKEW	crash
-socket-accept_nonblock_spec__009	HARNESS-SKEW	crash
-socket-accept_nonblock_spec__010	HARNESS-SKEW	crash
-socket-accept_nonblock_spec__011	HARNESS-SKEW	crash
-socket-accept_nonblock_spec__012	HARNESS-SKEW	crash
-socket-accept_nonblock_spec__013	HARNESS-SKEW	crash
-socket-accept_spec__001	HARNESS-SKEW	crash
-socket-accept_spec__002	HARNESS-SKEW	crash
-socket-accept_spec__003	HARNESS-SKEW	crash
-socket-accept_spec__004	HARNESS-SKEW	crash
-socket-accept_spec__005	HARNESS-SKEW	crash
-socket-accept_spec__006	HARNESS-SKEW	crash
-socket-accept_spec__007	HARNESS-SKEW	crash
-socket-accept_spec__008	HARNESS-SKEW	crash
-socket-accept_spec__009	HARNESS-SKEW	crash
-socket-accept_spec__010	HARNESS-SKEW	crash
-socket-accept_spec__011	HARNESS-SKEW	crash
+socket-accept_nonblock_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+socket-accept_nonblock_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+socket-accept_nonblock_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+socket-accept_nonblock_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__007	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+socket-accept_nonblock_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__014	PASS	MSPEC-DONE pass=2 fail=0
+socket-accept_nonblock_spec__015	PASS	MSPEC-DONE pass=2 fail=0
+socket-accept_nonblock_spec__016	PASS	MSPEC-DONE pass=2 fail=0
+socket-accept_nonblock_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__018	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+socket-accept_nonblock_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__022	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__023	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_nonblock_spec__024	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__005	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+socket-accept_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__016	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+socket-accept_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+socket-accept_spec__022	PASS	MSPEC-DONE pass=1 fail=0
 socket-bind_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 socket-bind_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 socket-bind_spec__003	PASS	MSPEC-DONE pass=2 fail=0
@@ -823,27 +1029,43 @@ socket-bind_spec__007	PASS	MSPEC-DONE pass=2 fail=0
 socket-bind_spec__008	PASS	MSPEC-DONE pass=2 fail=0
 socket-bind_spec__009	PASS	MSPEC-DONE pass=2 fail=0
 socket-bind_spec__010	PASS	MSPEC-DONE pass=2 fail=0
-socket-bind_spec__011	HARNESS-SKEW	crash
-socket-bind_spec__012	HARNESS-SKEW	crash
-socket-bind_spec__013	HARNESS-SKEW	crash
-socket-bind_spec__014	HARNESS-SKEW	crash
-socket-bind_spec__015	HARNESS-SKEW	crash
-socket-bind_spec__016	HARNESS-SKEW	crash
+socket-bind_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+socket-bind_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+socket-bind_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+socket-bind_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+socket-bind_spec__015	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-bind_spec__016	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-bind_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+socket-bind_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+socket-bind_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+socket-bind_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+socket-bind_spec__021	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-bind_spec__022	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
 socket-connect_nonblock_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 socket-connect_nonblock_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 socket-connect_nonblock_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 socket-connect_nonblock_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-socket-connect_nonblock_spec__005	HARNESS-SKEW	crash
-socket-connect_nonblock_spec__006	HARNESS-SKEW	crash
-socket-connect_nonblock_spec__007	HARNESS-SKEW	crash
-socket-connect_nonblock_spec__008	HARNESS-SKEW	crash
-socket-connect_nonblock_spec__009	HARNESS-SKEW	crash
-socket-connect_nonblock_spec__010	HARNESS-SKEW	crash
-socket-connect_spec__001	HARNESS-SKEW	crash
-socket-connect_spec__002	HARNESS-SKEW	crash
-socket-connect_spec__003	HARNESS-SKEW	crash
-socket-connect_spec__004	HARNESS-SKEW	crash
-socket-connect_spec__005	HARNESS-SKEW	crash
+socket-connect_nonblock_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+socket-connect_nonblock_spec__006	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-connect_nonblock_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+socket-connect_nonblock_spec__008	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-connect_nonblock_spec__009	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-connect_nonblock_spec__010	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-connect_nonblock_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+socket-connect_nonblock_spec__012	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-connect_nonblock_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+socket-connect_nonblock_spec__014	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-connect_nonblock_spec__015	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-connect_nonblock_spec__016	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-connect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+socket-connect_spec__002	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-connect_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+socket-connect_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+socket-connect_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+socket-connect_spec__006	REJECT	a String operand given a value of another class, which no conversion keeps in its const char * slot
+socket-connect_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+socket-connect_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+socket-connect_spec__009	REJECT	unsupported call `skip`
 socket-for_fd_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 socket-getaddrinfo_spec__001	ERROR	rc=1 spinel: Module#constants is not supported (NotImplementedError)
 socket-getaddrinfo_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
@@ -870,22 +1092,22 @@ socket-getaddrinfo_spec__022	FAIL	MSPEC-DONE pass=4 fail=1
 socket-getaddrinfo_spec__023	FAIL	MSPEC-DONE pass=4 fail=1
 socket-getaddrinfo_spec__024	PASS	MSPEC-DONE pass=2 fail=0
 socket-getaddrinfo_spec__025	FAIL	MSPEC-DONE pass=4 fail=1
-socket-gethostbyaddr_spec__001	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__002	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__003	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__004	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__005	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__006	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__007	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__008	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__009	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__010	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__011	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__012	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__013	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__014	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__015	HARNESS-SKEW	crash
-socket-gethostbyaddr_spec__016	HARNESS-SKEW	crash
+socket-gethostbyaddr_spec__001	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__002	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__003	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__004	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__005	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__006	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__007	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__008	FAIL	MSPEC-DONE pass=0 fail=1
+socket-gethostbyaddr_spec__009	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__010	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__011	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__012	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__013	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__014	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__015	ERROR	rc=1 undefined method 'gethostbyaddr' for class Socket (NoMethodError)
+socket-gethostbyaddr_spec__016	FAIL	MSPEC-DONE pass=0 fail=1
 socket-gethostbyname_spec__001	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
 socket-gethostbyname_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 socket-gethostbyname_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -902,9 +1124,9 @@ socket-gethostbyname_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 socket-gethostbyname_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 socket-gethostbyname_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 socket-gethostbyname_spec__016	PASS	MSPEC-DONE pass=1 fail=0
-socket-gethostbyname_spec__017	HARNESS-SKEW	crash
-socket-gethostbyname_spec__018	HARNESS-SKEW	crash
-socket-gethostbyname_spec__019	HARNESS-SKEW	crash
+socket-gethostbyname_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+socket-gethostbyname_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+socket-gethostbyname_spec__019	PASS	MSPEC-DONE pass=1 fail=0
 socket-gethostname_spec__001	HARNESS-SKEW	crash
 socket-getifaddrs_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 socket-getifaddrs_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -930,11 +1152,16 @@ socket-getnameinfo_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 socket-getnameinfo_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 socket-getnameinfo_spec__010	FAIL	MSPEC-DONE pass=0 fail=1
 socket-getnameinfo_spec__011	PASS	MSPEC-DONE pass=2 fail=0
-socket-getnameinfo_spec__012	HARNESS-SKEW	crash
-socket-getnameinfo_spec__013	HARNESS-SKEW	crash
-socket-getnameinfo_spec__014	HARNESS-SKEW	crash
-socket-getnameinfo_spec__015	HARNESS-SKEW	crash
-socket-getnameinfo_spec__016	HARNESS-SKEW	crash
+socket-getnameinfo_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+socket-getnameinfo_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+socket-getnameinfo_spec__014	FAIL	MSPEC-DONE pass=2 fail=1
+socket-getnameinfo_spec__015	FAIL	MSPEC-DONE pass=2 fail=1
+socket-getnameinfo_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+socket-getnameinfo_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+socket-getnameinfo_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+socket-getnameinfo_spec__019	FAIL	MSPEC-DONE pass=2 fail=1
+socket-getnameinfo_spec__020	FAIL	MSPEC-DONE pass=2 fail=1
+socket-getnameinfo_spec__021	PASS	MSPEC-DONE pass=1 fail=0
 socket-getservbyname_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 socket-getservbyname_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 socket-getservbyname_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -961,11 +1188,14 @@ socket-ip_address_list_spec__003	ERROR	rc=1 uninitialized constant Addrinfo (Nam
 socket-ip_address_list_spec__004	PASS	MSPEC-DONE pass=14 fail=0
 socket-ip_address_list_spec__005	PASS	MSPEC-DONE pass=7 fail=0
 socket-ip_address_list_spec__006	PASS	MSPEC-DONE pass=7 fail=0
-socket-ipv6only_bang_spec__001	REJECT	unsupported call `ipv6only!`
+socket-ipv6only_bang_spec__001	ERROR	rc=1 undefined method 'ipv6only!' for an instance of Socket (NoMethodError)
 socket-listen_spec__001	PASS	MSPEC-DONE pass=2 fail=0
-socket-listen_spec__002	HARNESS-SKEW	crash
-socket-listen_spec__003	HARNESS-SKEW	crash
-socket-listen_spec__004	HARNESS-SKEW	crash
+socket-listen_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+socket-listen_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+socket-listen_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+socket-listen_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+socket-listen_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+socket-listen_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 socket-local_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 socket-local_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 socket-local_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -990,42 +1220,76 @@ socket-pair_spec__012	HARNESS-SKEW	crash
 socket-pair_spec__013	HARNESS-SKEW	crash
 socket-pair_spec__014	PASS	MSPEC-DONE pass=2 fail=0
 socket-pair_spec__015	PASS	MSPEC-DONE pass=1 fail=0
-socket-recvfrom_nonblock_spec__001	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__002	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__003	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__004	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__005	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__006	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__007	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__008	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__009	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__010	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__011	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__012	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__013	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__014	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__015	HARNESS-SKEW	crash
-socket-recvfrom_nonblock_spec__016	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
-socket-recvfrom_spec__001	HARNESS-SKEW	crash
-socket-recvfrom_spec__002	HARNESS-SKEW	crash
-socket-recvfrom_spec__003	HARNESS-SKEW	crash
-socket-recvfrom_spec__004	HARNESS-SKEW	crash
-socket-recvfrom_spec__005	HARNESS-SKEW	crash
-socket-recvfrom_spec__006	HARNESS-SKEW	crash
-socket-recvfrom_spec__007	HARNESS-SKEW	crash
-socket-recvfrom_spec__008	HARNESS-SKEW	crash
-socket-recvfrom_spec__009	HARNESS-SKEW	crash
-socket-recvfrom_spec__010	HARNESS-SKEW	crash
-socket-recvfrom_spec__011	HARNESS-SKEW	crash
-socket-recvfrom_spec__012	PASS	MSPEC-DONE pass=2 fail=0
-socket-recvfrom_spec__013	HARNESS-SKEW	crash
-socket-remote_address_spec__001	HARNESS-SKEW	crash
-socket-remote_address_spec__002	HARNESS-SKEW	crash
-socket-remote_address_spec__003	HARNESS-SKEW	crash
-socket-remote_address_spec__004	HARNESS-SKEW	crash
-socket-remote_address_spec__005	HARNESS-SKEW	crash
-socket-remote_address_spec__006	HARNESS-SKEW	crash
-socket-remote_address_spec__007	HARNESS-SKEW	crash
+socket-recvfrom_nonblock_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+socket-recvfrom_nonblock_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+socket-recvfrom_nonblock_spec__003	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__004	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__005	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__006	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__007	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__008	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__009	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__010	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__011	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__012	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__013	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__014	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__015	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__016	FAIL	MSPEC-DONE pass=0 fail=1
+socket-recvfrom_nonblock_spec__017	FAIL	MSPEC-DONE pass=0 fail=1
+socket-recvfrom_nonblock_spec__018	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__019	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__020	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__021	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__022	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__023	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__024	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__025	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__026	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__027	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__028	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__029	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__030	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_nonblock_spec__031	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)
+socket-recvfrom_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+socket-recvfrom_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__005	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+socket-recvfrom_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__014	PASS	MSPEC-DONE pass=2 fail=0
+socket-recvfrom_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__016	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+socket-recvfrom_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__022	PASS	MSPEC-DONE pass=1 fail=0
+socket-recvfrom_spec__023	PASS	MSPEC-DONE pass=2 fail=0
+socket-recvfrom_spec__024	PASS	MSPEC-DONE pass=2 fail=0
+socket-recvfrom_spec__025	PASS	MSPEC-DONE pass=2 fail=0
+socket-remote_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+socket-remote_address_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 socket-sockaddr_in_spec__001	ERROR	rc=1 MSPEC-FAIL: expected [0, "0.0.0.0"], got [0, "::1"]
 socket-sockaddr_in_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 socket-sockaddr_in_spec__003	PASS	MSPEC-DONE pass=2 fail=0
@@ -1041,13 +1305,18 @@ socket-socket_spec__002	PASS	MSPEC-DONE pass=3 fail=0
 socket-socket_spec__003	PASS	MSPEC-DONE pass=2 fail=0
 socket-socket_spec__004	PASS	MSPEC-DONE pass=3 fail=0
 socket-socket_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-socket-sysaccept_spec__001	HARNESS-SKEW	crash
-socket-sysaccept_spec__002	HARNESS-SKEW	crash
-socket-sysaccept_spec__003	HARNESS-SKEW	crash
-socket-sysaccept_spec__004	HARNESS-SKEW	crash
-socket-sysaccept_spec__005	HARNESS-SKEW	crash
-socket-tcp_server_loop_spec__001	HARNESS-SKEW	crash
-socket-tcp_server_loop_spec__002	HARNESS-SKEW	crash
+socket-sysaccept_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+socket-sysaccept_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+socket-sysaccept_spec__003	ERROR	rc=1 undefined method 'sysaccept' for an instance of Socket (NoMethodError)
+socket-sysaccept_spec__004	ERROR	rc=1 undefined method 'sysaccept' for an instance of Socket (NoMethodError)
+socket-sysaccept_spec__005	ERROR	rc=1 undefined method 'sysaccept' for an instance of Socket (NoMethodError)
+socket-sysaccept_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
+socket-sysaccept_spec__007	FAIL	MSPEC-DONE pass=0 fail=1
+socket-sysaccept_spec__008	ERROR	rc=1 undefined method 'sysaccept' for an instance of Socket (NoMethodError)
+socket-sysaccept_spec__009	ERROR	rc=1 undefined method 'sysaccept' for an instance of Socket (NoMethodError)
+socket-sysaccept_spec__010	ERROR	rc=1 undefined method 'sysaccept' for an instance of Socket (NoMethodError)
+socket-tcp_server_loop_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+socket-tcp_server_loop_spec__002	REJECT	class ServerLoopPortFinder < Socket
 socket-tcp_server_sockets_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 socket-tcp_server_sockets_spec__002	REJECT	Socket.tcp_server_sockets with a block is not supported
 socket-tcp_server_sockets_spec__003	REJECT	Socket.tcp_server_sockets with a block is not supported
@@ -1058,17 +1327,17 @@ socket-tcp_spec__004	REJECT	Socket.tcp with a block, a local address or options;
 socket-tcp_spec__005	REJECT	Socket.tcp with a block, a local address or options; use TCPSocket.new(host, port)
 socket-tcp_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 socket-tcp_spec__007	REJECT	Socket.tcp with a block, a local address or options; use TCPSocket.new(host, port)
-socket-tcp_spec__008	HARNESS-SKEW	crash
-socket-udp_server_loop_on_spec__001	HARNESS-SKEW	crash
+socket-tcp_spec__008	REJECT	Socket.tcp with a block, a local address or options; use TCPSocket.new(host, port)
+socket-udp_server_loop_on_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 socket-udp_server_loop_on_spec__002	ERROR	rc=1 undefined method 'udp_server_loop_on' for class Socket (NoMethodError)
-socket-udp_server_loop_spec__001	HARNESS-SKEW	crash
-socket-udp_server_loop_spec__002	HARNESS-SKEW	crash
+socket-udp_server_loop_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+socket-udp_server_loop_spec__002	REJECT	class ServerLoopPortFinder < Socket
 socket-udp_server_recv_spec__001	ERROR	rc=1 undefined method 'udp_server_recv' for class Socket (NoMethodError)
 socket-udp_server_sockets_spec__001	ERROR	rc=1 undefined method 'udp_server_sockets' for class Socket (NoMethodError)
 socket-udp_server_sockets_spec__002	ERROR	rc=1 undefined method 'udp_server_sockets' for class Socket (NoMethodError)
 socket-udp_server_sockets_spec__003	ERROR	rc=1 undefined method 'udp_server_sockets' for class Socket (NoMethodError)
-socket-unix_server_loop_spec__001	HARNESS-SKEW	crash
-socket-unix_server_loop_spec__002	HARNESS-SKEW	crash
+socket-unix_server_loop_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+socket-unix_server_loop_spec__002	ERROR	rc=124 undefined method 'unix_server_loop' for class Socket (NoMethodError)
 socket-unix_server_socket_spec__001	ERROR	rc=1 undefined method 'unix_server_socket' for class Socket (NoMethodError)
 socket-unix_server_socket_spec__002	ERROR	rc=1 undefined method 'unix_server_socket' for class Socket (NoMethodError)
 socket-unix_server_socket_spec__003	ERROR	rc=1 undefined method 'unix_server_socket' for class Socket (NoMethodError)
@@ -1089,17 +1358,23 @@ tcpserver-accept_nonblock_spec__001	PASS	MSPEC-DONE pass=4 fail=0
 tcpserver-accept_nonblock_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-accept_nonblock_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-accept_nonblock_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-tcpserver-accept_nonblock_spec__005	HARNESS-SKEW	crash
-tcpserver-accept_nonblock_spec__006	HARNESS-SKEW	crash
+tcpserver-accept_nonblock_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-accept_nonblock_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-accept_nonblock_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-accept_nonblock_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-accept_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 tcpserver-accept_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-accept_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-accept_spec__004	REJECT	unsupported call `backtrace`
 tcpserver-accept_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-tcpserver-accept_spec__006	HARNESS-SKEW	crash
-tcpserver-accept_spec__007	HARNESS-SKEW	crash
-tcpserver-accept_spec__008	HARNESS-SKEW	crash
-tcpserver-accept_spec__009	HARNESS-SKEW	crash
+tcpserver-accept_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-accept_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-accept_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-accept_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-accept_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-accept_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-accept_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-accept_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-gets_spec__001	ERROR	rc=124 MSPEC-DONE pass=0 fail=1
 tcpserver-initialize_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 tcpserver-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -1107,12 +1382,16 @@ tcpserver-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-initialize_spec__004	PASS	MSPEC-DONE pass=2 fail=0
 tcpserver-initialize_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-initialize_spec__006	PASS	MSPEC-DONE pass=1 fail=0
-tcpserver-initialize_spec__007	HARNESS-SKEW	crash
-tcpserver-initialize_spec__008	HARNESS-SKEW	crash
-tcpserver-initialize_spec__009	HARNESS-SKEW	crash
-tcpserver-initialize_spec__010	HARNESS-SKEW	crash
-tcpserver-listen_spec__001	HARNESS-SKEW	crash
-tcpserver-listen_spec__002	HARNESS-SKEW	crash
+tcpserver-initialize_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+tcpserver-initialize_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-initialize_spec__009	PASS	MSPEC-DONE pass=2 fail=0
+tcpserver-initialize_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-initialize_spec__011	HARNESS-SKEW	crash
+tcpserver-initialize_spec__012	HARNESS-SKEW	crash
+tcpserver-listen_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-listen_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-listen_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+tcpserver-listen_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-new_spec__001	PASS	MSPEC-DONE pass=4 fail=0
 tcpserver-new_spec__002	PASS	MSPEC-DONE pass=3 fail=0
 tcpserver-new_spec__003	PASS	MSPEC-DONE pass=4 fail=0
@@ -1127,78 +1406,108 @@ tcpserver-new_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-new_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-new_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 tcpserver-new_spec__014	PASS	MSPEC-DONE pass=2 fail=0
-tcpserver-sysaccept_spec__001	HARNESS-SKEW	crash
-tcpserver-sysaccept_spec__002	REJECT	unsupported call `sysaccept`
-tcpserver-sysaccept_spec__003	HARNESS-SKEW	crash
-tcpserver-sysaccept_spec__004	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__001	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-tcpsocket-gethostbyname_spec__002	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__003	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__004	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__005	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__006	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__007	HARNESS-SKEW	crash
+tcpserver-sysaccept_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+tcpserver-sysaccept_spec__002	ERROR	rc=1 undefined method 'sysaccept' for an instance of TCPServer (NoMethodError)
+tcpserver-sysaccept_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
+tcpserver-sysaccept_spec__004	ERROR	rc=1 undefined method 'sysaccept' for an instance of TCPServer (NoMethodError)
+tcpserver-sysaccept_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
+tcpserver-sysaccept_spec__006	ERROR	rc=1 undefined method 'sysaccept' for an instance of TCPServer (NoMethodError)
+tcpsocket-gethostbyname_spec__001	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__002	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__003	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__004	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__005	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__006	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__007	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
 tcpsocket-gethostbyname_spec__008	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
-tcpsocket-gethostbyname_spec__009	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__010	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__011	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__012	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__013	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__014	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__015	HARNESS-SKEW	crash
-tcpsocket-gethostbyname_spec__016	HARNESS-SKEW	crash
+tcpsocket-gethostbyname_spec__009	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__010	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__011	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__012	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__013	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__014	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__015	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__016	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__017	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
+tcpsocket-gethostbyname_spec__018	ERROR	rc=1 undefined method 'gethostbyname' for class TCPSocket (NoMethodError)
 tcpsocket-initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 tcpsocket-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-tcpsocket-initialize_spec__003	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__004	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__005	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__006	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__007	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__008	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__009	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__010	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__011	HARNESS-SKEW	crash
+tcpsocket-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__004	ERROR	rc=124 MSPEC-DONE pass=0 fail=1
+tcpsocket-initialize_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__009	PASS	MSPEC-DONE pass=5 fail=0
+tcpsocket-initialize_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 tcpsocket-initialize_spec__012	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__013	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-tcpsocket-initialize_spec__014	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__015	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__016	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__017	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__018	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__019	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__020	HARNESS-SKEW	crash
-tcpsocket-initialize_spec__021	HARNESS-SKEW	crash
-tcpsocket-local_address_spec__001	HARNESS-SKEW	crash
-tcpsocket-local_address_spec__002	HARNESS-SKEW	crash
-tcpsocket-local_address_spec__003	HARNESS-SKEW	crash
-tcpsocket-local_address_spec__004	HARNESS-SKEW	crash
-tcpsocket-local_address_spec__005	HARNESS-SKEW	crash
-tcpsocket-local_address_spec__006	HARNESS-SKEW	crash
-tcpsocket-local_address_spec__007	HARNESS-SKEW	crash
-tcpsocket-local_address_spec__008	HARNESS-SKEW	crash
+tcpsocket-initialize_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__018	PASS	MSPEC-DONE pass=2 fail=0
+tcpsocket-initialize_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__021	PASS	MSPEC-DONE pass=3 fail=0
+tcpsocket-initialize_spec__022	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__023	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__024	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__025	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__026	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__027	PASS	MSPEC-DONE pass=2 fail=0
+tcpsocket-initialize_spec__028	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__029	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-initialize_spec__030	PASS	MSPEC-DONE pass=3 fail=0
+tcpsocket-local_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+tcpsocket-local_address_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__008	ERROR	rc=1 no implicit conversion of nil into String (TypeError)
+tcpsocket-local_address_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__014	PASS	MSPEC-DONE pass=2 fail=0
+tcpsocket-local_address_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-local_address_spec__016	ERROR	rc=1 no implicit conversion of nil into String (TypeError)
 tcpsocket-open_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-tcpsocket-open_spec__002	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-tcpsocket-open_spec__003	HARNESS-SKEW	crash
-tcpsocket-open_spec__004	HARNESS-SKEW	crash
-tcpsocket-open_spec__005	HARNESS-SKEW	crash
-tcpsocket-open_spec__006	HARNESS-SKEW	crash
-tcpsocket-open_spec__007	HARNESS-SKEW	crash
-tcpsocket-open_spec__008	HARNESS-SKEW	crash
-tcpsocket-open_spec__009	HARNESS-SKEW	crash
-tcpsocket-open_spec__010	HARNESS-SKEW	crash
-tcpsocket-open_spec__011	HARNESS-SKEW	crash
-tcpsocket-recv_nonblock_spec__001	HARNESS-SKEW	crash
-tcpsocket-recv_nonblock_spec__002	HARNESS-SKEW	crash
-tcpsocket-recv_nonblock_spec__003	HARNESS-SKEW	crash
-tcpsocket-recv_spec__001	HARNESS-SKEW	crash
-tcpsocket-remote_address_spec__001	HARNESS-SKEW	crash
-tcpsocket-remote_address_spec__002	HARNESS-SKEW	crash
-tcpsocket-remote_address_spec__003	HARNESS-SKEW	crash
-tcpsocket-remote_address_spec__004	HARNESS-SKEW	crash
-tcpsocket-remote_address_spec__005	HARNESS-SKEW	crash
-tcpsocket-remote_address_spec__006	HARNESS-SKEW	crash
-tcpsocket-remote_address_spec__007	HARNESS-SKEW	crash
-tcpsocket-remote_address_spec__008	HARNESS-SKEW	crash
+tcpsocket-open_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+tcpsocket-open_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
+tcpsocket-open_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
+tcpsocket-open_spec__005	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
+tcpsocket-open_spec__006	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
+tcpsocket-open_spec__007	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
+tcpsocket-open_spec__008	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
+tcpsocket-open_spec__009	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
+tcpsocket-open_spec__010	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
+tcpsocket-open_spec__011	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
+tcpsocket-recv_nonblock_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-recv_nonblock_spec__002	ERROR	rc=1 undefined method 'recv_nonblock' for an instance of TCPSocket (NoMethodError)
+tcpsocket-recv_nonblock_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-recv_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-recv_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__008	ERROR	rc=1 no implicit conversion of nil into String (TypeError)
+tcpsocket-remote_address_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-remote_address_spec__016	ERROR	rc=1 no implicit conversion of nil into String (TypeError)
 tcpsocket-setsockopt_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 tcpsocket-setsockopt_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 tcpsocket-setsockopt_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -1208,27 +1517,40 @@ udpsocket-bind_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 udpsocket-bind_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 udpsocket-bind_spec__003	PASS	MSPEC-DONE pass=2 fail=0
 udpsocket-bind_spec__004	PASS	MSPEC-DONE pass=3 fail=0
-udpsocket-bind_spec__005	HARNESS-SKEW	crash
-udpsocket-bind_spec__006	HARNESS-SKEW	crash
-udpsocket-bind_spec__007	HARNESS-SKEW	crash
-udpsocket-connect_spec__001	HARNESS-SKEW	crash
-udpsocket-connect_spec__002	HARNESS-SKEW	crash
+udpsocket-bind_spec__005	PASS	MSPEC-DONE pass=3 fail=0
+udpsocket-bind_spec__006	ERROR	rc=1 no implicit conversion of String into Integer (TypeError)
+udpsocket-bind_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-bind_spec__008	PASS	MSPEC-DONE pass=3 fail=0
+udpsocket-bind_spec__009	ERROR	rc=1 no implicit conversion of String into Integer (TypeError)
+udpsocket-bind_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-connect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-connect_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-connect_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-connect_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 udpsocket-initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 udpsocket-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 udpsocket-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 udpsocket-initialize_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 udpsocket-initialize_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-udpsocket-initialize_spec__006	HARNESS-SKEW	crash
+udpsocket-initialize_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
 udpsocket-initialize_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 udpsocket-initialize_spec__008	FAIL	MSPEC-DONE pass=0 fail=1
-udpsocket-local_address_spec__001	HARNESS-SKEW	crash
-udpsocket-local_address_spec__002	HARNESS-SKEW	crash
-udpsocket-local_address_spec__003	HARNESS-SKEW	crash
-udpsocket-local_address_spec__004	HARNESS-SKEW	crash
-udpsocket-local_address_spec__005	HARNESS-SKEW	crash
-udpsocket-local_address_spec__006	HARNESS-SKEW	crash
-udpsocket-local_address_spec__007	HARNESS-SKEW	crash
-udpsocket-local_address_spec__008	HARNESS-SKEW	crash
+udpsocket-local_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+udpsocket-local_address_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__008	ERROR	rc=1 no implicit conversion of nil into String (TypeError)
+udpsocket-local_address_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__014	PASS	MSPEC-DONE pass=2 fail=0
+udpsocket-local_address_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-local_address_spec__016	ERROR	rc=1 no implicit conversion of nil into String (TypeError)
 udpsocket-new_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 udpsocket-new_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 udpsocket-new_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -1236,36 +1558,62 @@ udpsocket-new_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 udpsocket-new_spec__005	HARNESS-SKEW	crash
 udpsocket-new_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
 udpsocket-open_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-udpsocket-recvfrom_nonblock_spec__001	HARNESS-SKEW	crash
-udpsocket-recvfrom_nonblock_spec__002	HARNESS-SKEW	crash
-udpsocket-recvfrom_nonblock_spec__003	HARNESS-SKEW	crash
-udpsocket-recvfrom_nonblock_spec__004	HARNESS-SKEW	crash
-udpsocket-recvfrom_nonblock_spec__005	HARNESS-SKEW	crash
-udpsocket-recvfrom_nonblock_spec__006	HARNESS-SKEW	crash
-udpsocket-recvfrom_nonblock_spec__007	HARNESS-SKEW	crash
-udpsocket-recvfrom_nonblock_spec__008	HARNESS-SKEW	crash
-udpsocket-recvfrom_nonblock_spec__009	HARNESS-SKEW	crash
-udpsocket-recvfrom_nonblock_spec__010	HARNESS-SKEW	crash
-udpsocket-recvfrom_nonblock_spec__011	HARNESS-SKEW	crash
-udpsocket-recvfrom_nonblock_spec__012	HARNESS-SKEW	crash
-udpsocket-remote_address_spec__001	HARNESS-SKEW	crash
-udpsocket-remote_address_spec__002	HARNESS-SKEW	crash
-udpsocket-remote_address_spec__003	HARNESS-SKEW	crash
-udpsocket-remote_address_spec__004	HARNESS-SKEW	crash
-udpsocket-remote_address_spec__005	HARNESS-SKEW	crash
-udpsocket-remote_address_spec__006	HARNESS-SKEW	crash
-udpsocket-remote_address_spec__007	HARNESS-SKEW	crash
-udpsocket-remote_address_spec__008	HARNESS-SKEW	crash
-udpsocket-send_spec__001	HARNESS-SKEW	crash
-udpsocket-send_spec__002	HARNESS-SKEW	crash
-udpsocket-send_spec__003	HARNESS-SKEW	crash
-udpsocket-send_spec__004	HARNESS-SKEW	crash
-udpsocket-send_spec__005	HARNESS-SKEW	crash
-udpsocket-send_spec__006	HARNESS-SKEW	crash
-udpsocket-send_spec__007	HARNESS-SKEW	crash
-udpsocket-send_spec__008	HARNESS-SKEW	crash
-udpsocket-send_spec__009	HARNESS-SKEW	crash
-udpsocket-send_spec__010	HARNESS-SKEW	crash
+udpsocket-recvfrom_nonblock_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+udpsocket-recvfrom_nonblock_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+udpsocket-recvfrom_nonblock_spec__003	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__004	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__005	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__006	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__007	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__008	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__009	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__010	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__011	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__012	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__013	FAIL	MSPEC-DONE pass=0 fail=1
+udpsocket-recvfrom_nonblock_spec__014	FAIL	MSPEC-DONE pass=0 fail=1
+udpsocket-recvfrom_nonblock_spec__015	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__016	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__017	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__018	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__019	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__020	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__021	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__022	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__023	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-recvfrom_nonblock_spec__024	ERROR	rc=1 undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)
+udpsocket-remote_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__008	ERROR	rc=1 no implicit conversion of nil into String (TypeError)
+udpsocket-remote_address_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-remote_address_spec__016	ERROR	rc=1 no implicit conversion of nil into String (TypeError)
+udpsocket-send_spec__001	ERROR	rc=1 no implicit conversion from nil to integer (TypeError)
+udpsocket-send_spec__002	ERROR	rc=1 no implicit conversion of String into Integer (TypeError)
+udpsocket-send_spec__003	ERROR	rc=1 no implicit conversion from nil to integer (TypeError)
+udpsocket-send_spec__004	ERROR	rc=1 MSPEC-FAIL: wrong exception raised
+udpsocket-send_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-send_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-send_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-send_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-send_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-send_spec__010	PASS	MSPEC-DONE pass=3 fail=0
+udpsocket-send_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-send_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-send_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-send_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-send_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+udpsocket-send_spec__016	PASS	MSPEC-DONE pass=3 fail=0
 udpsocket-write_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-accept_nonblock_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-accept_nonblock_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -1277,24 +1625,24 @@ unixserver-accept_nonblock_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-accept_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 unixserver-accept_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-accept_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-unixserver-accept_spec__004	HARNESS-SKEW	crash
+unixserver-accept_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-accept_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-accept_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-accept_spec__007	PASS	MSPEC-DONE pass=1 fail=0
-unixserver-accept_spec__008	HARNESS-SKEW	crash
+unixserver-accept_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-accept_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-for_fd_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-listen_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-unixserver-new_spec__001	HARNESS-SKEW	crash
+unixserver-new_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 unixserver-new_spec__002	HARNESS-SKEW	crash
 unixserver-open_spec__001	ERROR	rc=1 private method 'open' called for class UNIXServer (NoMethodError)
 unixserver-open_spec__002	ERROR	rc=1 private method 'open' called for class UNIXServer (NoMethodError)
-unixserver-sysaccept_spec__001	HARNESS-SKEW	crash
-unixserver-sysaccept_spec__002	REJECT	unsupported call `sysaccept`
-unixserver-sysaccept_spec__003	REJECT	unsupported call `sysaccept`
+unixserver-sysaccept_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
+unixserver-sysaccept_spec__002	ERROR	rc=1 undefined method 'sysaccept' for an instance of UNIXServer (NoMethodError)
+unixserver-sysaccept_spec__003	ERROR	rc=1 undefined method 'sysaccept' for an instance of UNIXServer (NoMethodError)
 unixsocket-addr_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-addr_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 unixsocket-addr_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -1303,7 +1651,7 @@ unixsocket-initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-initialize_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-unixsocket-initialize_spec__005	HARNESS-SKEW	crash
+unixsocket-initialize_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-initialize_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-inspect_spec__001	FAIL	MSPEC-DONE pass=0 fail=2
 unixsocket-local_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -1319,7 +1667,7 @@ unixsocket-local_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
-unixsocket-new_spec__001	HARNESS-SKEW	crash
+unixsocket-new_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 unixsocket-new_spec__002	HARNESS-SKEW	crash
 unixsocket-open_spec__001	ERROR	rc=1 private method 'open' called for class UNIXSocket (NoMethodError)
 unixsocket-open_spec__002	ERROR	rc=1 private method 'open' called for class UNIXSocket (NoMethodError)
@@ -1334,14 +1682,14 @@ unixsocket-peeraddr_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-peeraddr_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-recvfrom_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-recvfrom_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-unixsocket-recvfrom_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-unixsocket-recvfrom_spec__004	HARNESS-SKEW	crash
-unixsocket-recvfrom_spec__005	HARNESS-SKEW	crash
-unixsocket-recvfrom_spec__006	HARNESS-SKEW	crash
-unixsocket-recvfrom_spec__007	HARNESS-SKEW	crash
-unixsocket-recvfrom_spec__008	HARNESS-SKEW	crash
+unixsocket-recvfrom_spec__003	PASS	MSPEC-DONE pass=0 fail=0
+unixsocket-recvfrom_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+unixsocket-recvfrom_spec__005	PASS	MSPEC-DONE pass=0 fail=0
+unixsocket-recvfrom_spec__006	ERROR	rc=1 undefined method 'recvfrom' for an instance of UNIXSocket (NoMethodError)
+unixsocket-recvfrom_spec__007	ERROR	rc=1 undefined method 'recvfrom' for an instance of UNIXSocket (NoMethodError)
+unixsocket-recvfrom_spec__008	PASS	MSPEC-DONE pass=2 fail=0
 unixsocket-recvfrom_spec__009	PASS	MSPEC-DONE pass=1 fail=0
-unixsocket-recvfrom_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+unixsocket-recvfrom_spec__010	PASS	MSPEC-DONE pass=0 fail=0
 unixsocket-recvfrom_spec__011	HARNESS-SKEW	crash
 unixsocket-recv_io_spec__001	HARNESS-SKEW	crash
 unixsocket-recv_io_spec__002	HARNESS-SKEW	crash

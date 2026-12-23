@@ -3,14 +3,18 @@
 Every row is one run on upstream spinel master `47cf6d477d` (2026-12-22), with
 this repo's `packages/` on the require path; ipaddr runs under
 `--int-overflow=promote` (9/29 in the default mode, by design). matrix ran with
-`RUBYSPEC_OPT=-O0`: at -O2 gcc takes over a minute on each of its examples.
-unit-json and singleton are from master `5f5c767218` (2026-12-23), after
-matz/spinel#17674, and openssl from master `a8b548aaa9` (2026-12-23), after
-matz/spinel#17889. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
+`RUBYSPEC_OPT=-O0`, and so did bigdecimal: at -O2 gcc takes over a minute on
+each matrix example. unit-json and singleton are from master `5f5c767218`
+(2026-12-23), after matz/spinel#17674. The suites the wider extraction changed
+(bigdecimal, cgi, delegate, erb, etc, find, io-wait, matrix, net-http, openssl,
+random, rbconfig, socket, stringio, stringscanner, syslog, tempfile, uri, yaml,
+zlib) are from master `0f1c7227bf` (2026-12-23), and count examples the rows
+before that date left out as skew, so the two do not compare. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
 own suite through `tools/unit_lite`. Every pull request from this repo to
 matz/spinel is merged, up to #17929, or was closed without merging; #18050
-(`X509::Store#verify` and `ExtensionFactory`) is open.
+(`X509::Store#verify` and `ExtensionFactory`) and #18204 (`const_defined?` on
+a path) are open.
 
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -24,50 +28,50 @@ fails the extracted program) is left out. Regenerate the table with
 | English | 25 | 15 | 4 | 6 | 0 | 1 | 60% |
 | abbrev | 0 | 0 | 0 | 0 | 0 | 2 | - |
 | base64 | 26 | 24 | 2 | 0 | 0 | 0 | 92% |
-| bigdecimal | 271 | 258 | 5 | 2 | 6 | 74 | 95% |
-| cgi | 18 | 14 | 1 | 0 | 3 | 41 | 78% |
+| bigdecimal | 316 | 285 | 5 | 20 | 6 | 47 | 90% |
+| cgi | 20 | 15 | 1 | 0 | 4 | 40 | 75% |
 | csv | 33 | 33 | 0 | 0 | 0 | 0 | 100% |
 | date | 259 | 256 | 2 | 1 | 0 | 1 | 99% |
 | datetime | 144 | 141 | 1 | 0 | 2 | 33 | 98% |
-| delegate | 54 | 51 | 0 | 3 | 0 | 20 | 94% |
+| delegate | 57 | 49 | 0 | 8 | 0 | 17 | 86% |
 | digest | 117 | 117 | 0 | 0 | 0 | 12 | 100% |
-| erb | 48 | 22 | 2 | 12 | 12 | 7 | 46% |
-| etc | 29 | 28 | 0 | 1 | 0 | 8 | 97% |
+| erb | 50 | 22 | 2 | 14 | 12 | 5 | 44% |
+| etc | 43 | 42 | 0 | 1 | 0 | 7 | 98% |
 | find | 1 | 1 | 0 | 0 | 0 | 2 | 100% |
 | getoptlong | 9 | 9 | 0 | 0 | 0 | 18 | 100% |
-| io-wait | 6 | 6 | 0 | 0 | 0 | 22 | 100% |
+| io-wait | 23 | 12 | 3 | 2 | 6 | 5 | 52% |
 | ipaddr | 29 | 29 | 0 | 0 | 0 | 0 | 100% |
 | logger | 50 | 43 | 1 | 0 | 6 | 5 | 86% |
-| matrix | 340 | 337 | 3 | 0 | 0 | 9 | 99% |
+| matrix | 342 | 339 | 3 | 0 | 0 | 7 | 99% |
 | monitor | 12 | 11 | 0 | 1 | 0 | 0 | 92% |
-| net-http | 287 | 267 | 12 | 5 | 3 | 92 | 93% |
+| net-http | 364 | 267 | 12 | 5 | 80 | 15 | 73% |
 | observer | 8 | 8 | 0 | 0 | 0 | 0 | 100% |
 | open3 | 0 | 0 | 0 | 0 | 0 | 4 | - |
-| openssl | 129 | 125 | 0 | 1 | 3 | 44 | 97% |
+| openssl | 134 | 130 | 0 | 1 | 3 | 39 | 97% |
 | openstruct | 30 | 18 | 5 | 7 | 0 | 2 | 60% |
 | optionparser | 4 | 4 | 0 | 0 | 0 | 0 | 100% |
 | pathname | 58 | 54 | 1 | 2 | 1 | 13 | 93% |
 | pp | 0 | 0 | 0 | 0 | 0 | 3 | - |
 | prime | 64 | 63 | 1 | 0 | 0 | 4 | 98% |
-| random | 0 | 0 | 0 | 0 | 0 | 8 | - |
-| rbconfig | 26 | 25 | 0 | 1 | 0 | 5 | 96% |
+| random | 6 | 0 | 0 | 6 | 0 | 2 | 0% |
+| rbconfig | 28 | 28 | 0 | 0 | 0 | 3 | 100% |
 | resolv | 2 | 0 | 0 | 0 | 2 | 4 | 0% |
 | securerandom | 39 | 36 | 0 | 1 | 2 | 3 | 92% |
 | shellwords | 7 | 7 | 0 | 0 | 0 | 0 | 100% |
 | singleton | 14 | 12 | 0 | 2 | 0 | 0 | 86% |
-| socket | 719 | 586 | 22 | 61 | 50 | 640 | 82% |
-| stringio | 478 | 426 | 18 | 18 | 16 | 173 | 89% |
-| stringscanner | 163 | 149 | 3 | 11 | 0 | 107 | 91% |
-| syslog | 0 | 0 | 0 | 0 | 0 | 78 | - |
-| tempfile | 43 | 39 | 4 | 0 | 0 | 2 | 91% |
+| socket | 1651 | 1038 | 109 | 106 | 398 | 56 | 63% |
+| stringio | 599 | 533 | 23 | 21 | 22 | 73 | 89% |
+| stringscanner | 235 | 219 | 3 | 12 | 1 | 5 | 93% |
+| syslog | 51 | 46 | 2 | 1 | 2 | 27 | 90% |
+| tempfile | 45 | 41 | 4 | 0 | 0 | 0 | 91% |
 | time | 6 | 4 | 0 | 0 | 2 | 1 | 67% |
 | timeout | 7 | 7 | 0 | 0 | 0 | 0 | 100% |
 | tmpdir | 2 | 2 | 0 | 0 | 0 | 8 | 100% |
 | unit-json | 154 | 110 | 7 | 13 | 24 | 19 | 71% |
 | uri | 91 | 89 | 0 | 0 | 2 | 10 | 98% |
 | weakref | 9 | 3 | 2 | 3 | 1 | 0 | 33% |
-| yaml | 31 | 27 | 0 | 2 | 2 | 35 | 87% |
-| zlib | 107 | 106 | 1 | 0 | 0 | 55 | 99% |
+| yaml | 36 | 30 | 0 | 2 | 4 | 30 | 83% |
+| zlib | 147 | 144 | 3 | 0 | 0 | 15 | 98% |
 
 <details><summary><b>English</b>: top reasons</summary>
 
@@ -84,6 +88,7 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>bigdecimal</b>: top reasons</summary>
 
+- 18 × `REJECT: unsupported eval of a runtime string is not supported by AOT compilation (define the code `
 - 5 × `FAIL: assertion failed`
 - 3 × `ERROR: N`
 - 1 × `ERROR: integer overflow parsing "N`
@@ -99,6 +104,7 @@ fails the extracted program) is left out. Regenerate the table with
 - 1 × `ERROR: MSPEC-FAIL: expected #<Encoding:ISO-N-N>, got #<Encoding:BINARY (ASCII-NBIT)>`
 - 1 × `ERROR: MSPEC-FAIL: expected #<Encoding:Shift_JIS>, got #<Encoding:UTF-N>`
 - 1 × `ERROR: String#encode from UTF-N to ISO-N-N: spinel has UTF-N, ASCII-NBIT and US-ASCII only (NotIm`
+- 1 × `ERROR: uninitialized class variable @@accept_charset in CGI (NameError)`
 - 1 × `FAIL: assertion failed`
 
 </details>
@@ -120,6 +126,7 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>delegate</b>: top reasons</summary>
 
+- 5 × `REJECT: unsupported singleton class on arbitrary object`
 - 2 × `REJECT: unsupported call 'complain'`
 - 1 × `REJECT: Class.new with a non-constant superclass is not supported; use a constant superclass`
 
@@ -127,12 +134,11 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>erb</b>: top reasons</summary>
 
+- 11 × `ERROR: /tmp/claude-N/-home-tomek-Vaults-personal-projects/cNeNc-N-NedN-Nea-NeNcaNcNeNde/scratchpa`
 - 8 × `REJECT: undefined local variable or method 'binding' for main (NameError)`
-- 7 × `ERROR: <spinel>/packages/erb/erb.rb:N:in 'ERB#initialize': ERB trim_m`
-- 3 × `ERROR: <spinel>/packages/erb/erb.rb:N:in 'ERB#result': ERB#result nee`
 - 3 × `REJECT: unsupported eval of a runtime string is not supported by AOT compilation (define the code `
 - 2 × `FAIL: assertion failed`
-- 1 × `ERROR: <spinel>/packages/erb/erb.rb:N:in 'ERB#src': ERB#src: a compil`
+- 2 × `REJECT: unsupported method_defined? (needs a compile-time-known class and literal method name)`
 - 1 × `ERROR: undefined method 'def_method' for an instance of ERB (NoMethodError)`
 - 1 × `REJECT: singleton method that needs a self, on a receiver that is not one user-class instance`
 
@@ -141,6 +147,15 @@ fails the extracted program) is left out. Regenerate the table with
 <details><summary><b>etc</b>: top reasons</summary>
 
 - 1 × `REJECT: unsupported multiple assignment index target non-array/hash`
+
+</details>
+
+<details><summary><b>io-wait</b>: top reasons</summary>
+
+- 5 × `ERROR: undefined method 'wait' for an instance of IO (NoMethodError)`
+- 3 × `FAIL: assertion failed`
+- 2 × `REJECT: unsupported call 'wait'`
+- 1 × `ERROR: MSPEC-FAIL: expected "sleep", got nil`
 
 </details>
 
@@ -166,9 +181,13 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>net-http</b>: top reasons</summary>
 
+- 51 × `ERROR: no block given (yield) (LocalJumpError)`
+- 23 × `ERROR: private method 'open' called for class TCPSocket (NoMethodError)`
 - 12 × `FAIL: assertion failed`
 - 2 × `ERROR: MSPEC-FAIL: expected nil, got false`
+- 2 × `ERROR: wrong number of arguments (given N, expected N..N) (ArgumentError)`
 - 2 × `REJECT: unsupported call 'instance_method'`
+- 1 × `ERROR: MSPEC-FAIL: expected "#<Net::HTTP localhost:N open=true>", got "#<Net::HTTP:NxNfNcN @proxy`
 - 1 × `ERROR: MSPEC-FAIL: expected "test body", got false`
 - 1 × `REJECT: error: implicit declaration of function ‘sp_HTTPHeader___range_spec’; did you mean ‘sp_HTT`
 - 1 × `REJECT: error: implicit declaration of function ‘sp_HTTPHeader___set_field’; did you mean ‘sp_HTTP`
@@ -209,9 +228,9 @@ fails the extracted program) is left out. Regenerate the table with
 
 </details>
 
-<details><summary><b>rbconfig</b>: top reasons</summary>
+<details><summary><b>random</b>: top reasons</summary>
 
-- 1 × `REJECT: unsupported call 'platform_is'`
+- 6 × `REJECT: cannot load such file `
 
 </details>
 
@@ -223,7 +242,7 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>securerandom</b>: top reasons</summary>
 
-- 1 × `ERROR: <spinel>/packages/securerandom/securerandom.rb:N:in 'SecureRan`
+- 1 × `ERROR: /home/tomek/worktrees/spinel-measure/packages/securerandom/securerandom.rb:N:in 'SecureRan`
 - 1 × `ERROR: integer overflow in << (RangeError)`
 - 1 × `REJECT: cannot be built`
 
@@ -237,39 +256,51 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>socket</b>: top reasons</summary>
 
-- 22 × `FAIL: assertion failed`
-- 9 × `ERROR: uninitialized constant Addrinfo (NameError)`
-- 9 × `REJECT: unsupported call 'ipvN_to_ipvN'`
-- 7 × `ERROR: undefined method 'marshal_dump' for an instance of Addrinfo (NoMethodError)`
-- 6 × `REJECT: unsupported call 'marshal_dump'`
-- 6 × `REJECT: unsupported call 'setsockopt'`
-- 5 × `REJECT: Socket.tcp with a block, a local address or options; use TCPSocket.new(host, port)`
-- 4 × `ERROR: undefined method 'send_io' for an instance of UNIXSocket (NoMethodError)`
-- 4 × `REJECT: a String operand given a value of another class, which no conversion keeps in its const ch`
-- 3 × `ERROR: undefined method 'udp_server_sockets' for class Socket (NoMethodError)`
-- 3 × `ERROR: undefined method 'unix_server_socket' for class Socket (NoMethodError)`
-- 3 × `REJECT: unsupported call 'ip_unpack'`
+- 109 × `FAIL: assertion failed`
+- 79 × `ERROR: uninitialized constant Socket::AncillaryData (NameError)`
+- 42 × `ERROR: undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)`
+- 40 × `ERROR: undefined method 'recvmsg' for an instance of Socket (NoMethodError)`
+- 27 × `ERROR: undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)`
+- 21 × `ERROR: uninitialized constant Addrinfo (NameError)`
+- 20 × `ERROR: undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)`
+- 20 × `REJECT: a String operand given a value of another class, which no conversion keeps in its const ch`
+- 18 × `ERROR: undefined method 'gethostbyname' for class TCPSocket (NoMethodError)`
+- 16 × `REJECT: unsupported call 'connect_from'`
+- 16 × `REJECT: unsupported call 'connect_to'`
+- 14 × `ERROR: undefined method 'gethostbyaddr' for class Socket (NoMethodError)`
 
 </details>
 
 <details><summary><b>stringio</b>: top reasons</summary>
 
-- 18 × `FAIL: assertion failed`
+- 23 × `FAIL: assertion failed`
 - 14 × `REJECT: Class#allocate on a class whose instances are a native struct (StringIO, a package's nativ`
-- 8 × `ERROR: <spinel>/packages/stringio/stringio.rb:N:in 'StringIO#set_enco`
+- 8 × `ERROR: /tmp/claude-N/-home-tomek-Vaults-personal-projects/cNeNc-N-NedN-Nea-NeNcaNcNeNde/scratchpa`
+- 6 × `ERROR: undefined method 'getch' for an instance of StringIO (NoMethodError)`
 - 6 × `ERROR: uninitialized constant StringIO::VERSION (NameError)`
 - 4 × `REJECT: unsupported call 'instance_method'`
+- 3 × `REJECT: cannot trace to one `
 - 2 × `ERROR: not modifiable string (IOError)`
 
 </details>
 
 <details><summary><b>stringscanner</b>: top reasons</summary>
 
-- 5 × `REJECT: Class.new(String) without a block is not supported yet (the call makes its class at run ti`
+- 6 × `REJECT: Class.new(String) without a block is not supported yet (the call makes its class at run ti`
 - 4 × `REJECT: unsupported call 'instance_method'`
 - 3 × `FAIL: assertion failed`
+- 1 × `ERROR: String#encode from UTF-N to UTF-NBE: spinel has UTF-N, ASCII-NBIT and US-ASCII only (NotIm`
 - 1 × `REJECT: undefined method 'must_C_version' for a Class`
 - 1 × `REJECT: unsupported native method 'sp_StringScanner_concat' argument N (declared  '<<'`
+
+</details>
+
+<details><summary><b>syslog</b>: top reasons</summary>
+
+- 2 × `FAIL: assertion failed`
+- 1 × `ERROR: undefined method 'LOG_MASK' for module Syslog::Constants (NoMethodError)`
+- 1 × `ERROR: undefined method 'LOG_UPTO' for module Syslog::Constants (NoMethodError)`
+- 1 × `REJECT: unsupported call 'const_defined?'`
 
 </details>
 
@@ -320,15 +351,15 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>yaml</b>: top reasons</summary>
 
+- 3 × `ERROR: /tmp/claude-N/-home-tomek-Vaults-personal-projects/cNeNc-N-NedN-Nea-NeNcaNcNeNde/scratchpa`
 - 2 × `REJECT: undefined method 'parse' for a Class`
-- 1 × `ERROR: <spinel>/packages/psych/psych.rb:N:in 'Psych::SpEmitter#scalar`
-- 1 × `ERROR: <spinel>/packages/psych/psych.rb:N:in 'Psych::SpResolver#build`
+- 1 × `ERROR: undefined method 'load_stream' for module Psych (NoMethodError)`
 
 </details>
 
 <details><summary><b>zlib</b>: top reasons</summary>
 
-- 1 × `FAIL: assertion failed`
+- 3 × `FAIL: assertion failed`
 
 </details>
 
@@ -358,32 +389,34 @@ others need mspec helpers the harness lacks).
 
 Where the next points are:
 
-* **openssl** (125/129): `X509::Store#verify` (2) and `X509::ExtensionFactory`
-  (1), `const_defined?` in the cipher spec (1).
-* **net-http** (267/287, was 193; matz/spinel#16366 merged: proxies, request
-  constants, `HTTPGenericRequest#exec`). Left: 12 failed assertions, 3
-  examples where an `HTTPHeader` method called through the module does not
-  build, `instance_method` (2).
-* **socket** (586/719, was 571/708). Left: Addrinfo marshal (13), `Addrinfo`
-  unresolved in 9 examples, `ipv6_to_ipv4` and its kin (9), `setsockopt` (6),
-  the `Socket.tcp` block and options form (5).
-* **rbconfig** (25/26, was 0/19): matz/spinel#16368 (merged) added
-  `rbconfig/sizeof`. The one left needs mspec's `platform_is`.
-* **yaml** (27/31): `Psych.parse` (2).
+* **socket** (1038/1651): `Socket::AncillaryData` (79), `recvmsg` and
+  `recvmsg_nonblock` (over 80), `recvfrom_nonblock` (47), `sendmsg` and
+  `sendmsg_nonblock` (18), `Addrinfo#connect_to`, `#connect_from` and their kin
+  (about 60), `Addrinfo` as a class value (21), `TCPSocket.gethostbyname` (18),
+  `Socket.gethostbyaddr` (14).
+* **net-http** (267/364): 80 examples stop at an error, 51 with "no block given"
+  and 23 at `TCPSocket.open` with a block, which the spec's server calls and
+  spinel does not have.
+* **openssl** (130/134): matz/spinel#18050 and #18204 have the 4.
+* **random** (0/6): `require 'random/formatter'` does not load.
+* **io-wait** (12/23): `IO#wait` (7).
+* **yaml** (30/36): `Psych.parse` (2).
 * **time** (4/6): `Time.method(:rfc822)` / `:iso8601` (2).
-* **etc** (28/29 on `ab6991cda4`, was 19): matz/spinel#15670 (merged) added
+* **etc** (42/43): matz/spinel#15670 (merged) added
   uname, sysconf, confstr, the SC_/CS_/PC_ constants, systmpdir, sysconfdir
   and getpwent/getgrent. The one left is a getlogin spec the compiler
   rejects (a multiple assignment to an index target).
 * **logger** (43/50): `Logger::LogDevice` (5).
-* **erb** (22/48): `binding` (8 rejects), template eval (3) -- by design,
+* **erb** (22/50): `binding` (8 rejects), template eval (3) -- by design,
   unless a compile-time path for `result_with_hash` is added.
 * **openstruct** (18/30): subclassing OpenStruct, `delete_field`,
   `marshal_load`.
-* **cgi** (14/18): the 4 left are ISO-8859-1 / Shift_JIS, by design.
-* **stringio** (426/478): `StringIO.allocate` (14 rejects), non-UTF-8
+* **cgi** (15/20): ISO-8859-1 / Shift_JIS (3, by design), `@@accept_charset`
+  (1), and one failure not looked into.
+* **stringio** (533/599): `StringIO.allocate` (14 rejects), non-UTF-8
   encodings, `$/` and `$\` assignment, `instance_method`.
-* **bigdecimal** (258/271): Integers past 64 bits (5), `exception: false`
+* **bigdecimal** (285/316): `eval` of a runtime string (18, by design),
+  Integers past 64 bits (5), `exception: false`
   (by design), `instance_method`, US-ASCII `to_s`; matz/spinel#15680
   (merged; no spec score changed) gives Numeric subclasses, BigDecimal among them,
   CRuby's abs2/real/imag/div/divmod/step and the rest.

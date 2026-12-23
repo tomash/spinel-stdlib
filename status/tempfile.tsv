@@ -25,7 +25,7 @@ create_spec__016	PASS	MSPEC-DONE pass=4 fail=0
 create_spec__017	PASS	MSPEC-DONE pass=3 fail=0
 create_spec__018	FAIL	MSPEC-DONE pass=1 fail=1
 delete_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-initialize_spec__001	HARNESS-SKEW	crash
+initialize_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
 initialize_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
@@ -39,7 +39,7 @@ open_spec__006	PASS	MSPEC-DONE pass=2 fail=0
 open_spec__007	PASS	MSPEC-DONE pass=3 fail=0
 open_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 open_spec__009	PASS	MSPEC-DONE pass=1 fail=0
-path_spec__001	HARNESS-SKEW	crash
+path_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 size_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 size_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 unlink_spec__001	PASS	MSPEC-DONE pass=1 fail=0

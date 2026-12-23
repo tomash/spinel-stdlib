@@ -120,13 +120,13 @@ eql_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 eql_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 eql_spec__003	PASS	MSPEC-DONE pass=3 fail=0
 eql_spec__004	PASS	MSPEC-DONE pass=4 fail=0
-eql_spec__005	HARNESS-SKEW	crash
+eql_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 eql_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 equal_value_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 equal_value_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 equal_value_spec__003	PASS	MSPEC-DONE pass=3 fail=0
 equal_value_spec__004	PASS	MSPEC-DONE pass=4 fail=0
-equal_value_spec__005	HARNESS-SKEW	crash
+equal_value_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 equal_value_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 exponent_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 exponent_spec__002	PASS	MSPEC-DONE pass=2 fail=0

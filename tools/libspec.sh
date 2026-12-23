@@ -49,6 +49,12 @@ for lib in "$@"; do
       { printf '%s\n' "$reqs"; cat "$f"; } > "$f.tmp" && mv "$f.tmp" "$f"
     done
   fi
+  # the requires expand_shared.rb kept from being dropped, as they were
+  sed -i -E "s/^(\s*)\((require ['\"][^'\"]+['\"])\)/\1\2/" "$ex"/*.rb
+  # mspec's block_caller and TIME_TOLERANCE, only where an example names one
+  for f in $(grep -lE '\b(blocks_caller\?|TIME_TOLERANCE)' "$ex"/*.rb); do
+    { cat "$ROOT/tools/mspec_block_caller.rb"; cat "$f"; } > "$f.tmp" && mv "$f.tmp" "$f"
+  done
   # mspec's temp-file helpers, only where an example names one
   for f in $(grep -lE '\b(tmp|touch|rm_r)[ (]' "$ex"/*.rb); do
     { cat "$ROOT/tools/mspec_tmp.rb"; cat "$f"; } > "$f.tmp" && mv "$f.tmp" "$f"

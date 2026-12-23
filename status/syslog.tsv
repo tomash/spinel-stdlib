@@ -1,15 +1,15 @@
 alert_spec__001	HARNESS-SKEW	crash
 alert_spec__002	HARNESS-SKEW	crash
 alert_spec__003	HARNESS-SKEW	crash
-close_spec__001	HARNESS-SKEW	crash
-close_spec__002	HARNESS-SKEW	crash
-close_spec__003	HARNESS-SKEW	crash
-close_spec__004	HARNESS-SKEW	crash
-close_spec__005	HARNESS-SKEW	crash
-close_spec__006	HARNESS-SKEW	crash
-constants_spec__001	HARNESS-SKEW	crash
-constants_spec__002	HARNESS-SKEW	crash
-constants_spec__003	HARNESS-SKEW	crash
+close_spec__001	PASS	MSPEC-DONE pass=5 fail=0
+close_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+close_spec__003	PASS	MSPEC-DONE pass=4 fail=0
+close_spec__004	PASS	MSPEC-DONE pass=4 fail=0
+close_spec__005	PASS	MSPEC-DONE pass=4 fail=0
+close_spec__006	PASS	MSPEC-DONE pass=4 fail=0
+constants_spec__001	REJECT	unsupported call `const_defined?`
+constants_spec__002	ERROR	rc=1 undefined method 'LOG_MASK' for module Syslog::Constants (NoMethodError)
+constants_spec__003	ERROR	rc=1 undefined method 'LOG_UPTO' for module Syslog::Constants (NoMethodError)
 crit_spec__001	HARNESS-SKEW	crash
 crit_spec__002	HARNESS-SKEW	crash
 crit_spec__003	HARNESS-SKEW	crash
@@ -22,57 +22,57 @@ emerg_spec__003	HARNESS-SKEW	crash
 err_spec__001	HARNESS-SKEW	crash
 err_spec__002	HARNESS-SKEW	crash
 err_spec__003	HARNESS-SKEW	crash
-facility_spec__001	HARNESS-SKEW	crash
-facility_spec__002	HARNESS-SKEW	crash
-facility_spec__003	HARNESS-SKEW	crash
-facility_spec__004	HARNESS-SKEW	crash
-ident_spec__001	HARNESS-SKEW	crash
-ident_spec__002	HARNESS-SKEW	crash
-ident_spec__003	HARNESS-SKEW	crash
+facility_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+facility_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+facility_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+facility_spec__004	PASS	MSPEC-DONE pass=5 fail=0
+ident_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+ident_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+ident_spec__003	PASS	MSPEC-DONE pass=3 fail=0
 info_spec__001	HARNESS-SKEW	crash
 info_spec__002	HARNESS-SKEW	crash
 info_spec__003	HARNESS-SKEW	crash
-inspect_spec__001	HARNESS-SKEW	crash
-inspect_spec__002	HARNESS-SKEW	crash
-inspect_spec__003	HARNESS-SKEW	crash
-instance_spec__001	HARNESS-SKEW	crash
+inspect_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+inspect_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+inspect_spec__003	PASS	MSPEC-DONE pass=7 fail=0
+instance_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 log_spec__001	HARNESS-SKEW	crash
 log_spec__002	HARNESS-SKEW	crash
-log_spec__003	HARNESS-SKEW	crash
-log_spec__004	HARNESS-SKEW	crash
+log_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+log_spec__004	PASS	MSPEC-DONE pass=3 fail=0
 log_spec__005	HARNESS-SKEW	crash
-mask_spec__001	HARNESS-SKEW	crash
-mask_spec__002	HARNESS-SKEW	crash
-mask_spec__003	HARNESS-SKEW	crash
-mask_spec__004	HARNESS-SKEW	crash
-mask_spec__005	HARNESS-SKEW	crash
-mask_spec__006	HARNESS-SKEW	crash
-mask_spec__007	HARNESS-SKEW	crash
+mask_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+mask_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+mask_spec__003	PASS	MSPEC-DONE pass=4 fail=0
+mask_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+mask_spec__005	PASS	MSPEC-DONE pass=3 fail=0
+mask_spec__006	PASS	MSPEC-DONE pass=3 fail=0
+mask_spec__007	FAIL	MSPEC-DONE pass=5 fail=1
 notice_spec__001	HARNESS-SKEW	crash
 notice_spec__002	HARNESS-SKEW	crash
 notice_spec__003	HARNESS-SKEW	crash
-opened_spec__001	HARNESS-SKEW	crash
-opened_spec__002	HARNESS-SKEW	crash
-opened_spec__003	HARNESS-SKEW	crash
-open_spec__001	HARNESS-SKEW	crash
-open_spec__002	HARNESS-SKEW	crash
-open_spec__003	HARNESS-SKEW	crash
-open_spec__004	HARNESS-SKEW	crash
-open_spec__005	HARNESS-SKEW	crash
-open_spec__006	HARNESS-SKEW	crash
-open_spec__007	HARNESS-SKEW	crash
-open_spec__008	HARNESS-SKEW	crash
-open_spec__009	HARNESS-SKEW	crash
-open_spec__010	HARNESS-SKEW	crash
-open_spec__011	HARNESS-SKEW	crash
-open_spec__012	HARNESS-SKEW	crash
-open_spec__013	HARNESS-SKEW	crash
-open_spec__014	HARNESS-SKEW	crash
-options_spec__001	HARNESS-SKEW	crash
-options_spec__002	HARNESS-SKEW	crash
-options_spec__003	HARNESS-SKEW	crash
-options_spec__004	HARNESS-SKEW	crash
-reopen_spec__001	HARNESS-SKEW	crash
+opened_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+opened_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+opened_spec__003	PASS	MSPEC-DONE pass=5 fail=0
+open_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+open_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+open_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+open_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+open_spec__005	PASS	MSPEC-DONE pass=3 fail=0
+open_spec__006	PASS	MSPEC-DONE pass=3 fail=0
+open_spec__007	PASS	MSPEC-DONE pass=3 fail=0
+open_spec__008	PASS	MSPEC-DONE pass=6 fail=0
+open_spec__009	PASS	MSPEC-DONE pass=3 fail=0
+open_spec__010	PASS	MSPEC-DONE pass=4 fail=0
+open_spec__011	PASS	MSPEC-DONE pass=4 fail=0
+open_spec__012	PASS	MSPEC-DONE pass=3 fail=0
+open_spec__013	PASS	MSPEC-DONE pass=8 fail=0
+open_spec__014	PASS	MSPEC-DONE pass=3 fail=0
+options_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+options_spec__002	PASS	MSPEC-DONE pass=4 fail=0
+options_spec__003	PASS	MSPEC-DONE pass=3 fail=0
+options_spec__004	PASS	MSPEC-DONE pass=5 fail=0
+reopen_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 warning_spec__001	HARNESS-SKEW	crash
 warning_spec__002	HARNESS-SKEW	crash
 warning_spec__003	HARNESS-SKEW	crash

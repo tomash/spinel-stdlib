@@ -7,10 +7,12 @@ and keeps the reasoning that the commits don't.
 
 ## State (2026-12-23)
 
-- Spinel upstream master `e75ce79073` carries everything below: every PR
+- Spinel upstream master `0f1c7227bf` carries everything below: every PR
   listed here is merged, or was closed without merging (#14587, which
-  became #14657; #14959, #14971 and #15016).
-- 3562/3949 (90.2%) across the 42 scored suites (STATUS.md).
+  became #14657; #14959, #14971 and #15016), except #18050 and #18204, which
+  are open.
+- 4336/5347 (81.1%) across the 44 scored suites (STATUS.md). It was 3562/3949
+  (90.2%) before the extraction took in more examples (2026-12-23, below).
 - This repo's work is on `main` (fast-forwarded from `digest/measure`
   on 2026-12-11; commit further work to `main`).
 - Measurement: `tools/libspec.sh <lib>` with
@@ -369,3 +371,22 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   unpacked, and entered with `bwrap --unshare-user --uid 0 --gid 0`.
 - Cheapest next: `valid_date?` as an alias in packages/date (1);
   `X509::Store#verify` (2).
+
+## More of each spec extracted, 2026-12-23
+
+- 640 of socket's examples were skew because spinel's `extract.rb` reads a spec
+  line by line and drops a block it does not know: `SocketSpecs.each_ip_protocol`
+  and other loops around examples, `with_feature`, a `guard` naming
+  `platform_is`, an indented `require`. A `before` ended at the first `end` in
+  it, and an example's own `ensure` lost its block. `tools/expand_shared.rb` now
+  rewrites these first (`rewrite_blocks`), and `tools/mspec_block_caller.rb` has
+  mspec's `block_caller`.
+- socket 586/719 -> **1038/1651**, stringio 426/478 -> **533/599**, stringscanner
+  149/163 -> **219/235**, zlib 106/107 -> **144/147**, syslog 0/0 -> **46/51**.
+  Total **4336/5347 (81.1%)**: lower, for the gaps were there and not counted.
+- delegate has 2 fewer passes: their `before`, now whole, opens an object's
+  singleton class, which spinel refuses.
+- `libspec.sh` runs on two cores unless told: `JOBS=20 CORES=0-19` does socket in
+  three minutes.
+- Next: `TCPSocket.open` with a block (net-http's server), then `recvmsg` and its
+  kin, then `Socket::AncillaryData`.

@@ -1,27 +1,27 @@
 wait_readable_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 wait_readable_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 wait_readable_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-wait_readable_spec__004	HARNESS-SKEW	crash
-wait_spec__001	HARNESS-SKEW	crash
-wait_spec__002	HARNESS-SKEW	crash
-wait_spec__003	HARNESS-SKEW	crash
+wait_readable_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+wait_spec__001	ERROR	rc=1 undefined method 'wait' for an instance of IO (NoMethodError)
+wait_spec__002	ERROR	rc=1 undefined method 'wait' for an instance of IO (NoMethodError)
+wait_spec__003	ERROR	rc=1 undefined method 'wait' for an instance of IO (NoMethodError)
 wait_spec__004	HARNESS-SKEW	crash
-wait_spec__005	HARNESS-SKEW	crash
+wait_spec__005	ERROR	rc=1 undefined method 'wait' for an instance of IO (NoMethodError)
 wait_spec__006	HARNESS-SKEW	crash
-wait_spec__007	HARNESS-SKEW	crash
-wait_spec__008	HARNESS-SKEW	MSPEC-DONE pass=0 fail=2
-wait_spec__009	HARNESS-SKEW	MSPEC-FAIL: expected "sleep", got nil
+wait_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+wait_spec__008	FAIL	MSPEC-DONE pass=0 fail=2
+wait_spec__009	ERROR	rc=1 MSPEC-FAIL: expected "sleep", got nil
 wait_spec__010	HARNESS-SKEW	crash
-wait_spec__011	HARNESS-SKEW	crash
+wait_spec__011	ERROR	rc=1 undefined method 'wait' for an instance of IO (NoMethodError)
 wait_spec__012	HARNESS-SKEW	crash
-wait_spec__013	HARNESS-SKEW	crash
-wait_spec__014	HARNESS-SKEW	crash
-wait_spec__015	HARNESS-SKEW	crash
-wait_spec__016	HARNESS-SKEW	crash
-wait_spec__017	HARNESS-SKEW	crash
-wait_spec__018	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-wait_spec__019	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-wait_spec__020	HARNESS-SKEW	crash
+wait_spec__013	PASS	MSPEC-DONE pass=3 fail=0
+wait_spec__014	PASS	MSPEC-DONE pass=3 fail=0
+wait_spec__015	PASS	MSPEC-DONE pass=3 fail=0
+wait_spec__016	REJECT	unsupported call `wait`
+wait_spec__017	REJECT	unsupported call `wait`
+wait_spec__018	FAIL	MSPEC-DONE pass=0 fail=1
+wait_spec__019	FAIL	MSPEC-DONE pass=0 fail=1
+wait_spec__020	PASS	MSPEC-DONE pass=1 fail=0
 wait_writable_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 wait_writable_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 wait_writable_spec__003	PASS	MSPEC-DONE pass=1 fail=0

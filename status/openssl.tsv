@@ -119,12 +119,12 @@ kdf-pbkdf2_hmac_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 kdf-pbkdf2_hmac_spec__016	PASS	MSPEC-DONE pass=1 fail=0
 kdf-pbkdf2_hmac_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 kdf-pbkdf2_hmac_spec__018	PASS	MSPEC-DONE pass=1 fail=0
-kdf-pbkdf2_hmac_spec__019	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-kdf-pbkdf2_hmac_spec__020	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-kdf-pbkdf2_hmac_spec__021	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-kdf-pbkdf2_hmac_spec__022	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+kdf-pbkdf2_hmac_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__020	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__021	PASS	MSPEC-DONE pass=1 fail=0
+kdf-pbkdf2_hmac_spec__022	PASS	MSPEC-DONE pass=1 fail=0
 kdf-pbkdf2_hmac_spec__023	PASS	MSPEC-DONE pass=1 fail=0
-kdf-pbkdf2_hmac_spec__024	HARNESS-SKEW	MSPEC-DONE pass=0 fail=2
+kdf-pbkdf2_hmac_spec__024	PASS	MSPEC-DONE pass=2 fail=0
 kdf-scrypt_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 kdf-scrypt_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 kdf-scrypt_spec__003	HARNESS-SKEW	crash
