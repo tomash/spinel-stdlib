@@ -7,9 +7,9 @@ and keeps the reasoning that the commits don't.
 
 ## State (2026-12-23)
 
-- Spinel upstream master `a8b548aaa9` carries everything below: every PR
+- Spinel upstream master `e75ce79073` carries everything below: every PR
   listed here is merged, or was closed without merging (#14587, which
-  became #14657; #14959, #14971 and #15016), except #17929, which is open.
+  became #14657; #14959, #14971 and #15016).
 - 3562/3949 (90.2%) across the 42 scored suites (STATUS.md).
 - This repo's work is on `main` (fast-forwarded from `digest/measure`
   on 2026-12-11; commit further work to `main`).
@@ -343,8 +343,8 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   scrypt's. Total **3554/3949 (90.0%)**.
 - `N:` cannot be a parameter (a constant's name), so the method takes `**opts`
   and raises the missing and unknown keyword errors itself.
-- `make gate` stops at `no-bigint-test` on this machine (gcc 16.2.1), also on
-  plain master: run `make -k gate`, then
+- `make gate` stops at `no-bigint-test` on this machine (gcc 16.2.1) on a
+  master older than e75ce79073 (matz/spinel#17929): there, run `make -k gate`, then
   `tools/plan_check.sh --from-results build/test-results`, which it skips.
 - Cheapest next: `OpenSSL::Digest.new` of a Digest object (5 examples);
   `valid_date?` as an alias in packages/date (1).
@@ -360,11 +360,11 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
 - Not done: `Digest.new("sha-256")` is refused where CRuby takes it, and `PKey`
   signing still takes its digest through `to_s`. No spec covers them.
 - `no-bigint-test`'s failure on this machine is gcc 16, and is
-  matz/spinel#17929 (open). At -O2 `-fspeculatively-call-stored-functions`
+  fixed by matz/spinel#17929 (merged, e75ce79073). At -O2 `-fspeculatively-call-stored-functions`
   makes a call through a stored pointer a direct reference, which keeps unused
   runtime code in the link: the 75 benchmark binaries are 46.6 MB with it and
-  30.6 MB without. CI has gcc 15.2, which has no such option. Until it is
-  merged the note above on `make -k gate` holds.
+  30.6 MB without. CI has gcc 15.2, which has no such option. A branch cut
+  before the merge still needs the note above on `make -k gate`.
 - CI's environment can be had without Docker or root: the Ubuntu base image
   unpacked, and entered with `bwrap --unshare-user --uid 0 --gid 0`.
 - Cheapest next: `valid_date?` as an alias in packages/date (1);

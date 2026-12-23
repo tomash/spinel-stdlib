@@ -9,8 +9,8 @@ matz/spinel#17674, and openssl from master `a8b548aaa9` (2026-12-23), after
 matz/spinel#17889. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
 own suite through `tools/unit_lite`. Every pull request from this repo to
-matz/spinel is merged, up to #17889, or was closed without merging; #17929
-(the runtime's size under gcc 16) is open.
+matz/spinel is merged, up to #17929, or was closed without merging; #18050
+(`X509::Store#verify` and `ExtensionFactory`) is open.
 
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
