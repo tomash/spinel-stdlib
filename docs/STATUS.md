@@ -5,10 +5,11 @@ this repo's `packages/` on the require path; ipaddr runs under
 `--int-overflow=promote` (9/29 in the default mode, by design). matrix ran with
 `RUBYSPEC_OPT=-O0`: at -O2 gcc takes over a minute on each of its examples.
 unit-json and singleton are from master `5f5c767218` (2026-12-23), after
-matz/spinel#17674. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
+matz/spinel#17674, and openssl from master `9271acaa9c` (2026-12-23), after
+matz/spinel#17835. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
 own suite through `tools/unit_lite`. Every pull request from this repo to
-matz/spinel is merged, up to #16368, or was closed without merging.
+matz/spinel is merged, up to #17835, or was closed without merging.
 
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -41,7 +42,7 @@ fails the extracted program) is left out. Regenerate the table with
 | net-http | 287 | 267 | 12 | 5 | 3 | 92 | 93% |
 | observer | 8 | 8 | 0 | 0 | 0 | 0 | 100% |
 | open3 | 0 | 0 | 0 | 0 | 0 | 4 | - |
-| openssl | 129 | 94 | 3 | 24 | 8 | 44 | 73% |
+| openssl | 129 | 117 | 3 | 1 | 8 | 44 | 91% |
 | openstruct | 30 | 18 | 5 | 7 | 0 | 2 | 60% |
 | optionparser | 4 | 4 | 0 | 0 | 0 | 0 | 100% |
 | pathname | 58 | 54 | 1 | 2 | 1 | 13 | 93% |
@@ -176,7 +177,6 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>openssl</b>: top reasons</summary>
 
-- 23 × `REJECT: undefined method 'scrypt' for a Class`
 - 3 × `FAIL: assertion failed`
 - 2 × `ERROR: undefined method 'verify' for an instance of OpenSSL::XN::Store (NoMethodError)`
 - 1 × `ERROR: uninitialized constant OpenSSL::XN::ExtensionFactory (NameError)`
@@ -339,12 +339,12 @@ fails the extracted program) is left out. Regenerate the table with
 
 ## Reading it
 
-Across the 42 scored suites: **3531/3949 (89.4%)**, was 3362/3880 (86.6%) on 2026-12-18.
+Across the 42 scored suites: **3554/3949 (90.0%)**, was 3362/3880 (86.6%) on 2026-12-18.
 
 Up since then: unit-json 94 -> 110 of 154 (`Object#extend` on a Hash,
 matz/spinel#17674), net-http 193 -> 267 of 287, rbconfig 0/19 -> 25/26, date
 243 -> 256, socket 571/708 -> 586/719, yaml 12/15 -> 27/31, openssl 89/106 ->
-94/129, stringio 421/466 -> 426/478, datetime 138 -> 141. Where the scored
+117/129 (`KDF.scrypt`, matz/spinel#17835), stringio 421/466 -> 426/478, datetime 138 -> 141. Where the scored
 count grew, more examples now run under CRuby as extracted. 17 socket
 examples (`local_address`, `remote_address`, `gethostbyname`) that passed
 left the score the other way: CRuby itself fails them on the machine this
@@ -363,8 +363,9 @@ others need mspec helpers the harness lacks).
 
 Where the next points are:
 
-* **openssl** (94/129): `OpenSSL::KDF.scrypt` holds 23 of the 35; then
-  `X509::Store#verify` (2) and digests named by OID (3).
+* **openssl** (117/129): `Digest.new` (8: five are given a Digest object, the
+  others an unknown name, a Symbol and a class), `X509::Store#verify` (2) and
+  `X509::ExtensionFactory` (1), `const_defined?` in the cipher spec (1).
 * **net-http** (267/287, was 193; matz/spinel#16366 merged: proxies, request
   constants, `HTTPGenericRequest#exec`). Left: 12 failed assertions, 3
   examples where an `HTTPHeader` method called through the module does not

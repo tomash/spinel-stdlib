@@ -7,10 +7,10 @@ and keeps the reasoning that the commits don't.
 
 ## State (2026-12-23)
 
-- Spinel upstream master `5f5c767218` carries everything below: every PR
+- Spinel upstream master `9271acaa9c` carries everything below: every PR
   listed here is merged, or was closed without merging (#14587, which
   became #14657; #14959, #14971 and #15016). None is open.
-- 3531/3949 (89.4%) across the 42 scored suites (STATUS.md).
+- 3554/3949 (90.0%) across the 42 scored suites (STATUS.md).
 - This repo's work is on `main` (fast-forwarded from `digest/measure`
   on 2026-12-11; commit further work to `main`).
 - Measurement: `tools/libspec.sh <lib>` with
@@ -332,3 +332,19 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   singleton unchanged, 12/14. Total **3531/3949 (89.4%)**.
 - matz/spinel#17681, #17682 and #17686 are fixed on master; their examples
   in upstream-issues.md print what CRuby prints.
+
+## `OpenSSL::KDF.scrypt` merged, 2026-12-23
+
+- matz/spinel#17835 is merged (e006c75b2c): `KDF.scrypt` over libcrypto's
+  `EVP_PBE_scrypt`, and `OPENSSL_VERSION` / `OPENSSL_VERSION_NUMBER`, which
+  the scrypt specs' guard reads first. scrypt alone moved the 23 examples only
+  from REJECT to ERROR.
+- openssl re-measured on master 9271acaa9c: 94 -> **117/129**, all 23 of them
+  scrypt's. Total **3554/3949 (90.0%)**.
+- `N:` cannot be a parameter (a constant's name), so the method takes `**opts`
+  and raises the missing and unknown keyword errors itself.
+- `make gate` stops at `no-bigint-test` on this machine (gcc 16.2.1), also on
+  plain master: run `make -k gate`, then
+  `tools/plan_check.sh --from-results build/test-results`, which it skips.
+- Cheapest next: `OpenSSL::Digest.new` of a Digest object (5 examples);
+  `valid_date?` as an alias in packages/date (1).
