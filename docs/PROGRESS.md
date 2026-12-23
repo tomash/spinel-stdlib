@@ -7,11 +7,11 @@ and keeps the reasoning that the commits don't.
 
 ## State (2026-12-23)
 
-- Spinel upstream master `0f1c7227bf` carries everything below: every PR
+- Spinel upstream master `9baa844bcc` carries everything below: every PR
   listed here is merged, or was closed without merging (#14587, which
-  became #14657; #14959, #14971 and #15016), except #18050 and #18204, which
+  became #14657; #14959, #14971 and #15016), except #18204 and #18257, which
   are open.
-- 4336/5347 (81.1%) across the 44 scored suites (STATUS.md). It was 3562/3949
+- 4339/5347 (81.1%) across the 44 scored suites (STATUS.md). It was 3562/3949
   (90.2%) before the extraction took in more examples (2026-12-23, below).
 - This repo's work is on `main` (fast-forwarded from `digest/measure`
   on 2026-12-11; commit further work to `main`).

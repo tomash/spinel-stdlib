@@ -6,15 +6,15 @@ this repo's `packages/` on the require path; ipaddr runs under
 `RUBYSPEC_OPT=-O0`, and so did bigdecimal: at -O2 gcc takes over a minute on
 each matrix example. unit-json and singleton are from master `5f5c767218`
 (2026-12-23), after matz/spinel#17674. The suites the wider extraction changed
-(bigdecimal, cgi, delegate, erb, etc, find, io-wait, matrix, net-http, openssl,
-random, rbconfig, socket, stringio, stringscanner, syslog, tempfile, uri, yaml,
+(bigdecimal, cgi, delegate, erb, etc, find, io-wait, matrix, net-http, random,
+ rbconfig, socket, stringio, stringscanner, syslog, tempfile, uri, yaml,
 zlib) are from master `0f1c7227bf` (2026-12-23), and count examples the rows
-before that date left out as skew, so the two do not compare. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
+before that date left out as skew, so the two do not compare. openssl is from
+master `9baa844bcc` (2026-12-23), after matz/spinel#18050. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
 own suite through `tools/unit_lite`. Every pull request from this repo to
-matz/spinel is merged, up to #17929, or was closed without merging; #18050
-(`X509::Store#verify` and `ExtensionFactory`) and #18204 (`const_defined?` on
-a path) are open.
+matz/spinel is merged, up to #18050, or was closed without merging; #18204
+(`const_defined?` on a path) and #18257 (`Addrinfo`'s sockets) are open.
 
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -47,7 +47,7 @@ fails the extracted program) is left out. Regenerate the table with
 | net-http | 364 | 267 | 12 | 5 | 80 | 15 | 73% |
 | observer | 8 | 8 | 0 | 0 | 0 | 0 | 100% |
 | open3 | 0 | 0 | 0 | 0 | 0 | 4 | - |
-| openssl | 134 | 130 | 0 | 1 | 3 | 39 | 97% |
+| openssl | 134 | 133 | 0 | 1 | 0 | 39 | 99% |
 | openstruct | 30 | 18 | 5 | 7 | 0 | 2 | 60% |
 | optionparser | 4 | 4 | 0 | 0 | 0 | 0 | 100% |
 | pathname | 58 | 54 | 1 | 2 | 1 | 13 | 93% |
@@ -197,8 +197,6 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>openssl</b>: top reasons</summary>
 
-- 2 × `ERROR: undefined method 'verify' for an instance of OpenSSL::XN::Store (NoMethodError)`
-- 1 × `ERROR: uninitialized constant OpenSSL::XN::ExtensionFactory (NameError)`
 - 1 × `REJECT: unsupported call 'const_defined?'`
 
 </details>
@@ -393,11 +391,11 @@ Where the next points are:
   `recvmsg_nonblock` (over 80), `recvfrom_nonblock` (47), `sendmsg` and
   `sendmsg_nonblock` (18), `Addrinfo#connect_to`, `#connect_from` and their kin
   (about 60), `Addrinfo` as a class value (21), `TCPSocket.gethostbyname` (18),
-  `Socket.gethostbyaddr` (14).
+  `Socket.gethostbyaddr` (14). matz/spinel#18257 has 45 of the `Addrinfo` ones.
 * **net-http** (267/364): 80 examples stop at an error, 51 with "no block given"
   and 23 at `TCPSocket.open` with a block, which the spec's server calls and
   spinel does not have.
-* **openssl** (130/134): matz/spinel#18050 and #18204 have the 4.
+* **openssl** (133/134): matz/spinel#18204 has the 1.
 * **random** (0/6): `require 'random/formatter'` does not load.
 * **io-wait** (12/23): `IO#wait` (7).
 * **yaml** (30/36): `Psych.parse` (2).
