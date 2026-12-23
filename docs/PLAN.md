@@ -57,7 +57,7 @@ generate/parse options are codegen, not Ruby).
 - [x] stringio: `set_encoding`/`binmode` that re-tag (in matz/spinel#12831)
 - [x] stringio: `reopen` (matz/spinel#12890); `StringIO.allocate` is refused by design
 - [x] strscan: pointer, bol?, size, scan_full, search_full, scan_integer, fixed_anchor?, inspect (matz/spinel#12860): 149/163
-- [ ] json: 93/154 of its own suite; State, Parser and Coder are in upstream's package. Left: `Object#extend` (matz/spinel#17674, open), UTF-16/32
+- [ ] json: 110/154 of its own suite; State, Parser and Coder are in upstream's package. `Object#extend` on a Hash is merged (matz/spinel#17674). Left: UTF-16/32, `JSON::GenericObject`, `create_id=`
 - [x] digest: 117/117 (matz/spinel#14314)
 - [x] securerandom: 36/39 (#14324, #14745 on the type clones #14657/#14727/#14741; see PROGRESS.md)
 - [x] tempfile: 39/43 (matz/spinel#14323, #14863); the rest is non-UTF-8 encodings

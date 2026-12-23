@@ -9,16 +9,16 @@ json_coder_test__test_json_coder_string_invalid_encoding	ERROR	rc=1 MSPEC-FAIL: 
 json_coder_test__test_json_coder_with_proc	PASS	MSPEC-DONE pass=1 fail=0
 json_coder_test__test_json_coder_with_proc_with_unsupported_value	PASS	MSPEC-DONE pass=2 fail=0
 json_coder_test__test_nesting_recovery	PASS	MSPEC-DONE pass=2 fail=0
-json_common_interface_test__test_create_id	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_create_id	ERROR	rc=1 undefined method 'create_id=' for module JSON (NoMethodError)
 json_common_interface_test__test_deprecated_dump_default_options	HARNESS-SKEW	crash
-json_common_interface_test__test_dump	REJECT	unsupported eval of a runtime string is not supported by AOT compilation (define the code statically) `eval`
-json_common_interface_test__test_dump_in_io	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_dump_should_modify_defaults	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_fast_generate	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_generate	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_generator	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_index	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_JSON	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_dump	REJECT	cannot be followed to every call on it
+json_common_interface_test__test_dump_in_io	PASS	MSPEC-DONE pass=4 fail=0
+json_common_interface_test__test_dump_should_modify_defaults	ERROR	rc=1 undefined method '_dump_default_options' for module JSON (NoMethodError)
+json_common_interface_test__test_fast_generate	PASS	MSPEC-DONE pass=1 fail=0
+json_common_interface_test__test_generate	PASS	MSPEC-DONE pass=1 fail=0
+json_common_interface_test__test_generator	PASS	MSPEC-DONE pass=1 fail=0
+json_common_interface_test__test_index	PASS	MSPEC-DONE pass=3 fail=0
+json_common_interface_test__test_JSON	PASS	MSPEC-DONE pass=3 fail=0
 json_common_interface_test__test_load	HARNESS-SKEW	crash
 json_common_interface_test__test_load_file	HARNESS-SKEW	crash
 json_common_interface_test__test_load_file_21	HARNESS-SKEW	crash
@@ -26,20 +26,20 @@ json_common_interface_test__test_load_file_with_bad_default_external_encoding	HA
 json_common_interface_test__test_load_file_with_option	HARNESS-SKEW	crash
 json_common_interface_test__test_load_file_with_option_21	HARNESS-SKEW	crash
 json_common_interface_test__test_load_file_with_option_shared	HARNESS-SKEW	crash
-json_common_interface_test__test_load_null	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_load_null	PASS	MSPEC-DONE pass=3 fail=0
 json_common_interface_test__test_load_shared	HARNESS-SKEW	crash
-json_common_interface_test__test_load_with_options	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_load_with_proc	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_parse	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_parse_bang	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_parser	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_pretty_generate	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_state	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_load_with_options	PASS	MSPEC-DONE pass=2 fail=0
+json_common_interface_test__test_load_with_proc	PASS	MSPEC-DONE pass=1 fail=0
+json_common_interface_test__test_parse	PASS	MSPEC-DONE pass=1 fail=0
+json_common_interface_test__test_parse_bang	ERROR	rc=1 uninitialized constant JSONCommonInterfaceTest::Infinity (NameError)
+json_common_interface_test__test_parser	PASS	MSPEC-DONE pass=1 fail=0
+json_common_interface_test__test_pretty_generate	PASS	MSPEC-DONE pass=3 fail=0
+json_common_interface_test__test_state	FAIL	MSPEC-DONE pass=0 fail=1
 json_common_interface_test__test_unsafe_load	HARNESS-SKEW	crash
-json_common_interface_test__test_unsafe_load_default_options	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_unsafe_load_null	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_unsafe_load_with_options	REJECT	Object#extend is not supported by AOT compilation
-json_common_interface_test__test_unsafe_load_with_proc	REJECT	Object#extend is not supported by AOT compilation
+json_common_interface_test__test_unsafe_load_default_options	PASS	MSPEC-DONE pass=4 fail=0
+json_common_interface_test__test_unsafe_load_null	PASS	MSPEC-DONE pass=3 fail=0
+json_common_interface_test__test_unsafe_load_with_options	PASS	MSPEC-DONE pass=3 fail=0
+json_common_interface_test__test_unsafe_load_with_proc	PASS	MSPEC-DONE pass=1 fail=0
 json_encoding_test__test_chars	ERROR	rc=1 String#encode from UTF-8 to UTF-16BE: spinel has UTF-8, ASCII-8BIT and US-ASCII only (NotImplementedError)
 json_encoding_test__test_control_character_handling	ERROR	rc=1 String#encode from UTF-8 to UTF-16BE: spinel has UTF-8, ASCII-8BIT and US-ASCII only (NotImplementedError)
 json_encoding_test__test_deeply_nested_structures	ERROR	rc=1 String#encode from UTF-8 to UTF-16BE: spinel has UTF-8, ASCII-8BIT and US-ASCII only (NotImplementedError)
@@ -125,7 +125,7 @@ json_parser_test__test_argument_encoding_unmodified	ERROR	rc=1 String#encode fro
 json_parser_test__test_backslash	PASS	MSPEC-DONE pass=27 fail=0
 json_parser_test__test_construction	PASS	MSPEC-DONE pass=1 fail=0
 json_parser_test__test_error_message_encoding	FAIL	MSPEC-DONE pass=2 fail=2
-json_parser_test__test_freeze	ERROR	rc=1 undefined method 'frozen?' for an instance of Hash (NoMethodError)
+json_parser_test__test_freeze	PASS	MSPEC-DONE pass=5 fail=0
 json_parser_test__test_frozen	REJECT	unsupported value of a call of initialize
 json_parser_test__test_generate_core_subclasses_with_default_to_json	PASS	MSPEC-DONE pass=2 fail=0
 json_parser_test__test_generate_core_subclasses_with_new_to_json	PASS	MSPEC-DONE pass=5 fail=0

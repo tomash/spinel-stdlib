@@ -3,8 +3,9 @@
 Every row is one run on upstream spinel master `47cf6d477d` (2026-12-22), with
 this repo's `packages/` on the require path; ipaddr runs under
 `--int-overflow=promote` (9/29 in the default mode, by design). matrix ran with
-`RUBYSPEC_OPT=-O0`: at -O2 gcc takes over a minute on each of its examples. CRuby 4.0.9
-is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
+`RUBYSPEC_OPT=-O0`: at -O2 gcc takes over a minute on each of its examples.
+unit-json and singleton are from master `5f5c767218` (2026-12-23), after
+matz/spinel#17674. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
 own suite through `tools/unit_lite`. Every pull request from this repo to
 matz/spinel is merged, up to #16368, or was closed without merging.
@@ -60,7 +61,7 @@ fails the extracted program) is left out. Regenerate the table with
 | time | 6 | 4 | 0 | 0 | 2 | 1 | 67% |
 | timeout | 7 | 7 | 0 | 0 | 0 | 0 | 100% |
 | tmpdir | 2 | 2 | 0 | 0 | 0 | 8 | 100% |
-| unit-json | 154 | 93 | 6 | 33 | 22 | 19 | 60% |
+| unit-json | 154 | 110 | 7 | 13 | 24 | 19 | 71% |
 | uri | 91 | 89 | 0 | 0 | 2 | 10 | 98% |
 | weakref | 9 | 3 | 2 | 3 | 1 | 0 | 33% |
 | yaml | 31 | 27 | 0 | 2 | 2 | 35 | 87% |
@@ -292,18 +293,18 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>unit-json</b>: top reasons</summary>
 
-- 20 × `REJECT: Object#extend is not supported by AOT compilation`
 - 14 × `ERROR: String#encode from UTF-N to UTF-NBE: spinel has UTF-N, ASCII-NBIT and US-ASCII only (NotIm`
-- 6 × `FAIL: assertion failed`
+- 7 × `FAIL: assertion failed`
 - 3 × `REJECT: cannot trace to one `
-- 3 × `REJECT: unsupported eval of a runtime string is not supported by AOT compilation (define the code `
 - 2 × `REJECT: undefined method 'stress' for a Class`
+- 2 × `REJECT: unsupported eval of a runtime string is not supported by AOT compilation (define the code `
 - 1 × `ERROR: MSPEC-FAIL: expected N, got N`
 - 1 × `ERROR: MSPEC-FAIL: expected a kind of EncodingError, got NilClass`
 - 1 × `ERROR: String#encode from UTF-N to UTF-N: spinel has UTF-N, ASCII-NBIT and US-ASCII only (NotImpl`
 - 1 × `ERROR: integer overflow parsing "N" (RangeError)`
 - 1 × `ERROR: source sequence is illegal/malformed utf-N (JSON::GeneratorError)`
-- 1 × `ERROR: undefined method 'frozen?' for an instance of Hash (NoMethodError)`
+- 1 × `ERROR: undefined method '_dump_default_options' for module JSON (NoMethodError)`
+- 1 × `ERROR: undefined method 'create_id=' for module JSON (NoMethodError)`
 
 </details>
 
@@ -338,9 +339,10 @@ fails the extracted program) is left out. Regenerate the table with
 
 ## Reading it
 
-Across the 42 scored suites: **3514/3949 (89.0%)**, was 3362/3880 (86.6%) on 2026-12-18.
+Across the 42 scored suites: **3531/3949 (89.4%)**, was 3362/3880 (86.6%) on 2026-12-18.
 
-Up since then: net-http 193 -> 267 of 287, rbconfig 0/19 -> 25/26, date
+Up since then: unit-json 94 -> 110 of 154 (`Object#extend` on a Hash,
+matz/spinel#17674), net-http 193 -> 267 of 287, rbconfig 0/19 -> 25/26, date
 243 -> 256, socket 571/708 -> 586/719, yaml 12/15 -> 27/31, openssl 89/106 ->
 94/129, stringio 421/466 -> 426/478, datetime 138 -> 141. Where the scored
 count grew, more examples now run under CRuby as extracted. 17 socket
@@ -351,8 +353,6 @@ was measured on.
 Down, all from changes in spinel, none from a package here:
 
 * singleton 14 -> 12: `dup` / `clone` of a class is refused at compile time now.
-* unit-json 94 -> 93: with `require "ostruct"`, a `public_send` of a computed
-  name does not find `frozen?` (matz/spinel#17686).
 * date's `valid_civil?` example: `Date.method(:valid_civil?)` no longer equals
   `Date.method(:valid_date?)`, which packages/date writes as two methods
   where CRuby has an alias. The answers are right.
@@ -392,9 +392,8 @@ Where the next points are:
   (by design), `instance_method`, US-ASCII `to_s`; matz/spinel#15680
   (merged; no spec score changed) gives Numeric subclasses, BigDecimal among them,
   CRuby's abs2/real/imag/div/divmod/step and the rest.
-* **unit-json** (93/154): `Object#extend` on a Hash (matz/spinel#17674, open:
-  16 more tests of `common_interface_test` pass with it) and UTF-16/32
-  `String#encode`, by design for now.
+* **unit-json** (110/154): UTF-16/32 `String#encode` (15), by design for now;
+  `JSON::Ext::Parser`, `JSON::GenericObject`, `JSON.create_id=`.
 
 ## Not measured yet
 

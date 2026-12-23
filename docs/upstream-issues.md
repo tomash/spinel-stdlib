@@ -498,6 +498,8 @@ delegating method `def []=(...) = __getobj__.__send__(:"[]=", ...)` takes it.
 
 ## 28. `h&.a` on a Hash or an Array does not build where the program's reopening defines `a` with an Integer answer — matz/spinel#17681
 
+**Fixed** upstream (issue closed 2026-12-23); checked on master 5f5c767218.
+
 ```ruby
 class Hash
   def a = 1
@@ -509,6 +511,8 @@ p x          # error: incompatible types when assigning to 'sp_oint' from 'sp_in
 
 ## 29. A type clone whose dead arm is `(t = o; c ? t.a : t.b)`, beside an Array arm, does not build — matz/spinel#17682
 
+**Fixed** upstream (issue closed 2026-12-23); checked on master 5f5c767218.
+
 ```ruby
 class Hash
   def cx = size
@@ -519,6 +523,8 @@ p f({a: 1}), f(3)
 ```
 
 ## 30. With `require "ostruct"`, a `public_send` of a computed name does not find Object's methods on a boxed Hash, Array or String — matz/spinel#17686
+
+**Fixed** upstream (issue closed 2026-12-23); checked on master 5f5c767218.
 
 ```ruby
 require "ostruct"

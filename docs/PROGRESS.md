@@ -5,13 +5,12 @@ try next. STATUS.md is the scoreboard (numbers); PLAN.md the tiers;
 upstream-issues.md the compiler bugs found. This file ties them together
 and keeps the reasoning that the commits don't.
 
-## State (2026-12-22)
+## State (2026-12-23)
 
-- Spinel upstream master `47cf6d477d` carries everything below: every PR
+- Spinel upstream master `5f5c767218` carries everything below: every PR
   listed here is merged, or was closed without merging (#14587, which
-  became #14657; #14959, #14971 and #15016). The one open PR is matz/spinel#17674
-  (`Object#extend` on a Hash or an Array).
-- 3514/3949 (89.0%) across the 42 scored suites (STATUS.md).
+  became #14657; #14959, #14971 and #15016). None is open.
+- 3531/3949 (89.4%) across the 42 scored suites (STATUS.md).
 - This repo's work is on `main` (fast-forwarded from `digest/measure`
   on 2026-12-11; commit further work to `main`).
 - Measurement: `tools/libspec.sh <lib>` with
@@ -324,3 +323,12 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   (upstream-issues.md 28 to 30).
 - Cheapest next: `OpenSSL::KDF.scrypt` (23 examples); `valid_date?` as an
   alias in packages/date (1).
+
+## `Object#extend` merged, 2026-12-23
+
+- matz/spinel#17674 is merged (8aa9369c81) and the issue, #16373, closed.
+- unit-json and singleton re-measured on master 5f5c767218: unit-json
+  93 -> **110/154**, 16 of them by #17674 and one by the fix of #17686;
+  singleton unchanged, 12/14. Total **3531/3949 (89.4%)**.
+- matz/spinel#17681, #17682 and #17686 are fixed on master; their examples
+  in upstream-issues.md print what CRuby prints.
