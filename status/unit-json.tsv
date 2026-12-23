@@ -125,7 +125,7 @@ json_parser_test__test_argument_encoding_unmodified	ERROR	rc=1 String#encode fro
 json_parser_test__test_backslash	PASS	MSPEC-DONE pass=27 fail=0
 json_parser_test__test_construction	PASS	MSPEC-DONE pass=1 fail=0
 json_parser_test__test_error_message_encoding	FAIL	MSPEC-DONE pass=2 fail=2
-json_parser_test__test_freeze	PASS	MSPEC-DONE pass=5 fail=0
+json_parser_test__test_freeze	ERROR	rc=1 undefined method 'frozen?' for an instance of Hash (NoMethodError)
 json_parser_test__test_frozen	REJECT	unsupported value of a call of initialize
 json_parser_test__test_generate_core_subclasses_with_default_to_json	PASS	MSPEC-DONE pass=2 fail=0
 json_parser_test__test_generate_core_subclasses_with_new_to_json	PASS	MSPEC-DONE pass=5 fail=0

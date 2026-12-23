@@ -5,10 +5,13 @@ try next. STATUS.md is the scoreboard (numbers); PLAN.md the tiers;
 upstream-issues.md the compiler bugs found. This file ties them together
 and keeps the reasoning that the commits don't.
 
-## State (2026-12-11)
+## State (2026-12-22)
 
-- Spinel upstream master `0d263cc65`-and-later carries everything below;
-  all PRs listed here are merged unless marked open.
+- Spinel upstream master `47cf6d477d` carries everything below: every PR
+  listed here is merged, or was closed without merging (#14587, which
+  became #14657; #14959, #14971 and #15016). The one open PR is matz/spinel#17674
+  (`Object#extend` on a Hash or an Array).
+- 3514/3949 (89.0%) across the 42 scored suites (STATUS.md).
 - This repo's work is on `main` (fast-forwarded from `digest/measure`
   on 2026-12-11; commit further work to `main`).
 - Measurement: `tools/libspec.sh <lib>` with
@@ -285,7 +288,7 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   866cbbd527. The STATUS row read 43/54: commit 4fb1c46 in PR #2 updated
   the tsv and the prose but not the table row. Left: 4 refusals (`complain`
   ×2, a `Class.new` superclass, index op-assign through method_missing,
-  matz/spinel#15133, still open).
+  matz/spinel#15133, since fixed: 51/54).
 - ruby/json 2.18.0's suite (`unit-json`) re-measured: **94/154** on master
   f034a994f9 (the row read 6/152, from before spinel's json package; 92 at
   matz/spinel#13368). `tools/unitspec.sh` now honours `SPINEL_DIR` like
@@ -305,3 +308,19 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   master b76a07a32d, unchanged: no spec reaches what it adds.
 - ruby/spec is no longer at ~/src/ref/ruby-spec here; spinel's own checkout
   (`build/rubyspec`, at RUBYSPEC_REV 79e2dee) serves as `RUBYSPEC_DIR`.
+
+## Everything merged, all suites re-measured, 2026-12-22
+
+- Merged since the last entry: matz/spinel#16366 (net/http proxies, request
+  constants, `HTTPGenericRequest#exec`), #16367 (cli-opts-test logging) and
+  #16368 (`rbconfig/sizeof`). No PR of this repo's libraries is open.
+- All 47 suites on master 47cf6d477d: **3514/3949 (89.0%)**, was 3362/3880 (86.6%).
+  Biggest: net-http 193 -> 267/287, rbconfig 0 -> 25/26. STATUS.md lists the
+  rest, and the four examples that went down.
+- `Object#extend` on a Hash or an Array (matz/spinel#16373): the narrow form
+  was accepted and is matz/spinel#17674. It is what refused 20 of json's
+  `common_interface_test`; 16 of them pass with it.
+- Compiler bugs found: matz/spinel#17681, #17682, #17686
+  (upstream-issues.md 28 to 30).
+- Cheapest next: `OpenSSL::KDF.scrypt` (23 examples); `valid_date?` as an
+  alias in packages/date (1).

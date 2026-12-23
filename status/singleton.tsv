@@ -7,8 +7,8 @@ instance_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 instance_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 instance_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 instance_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-instance_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-instance_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+instance_spec__005	REJECT	dup or clone of a Class or Module (a new anonymous copy of it)
+instance_spec__006	REJECT	dup or clone of a Class or Module (a new anonymous copy of it)
 load_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 load_spec__002	PASS	MSPEC-DONE pass=3 fail=0
 new_spec__001	PASS	MSPEC-DONE pass=1 fail=0

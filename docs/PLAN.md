@@ -14,7 +14,7 @@ a parallel core.
    `tools/unit_lite`). CRuby 4.0 is the oracle; an extraction CRuby itself
    fails is HARNESS-SKEW and leaves the score.
 2. **Source order: CRuby's own pure-Ruby code first** (the version CRuby
-   4.0.7 ships, the same pin upstream uses), Rubinius (BSD-3 pre-2016 /
+   4.0.9 ships, the same pin upstream uses), Rubinius (BSD-3 pre-2016 /
    MPL-2.0) and TruffleRuby (reference only, licence) for things CRuby does
    in C, fresh code last.
 3. **Upstream's package format, exactly**: `packages/<name>/spin.toml`, the
@@ -55,29 +55,29 @@ generate/parse options are codegen, not Ruby).
 
 - [x] stringio: 141/319 → patch 0001 adds the 14 missing methods (re-measured in STATUS.md)
 - [x] stringio: `set_encoding`/`binmode` that re-tag (in matz/spinel#12831)
-- [ ] stringio: `reopen` (drafted), `StringIO.allocate` (matz/spinel#12857)
-- [ ] strscan: pointer, bol?, size, scan_full, search_full, scan_integer, fixed_anchor?, inspect (branch `strscan-gaps`, testing)
-- [ ] json: re-run with the fixed extractor; State/Parser/Coder are codegen work
+- [x] stringio: `reopen` (matz/spinel#12890); `StringIO.allocate` is refused by design
+- [x] strscan: pointer, bol?, size, scan_full, search_full, scan_integer, fixed_anchor?, inspect (matz/spinel#12860): 149/163
+- [ ] json: 93/154 of its own suite; State, Parser and Coder are in upstream's package. Left: `Object#extend` (matz/spinel#17674, open), UTF-16/32
 - [x] digest: 117/117 (matz/spinel#14314)
 - [x] securerandom: 36/39 (#14324, #14745 on the type clones #14657/#14727/#14741; see PROGRESS.md)
-- [x] tempfile: 37/43 (matz/spinel#14323)
+- [x] tempfile: 39/43 (matz/spinel#14323, #14863); the rest is non-UTF-8 encodings
 
 Missing basics, as new packages:
 
 | package | source | size | notes |
 |---|---|---|---|
-| `prime` | prime 0.1.4 | 580 | **done**: 3 snapshot tests pass; 8 rewrites (README); 7 compiler bugs found |
+| `prime` | prime 0.1.4 | 580 | **upstream** (`packages/prime`), 63/64; 8 rewrites (README); 7 compiler bugs found |
 | `delegate` | delegate 0.6.1 | 460 | **upstream** (`packages/delegate`, Delegator + SimpleDelegator), 51/54; `DelegateClass(X)`, the method lists and index op-assign via method_missing merged (#11, matz/spinel#15047, #15124, #15130, #15133). Left: harness gaps (`complain`) and run-time class_eval |
-| `mutex_m` | mutex_m 0.3.0 | 120 | `extend Mutex_m` on objects is by-design out; `include` form |
-| `fcntl` | fcntl 1.3.0 (C) | — | constants only: generate from `<fcntl.h>` |
-| `io/nonblock` | io-nonblock 0.3.2 (C) | — | `IO#nonblock?`/`nonblock=` over `fcntl` |
-| `English` | english 0.8.1 | 160 | **PR matz/spinel#12859**: aliases of special globals resolved at parse time + packages/English |
-| `bigdecimal` (complete) | bigdecimal 4.0.1 is C; Ruby over Integer | big | the most-used gap: money, JSON `decimal_class`, YAML, CSV converters, `bigdecimal/util` |
+| `mutex_m` | mutex_m 0.3.0 | 120 | **upstream** (matz/spinel#12889): the `include` form; `extend Mutex_m` on objects is by-design out |
+| `fcntl` | fcntl 1.3.0 (C) | — | **upstream** (`packages/fcntl`) |
+| `io/nonblock` | io-nonblock 0.3.2 (C) | — | **upstream** (`packages/io`) |
+| `English` | english 0.8.1 | 160 | **upstream** (matz/spinel#12859): aliases of special globals resolved at parse time + packages/English |
+| `bigdecimal` (complete) | bigdecimal 4.0.1 is C; Ruby over Integer | big | **upstream** (`packages/bigdecimal`), 258/271 |
 
 ### Tier 2 — missing pure-Ruby libraries
 
-`matrix` (0.4.3, 339 ruby/spec examples), `pstore` (Marshal + flock),
-`open-uri` (over spinel's net/http), `un`, `ostruct` completeness,
+Upstream now: `matrix` (0.4.3, 337/340) and `open-uri`. Left: `pstore`
+(Marshal + flock), `un`, `ostruct` completeness,
 `json/add/*`, `resolv-replace`, `net-pop`, `rss` (over rexml).
 
 ### Tier 3 — partial packages

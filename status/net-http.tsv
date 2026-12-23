@@ -15,7 +15,7 @@ HTTPFatalError_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPFatalError_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-finish_spec__001	HARNESS-SKEW	crash
 http-finish_spec__002	HARNESS-SKEW	crash
-httpgenericrequest-body_exist_spec__001	ERROR	rc=1 undefined method 'body_exist?' for an instance of Net::HTTPGenericRequest (NoMethodError)
+httpgenericrequest-body_exist_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpgenericrequest-body_exist_spec__002	HARNESS-SKEW	crash
 httpgenericrequest-body_spec__001	FAIL	MSPEC-DONE pass=1 fail=1
 httpgenericrequest-body_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -23,18 +23,18 @@ httpgenericrequest-body_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 httpgenericrequest-body_stream_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpgenericrequest-body_stream_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpgenericrequest-body_stream_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
-httpgenericrequest-exec_spec__001	ERROR	rc=1 private method 'exec' called for an instance of Net::HTTPGenericRequest (NoMethodError)
-httpgenericrequest-exec_spec__002	ERROR	rc=1 private method 'exec' called for an instance of Net::HTTPGenericRequest (NoMethodError)
-httpgenericrequest-exec_spec__003	ERROR	rc=1 private method 'exec' called for an instance of Net::HTTPGenericRequest (NoMethodError)
-httpgenericrequest-exec_spec__004	ERROR	rc=1 private method 'exec' called for an instance of Net::HTTPGenericRequest (NoMethodError)
-httpgenericrequest-exec_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
+httpgenericrequest-exec_spec__001	PASS	MSPEC-DONE pass=7 fail=0
+httpgenericrequest-exec_spec__002	PASS	MSPEC-DONE pass=5 fail=0
+httpgenericrequest-exec_spec__003	PASS	MSPEC-DONE pass=5 fail=0
+httpgenericrequest-exec_spec__004	PASS	MSPEC-DONE pass=8 fail=0
+httpgenericrequest-exec_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 httpgenericrequest-inspect_spec__001	FAIL	MSPEC-DONE pass=0 fail=6
 httpgenericrequest-method_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 httpgenericrequest-path_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpgenericrequest-request_body_permitted_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpgenericrequest-response_body_permitted_spec__001	PASS	MSPEC-DONE pass=2 fail=0
-httpgenericrequest-set_body_internal_spec__001	ERROR	rc=1 undefined method 'set_body_internal' for an instance of Net::HTTPGenericRequest (NoMethodError)
-httpgenericrequest-set_body_internal_spec__002	FAIL	MSPEC-DONE pass=0 fail=2
+httpgenericrequest-set_body_internal_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpgenericrequest-set_body_internal_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 http-get2_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-get_print_spec__001	HARNESS-SKEW	crash
 http-get_print_spec__002	HARNESS-SKEW	crash
@@ -61,7 +61,7 @@ httpheader-content_range_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-content_range_spec__003	PASS	MSPEC-DONE pass=3 fail=0
 httpheader-content_type_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-content_type_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-httpheader-content_type_spec__003	REJECT	error: implicit declaration of function ‘sp_HTTPHeader___set_field’; did you mean ‘sp_HTTPHeader__gc_scan’? [-Wimplicit-function-declaration]
+httpheader-content_type_spec__003	REJECT	error: implicit declaration of function ‘sp_HTTPHeader___set_field’; did you mean ‘sp_HTTPResponse___set_field’? [-Wimplicit-function-declaration]
 httpheader-delete_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-delete_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-delete_spec__003	PASS	MSPEC-DONE pass=2 fail=0
@@ -91,7 +91,7 @@ httpheader-fetch_spec__004	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-fetch_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-fetch_spec__006	HARNESS-SKEW	crash
 httpheader-fetch_spec__007	PASS	MSPEC-DONE pass=1 fail=0
-httpheader-form_data_spec__001	REJECT	error: implicit declaration of function ‘sp_HTTPHeader_set_content_type’; did you mean ‘sp_HTTPHeader_set_form_data’? [-Wimplicit-function-declaration]
+httpheader-form_data_spec__001	REJECT	error: implicit declaration of function ‘sp_HTTPHeader_set_content_type’; did you mean ‘sp_HTTPResponse_set_content_type’? [-Wimplicit-function-declaration]
 httpheader-get_fields_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-get_fields_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-get_fields_spec__003	PASS	MSPEC-DONE pass=2 fail=0
@@ -111,7 +111,7 @@ httpheader-range_spec__001	PASS	MSPEC-DONE pass=4 fail=0
 httpheader-range_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-range_spec__003	PASS	MSPEC-DONE pass=3 fail=0
 httpheader-range_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-httpheader-range_spec__005	REJECT	error: implicit declaration of function ‘sp_HTTPHeader___range_spec’; did you mean ‘sp_HTTPHeader_set_range’? [-Wimplicit-function-declaration]
+httpheader-range_spec__005	REJECT	error: implicit declaration of function ‘sp_HTTPHeader___range_spec’; did you mean ‘sp_HTTPResponse___range_spec’? [-Wimplicit-function-declaration]
 httpheader-set_content_type_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 httpheader-set_form_data_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-set_form_data_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -170,8 +170,8 @@ http-new_spec__005	PASS	MSPEC-DONE pass=2 fail=0
 http-new_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 http-new_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 http-new_spec__008	PASS	MSPEC-DONE pass=1 fail=0
-http-new_spec__009	ERROR	rc=1 /home/tomek/worktrees/spinel-up-master/packages/net/net/http.rb:977:in 'Net::HTTP#initialize': net/http: proxies are not supported (Net::HTTP.new given proxy localhost) (NotImplementedError)
-http-new_spec__010	ERROR	rc=1 /home/tomek/worktrees/spinel-up-master/packages/net/net/http.rb:977:in 'Net::HTTP#initialize': net/http: proxies are not supported (Net::HTTP.new given proxy localhost) (NotImplementedError)
+http-new_spec__009	PASS	MSPEC-DONE pass=3 fail=0
+http-new_spec__010	PASS	MSPEC-DONE pass=16 fail=0
 http-open_timeout_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 http-open_timeout_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-open_timeout_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -192,33 +192,33 @@ http-propfind_spec__002	HARNESS-SKEW	crash
 http-proppatch_spec__001	HARNESS-SKEW	crash
 http-proppatch_spec__002	HARNESS-SKEW	crash
 http-proxy_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-http-proxy_address_spec__002	REJECT	undefined method 'Proxy' for a Class
+http-proxy_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-http-proxy_address_spec__004	REJECT	undefined method 'Proxy' for a Class
-http-proxy_class_spec__001	REJECT	undefined method 'Proxy' for a Class
+http-proxy_address_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+http-proxy_class_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 http-proxy_pass_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-http-proxy_pass_spec__002	REJECT	undefined method 'Proxy' for a Class
-http-proxy_pass_spec__003	REJECT	undefined method 'Proxy' for a Class
+http-proxy_pass_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-proxy_pass_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_pass_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-http-proxy_pass_spec__005	REJECT	undefined method 'Proxy' for a Class
-http-proxy_pass_spec__006	REJECT	undefined method 'Proxy' for a Class
+http-proxy_pass_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+http-proxy_pass_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_port_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-http-proxy_port_spec__002	REJECT	undefined method 'Proxy' for a Class
-http-proxy_port_spec__003	REJECT	undefined method 'Proxy' for a Class
+http-proxy_port_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-proxy_port_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_port_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-http-proxy_port_spec__005	REJECT	undefined method 'Proxy' for a Class
-http-proxy_port_spec__006	REJECT	undefined method 'Proxy' for a Class
-http-Proxy_spec__001	REJECT	undefined method 'Proxy' for a Class
-http-Proxy_spec__002	REJECT	undefined method 'Proxy' for a Class
-http-Proxy_spec__003	REJECT	undefined method 'Proxy' for a Class
+http-proxy_port_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+http-proxy_port_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+http-Proxy_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-Proxy_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-Proxy_spec__003	PASS	MSPEC-DONE pass=4 fail=0
 http-Proxy_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-http-Proxy_spec__005	REJECT	undefined method 'Proxy' for a Class
+http-Proxy_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_user_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-http-proxy_user_spec__002	REJECT	undefined method 'Proxy' for a Class
-http-proxy_user_spec__003	REJECT	undefined method 'Proxy' for a Class
+http-proxy_user_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-proxy_user_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_user_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-http-proxy_user_spec__005	REJECT	undefined method 'Proxy' for a Class
-http-proxy_user_spec__006	REJECT	undefined method 'Proxy' for a Class
+http-proxy_user_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+http-proxy_user_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 http-put2_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-put_spec__001	HARNESS-SKEW	crash
 http-put_spec__002	HARNESS-SKEW	crash
@@ -253,70 +253,70 @@ http-request_put_spec__005	HARNESS-SKEW	crash
 http-request_spec__001	HARNESS-SKEW	crash
 http-request_spec__002	HARNESS-SKEW	crash
 http-request_types_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__002	ERROR	rc=1 uninitialized constant Net::HTTP::Get::METHOD (NameError)
-http-request_types_spec__003	ERROR	rc=1 uninitialized constant Net::HTTP::Get::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__004	ERROR	rc=1 uninitialized constant Net::HTTP::Get::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__006	ERROR	rc=1 uninitialized constant Net::HTTP::Head::METHOD (NameError)
-http-request_types_spec__007	ERROR	rc=1 uninitialized constant Net::HTTP::Head::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__008	ERROR	rc=1 uninitialized constant Net::HTTP::Head::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__009	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__010	ERROR	rc=1 uninitialized constant Net::HTTP::Post::METHOD (NameError)
-http-request_types_spec__011	ERROR	rc=1 uninitialized constant Net::HTTP::Post::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__012	ERROR	rc=1 uninitialized constant Net::HTTP::Post::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__013	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__014	ERROR	rc=1 uninitialized constant Net::HTTP::Put::METHOD (NameError)
-http-request_types_spec__015	ERROR	rc=1 uninitialized constant Net::HTTP::Put::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__016	ERROR	rc=1 uninitialized constant Net::HTTP::Put::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__014	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__016	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__017	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__018	ERROR	rc=1 uninitialized constant Net::HTTP::Delete::METHOD (NameError)
-http-request_types_spec__019	ERROR	rc=1 uninitialized constant Net::HTTP::Delete::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__020	ERROR	rc=1 uninitialized constant Net::HTTP::Delete::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__018	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__020	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__021	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__022	ERROR	rc=1 uninitialized constant Net::HTTP::Options::METHOD (NameError)
-http-request_types_spec__023	ERROR	rc=1 uninitialized constant Net::HTTP::Options::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__024	ERROR	rc=1 uninitialized constant Net::HTTP::Options::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__022	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__023	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__024	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__025	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__026	ERROR	rc=1 uninitialized constant Net::HTTP::Trace::METHOD (NameError)
-http-request_types_spec__027	ERROR	rc=1 uninitialized constant Net::HTTP::Trace::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__028	ERROR	rc=1 uninitialized constant Net::HTTP::Trace::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__026	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__027	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__028	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__029	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__030	ERROR	rc=1 uninitialized constant Net::HTTP::Propfind::METHOD (NameError)
-http-request_types_spec__031	ERROR	rc=1 uninitialized constant Net::HTTP::Propfind::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__032	ERROR	rc=1 uninitialized constant Net::HTTP::Propfind::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__030	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__031	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__032	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__033	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__034	ERROR	rc=1 uninitialized constant Net::HTTP::Proppatch::METHOD (NameError)
-http-request_types_spec__035	ERROR	rc=1 uninitialized constant Net::HTTP::Proppatch::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__036	ERROR	rc=1 uninitialized constant Net::HTTP::Proppatch::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__034	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__035	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__036	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__037	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__038	ERROR	rc=1 uninitialized constant Net::HTTP::Mkcol::METHOD (NameError)
-http-request_types_spec__039	ERROR	rc=1 uninitialized constant Net::HTTP::Mkcol::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__040	ERROR	rc=1 uninitialized constant Net::HTTP::Mkcol::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__038	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__039	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__040	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__041	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__042	ERROR	rc=1 uninitialized constant Net::HTTP::Copy::METHOD (NameError)
-http-request_types_spec__043	ERROR	rc=1 uninitialized constant Net::HTTP::Copy::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__044	ERROR	rc=1 uninitialized constant Net::HTTP::Copy::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__042	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__043	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__044	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__045	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__046	ERROR	rc=1 uninitialized constant Net::HTTP::Move::METHOD (NameError)
-http-request_types_spec__047	ERROR	rc=1 uninitialized constant Net::HTTP::Move::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__048	ERROR	rc=1 uninitialized constant Net::HTTP::Move::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__046	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__047	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__048	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__049	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__050	ERROR	rc=1 uninitialized constant Net::HTTP::Lock::METHOD (NameError)
-http-request_types_spec__051	ERROR	rc=1 uninitialized constant Net::HTTP::Lock::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__052	ERROR	rc=1 uninitialized constant Net::HTTP::Lock::RESPONSE_HAS_BODY (NameError)
+http-request_types_spec__050	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__051	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__052	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__053	PASS	MSPEC-DONE pass=1 fail=0
-http-request_types_spec__054	ERROR	rc=1 uninitialized constant Net::HTTP::Unlock::METHOD (NameError)
-http-request_types_spec__055	ERROR	rc=1 uninitialized constant Net::HTTP::Unlock::REQUEST_HAS_BODY (NameError)
-http-request_types_spec__056	ERROR	rc=1 uninitialized constant Net::HTTP::Unlock::RESPONSE_HAS_BODY (NameError)
-httpresponse-body_permitted_spec__001	REJECT	undefined method 'body_permitted?' for a Class
+http-request_types_spec__054	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__055	PASS	MSPEC-DONE pass=1 fail=0
+http-request_types_spec__056	PASS	MSPEC-DONE pass=1 fail=0
+httpresponse-body_permitted_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 httpresponse-body_spec__001	PASS	MSPEC-DONE pass=0 fail=0
 httpresponse-body_spec__002	PASS	MSPEC-DONE pass=0 fail=0
 httpresponse-code_spec__001	PASS	MSPEC-DONE pass=6 fail=0
-httpresponse-code_type_spec__001	ERROR	rc=1 undefined method 'code_type' for an instance of Net::HTTPUnknownResponse (NoMethodError)
+httpresponse-code_type_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 httpresponse-entity_spec__001	REJECT	unsupported call `instance_method`
 httpresponse-error_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 httpresponse-error_type_spec__001	PASS	MSPEC-DONE pass=6 fail=0
-httpresponse-exception_type_spec__001	REJECT	undefined method 'exception_type' for a Class
+httpresponse-exception_type_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 httpresponse-header_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 httpresponse-http_version_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpresponse-initialize_spec__001	PASS	MSPEC-DONE pass=3 fail=0

@@ -4,8 +4,8 @@ Compiler bugs and gaps hit on the way, each with the smallest repro found.
 Spinel `862f66d19` (2026-11-28) unless noted.
 
 Upstream so far: merged matz/spinel#12831 (StringIO gaps), #12859
-(English: special-global aliases), #12860 (strscan); open: #12832 (shared
-examples in the rubyspec harness, #15). Fixed upstream from these reports:
+(English: special-global aliases), #12860 (strscan); #12832 (shared
+examples in the rubyspec harness, #15) is closed. Fixed upstream from these reports:
 #12855, #12856, #12857, #12858, #12853 and #12854 (both 2026-12-02). Filed with
 a re-verified repro: #1 → matz/spinel#12855, #2 → #12856, #5 → #12854,
 #10 → #12853, #12 → #12857, #14 → #12858. Not filed: #3, #6, #7, #8 (no
@@ -495,3 +495,33 @@ delegating method `def []=(...) = __getobj__.__send__(:"[]=", ...)` takes it.
 ("unsupported index operator assignment"). `w[0] = w[0] + 2` and real
 `[]`/`[]=` methods both work. Holds back ruby/spec delegate
 `delegator/frozen_spec` "can be modified" (`@delegate[0] += 2`).
+
+## 28. `h&.a` on a Hash or an Array does not build where the program's reopening defines `a` with an Integer answer — matz/spinel#17681
+
+```ruby
+class Hash
+  def a = 1
+end
+h = {b: 1}
+x = h&.a
+p x          # error: incompatible types when assigning to 'sp_oint' from 'sp_int'
+```
+
+## 29. A type clone whose dead arm is `(t = o; c ? t.a : t.b)`, beside an Array arm, does not build — matz/spinel#17682
+
+```ruby
+class Hash
+  def cx = size
+  def hi = 0
+end
+def f(o) = (o.is_a?(String) || o.is_a?(Hash)) ? (t = o; t.frozen? ? t.cx : t.hi) : [o]
+p f({a: 1}), f(3)
+```
+
+## 30. With `require "ostruct"`, a `public_send` of a computed name does not find Object's methods on a boxed Hash, Array or String — matz/spinel#17686
+
+```ruby
+require "ostruct"
+def ap(v, m) = p(v.public_send(m))
+ap [{}, 1][ARGV.size], :frozen?   # NoMethodError; CRuby: false
+```

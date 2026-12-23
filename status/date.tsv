@@ -13,11 +13,11 @@ accessor_spec__012	PASS	MSPEC-DONE pass=4 fail=0
 accessor_spec__013	PASS	MSPEC-DONE pass=2 fail=0
 add_month_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 add_month_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-add_month_spec__003	FAIL	MSPEC-DONE pass=0 fail=2
-add_month_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
-add_month_spec__005	FAIL	MSPEC-DONE pass=0 fail=1
-add_month_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
-add_month_spec__007	FAIL	MSPEC-DONE pass=0 fail=1
+add_month_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+add_month_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+add_month_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+add_month_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+add_month_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 add_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 add_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 add_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -38,8 +38,8 @@ commercial_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 commercial_spec__002	PASS	MSPEC-DONE pass=4 fail=0
 commercial_spec__003	PASS	MSPEC-DONE pass=6 fail=0
 commercial_spec__004	PASS	MSPEC-DONE pass=9 fail=0
-constants_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
-constants_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+constants_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+constants_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 constants_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 constants_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 constants_spec__005	PASS	MSPEC-DONE pass=1 fail=0
@@ -99,7 +99,7 @@ julian_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 mday_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 minus_month_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 minus_month_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-minus_month_spec__003	FAIL	MSPEC-DONE pass=0 fail=4
+minus_month_spec__003	PASS	MSPEC-DONE pass=4 fail=0
 minus_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 minus_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 minus_spec__003	PASS	MSPEC-DONE pass=4 fail=0
@@ -118,7 +118,7 @@ next_month_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 next_month_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 next_month_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 next_month_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-next_year_spec__001	FAIL	MSPEC-DONE pass=0 fail=2
+next_year_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 ordinal_spec__001	PASS	MSPEC-DONE pass=4 fail=0
 parse_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 parse_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -147,7 +147,7 @@ prev_month_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 prev_month_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 prev_month_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 prev_month_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-prev_year_spec__001	FAIL	MSPEC-DONE pass=0 fail=2
+prev_year_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 relationship_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 relationship_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 relationship_spec__003	PASS	MSPEC-DONE pass=2 fail=0
@@ -203,8 +203,8 @@ strftime_spec__045	PASS	MSPEC-DONE pass=2 fail=0
 strftime_spec__046	PASS	MSPEC-DONE pass=2 fail=0
 strptime_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 strptime_spec__002	PASS	MSPEC-DONE pass=2 fail=0
-strptime_spec__003	REJECT	error: incompatible types when assigning to type ‘sp_Date *’ {aka ‘struct sp_Date_s *’} from type ‘sp_RbVal’
-strptime_spec__004	REJECT	error: incompatible types when assigning to type ‘sp_Date *’ {aka ‘struct sp_Date_s *’} from type ‘sp_RbVal’
+strptime_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+strptime_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 strptime_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 strptime_spec__006	PASS	MSPEC-DONE pass=2 fail=0
 strptime_spec__007	PASS	MSPEC-DONE pass=1 fail=0
@@ -218,7 +218,7 @@ strptime_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 strptime_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 strptime_spec__016	PASS	MSPEC-DONE pass=1 fail=0
 strptime_spec__017	PASS	MSPEC-DONE pass=2 fail=0
-strptime_spec__018	FAIL	MSPEC-DONE pass=0 fail=1
+strptime_spec__018	PASS	MSPEC-DONE pass=1 fail=0
 strptime_spec__019	PASS	MSPEC-DONE pass=1 fail=0
 strptime_spec__020	PASS	MSPEC-DONE pass=1 fail=0
 strptime_spec__021	PASS	MSPEC-DONE pass=2 fail=0
@@ -240,13 +240,13 @@ today_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 today_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 tuesday_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 upto_spec__001	PASS	MSPEC-DONE pass=27 fail=0
-valid_civil_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+valid_civil_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 valid_commercial_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 valid_commercial_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 valid_commercial_spec__003	PASS	MSPEC-DONE pass=5 fail=0
 valid_date_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 valid_date_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-valid_date_spec__003	FAIL	MSPEC-DONE pass=4 fail=2
+valid_date_spec__003	PASS	MSPEC-DONE pass=6 fail=0
 valid_jd_spec__001	PASS	MSPEC-DONE pass=4 fail=0
 valid_jd_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 valid_jd_spec__003	PASS	MSPEC-DONE pass=1 fail=0

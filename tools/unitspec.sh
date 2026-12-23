@@ -13,7 +13,7 @@ set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SP="${SPINEL_DIR:-$ROOT/vendor/spinel}"
 REF="${REF_DIR:-$HOME/src/ref}"
-REF_RUBY="${REF_RUBY:-$HOME/.asdf/installs/ruby/4.0.7/bin/ruby}"
+REF_RUBY="${REF_RUBY:-$HOME/.asdf/installs/ruby/4.0.9/bin/ruby}"
 JOBS="${JOBS:-2}"
 CORES="${CORES:-0-1}"
 WORK="${WORK:-$ROOT/build/unit}"

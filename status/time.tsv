@@ -1,7 +1,7 @@
 httpdate_spec__001	PASS	MSPEC-DONE pass=9 fail=0
-iso8601_spec__001	REJECT	Time.method(:iso8601) is not supported
+iso8601_spec__001	ERROR	rc=1 undefined method 'iso8601' for class '#<Class:Time>' (NameError)
 rfc2822_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 rfc2822_spec__002	PASS	MSPEC-DONE pass=10 fail=0
-rfc822_spec__001	REJECT	Time.method(:rfc822) is not supported
+rfc822_spec__001	ERROR	rc=1 undefined method 'rfc822' for class '#<Class:Time>' (NameError)
 to_time_spec__001	HARNESS-SKEW	crash
 xmlschema_spec__001	PASS	MSPEC-DONE pass=6 fail=0

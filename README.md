@@ -34,12 +34,12 @@ status/*.tsv          one row per example: PASS/FAIL/REJECT/ERROR/HARNESS-SKEW
 ```sh
 git submodule update --init
 cd vendor/spinel && make deps && taskset -c 0-1 make -j2 && cd ../..
-# reference checkouts the measurement tools read (pinned to CRuby 4.0.7's versions):
+# reference checkouts the measurement tools read (pinned to CRuby 4.0.9's versions):
 git clone https://github.com/ruby/spec ~/src/ref/ruby-spec            # at spinel's RUBYSPEC_REV
 git clone https://github.com/ruby/json ~/src/ref/json && git -C ~/src/ref/json checkout v2.18.0
 ```
 
-A CRuby 4.0 is the oracle (`REF_RUBY`, default `~/.asdf/installs/ruby/4.0.7/bin/ruby`).
+A CRuby 4.0 is the oracle (`REF_RUBY`, default `~/.asdf/installs/ruby/4.0.9/bin/ruby`).
 
 ```sh
 tools/libspec.sh stringio zlib digest   # → status/<lib>.tsv

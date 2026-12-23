@@ -1,31 +1,31 @@
-rbconfig_spec__001	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-rbconfig_spec__002	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-rbconfig_spec__003	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-rbconfig_spec__004	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-rbconfig_spec__005	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
+rbconfig_spec__001	PASS	MSPEC-DONE pass=68 fail=0
+rbconfig_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+rbconfig_spec__003	PASS	MSPEC-DONE pass=0 fail=0
+rbconfig_spec__004	PASS	MSPEC-DONE pass=0 fail=0
+rbconfig_spec__005	PASS	MSPEC-DONE pass=0 fail=0
 rbconfig_spec__006	HARNESS-SKEW	crash
-rbconfig_spec__007	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-rbconfig_spec__008	HARNESS-SKEW	crash
-rbconfig_spec__009	HARNESS-SKEW	crash
+rbconfig_spec__007	PASS	MSPEC-DONE pass=0 fail=0
+rbconfig_spec__008	PASS	MSPEC-DONE pass=0 fail=0
+rbconfig_spec__009	PASS	MSPEC-DONE pass=2 fail=0
 rbconfig_spec__010	HARNESS-SKEW	crash
-rbconfig_spec__011	HARNESS-SKEW	crash
+rbconfig_spec__011	REJECT	unsupported call `platform_is`
 rbconfig_spec__012	HARNESS-SKEW	crash
-rbconfig_spec__013	HARNESS-SKEW	crash
-rbconfig_spec__014	HARNESS-SKEW	crash
+rbconfig_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+rbconfig_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 rbconfig_spec__015	HARNESS-SKEW	crash
-rbconfig_spec__016	HARNESS-SKEW	crash
-rbconfig_spec__017	HARNESS-SKEW	crash
-sizeof-limits_spec__001	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-sizeof-limits_spec__002	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-sizeof-limits_spec__003	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-sizeof-limits_spec__004	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-sizeof-limits_spec__005	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-sizeof-limits_spec__006	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-sizeof-limits_spec__007	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-sizeof-sizeof_spec__001	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-sizeof-sizeof_spec__002	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
+rbconfig_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+rbconfig_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+sizeof-limits_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sizeof-limits_spec__002	PASS	MSPEC-DONE pass=204 fail=0
+sizeof-limits_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+sizeof-limits_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+sizeof-limits_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+sizeof-limits_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+sizeof-limits_spec__007	PASS	MSPEC-DONE pass=2 fail=0
+sizeof-sizeof_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+sizeof-sizeof_spec__002	PASS	MSPEC-DONE pass=102 fail=0
 sizeof-sizeof_spec__003	HARNESS-SKEW	crash
-sizeof-sizeof_spec__004	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-sizeof-sizeof_spec__005	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-unicode_emoji_version_spec__001	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
-unicode_version_spec__001	ERROR	rc=1 cannot load such file -- rbconfig/sizeof (LoadError)
+sizeof-sizeof_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+sizeof-sizeof_spec__005	PASS	MSPEC-DONE pass=3 fail=0
+unicode_emoji_version_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+unicode_version_spec__001	PASS	MSPEC-DONE pass=1 fail=0

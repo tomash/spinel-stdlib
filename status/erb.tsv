@@ -5,19 +5,19 @@ def_method_spec__001	ERROR	rc=1 undefined method 'def_method' for an instance of
 def_module_spec__001	HARNESS-SKEW	crash
 filename_spec__001	REJECT	undefined local variable or method 'binding' for main (NameError)
 filename_spec__002	REJECT	undefined local variable or method 'binding' for main (NameError)
-new_spec__001	ERROR	rc=1 /home/tomek/projects/spinel/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode 0: only "-" is supported (NotImplementedError)
+new_spec__001	ERROR	rc=1 /home/tomek/worktrees/spinel-measure/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode 0: only "-" is supported (NotImplementedError)
 new_spec__002	HARNESS-SKEW	crash
-new_spec__003	ERROR	rc=1 /home/tomek/projects/spinel/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode 1: only "-" is supported (NotImplementedError)
-new_spec__004	ERROR	rc=1 /home/tomek/projects/spinel/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode 2: only "-" is supported (NotImplementedError)
-new_spec__005	ERROR	rc=1 /home/tomek/projects/spinel/packages/erb/erb.rb:39:in 'ERB#result': ERB#result needs eval; render with result_with_hash (NotImplementedError)
+new_spec__003	ERROR	rc=1 /home/tomek/worktrees/spinel-measure/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode 1: only "-" is supported (NotImplementedError)
+new_spec__004	ERROR	rc=1 /home/tomek/worktrees/spinel-measure/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode 2: only "-" is supported (NotImplementedError)
+new_spec__005	ERROR	rc=1 /home/tomek/worktrees/spinel-measure/packages/erb/erb.rb:39:in 'ERB#result': ERB#result needs eval; render with result_with_hash (NotImplementedError)
 new_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
-new_spec__007	ERROR	rc=1 /home/tomek/projects/spinel/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode "%": only "-" is supported (NotImplementedError)
-new_spec__008	ERROR	rc=1 /home/tomek/projects/spinel/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode "%>": only "-" is supported (NotImplementedError)
-new_spec__009	ERROR	rc=1 /home/tomek/projects/spinel/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode "%<>": only "-" is supported (NotImplementedError)
-new_spec__010	ERROR	rc=1 /home/tomek/projects/spinel/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode "%-": only "-" is supported (NotImplementedError)
-new_spec__011	ERROR	rc=1 /home/tomek/projects/spinel/packages/erb/erb.rb:35:in 'ERB#src': ERB#src: a compiled program has no Ruby source to show (NotImplementedError)
-new_spec__012	ERROR	rc=1 /home/tomek/projects/spinel/packages/erb/erb.rb:39:in 'ERB#result': ERB#result needs eval; render with result_with_hash (NotImplementedError)
-new_spec__013	ERROR	rc=1 /home/tomek/projects/spinel/packages/erb/erb.rb:39:in 'ERB#result': ERB#result needs eval; render with result_with_hash (NotImplementedError)
+new_spec__007	ERROR	rc=1 /home/tomek/worktrees/spinel-measure/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode "%": only "-" is supported (NotImplementedError)
+new_spec__008	ERROR	rc=1 /home/tomek/worktrees/spinel-measure/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode "%>": only "-" is supported (NotImplementedError)
+new_spec__009	ERROR	rc=1 /home/tomek/worktrees/spinel-measure/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode "%<>": only "-" is supported (NotImplementedError)
+new_spec__010	ERROR	rc=1 /home/tomek/worktrees/spinel-measure/packages/erb/erb.rb:20:in 'ERB#initialize': ERB trim_mode "%-": only "-" is supported (NotImplementedError)
+new_spec__011	ERROR	rc=1 /home/tomek/worktrees/spinel-measure/packages/erb/erb.rb:35:in 'ERB#src': ERB#src: a compiled program has no Ruby source to show (NotImplementedError)
+new_spec__012	ERROR	rc=1 /home/tomek/worktrees/spinel-measure/packages/erb/erb.rb:39:in 'ERB#result': ERB#result needs eval; render with result_with_hash (NotImplementedError)
+new_spec__013	ERROR	rc=1 /home/tomek/worktrees/spinel-measure/packages/erb/erb.rb:39:in 'ERB#result': ERB#result needs eval; render with result_with_hash (NotImplementedError)
 new_spec__014	HARNESS-SKEW	crash
 new_spec__015	HARNESS-SKEW	crash
 result_spec__001	REJECT	undefined local variable or method 'binding' for main (NameError)

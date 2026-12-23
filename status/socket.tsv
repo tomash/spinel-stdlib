@@ -47,13 +47,13 @@ addrinfo-getaddrinfo_spec__002	HARNESS-SKEW	crash
 addrinfo-getaddrinfo_spec__003	HARNESS-SKEW	crash
 addrinfo-getaddrinfo_spec__004	HARNESS-SKEW	crash
 addrinfo-getaddrinfo_spec__005	HARNESS-SKEW	crash
-addrinfo-getaddrinfo_spec__006	HARNESS-SKEW	crash
-addrinfo-getaddrinfo_spec__007	HARNESS-SKEW	crash
-addrinfo-getaddrinfo_spec__008	HARNESS-SKEW	crash
-addrinfo-getaddrinfo_spec__009	HARNESS-SKEW	crash
-addrinfo-getaddrinfo_spec__010	HARNESS-SKEW	crash
-addrinfo-getaddrinfo_spec__011	HARNESS-SKEW	crash
-addrinfo-getaddrinfo_spec__012	HARNESS-SKEW	crash
+addrinfo-getaddrinfo_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getaddrinfo_spec__012	ERROR	rc=1 undefined method 'canonname' for an instance of Addrinfo (NoMethodError)
 addrinfo-getnameinfo_spec__001	HARNESS-SKEW	crash
 addrinfo-getnameinfo_spec__002	HARNESS-SKEW	crash
 addrinfo-getnameinfo_spec__003	REJECT	unsupported call `getnameinfo`
@@ -154,13 +154,13 @@ addrinfo-inspect_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-inspect_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-ip_address_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
+addrinfo-ip_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_address_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_address_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_address_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_port_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_port_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-ip_port_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
+addrinfo-ip_port_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -189,9 +189,9 @@ addrinfo-ipv4_private_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv4_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv4_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv4_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-ipv6_linklocal_spec__001	HARNESS-SKEW	crash
-addrinfo-ipv6_linklocal_spec__002	HARNESS-SKEW	crash
-addrinfo-ipv6_linklocal_spec__003	HARNESS-SKEW	crash
+addrinfo-ipv6_linklocal_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+addrinfo-ipv6_linklocal_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ipv6_linklocal_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_loopback_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_loopback_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_loopback_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -217,21 +217,21 @@ addrinfo-ipv6_multicast_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_multicast_spec__003	PASS	MSPEC-DONE pass=7 fail=0
 addrinfo-ipv6_multicast_spec__004	PASS	MSPEC-DONE pass=2 fail=0
 addrinfo-ipv6_multicast_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-ipv6_sitelocal_spec__001	HARNESS-SKEW	crash
-addrinfo-ipv6_sitelocal_spec__002	HARNESS-SKEW	crash
-addrinfo-ipv6_sitelocal_spec__003	HARNESS-SKEW	crash
+addrinfo-ipv6_sitelocal_spec__001	PASS	MSPEC-DONE pass=4 fail=0
+addrinfo-ipv6_sitelocal_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ipv6_sitelocal_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-ipv6_to_ipv4_spec__001	HARNESS-SKEW	crash
-addrinfo-ipv6_to_ipv4_spec__002	HARNESS-SKEW	crash
-addrinfo-ipv6_to_ipv4_spec__003	HARNESS-SKEW	crash
-addrinfo-ipv6_to_ipv4_spec__004	HARNESS-SKEW	crash
-addrinfo-ipv6_to_ipv4_spec__005	HARNESS-SKEW	crash
-addrinfo-ipv6_to_ipv4_spec__006	HARNESS-SKEW	crash
-addrinfo-ipv6_to_ipv4_spec__007	HARNESS-SKEW	crash
-addrinfo-ipv6_to_ipv4_spec__008	HARNESS-SKEW	crash
-addrinfo-ipv6_to_ipv4_spec__009	HARNESS-SKEW	crash
+addrinfo-ipv6_to_ipv4_spec__001	REJECT	unsupported call `ipv6_to_ipv4`
+addrinfo-ipv6_to_ipv4_spec__002	REJECT	unsupported call `ipv6_to_ipv4`
+addrinfo-ipv6_to_ipv4_spec__003	REJECT	unsupported call `ipv6_to_ipv4`
+addrinfo-ipv6_to_ipv4_spec__004	REJECT	unsupported call `ipv6_to_ipv4`
+addrinfo-ipv6_to_ipv4_spec__005	REJECT	unsupported call `ipv6_to_ipv4`
+addrinfo-ipv6_to_ipv4_spec__006	REJECT	unsupported call `ipv6_to_ipv4`
+addrinfo-ipv6_to_ipv4_spec__007	REJECT	unsupported call `ipv6_to_ipv4`
+addrinfo-ipv6_to_ipv4_spec__008	REJECT	unsupported call `ipv6_to_ipv4`
+addrinfo-ipv6_to_ipv4_spec__009	REJECT	unsupported call `ipv6_to_ipv4`
 addrinfo-ipv6_unique_local_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 addrinfo-ipv6_unique_local_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 addrinfo-ipv6_unique_local_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -294,8 +294,8 @@ addrinfo-udp_spec__004	HARNESS-SKEW	crash
 addrinfo-udp_spec__005	HARNESS-SKEW	crash
 addrinfo-udp_spec__006	HARNESS-SKEW	crash
 addrinfo-udp_spec__007	HARNESS-SKEW	crash
-addrinfo-unix_path_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
-addrinfo-unix_path_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
+addrinfo-unix_path_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-unix_path_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_path_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-unix_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -498,14 +498,14 @@ basicsocket-local_address_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-local_address_spec__007	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
 basicsocket-local_address_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-local_address_spec__009	HARNESS-SKEW	crash
-basicsocket-local_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-local_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-local_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-local_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-local_address_spec__014	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-local_address_spec__015	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-local_address_spec__016	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
-basicsocket-local_address_spec__017	PASS	MSPEC-DONE pass=1 fail=0
+basicsocket-local_address_spec__010	HARNESS-SKEW	crash
+basicsocket-local_address_spec__011	HARNESS-SKEW	crash
+basicsocket-local_address_spec__012	HARNESS-SKEW	crash
+basicsocket-local_address_spec__013	HARNESS-SKEW	crash
+basicsocket-local_address_spec__014	HARNESS-SKEW	crash
+basicsocket-local_address_spec__015	HARNESS-SKEW	crash
+basicsocket-local_address_spec__016	HARNESS-SKEW	crash
+basicsocket-local_address_spec__017	HARNESS-SKEW	crash
 basicsocket-local_address_spec__018	HARNESS-SKEW	crash
 basicsocket-local_address_spec__019	HARNESS-SKEW	crash
 basicsocket-local_address_spec__020	HARNESS-SKEW	crash
@@ -614,15 +614,15 @@ basicsocket-remote_address_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-remote_address_spec__007	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
 basicsocket-remote_address_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-remote_address_spec__009	ERROR	rc=1 undefined method 'connect' for an instance of Addrinfo (NoMethodError)
-basicsocket-remote_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-remote_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-remote_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-remote_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-remote_address_spec__014	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-remote_address_spec__015	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-remote_address_spec__016	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
-basicsocket-remote_address_spec__017	PASS	MSPEC-DONE pass=1 fail=0
-basicsocket-remote_address_spec__018	ERROR	rc=1 undefined method 'connect' for an instance of Addrinfo (NoMethodError)
+basicsocket-remote_address_spec__010	HARNESS-SKEW	crash
+basicsocket-remote_address_spec__011	HARNESS-SKEW	crash
+basicsocket-remote_address_spec__012	HARNESS-SKEW	crash
+basicsocket-remote_address_spec__013	HARNESS-SKEW	crash
+basicsocket-remote_address_spec__014	HARNESS-SKEW	crash
+basicsocket-remote_address_spec__015	HARNESS-SKEW	crash
+basicsocket-remote_address_spec__016	HARNESS-SKEW	crash
+basicsocket-remote_address_spec__017	HARNESS-SKEW	crash
+basicsocket-remote_address_spec__018	HARNESS-SKEW	crash
 basicsocket-remote_address_spec__019	HARNESS-SKEW	crash
 basicsocket-remote_address_spec__020	HARNESS-SKEW	crash
 basicsocket-remote_address_spec__021	HARNESS-SKEW	crash
@@ -678,15 +678,15 @@ basicsocket-setsockopt_spec__010	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-setsockopt_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-setsockopt_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-setsockopt_spec__013	FAIL	MSPEC-DONE pass=0 fail=1
-basicsocket-setsockopt_spec__014	HARNESS-SKEW	crash
-basicsocket-setsockopt_spec__015	HARNESS-SKEW	crash
-basicsocket-setsockopt_spec__016	HARNESS-SKEW	crash
-basicsocket-setsockopt_spec__017	HARNESS-SKEW	crash
+basicsocket-setsockopt_spec__014	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-setsockopt_spec__015	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-setsockopt_spec__016	PASS	MSPEC-DONE pass=2 fail=0
+basicsocket-setsockopt_spec__017	PASS	MSPEC-DONE pass=2 fail=0
 basicsocket-setsockopt_spec__018	HARNESS-SKEW	crash
-basicsocket-setsockopt_spec__019	HARNESS-SKEW	crash
-basicsocket-setsockopt_spec__020	HARNESS-SKEW	crash
-basicsocket-setsockopt_spec__021	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
-basicsocket-setsockopt_spec__022	HARNESS-SKEW	MSPEC-DONE pass=0 fail=1
+basicsocket-setsockopt_spec__019	REJECT	unsupported call `setsockopt`
+basicsocket-setsockopt_spec__020	REJECT	unsupported call `setsockopt`
+basicsocket-setsockopt_spec__021	REJECT	unsupported call `setsockopt`
+basicsocket-setsockopt_spec__022	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-setsockopt_spec__023	PASS	MSPEC-DONE pass=1 fail=0
 basicsocket-shutdown_spec__001	HARNESS-SKEW	crash
 basicsocket-shutdown_spec__002	HARNESS-SKEW	crash
@@ -902,23 +902,23 @@ socket-gethostbyname_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 socket-gethostbyname_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 socket-gethostbyname_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 socket-gethostbyname_spec__016	PASS	MSPEC-DONE pass=1 fail=0
-socket-gethostbyname_spec__017	PASS	MSPEC-DONE pass=1 fail=0
-socket-gethostbyname_spec__018	PASS	MSPEC-DONE pass=1 fail=0
-socket-gethostbyname_spec__019	PASS	MSPEC-DONE pass=1 fail=0
+socket-gethostbyname_spec__017	HARNESS-SKEW	crash
+socket-gethostbyname_spec__018	HARNESS-SKEW	crash
+socket-gethostbyname_spec__019	HARNESS-SKEW	crash
 socket-gethostname_spec__001	HARNESS-SKEW	crash
-socket-getifaddrs_spec__001	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__002	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__003	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__004	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__005	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__006	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__007	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__008	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__009	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__010	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__011	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__012	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
-socket-getifaddrs_spec__013	ERROR	rc=1 undefined method 'getifaddrs' for class Socket (NoMethodError)
+socket-getifaddrs_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+socket-getifaddrs_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+socket-getifaddrs_spec__003	FAIL	MSPEC-DONE pass=0 fail=10
+socket-getifaddrs_spec__004	PASS	MSPEC-DONE pass=10 fail=0
+socket-getifaddrs_spec__005	PASS	MSPEC-DONE pass=10 fail=0
+socket-getifaddrs_spec__006	PASS	MSPEC-DONE pass=10 fail=0
+socket-getifaddrs_spec__007	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+socket-getifaddrs_spec__008	PASS	MSPEC-DONE pass=19 fail=0
+socket-getifaddrs_spec__009	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+socket-getifaddrs_spec__010	PASS	MSPEC-DONE pass=5 fail=0
+socket-getifaddrs_spec__011	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+socket-getifaddrs_spec__012	PASS	MSPEC-DONE pass=15 fail=0
+socket-getifaddrs_spec__013	PASS	MSPEC-DONE pass=8 fail=0
 socket-getnameinfo_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 socket-getnameinfo_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 socket-getnameinfo_spec__003	PASS	MSPEC-DONE pass=3 fail=0
@@ -958,10 +958,10 @@ socket-initialize_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 socket-ip_address_list_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 socket-ip_address_list_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 socket-ip_address_list_spec__003	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
-socket-ip_address_list_spec__004	PASS	MSPEC-DONE pass=28 fail=0
-socket-ip_address_list_spec__005	PASS	MSPEC-DONE pass=14 fail=0
-socket-ip_address_list_spec__006	PASS	MSPEC-DONE pass=14 fail=0
-socket-ipv6only_bang_spec__001	HARNESS-SKEW	crash
+socket-ip_address_list_spec__004	PASS	MSPEC-DONE pass=14 fail=0
+socket-ip_address_list_spec__005	PASS	MSPEC-DONE pass=7 fail=0
+socket-ip_address_list_spec__006	PASS	MSPEC-DONE pass=7 fail=0
+socket-ipv6only_bang_spec__001	REJECT	unsupported call `ipv6only!`
 socket-listen_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 socket-listen_spec__002	HARNESS-SKEW	crash
 socket-listen_spec__003	HARNESS-SKEW	crash
@@ -1316,8 +1316,8 @@ unixsocket-local_address_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__010	PASS	MSPEC-DONE pass=1 fail=0
-unixsocket-local_address_spec__011	FAIL	MSPEC-DONE pass=0 fail=1
-unixsocket-local_address_spec__012	FAIL	MSPEC-DONE pass=0 fail=1
+unixsocket-local_address_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+unixsocket-local_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-new_spec__001	HARNESS-SKEW	crash
 unixsocket-new_spec__002	HARNESS-SKEW	crash
