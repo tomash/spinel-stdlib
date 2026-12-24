@@ -1,0 +1,464 @@
+diff -ruN -x build -x spin.toml -x herb.rb orig/ext/herb/error_helpers.c src/ext/herb/error_helpers.c
+--- orig/ext/herb/error_helpers.c	2026-12-24 12:07:00.324159757 +0100
++++ src/ext/herb/error_helpers.c	2026-12-24 12:10:51.256655567 +0100
+@@ -11,6 +11,7 @@
+ #include "../../src/include/herb.h"
+ #include "../../src/include/lexer/token.h"
+ #include "../../src/include/lib/hb_string.h"
++#include "spinel_data.h"
+ 
+ VALUE rb_error_from_c_struct(ERROR_T* error);
+ 
+diff -ruN -x build -x spin.toml -x herb.rb orig/ext/herb/error_helpers.h src/ext/herb/error_helpers.h
+--- orig/ext/herb/error_helpers.h	2026-12-24 12:07:00.324180917 +0100
++++ src/ext/herb/error_helpers.h	2026-12-24 12:07:53.536301648 +0100
+@@ -8,6 +8,7 @@
+ #include "../../src/include/herb.h"
+ 
+ #include <ruby.h>
++#include <ruby/encoding.h>
+ 
+ void rb_init_error_classes(void);
+ VALUE rb_error_from_c_struct(ERROR_T* error);
+diff -ruN -x build -x spin.toml -x herb.rb orig/ext/herb/extension.c src/ext/herb/extension.c
+--- orig/ext/herb/extension.c	2026-12-24 12:07:00.324194422 +0100
++++ src/ext/herb/extension.c	2026-12-24 12:31:10.338507914 +0100
+@@ -9,6 +9,7 @@
+ #include "extension_helpers.h"
+ #include "nodes.h"
+ #include "parser_options_helpers.h"
++#include "spinel_data.h"
+ 
+ VALUE mHerb;
+ VALUE cPosition;
+@@ -336,7 +337,9 @@
+ 
+   VALUE untracked = rb_ary_new_capa((long) stats->untracked_pointers_size);
+   for (size_t i = 0; i < stats->untracked_pointers_size; i++) {
+-    rb_ary_push(untracked, rb_sprintf("%p", stats->untracked_pointers[i]));
++    char pointer[32];
++    snprintf(pointer, sizeof(pointer), "%p", stats->untracked_pointers[i]);
++    rb_ary_push(untracked, rb_utf8_str_new_cstr(pointer));
+   }
+   rb_hash_aset(hash, ID2SYM(rb_intern("untracked_pointers")), untracked);
+ 
+@@ -423,36 +426,19 @@
+ }
+ 
+ static VALUE Herb_version(VALUE self) {
+-  (void) self;
+-
+   VALUE gem_version = rb_const_get(mHerb, rb_intern("VERSION"));
+-  VALUE libherb_version = rb_utf8_str_new_cstr(herb_version());
+-  VALUE libprism_version = rb_utf8_str_new_cstr(herb_prism_version());
++  char text[256];
+ 
+-#ifdef HERB_GIT_BUILD
+-#  ifdef HERB_GIT_SHA
+-  VALUE format_string = rb_utf8_str_new_cstr(
+-    "herb gem " HERB_GIT_SHA ", libprism v%s, libherb " HERB_GIT_SHA " (Ruby C native extension, built from source)"
++  snprintf(
++    text,
++    sizeof(text),
++    "herb gem v%s, libprism v%s, libherb v%s (Ruby C native extension)",
++    StringValueCStr(gem_version),
++    herb_prism_version(),
++    herb_version()
+   );
+ 
+-  return rb_funcall(rb_mKernel, rb_intern("sprintf"), 2, format_string, libprism_version);
+-#  else
+-  VALUE format_string =
+-    rb_utf8_str_new_cstr("herb gem v%s, libprism v%s, libherb v%s (Ruby C native extension, built from source)");
+-
+-  return rb_funcall(rb_mKernel, rb_intern("sprintf"), 4, format_string, gem_version, libprism_version, libherb_version);
+-#  endif
+-#else
+-  return rb_funcall(
+-    rb_mKernel,
+-    rb_intern("sprintf"),
+-    4,
+-    rb_utf8_str_new_cstr("herb gem v%s, libprism v%s, libherb v%s (Ruby C native extension)"),
+-    gem_version,
+-    libprism_version,
+-    libherb_version
+-  );
+-#endif
++  return rb_utf8_str_new_cstr(text);
+ }
+ 
+ typedef struct {
+@@ -468,7 +454,7 @@
+   VALUE mDiff = rb_const_get(mHerb, rb_intern("Diff"));
+   VALUE cDiffOperation = rb_const_get(mDiff, rb_intern("Operation"));
+ 
+-  VALUE type = ID2SYM(rb_intern(herb_diff_operation_type_to_string(operation->type)));
++  VALUE type = rb_str_intern(rb_utf8_str_new_cstr(herb_diff_operation_type_to_string(operation->type)));
+ 
+   VALUE path_array = rb_ary_new_capa(operation->path.depth);
+   for (uint16_t index = 0; index < operation->path.depth; index++) {
+diff -ruN -x build -x spin.toml -x herb.rb orig/ext/herb/extension_helpers.c src/ext/herb/extension_helpers.c
+--- orig/ext/herb/extension_helpers.c	2026-12-24 12:07:00.324213087 +0100
++++ src/ext/herb/extension_helpers.c	2026-12-24 12:31:10.334699059 +0100
+@@ -14,6 +14,7 @@
+ #include "../../src/include/lib/hb_string.h"
+ #include "../../src/include/location/location.h"
+ #include "../../src/include/location/position.h"
++#include "spinel_data.h"
+ 
+ const char* check_string(VALUE value) {
+   if (NIL_P(value)) { return NULL; }
+@@ -25,54 +26,22 @@
+   return RSTRING_PTR(value);
+ }
+ 
+-static ID id_line, id_column, id_start, id_end, id_from, id_to, id_value, id_range, id_location, id_type;
+-static bool ast_value_ivar_ids_initialized = false;
+-
+-static void init_ast_value_ivar_ids(void) {
+-  if (ast_value_ivar_ids_initialized) { return; }
+-
+-  id_line = rb_intern("@line");
+-  id_column = rb_intern("@column");
+-  id_start = rb_intern("@start");
+-  id_end = rb_intern("@end");
+-  id_from = rb_intern("@from");
+-  id_to = rb_intern("@to");
+-  id_value = rb_intern("@value");
+-  id_range = rb_intern("@range");
+-  id_location = rb_intern("@location");
+-  id_type = rb_intern("@type");
+-
+-  ast_value_ivar_ids_initialized = true;
+-}
+-
+ VALUE rb_position_from_c_struct(position_T position) {
+-  init_ast_value_ivar_ids();
++  VALUE args[2] = { UINT2NUM(position.line), UINT2NUM(position.column) };
+ 
+-  VALUE object = rb_obj_alloc(cPosition);
+-  rb_ivar_set(object, id_line, UINT2NUM(position.line));
+-  rb_ivar_set(object, id_column, UINT2NUM(position.column));
+-
+-  return object;
++  return rb_class_new_instance(2, args, cPosition);
+ }
+ 
+ VALUE rb_location_from_c_struct(location_T location) {
+-  init_ast_value_ivar_ids();
+-
+-  VALUE object = rb_obj_alloc(cLocation);
+-  rb_ivar_set(object, id_start, rb_position_from_c_struct(location.start));
+-  rb_ivar_set(object, id_end, rb_position_from_c_struct(location.end));
++  VALUE args[2] = { rb_position_from_c_struct(location.start), rb_position_from_c_struct(location.end) };
+ 
+-  return object;
++  return rb_class_new_instance(2, args, cLocation);
+ }
+ 
+ VALUE rb_range_from_c_struct(range_T range) {
+-  init_ast_value_ivar_ids();
++  VALUE args[2] = { UINT2NUM(range.from), UINT2NUM(range.to) };
+ 
+-  VALUE object = rb_obj_alloc(cRange);
+-  rb_ivar_set(object, id_from, UINT2NUM(range.from));
+-  rb_ivar_set(object, id_to, UINT2NUM(range.to));
+-
+-  return object;
++  return rb_class_new_instance(2, args, cRange);
+ }
+ 
+ VALUE rb_string_from_hb_string(hb_string_T string) {
+@@ -108,15 +77,9 @@
+ VALUE rb_token_from_c_struct(token_T* token, const parser_options_T* options) {
+   if (!token) { return Qnil; }
+ 
+-  init_ast_value_ivar_ids();
+-
+-  VALUE object = rb_obj_alloc(cToken);
+-  rb_ivar_set(object, id_value, rb_string_from_hb_string(token->value));
+-  rb_ivar_set(object, id_range, options->track_locations ? rb_range_from_c_struct(token->range) : Qnil);
+-  rb_ivar_set(object, id_location, options->track_locations ? rb_location_from_c_struct(token->location) : Qnil);
+-  rb_ivar_set(object, id_type, rb_token_type_value(token->type));
++  VALUE args[4] = { rb_string_from_hb_string(token->value), options->track_locations ? rb_range_from_c_struct(token->range) : Qnil, options->track_locations ? rb_location_from_c_struct(token->location) : Qnil, rb_token_type_value(token->type) };
+ 
+-  return object;
++  return rb_class_new_instance(4, args, cToken);
+ }
+ 
+ VALUE create_lex_result(hb_array_T* tokens, VALUE source) {
+@@ -141,7 +104,7 @@
+   VALUE kwargs = herb_build_parser_options_hash(options);
+ 
+   VALUE parser_options_args[1] = { kwargs };
+-  VALUE parser_options = rb_class_new_instance_kw(1, parser_options_args, cParserOptions, RB_PASS_KEYWORDS);
++  VALUE parser_options = rb_funcall(cParserOptions, rb_intern("from_hash"), 1, parser_options_args[0]);
+ 
+   VALUE error_count = options->error_count != NULL ? UINT2NUM(*options->error_count) : Qnil;
+ 
+diff -ruN -x build -x spin.toml -x herb.rb orig/ext/herb/extension_helpers.h src/ext/herb/extension_helpers.h
+--- orig/ext/herb/extension_helpers.h	2026-12-24 12:07:00.324220982 +0100
++++ src/ext/herb/extension_helpers.h	2026-12-24 12:07:00.356342557 +0100
+@@ -2,6 +2,10 @@
+ #define HERB_EXTENSION_HERB_H
+ 
+ #include <ruby.h>
++#include <ruby/encoding.h>
++#ifndef OBJ_FREEZE
++#  define OBJ_FREEZE(value) rb_obj_freeze(value)
++#endif
+ 
+ #include <stdbool.h>
+ 
+diff -ruN -x build -x spin.toml -x herb.rb orig/ext/herb/nodes.h src/ext/herb/nodes.h
+--- orig/ext/herb/nodes.h	2026-12-24 12:07:00.324263672 +0100
++++ src/ext/herb/nodes.h	2026-12-24 12:07:53.536324982 +0100
+@@ -6,6 +6,7 @@
+ 
+ #include "../../src/include/herb.h"
+ #include <ruby.h>
++#include <ruby/encoding.h>
+ #include <stdbool.h>
+ 
+ void rb_init_node_classes(void);
+diff -ruN -x build -x spin.toml -x herb.rb orig/ext/herb/parser_options_helpers.h src/ext/herb/parser_options_helpers.h
+--- orig/ext/herb/parser_options_helpers.h	2026-12-24 12:07:00.324279091 +0100
++++ src/ext/herb/parser_options_helpers.h	2026-12-24 12:07:53.536232439 +0100
+@@ -7,6 +7,7 @@
+ #include "../../src/include/parser/parser_options.h"
+ 
+ #include <ruby.h>
++#include <ruby/encoding.h>
+ 
+ void herb_extract_parser_options(VALUE options, parser_options_T* parser_options);
+ VALUE herb_build_parser_options_hash(const parser_options_T* options);
+diff -ruN -x build -x spin.toml -x herb.rb orig/ext/herb/spinel_data.h src/ext/herb/spinel_data.h
+--- orig/ext/herb/spinel_data.h	1970-01-01 01:00:00.000000000 +0100
++++ src/ext/herb/spinel_data.h	2026-12-24 12:08:18.917497639 +0100
+@@ -0,0 +1,15 @@
++#ifndef HERB_SPINEL_DATA_H
++#define HERB_SPINEL_DATA_H
++#include "../../src/include/herb.h"
++#include "../../src/include/lexer/erb_openers.h"
++const parser_options_T* herb_default_parser_options_ptr(void);
++const herb_diff_options_T* herb_default_diff_options_ptr(void);
++const herb_extract_ruby_options_T* herb_default_extract_options_ptr(void);
++const hb_string_T* herb_default_erb_openings_ptr(void);
++size_t herb_default_erb_openings_count(void);
++#define HERB_DEFAULT_PARSER_OPTIONS (*herb_default_parser_options_ptr())
++#define HERB_DEFAULT_DIFF_OPTIONS (*herb_default_diff_options_ptr())
++#define HERB_EXTRACT_RUBY_DEFAULT_OPTIONS (*herb_default_extract_options_ptr())
++#define HERB_DEFAULT_ERB_OPENINGS (herb_default_erb_openings_ptr())
++#define HERB_DEFAULT_ERB_OPENINGS_COUNT (herb_default_erb_openings_count())
++#endif
+diff -ruN -x build -x spin.toml -x herb.rb orig/lib/herb/engine/compiler.rb src/lib/herb/engine/compiler.rb
+--- orig/lib/herb/engine/compiler.rb	2026-12-24 12:07:00.325081966 +0100
++++ src/lib/herb/engine/compiler.rb	2026-12-24 12:30:31.903363230 +0100
+@@ -17,7 +17,7 @@
+ 
+         @engine = engine
+         @source_lines = options[:source]&.lines
+-        @escape = options.fetch(:escape) { options.fetch(:escape_html, false) }
++        @escape = options.key?(:escape) ? options[:escape] : options.fetch(:escape_html, false)
+         @trim = options[:trim] != false
+         @literal_prefix = options[:literal_prefix] || "<%"
+         @literal_postfix = options[:literal_postfix] || "%>"
+diff -ruN -x build -x spin.toml -x herb.rb orig/lib/herb/engine.rb src/lib/herb/engine.rb
+--- orig/lib/herb/engine.rb	2026-12-24 12:07:00.325051649 +0100
++++ src/lib/herb/engine.rb	2026-12-24 12:30:31.896505286 +0100
+@@ -81,7 +81,7 @@
+       )
+ 
+       @bufvar = properties[:bufvar] || properties[:outvar] || "_buf"
+-      @escape = properties.fetch(:escape) { properties.fetch(:escape_html, false) }
++      @escape = properties.key?(:escape) ? properties[:escape] : properties.fetch(:escape_html, false)
+       @escapefunc = properties.fetch(:escapefunc, @escape ? "__herb.h" : "::Herb::Engine.h")
+       @attrfunc = properties.fetch(:attrfunc, @escape ? "__herb.attr" : "::Herb::Engine.attr")
+       @jsfunc = properties.fetch(:jsfunc, @escape ? "__herb.js" : "::Herb::Engine.js")
+diff -ruN -x build -x spin.toml -x herb.rb orig/lib/herb/locate.rb src/lib/herb/locate.rb
+--- orig/lib/herb/locate.rb	2026-12-24 12:07:00.325872567 +0100
++++ src/lib/herb/locate.rb	2026-12-24 12:07:00.355831519 +0100
+@@ -84,9 +84,8 @@
+     def initialize(position)
+       @position = position
+       @ancestors = [] #: Array[Herb::AST::Node]
+-      extents = {} #: Hash[Herb::AST::Node, Herb::Location?]
+-
+-      @extents = extents.compare_by_identity
++      @extents = {}
++@extents.compare_by_identity
+     end
+ 
+     #: ((Herb::AST::Node | Herb::ParseResult)) -> Result?
+diff -ruN -x build -x spin.toml -x herb.rb orig/lib/herb/parser_options.rb src/lib/herb/parser_options.rb
+--- orig/lib/herb/parser_options.rb	2026-12-24 12:07:00.325897003 +0100
++++ src/lib/herb/parser_options.rb	2026-12-24 12:07:00.356432566 +0100
+@@ -47,6 +47,10 @@
+     DEFAULT_TRANSFORM_CONDITIONALS = false #: bool
+ 
+     #: (?action_view_helpers: bool, ?analyze: bool, ?arena_stats: bool, ?dot_notation_tags: bool, ?erb_openers: Array[String], ?herb_directives: bool, ?html: bool, ?iteration_nodes: bool, ?max_errors: Integer?, ?prism_nodes: bool, ?prism_nodes_deep: bool, ?prism_program: bool, ?render_nodes: bool, ?ruby_version: String?, ?strict: bool, ?strict_locals: bool, ?timeout: Numeric, ?track_locations: bool, ?track_whitespace: bool, ?transform_conditionals: bool) -> void
++    def self.from_hash(options)
++      new(**options)
++    end
++
+     def initialize(action_view_helpers: DEFAULT_ACTION_VIEW_HELPERS, analyze: DEFAULT_ANALYZE, arena_stats: DEFAULT_CAPTURE_ARENA_STATS, dot_notation_tags: DEFAULT_DOT_NOTATION_TAGS, erb_openers: [], herb_directives: DEFAULT_HERB_DIRECTIVES, html: DEFAULT_HTML, iteration_nodes: DEFAULT_ITERATION_NODES, max_errors: DEFAULT_MAX_ERRORS, prism_nodes: DEFAULT_PRISM_NODES, prism_nodes_deep: DEFAULT_PRISM_NODES_DEEP, prism_program: DEFAULT_PRISM_PROGRAM, render_nodes: DEFAULT_RENDER_NODES, ruby_version: "4.0", strict: DEFAULT_STRICT, strict_locals: DEFAULT_STRICT_LOCALS, timeout: DEFAULT_TIMEOUT, track_locations: DEFAULT_TRACK_LOCATIONS, track_whitespace: DEFAULT_TRACK_WHITESPACE, transform_conditionals: DEFAULT_TRANSFORM_CONDITIONALS)
+       @action_view_helpers = action_view_helpers
+       @analyze = analyze
+diff -ruN -x build -x spin.toml -x herb.rb orig/lib/herb/token_list.rb src/lib/herb/token_list.rb
+--- orig/lib/herb/token_list.rb	2026-12-24 12:07:00.325977133 +0100
++++ src/lib/herb/token_list.rb	2026-12-24 12:22:26.747685863 +0100
+@@ -1,20 +1,29 @@
+ # frozen_string_literal: true
+-# typed: false
+-
+-require "delegate"
+ 
+ module Herb
+-  class TokenList < SimpleDelegator
+-    #: () -> String
+-    def inspect
+-      "#{items.map(&:inspect).join("\n").force_encoding("utf-8")}\n"
++  class TokenList
++    include Enumerable
++
++    def initialize(items)
++      @items = items
+     end
+ 
+-    private
++    def each(&block)
++      @items.each(&block)
++      self
++    end
+ 
+-    #: () -> Array[Token]
+-    def items
+-      self #: Array[Token]
++    def [](index)
++      @items[index]
++    end
++
++    def size
++      @items.size
++    end
++    alias length size
++
++    def inspect
++      "#{@items.map(&:inspect).join("\n")}\n"
+     end
+   end
+ end
+diff -ruN -x build -x spin.toml -x herb.rb orig/lib/herb/visitor/context/origin.rb src/lib/herb/visitor/context/origin.rb
+--- orig/lib/herb/visitor/context/origin.rb	2026-12-24 12:07:00.326020665 +0100
++++ src/lib/herb/visitor/context/origin.rb	2026-12-24 12:07:00.356033598 +0100
+@@ -30,9 +30,8 @@
+ 
+         #: () -> void
+         def initialize
+-          entries = {} #: Hash[Herb::AST::Node, Entry]
+-
+-          @entries = entries.compare_by_identity
++          @entries = {}
++@entries.compare_by_identity
+         end
+ 
+         #: (Herb::AST::Node, String, ?from: Herb::AST::Node?) -> void
+diff -ruN -x build -x spin.toml -x herb.rb orig/lib/herb/visitor/context/replacements.rb src/lib/herb/visitor/context/replacements.rb
+--- orig/lib/herb/visitor/context/replacements.rb	2026-12-24 12:07:00.326028620 +0100
++++ src/lib/herb/visitor/context/replacements.rb	2026-12-24 12:07:00.356180493 +0100
+@@ -23,9 +23,8 @@
+       class Replacements
+         #: () -> void
+         def initialize
+-          originals = {} #: Hash[Herb::AST::Node, Herb::AST::Node]
+-
+-          @originals = originals.compare_by_identity
++          @originals = {}
++@originals.compare_by_identity
+         end
+ 
+         #: (Herb::AST::Node, Herb::AST::Node) -> void
+diff -ruN -x build -x spin.toml -x herb.rb orig/lib/herb/visitor/parser_option_requirements.rb src/lib/herb/visitor/parser_option_requirements.rb
+--- orig/lib/herb/visitor/parser_option_requirements.rb	2026-12-24 12:07:00.326057915 +0100
++++ src/lib/herb/visitor/parser_option_requirements.rb	2026-12-24 12:07:00.356233954 +0100
+@@ -20,13 +20,6 @@
+     # `Herb::Engine` as a visitor can include it too.
+     #
+     module ParserOptionRequirements
+-      #: (untyped) -> void
+-      def self.included(base)
+-        super
+-
+-        base.extend(ClassMethods)
+-      end
+-
+       module ClassMethods
+         #: (**untyped) -> void
+         def required_parser_option(**options)
+diff -ruN -x build -x spin.toml -x herb.rb orig/lib/herb/visitor.rb src/lib/herb/visitor.rb
+--- orig/lib/herb/visitor.rb	2026-12-24 12:07:00.325990548 +0100
++++ src/lib/herb/visitor.rb	2026-12-24 12:07:00.356286913 +0100
+@@ -10,6 +10,7 @@
+   class Visitor
+     include AST::Helpers
+     include ParserOptionRequirements
++    extend ParserOptionRequirements::ClassMethods
+ 
+     # @rbs!
+     #   extend Herb::Visitor::ParserOptionRequirements::ClassMethods
+diff -ruN -x build -x spin.toml -x herb.rb orig/src/spinel_data.c src/src/spinel_data.c
+--- orig/src/spinel_data.c	1970-01-01 01:00:00.000000000 +0100
++++ src/src/spinel_data.c	2026-12-24 12:08:18.916145966 +0100
+@@ -0,0 +1,9 @@
++/* spinel's cext recorder refuses imported data; hand it out through functions. */
++#include "include/herb.h"
++#include "include/lexer/erb_openers.h"
++
++const parser_options_T* herb_default_parser_options_ptr(void) { return &HERB_DEFAULT_PARSER_OPTIONS; }
++const herb_diff_options_T* herb_default_diff_options_ptr(void) { return &HERB_DEFAULT_DIFF_OPTIONS; }
++const herb_extract_ruby_options_T* herb_default_extract_options_ptr(void) { return &HERB_EXTRACT_RUBY_DEFAULT_OPTIONS; }
++const hb_string_T* herb_default_erb_openings_ptr(void) { return HERB_DEFAULT_ERB_OPENINGS; }
++size_t herb_default_erb_openings_count(void) { return HERB_DEFAULT_ERB_OPENINGS_COUNT; }
+--- orig/lib/herb.rb	2026-12-24 12:07:00.324296734 +0100
++++ src/lib/herb.rb	2026-12-24 12:07:19.575464494 +0100
+@@ -32,39 +32,7 @@
+ require_relative "herb/ensure_installed"
+ require_relative "herb/visitor"
+ 
+-begin
+-  major, minor, _patch = RUBY_VERSION.split(".") #: [String, String, String]
+-
+-  if RUBY_PATCHLEVEL == -1
+-    require_relative "herb/herb"
+-  else
+-    begin
+-      require_relative "herb/#{major}.#{minor}/herb"
+-    rescue LoadError
+-      require_relative "herb/herb"
+-    end
+-  end
+-rescue LoadError => e
+-  raise LoadError, <<~MESSAGE
+-    Failed to load the Herb native extension.
+-
+-    Tried to load: #{e.message.split(" -- ").last}
+-
+-    This can happen when:
+-      1. You're using a preview/development version of Ruby (RUBY_PATCHLEVEL=#{RUBY_PATCHLEVEL})
+-      2. The native extension wasn't compiled during gem installation
+-      3. Required build tools (C compiler) were missing during installation
+-
+-    To fix, try reinstalling with source compilation:
+-      gem install herb --platform ruby
+-
+-    If compilation fails, install a C compiler first:
+-      - macOS:          xcode-select --install
+-      - Ubuntu/Debian:  apt-get install build-essential
+-      - Fedora/RHEL:    dnf install make gcc
+-      - Alpine:         apk add build-base
+-  MESSAGE
+-end
++require_relative "herb/herb"
+ 
+ module Herb
+   #: (String input, ?track_whitespace: bool, ?track_locations: bool, ?analyze: bool, ?strict: bool, ?action_view_helpers: bool, ?transform_conditionals: bool, ?dot_notation_tags: bool, ?render_nodes: bool, ?strict_locals: bool, ?herb_directives: bool, ?iteration_nodes: bool, ?prism_nodes: bool, ?prism_nodes_deep: bool, ?prism_program: bool, ?html: bool, ?erb_openers: Array[String], ?ruby_version: String?, ?arena_stats: bool) -> ParseResult

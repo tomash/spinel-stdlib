@@ -531,3 +531,60 @@ require "ostruct"
 def ap(v, m) = p(v.public_send(m))
 ap [{}, 1][ARGV.size], :frozen?   # NoMethodError; CRuby: false
 ```
+
+31 to 36 were found with the Herb gem (`experiments/herb`) and checked on
+master 6ca411d8f0; all open when filed (2026-12-24).
+
+## 31. A block that reads an outer variable is refused when a class of the program has a `fetch` that takes no block — matz/spinel#18898
+
+```ruby
+class S
+  def fetch(k) = k
+end
+def pick(o) = o.fetch(:a) { o.fetch(:b) }   # refused: uncaptured outer variable `o`
+p pick([{a: 1}, S.new][ARGV.size])
+p pick([S.new, {a: 1}][ARGV.size])
+```
+
+## 32. The path of `require_relative "load_all"` counts as a call of a method `load_all` — matz/spinel#18899
+
+```ruby
+# main.rb
+require_relative "load_all"   # def load_all(name) = require(name), never called
+require_relative "opts"       # module Opts, whose included hook does base.extend(ClassMethods)
+class A
+  include Opts
+end
+p A.opts                      # refused: undefined method 'opts' for a Class
+```
+
+Compiles once the file or the method is renamed.
+
+## 33. `public_send` of a run-time name on a boxed `Kernel` or `Math` does not find its singleton methods — matz/spinel#18900
+
+```ruby
+def call(o, m, *a) = o.public_send(m, *a)
+p call([Kernel, 1][ARGV.size], :sprintf, "v%s", 1)   # NoMethodError (private); CRuby: "v1"
+p call([Math, 1][ARGV.size], :sqrt, 4.0)             # NoMethodError; CRuby: 2.0
+```
+
+## 34. cext: `rb_obj_alloc` of an ordinary class raises — matz/spinel#18901
+
+```c
+VALUE point = rb_obj_alloc(cPoint);   /* TypeError: no C extension allocation hook */
+rb_ivar_set(point, rb_intern("@x"), x);
+```
+
+`rb_class_new_instance` works.
+
+## 35. cext: names missing from `ruby.h` — matz/spinel#18902
+
+`rb_utf8_str_new`, `rb_utf8_str_new_cstr` (only in `ruby/encoding.h`),
+`rb_sprintf`, `rb_mKernel`, `OBJ_FREEZE`, `rb_class_new_instance_kw`,
+`RB_PASS_KEYWORDS`.
+
+## 36. A `SimpleDelegator` subclass triples the generated C — matz/spinel#18903
+
+With sqlite3 and ten small classes: 1.27 MB of C with a hand-written
+forwarder, 3.97 MB with `class W < SimpleDelegator; end`. In Herb's parser,
+20.8 MB against 102.8 MB. The issue has the generator script.

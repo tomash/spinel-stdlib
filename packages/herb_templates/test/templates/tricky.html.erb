@@ -1,0 +1,23 @@
+<%# locals: (n:,
+             label: "a#{1 + 1}") %>
+<p title='#{not} ruby #@x #$y "q" \ \n it&#39;s'>	tab \\ 'x' ż</p>
+<% text = <<~TEXT
+  here
+    doc
+TEXT
+%>
+<pre><%= text %></pre>
+<% list = %w[a
+             b] %>
+<%= list
+      .map { |x| x * n }
+      .join("
+") %>
+<%= label %> <%== "<b>raw</b>" %> <%= "two
+lines" %>
+<%# a comment
+    of two lines %>
+<%- n.times do |i| -%>
+  <%= i -%>
+<%- end %>
+<%= __LINE__ > 0 %>
