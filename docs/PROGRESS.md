@@ -411,3 +411,4 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   HEAD^1 HEAD`: `make gate` does not run it, and CI does. Build Fluxpinel too,
   which calls some runtime functions itself: `make fluxpinel`.
 - Next: `Socket::AncillaryData`, on top of #18569.
+- A summary of 23 and 24 December: [2026-12-24-update.md](2026-12-24-update.md).
