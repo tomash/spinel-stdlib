@@ -63,11 +63,22 @@ retried since). Most of the time is type inference (53 s and 160 s).
 Not tried: the lexer API (`TokenList` changed), `Herb.diff`, visitors other
 than the defaults, options that need the `prism` gem, Herb's own test suite.
 
-## Candidates for upstream spinel
+## Filed upstream
 
-* `require "delegate"` with a delegator in a large program: the C blow-up above
-* C extension API: the missing names listed above; `rb_obj_alloc` for a class
-  with no allocator; `rb_funcall(rb_mKernel, "sprintf")` raises NoMethodError
-  "private method" where CRuby calls it
-* the `extend` and nested-`fetch` refusals: small copies of both compile, so
-  neither is reduced yet
+Reproduced without Herb on spinel master 6ca411d8f0; short repros are in
+[`docs/upstream-issues.md`](../../docs/upstream-issues.md), 31 to 36.
+
+* matz/spinel#18903: the `SimpleDelegator` C blow-up above
+* matz/spinel#18898: the nested `fetch` refusal. It needs a class with a
+  `fetch` that takes no block, here `Herb::Visitor::Context`
+* matz/spinel#18899: the `extend` refusal. It comes from
+  `ensure_installed.rb` having the name of the method it defines, which does a
+  computed `require`; the `included` hook itself is fine
+* matz/spinel#18901, #18902: `rb_obj_alloc` for an ordinary class, and the
+  names missing from `ruby.h`
+* matz/spinel#18900: `public_send` of a run-time name on `Kernel`, met as
+  `rb_funcall(rb_mKernel, "sprintf")`
+
+Not filed, refused by spinel's documented design: the result of
+`compare_by_identity` used under another name, computed `rb_intern` names,
+imported C data.
