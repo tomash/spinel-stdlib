@@ -1,48 +1,48 @@
 addrinfo-afamily_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-afamily_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-afamily_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-bind_spec__001	REJECT	unsupported call `bind`
+addrinfo-bind_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 addrinfo-bind_spec__002	REJECT	unsupported call `bind`
-addrinfo-canonname_spec__001	ERROR	rc=1 undefined method 'canonname' for an instance of Addrinfo (NoMethodError)
-addrinfo-canonname_spec__002	REJECT	unsupported call `canonname`
-addrinfo-connect_from_spec__001	REJECT	unsupported call `connect_from`
+addrinfo-canonname_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-canonname_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-connect_from_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-connect_from_spec__002	REJECT	unsupported call `connect_from`
-addrinfo-connect_from_spec__003	REJECT	unsupported call `connect_from`
-addrinfo-connect_from_spec__004	REJECT	unsupported call `connect_from`
-addrinfo-connect_from_spec__005	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-connect_from_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+addrinfo-connect_from_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-connect_from_spec__006	REJECT	unsupported call `connect_from`
-addrinfo-connect_from_spec__007	REJECT	unsupported call `connect_from`
-addrinfo-connect_from_spec__008	REJECT	unsupported call `connect_from`
-addrinfo-connect_from_spec__009	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-connect_from_spec__008	PASS	MSPEC-DONE pass=3 fail=0
+addrinfo-connect_from_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-connect_from_spec__010	REJECT	unsupported call `connect_from`
-addrinfo-connect_from_spec__011	REJECT	unsupported call `connect_from`
-addrinfo-connect_from_spec__012	REJECT	unsupported call `connect_from`
-addrinfo-connect_from_spec__013	REJECT	unsupported call `connect_from`
+addrinfo-connect_from_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-connect_from_spec__012	PASS	MSPEC-DONE pass=3 fail=0
+addrinfo-connect_from_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-connect_from_spec__014	REJECT	unsupported call `connect_from`
-addrinfo-connect_from_spec__015	REJECT	unsupported call `connect_from`
-addrinfo-connect_from_spec__016	REJECT	unsupported call `connect_from`
-addrinfo-connect_spec__001	REJECT	unsupported call `connect`
+addrinfo-connect_from_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-connect_from_spec__016	PASS	MSPEC-DONE pass=3 fail=0
+addrinfo-connect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-connect_spec__002	REJECT	unsupported call `connect`
-addrinfo-connect_spec__003	REJECT	unsupported call `connect`
-addrinfo-connect_spec__004	REJECT	unsupported call `connect`
+addrinfo-connect_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-connect_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-connect_spec__005	REJECT	unsupported call `connect`
-addrinfo-connect_spec__006	REJECT	unsupported call `connect`
-addrinfo-connect_to_spec__001	REJECT	unsupported call `connect_to`
+addrinfo-connect_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-connect_to_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-connect_to_spec__002	REJECT	unsupported call `connect_to`
-addrinfo-connect_to_spec__003	REJECT	unsupported call `connect_to`
-addrinfo-connect_to_spec__004	REJECT	unsupported call `connect_to`
-addrinfo-connect_to_spec__005	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-connect_to_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+addrinfo-connect_to_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-connect_to_spec__006	REJECT	unsupported call `connect_to`
-addrinfo-connect_to_spec__007	REJECT	unsupported call `connect_to`
-addrinfo-connect_to_spec__008	REJECT	unsupported call `connect_to`
-addrinfo-connect_to_spec__009	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-connect_to_spec__008	PASS	MSPEC-DONE pass=3 fail=0
+addrinfo-connect_to_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-connect_to_spec__010	REJECT	unsupported call `connect_to`
-addrinfo-connect_to_spec__011	REJECT	unsupported call `connect_to`
-addrinfo-connect_to_spec__012	REJECT	unsupported call `connect_to`
-addrinfo-connect_to_spec__013	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__011	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-connect_to_spec__012	PASS	MSPEC-DONE pass=3 fail=0
+addrinfo-connect_to_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-connect_to_spec__014	REJECT	unsupported call `connect_to`
-addrinfo-connect_to_spec__015	REJECT	unsupported call `connect_to`
-addrinfo-connect_to_spec__016	REJECT	unsupported call `connect_to`
+addrinfo-connect_to_spec__015	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-connect_to_spec__016	PASS	MSPEC-DONE pass=3 fail=0
 addrinfo-family_addrinfo_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-family_addrinfo_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -76,12 +76,12 @@ addrinfo-getaddrinfo_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-getaddrinfo_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-getaddrinfo_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-getaddrinfo_spec__015	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-getaddrinfo_spec__016	ERROR	rc=1 undefined method 'canonname' for an instance of Addrinfo (NoMethodError)
-addrinfo-getnameinfo_spec__001	REJECT	unsupported call `getnameinfo`
-addrinfo-getnameinfo_spec__002	REJECT	unsupported call `getnameinfo`
-addrinfo-getnameinfo_spec__003	REJECT	unsupported call `getnameinfo`
-addrinfo-getnameinfo_spec__004	REJECT	unsupported call `getnameinfo`
-addrinfo-getnameinfo_spec__005	REJECT	unsupported call `getnameinfo`
+addrinfo-getaddrinfo_spec__016	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getnameinfo_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getnameinfo_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getnameinfo_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getnameinfo_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-getnameinfo_spec__005	PASS	MSPEC-DONE pass=2 fail=0
 addrinfo-initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -210,9 +210,9 @@ addrinfo-ip_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_spec__014	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ip_spec__015	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-ip_unpack_spec__001	REJECT	unsupported call `ip_unpack`
-addrinfo-ip_unpack_spec__002	REJECT	unsupported call `ip_unpack`
-addrinfo-ip_unpack_spec__003	REJECT	unsupported call `ip_unpack`
+addrinfo-ip_unpack_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_unpack_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ip_unpack_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv4_loopback_spec__001	PASS	MSPEC-DONE pass=4 fail=0
 addrinfo-ipv4_loopback_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv4_loopback_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -263,15 +263,15 @@ addrinfo-ipv6_sitelocal_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-ipv6_to_ipv4_spec__001	REJECT	unsupported call `ipv6_to_ipv4`
-addrinfo-ipv6_to_ipv4_spec__002	REJECT	unsupported call `ipv6_to_ipv4`
-addrinfo-ipv6_to_ipv4_spec__003	REJECT	unsupported call `ipv6_to_ipv4`
-addrinfo-ipv6_to_ipv4_spec__004	REJECT	unsupported call `ipv6_to_ipv4`
-addrinfo-ipv6_to_ipv4_spec__005	REJECT	unsupported call `ipv6_to_ipv4`
-addrinfo-ipv6_to_ipv4_spec__006	REJECT	unsupported call `ipv6_to_ipv4`
-addrinfo-ipv6_to_ipv4_spec__007	REJECT	unsupported call `ipv6_to_ipv4`
-addrinfo-ipv6_to_ipv4_spec__008	REJECT	unsupported call `ipv6_to_ipv4`
-addrinfo-ipv6_to_ipv4_spec__009	REJECT	unsupported call `ipv6_to_ipv4`
+addrinfo-ipv6_to_ipv4_spec__001	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+addrinfo-ipv6_to_ipv4_spec__002	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+addrinfo-ipv6_to_ipv4_spec__003	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+addrinfo-ipv6_to_ipv4_spec__004	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+addrinfo-ipv6_to_ipv4_spec__005	ERROR	rc=1 uninitialized constant Addrinfo (NameError)
+addrinfo-ipv6_to_ipv4_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ipv6_to_ipv4_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ipv6_to_ipv4_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+addrinfo-ipv6_to_ipv4_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_unique_local_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 addrinfo-ipv6_unique_local_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 addrinfo-ipv6_unique_local_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -286,7 +286,7 @@ addrinfo-ipv6_v4mapped_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_v4mapped_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 addrinfo-ipv6_v4mapped_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-ipv6_v4mapped_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-addrinfo-listen_spec__001	REJECT	unsupported call `listen`
+addrinfo-listen_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 addrinfo-listen_spec__002	REJECT	unsupported call `listen`
 addrinfo-listen_spec__003	REJECT	unsupported call `listen`
 addrinfo-marshal_dump_spec__001	ERROR	rc=1 undefined method 'marshal_dump' for an instance of Addrinfo (NoMethodError)
@@ -1477,16 +1477,16 @@ tcpsocket-local_address_spec__014	PASS	MSPEC-DONE pass=2 fail=0
 tcpsocket-local_address_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 tcpsocket-local_address_spec__016	ERROR	rc=1 no implicit conversion of nil into String (TypeError)
 tcpsocket-open_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-tcpsocket-open_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
-tcpsocket-open_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
-tcpsocket-open_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
-tcpsocket-open_spec__005	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-tcpsocket-open_spec__006	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-tcpsocket-open_spec__007	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-tcpsocket-open_spec__008	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-tcpsocket-open_spec__009	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-tcpsocket-open_spec__010	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-tcpsocket-open_spec__011	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
+tcpsocket-open_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-open_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-open_spec__004	ERROR	rc=124 MSPEC-DONE pass=0 fail=1
+tcpsocket-open_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-open_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-open_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-open_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-open_spec__009	PASS	MSPEC-DONE pass=5 fail=0
+tcpsocket-open_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+tcpsocket-open_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 tcpsocket-recv_nonblock_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 tcpsocket-recv_nonblock_spec__002	ERROR	rc=1 undefined method 'recv_nonblock' for an instance of TCPSocket (NoMethodError)
 tcpsocket-recv_nonblock_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -1638,8 +1638,8 @@ unixserver-initialize_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-listen_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 unixserver-new_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 unixserver-new_spec__002	HARNESS-SKEW	crash
-unixserver-open_spec__001	ERROR	rc=1 private method 'open' called for class UNIXServer (NoMethodError)
-unixserver-open_spec__002	ERROR	rc=1 private method 'open' called for class UNIXServer (NoMethodError)
+unixserver-open_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+unixserver-open_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 unixserver-sysaccept_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 unixserver-sysaccept_spec__002	ERROR	rc=1 undefined method 'sysaccept' for an instance of UNIXServer (NoMethodError)
 unixserver-sysaccept_spec__003	ERROR	rc=1 undefined method 'sysaccept' for an instance of UNIXServer (NoMethodError)
@@ -1669,8 +1669,8 @@ unixsocket-local_address_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-local_address_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-new_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 unixsocket-new_spec__002	HARNESS-SKEW	crash
-unixsocket-open_spec__001	ERROR	rc=1 private method 'open' called for class UNIXSocket (NoMethodError)
-unixsocket-open_spec__002	ERROR	rc=1 private method 'open' called for class UNIXSocket (NoMethodError)
+unixsocket-open_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+unixsocket-open_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 unixsocket-pair_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 unixsocket-pair_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 unixsocket-pair_spec__003	PASS	MSPEC-DONE pass=2 fail=0

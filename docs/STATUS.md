@@ -6,15 +6,17 @@ this repo's `packages/` on the require path; ipaddr runs under
 `RUBYSPEC_OPT=-O0`, and so did bigdecimal: at -O2 gcc takes over a minute on
 each matrix example. unit-json and singleton are from master `5f5c767218`
 (2026-12-23), after matz/spinel#17674. The suites the wider extraction changed
-(bigdecimal, cgi, delegate, erb, etc, find, io-wait, matrix, net-http, random,
- rbconfig, socket, stringio, stringscanner, syslog, tempfile, uri, yaml,
-zlib) are from master `0f1c7227bf` (2026-12-23), and count examples the rows
-before that date left out as skew, so the two do not compare. openssl is from
-master `9baa844bcc` (2026-12-23), after matz/spinel#18050. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
+(bigdecimal, cgi, delegate, erb, etc, find, matrix, random, rbconfig,
+stringscanner, syslog, tempfile, uri, yaml, zlib) are from master `0f1c7227bf` (2026-12-23), and count examples the rows
+before that date left out as skew, so the two do not compare. openssl,
+net-http, socket, stringio, logger and io-wait are from master `98d39ab558`
+(2026-12-24), after matz/spinel#18204, #18257, #18348, #18363, #18390, #18425,
+#18426 and #18428. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
 own suite through `tools/unit_lite`. Every pull request from this repo to
-matz/spinel is merged, up to #18050, or was closed without merging; #18204
-(`const_defined?` on a path) and #18257 (`Addrinfo`'s sockets) are open.
+matz/spinel is merged, or was closed without merging, except #18427
+(`TCPSocket.gethostbyname`, `Socket.gethostbyaddr`), #18567
+(`recvfrom_nonblock`) and #18569 (`recvmsg` and `sendmsg`), which are open.
 
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -39,15 +41,15 @@ fails the extracted program) is left out. Regenerate the table with
 | etc | 43 | 42 | 0 | 1 | 0 | 7 | 98% |
 | find | 1 | 1 | 0 | 0 | 0 | 2 | 100% |
 | getoptlong | 9 | 9 | 0 | 0 | 0 | 18 | 100% |
-| io-wait | 23 | 12 | 3 | 2 | 6 | 5 | 52% |
+| io-wait | 23 | 23 | 0 | 0 | 0 | 5 | 100% |
 | ipaddr | 29 | 29 | 0 | 0 | 0 | 0 | 100% |
-| logger | 50 | 43 | 1 | 0 | 6 | 5 | 86% |
+| logger | 50 | 50 | 0 | 0 | 0 | 5 | 100% |
 | matrix | 342 | 339 | 3 | 0 | 0 | 7 | 99% |
 | monitor | 12 | 11 | 0 | 1 | 0 | 0 | 92% |
-| net-http | 364 | 267 | 12 | 5 | 80 | 15 | 73% |
+| net-http | 364 | 351 | 3 | 10 | 0 | 15 | 96% |
 | observer | 8 | 8 | 0 | 0 | 0 | 0 | 100% |
 | open3 | 0 | 0 | 0 | 0 | 0 | 4 | - |
-| openssl | 134 | 133 | 0 | 1 | 0 | 39 | 99% |
+| openssl | 134 | 134 | 0 | 0 | 0 | 39 | 100% |
 | openstruct | 30 | 18 | 5 | 7 | 0 | 2 | 60% |
 | optionparser | 4 | 4 | 0 | 0 | 0 | 0 | 100% |
 | pathname | 58 | 54 | 1 | 2 | 1 | 13 | 93% |
@@ -59,8 +61,8 @@ fails the extracted program) is left out. Regenerate the table with
 | securerandom | 39 | 36 | 0 | 1 | 2 | 3 | 92% |
 | shellwords | 7 | 7 | 0 | 0 | 0 | 0 | 100% |
 | singleton | 14 | 12 | 0 | 2 | 0 | 0 | 86% |
-| socket | 1651 | 1038 | 109 | 106 | 398 | 56 | 63% |
-| stringio | 599 | 533 | 23 | 21 | 22 | 73 | 89% |
+| socket | 1651 | 1096 | 106 | 58 | 391 | 56 | 66% |
+| stringio | 599 | 543 | 25 | 21 | 10 | 73 | 91% |
 | stringscanner | 235 | 219 | 3 | 12 | 1 | 5 | 93% |
 | syslog | 51 | 46 | 2 | 1 | 2 | 27 | 90% |
 | tempfile | 45 | 41 | 4 | 0 | 0 | 0 | 91% |
@@ -150,23 +152,6 @@ fails the extracted program) is left out. Regenerate the table with
 
 </details>
 
-<details><summary><b>io-wait</b>: top reasons</summary>
-
-- 5 × `ERROR: undefined method 'wait' for an instance of IO (NoMethodError)`
-- 3 × `FAIL: assertion failed`
-- 2 × `REJECT: unsupported call 'wait'`
-- 1 × `ERROR: MSPEC-FAIL: expected "sleep", got nil`
-
-</details>
-
-<details><summary><b>logger</b>: top reasons</summary>
-
-- 5 × `ERROR: uninitialized constant Logger::LogDevice (NameError)`
-- 1 × `ERROR: MSPEC-FAIL: expected true, got false`
-- 1 × `FAIL: assertion failed`
-
-</details>
-
 <details><summary><b>matrix</b>: top reasons</summary>
 
 - 3 × `FAIL: assertion failed`
@@ -181,23 +166,9 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>net-http</b>: top reasons</summary>
 
-- 51 × `ERROR: no block given (yield) (LocalJumpError)`
-- 23 × `ERROR: private method 'open' called for class TCPSocket (NoMethodError)`
-- 12 × `FAIL: assertion failed`
-- 2 × `ERROR: MSPEC-FAIL: expected nil, got false`
-- 2 × `ERROR: wrong number of arguments (given N, expected N..N) (ArgumentError)`
+- 8 × `REJECT: error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses se`
+- 3 × `FAIL: assertion failed`
 - 2 × `REJECT: unsupported call 'instance_method'`
-- 1 × `ERROR: MSPEC-FAIL: expected "#<Net::HTTP localhost:N open=true>", got "#<Net::HTTP:NxNfNcN @proxy`
-- 1 × `ERROR: MSPEC-FAIL: expected "test body", got false`
-- 1 × `REJECT: error: implicit declaration of function ‘sp_HTTPHeader___range_spec’; did you mean ‘sp_HTT`
-- 1 × `REJECT: error: implicit declaration of function ‘sp_HTTPHeader___set_field’; did you mean ‘sp_HTTP`
-- 1 × `REJECT: error: implicit declaration of function ‘sp_HTTPHeader_set_content_type’; did you mean ‘sp`
-
-</details>
-
-<details><summary><b>openssl</b>: top reasons</summary>
-
-- 1 × `REJECT: unsupported call 'const_defined?'`
 
 </details>
 
@@ -254,28 +225,26 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>socket</b>: top reasons</summary>
 
-- 109 × `FAIL: assertion failed`
+- 106 × `FAIL: assertion failed`
 - 79 × `ERROR: uninitialized constant Socket::AncillaryData (NameError)`
 - 42 × `ERROR: undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)`
 - 40 × `ERROR: undefined method 'recvmsg' for an instance of Socket (NoMethodError)`
 - 27 × `ERROR: undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)`
-- 21 × `ERROR: uninitialized constant Addrinfo (NameError)`
+- 26 × `ERROR: uninitialized constant Addrinfo (NameError)`
 - 20 × `ERROR: undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)`
 - 20 × `REJECT: a String operand given a value of another class, which no conversion keeps in its const ch`
 - 18 × `ERROR: undefined method 'gethostbyname' for class TCPSocket (NoMethodError)`
-- 16 × `REJECT: unsupported call 'connect_from'`
-- 16 × `REJECT: unsupported call 'connect_to'`
 - 14 × `ERROR: undefined method 'gethostbyaddr' for class Socket (NoMethodError)`
+- 10 × `ERROR: undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)`
+- 8 × `ERROR: no implicit conversion of nil into String (TypeError)`
 
 </details>
 
 <details><summary><b>stringio</b>: top reasons</summary>
 
-- 23 × `FAIL: assertion failed`
+- 25 × `FAIL: assertion failed`
 - 14 × `REJECT: Class#allocate on a class whose instances are a native struct (StringIO, a package's nativ`
 - 8 × `ERROR: /tmp/claude-N/-home-tomek-Vaults-personal-projects/cNeNc-N-NedN-Nea-NeNcaNcNeNde/scratchpa`
-- 6 × `ERROR: undefined method 'getch' for an instance of StringIO (NoMethodError)`
-- 6 × `ERROR: uninitialized constant StringIO::VERSION (NameError)`
 - 4 × `REJECT: unsupported call 'instance_method'`
 - 3 × `REJECT: cannot trace to one `
 - 2 × `ERROR: not modifiable string (IOError)`
@@ -387,31 +356,26 @@ others need mspec helpers the harness lacks).
 
 Where the next points are:
 
-* **socket** (1038/1651): `Socket::AncillaryData` (79), `recvmsg` and
-  `recvmsg_nonblock` (over 80), `recvfrom_nonblock` (47), `sendmsg` and
-  `sendmsg_nonblock` (18), `Addrinfo#connect_to`, `#connect_from` and their kin
-  (about 60), `Addrinfo` as a class value (21), `TCPSocket.gethostbyname` (18),
-  `Socket.gethostbyaddr` (14). matz/spinel#18257 has 45 of the `Addrinfo` ones.
-* **net-http** (267/364): 80 examples stop at an error, 51 with "no block given"
-  and 23 at `TCPSocket.open` with a block, which the spec's server calls and
-  spinel does not have.
-* **openssl** (133/134): matz/spinel#18204 has the 1.
+* **socket** (1096/1651): `recvmsg` and `sendmsg` with their non-blocking forms
+  (124, matz/spinel#18569), `Socket::AncillaryData` (97), `recvfrom_nonblock`
+  (55, matz/spinel#18567), `TCPSocket.gethostbyname` and `Socket.gethostbyaddr`
+  (34, matz/spinel#18427), `Addrinfo.new` (16), `Addrinfo#marshal_dump` (13).
+* **net-http** (351/364): 8 are a C compile error, a function that calls setjmp
+  marked for inlining; `each_name` and its kin (3), `instance_method` (2).
 * **random** (0/6): `require 'random/formatter'` does not load.
-* **io-wait** (12/23): `IO#wait` (7).
 * **yaml** (30/36): `Psych.parse` (2).
 * **time** (4/6): `Time.method(:rfc822)` / `:iso8601` (2).
 * **etc** (42/43): matz/spinel#15670 (merged) added
   uname, sysconf, confstr, the SC_/CS_/PC_ constants, systmpdir, sysconfdir
   and getpwent/getgrent. The one left is a getlogin spec the compiler
   rejects (a multiple assignment to an index target).
-* **logger** (43/50): `Logger::LogDevice` (5).
 * **erb** (22/50): `binding` (8 rejects), template eval (3) -- by design,
   unless a compile-time path for `result_with_hash` is added.
 * **openstruct** (18/30): subclassing OpenStruct, `delete_field`,
   `marshal_load`.
 * **cgi** (15/20): ISO-8859-1 / Shift_JIS (3, by design), `@@accept_charset`
   (1), and one failure not looked into.
-* **stringio** (533/599): `StringIO.allocate` (14 rejects), non-UTF-8
+* **stringio** (543/599): `StringIO.allocate` (14 rejects), non-UTF-8
   encodings, `$/` and `$\` assignment, `instance_method`.
 * **bigdecimal** (285/316): `eval` of a runtime string (18, by design),
   Integers past 64 bits (5), `exception: false`

@@ -5,13 +5,13 @@ try next. STATUS.md is the scoreboard (numbers); PLAN.md the tiers;
 upstream-issues.md the compiler bugs found. This file ties them together
 and keeps the reasoning that the commits don't.
 
-## State (2026-12-23)
+## State (2026-12-24)
 
-- Spinel upstream master `9baa844bcc` carries everything below: every PR
+- Spinel upstream master `98d39ab558` carries everything below: every PR
   listed here is merged, or was closed without merging (#14587, which
-  became #14657; #14959, #14971 and #15016), except #18204 and #18257, which
-  are open.
-- 4339/5347 (81.1%) across the 44 scored suites (STATUS.md). It was 3562/3949
+  became #14657; #14959, #14971 and #15016), except #18427, #18567 and #18569,
+  which are open.
+- 4510/5347 (84.3%) across the 44 scored suites (STATUS.md). It was 3562/3949
   (90.2%) before the extraction took in more examples (2026-12-23, below).
 - This repo's work is on `main` (fast-forwarded from `digest/measure`
   on 2026-12-11; commit further work to `main`).
@@ -390,3 +390,24 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   three minutes.
 - Next: `TCPSocket.open` with a block (net-http's server), then `recvmsg` and its
   kin, then `Socket::AncillaryData`.
+
+## Sockets, net-http and three small libraries, 2026-12-24
+
+| lib | PR(s) | ruby/spec |
+|---|---|---|
+| openssl | matz/spinel#18204 (`const_defined?` on a path) | 133/134 -> 134/134 |
+| net-http | #18348 (`TCPSocket.open` with a block, which the specs' server calls), #18363 (`Net::HTTP.start` without one), #18390 (small gaps) | 267/364 -> 351/364 |
+| socket | #18257 (`Addrinfo`'s sockets), #18348 | 1038/1651 -> 1096/1651 |
+| logger | #18426 (`Logger::LogDevice`) | 43/50 -> 50/50 |
+| io-wait | #18428 (`IO#wait` in all its forms) | 12/23 -> 23/23 |
+| stringio | #18425 (`getch`, `VERSION`) | 533/599 -> 543/599 |
+
+- Total **4510/5347 (84.3%)** on master `98d39ab558`.
+- Open: #18427 (`gethostbyname` and `gethostbyaddr`), #18567
+  (`recvfrom_nonblock`), #18569 (`recvmsg`, `sendmsg`).
+- matz/spinel#18340 (an `instance_method` of a module whose method calls another
+  of the module's did not build) is fixed on that master.
+- Check a branch as a merge onto master with `ruby tools/gate.rb check-range
+  HEAD^1 HEAD`: `make gate` does not run it, and CI does. Build Fluxpinel too,
+  which calls some runtime functions itself: `make fluxpinel`.
+- Next: `Socket::AncillaryData`, on top of #18569.

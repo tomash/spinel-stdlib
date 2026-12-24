@@ -1,4 +1,4 @@
-cipher_spec__001	REJECT	unsupported call `const_defined?`
+cipher_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 digest-append_spec__001	HARNESS-SKEW	crash
 digest-append_spec__002	HARNESS-SKEW	crash
 digest-append_spec__003	HARNESS-SKEW	crash

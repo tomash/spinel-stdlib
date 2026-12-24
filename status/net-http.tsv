@@ -3,9 +3,9 @@ http-address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPBadResponse_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPClientExcepton_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPClientExcepton_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-http-copy_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
+http-copy_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 http-default_port_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-http-delete_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
+http-delete_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 HTTPError_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPError_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpexceptions-initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -13,22 +13,22 @@ httpexceptions-initialize_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpexceptions-response_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPFatalError_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPFatalError_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-http-finish_spec__001	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-finish_spec__002	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
+http-finish_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-finish_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpgenericrequest-body_exist_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpgenericrequest-body_exist_spec__002	HARNESS-SKEW	crash
-httpgenericrequest-body_spec__001	FAIL	MSPEC-DONE pass=1 fail=1
+httpgenericrequest-body_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpgenericrequest-body_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpgenericrequest-body_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 httpgenericrequest-body_stream_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpgenericrequest-body_stream_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-httpgenericrequest-body_stream_spec__003	FAIL	MSPEC-DONE pass=0 fail=1
+httpgenericrequest-body_stream_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 httpgenericrequest-exec_spec__001	PASS	MSPEC-DONE pass=7 fail=0
 httpgenericrequest-exec_spec__002	PASS	MSPEC-DONE pass=5 fail=0
 httpgenericrequest-exec_spec__003	PASS	MSPEC-DONE pass=5 fail=0
 httpgenericrequest-exec_spec__004	PASS	MSPEC-DONE pass=8 fail=0
 httpgenericrequest-exec_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-httpgenericrequest-inspect_spec__001	FAIL	MSPEC-DONE pass=0 fail=6
+httpgenericrequest-inspect_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 httpgenericrequest-method_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 httpgenericrequest-path_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpgenericrequest-request_body_permitted_spec__001	PASS	MSPEC-DONE pass=2 fail=0
@@ -38,10 +38,10 @@ httpgenericrequest-set_body_internal_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 http-get2_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-get_print_spec__001	HARNESS-SKEW	crash
 http-get_print_spec__002	HARNESS-SKEW	crash
-http-get_response_spec__001	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-get_response_spec__002	ERROR	rc=1 wrong number of arguments (given 3, expected 1..2) (ArgumentError)
-http-get_spec__001	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-get_spec__002	ERROR	rc=1 wrong number of arguments (given 3, expected 1..2) (ArgumentError)
+http-get_response_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+http-get_response_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+http-get_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-get_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-get_spec__003	HARNESS-SKEW	crash
 http-get_spec__004	HARNESS-SKEW	crash
 http-head2_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -61,7 +61,7 @@ httpheader-content_range_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-content_range_spec__003	PASS	MSPEC-DONE pass=3 fail=0
 httpheader-content_type_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-content_type_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-httpheader-content_type_spec__003	REJECT	error: implicit declaration of function ‘sp_HTTPHeader___set_field’; did you mean ‘sp_HTTPResponse___set_field’? [-Wimplicit-function-declaration]
+httpheader-content_type_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-delete_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-delete_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-delete_spec__003	PASS	MSPEC-DONE pass=2 fail=0
@@ -91,7 +91,7 @@ httpheader-fetch_spec__004	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-fetch_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-fetch_spec__006	HARNESS-SKEW	crash
 httpheader-fetch_spec__007	PASS	MSPEC-DONE pass=1 fail=0
-httpheader-form_data_spec__001	REJECT	error: implicit declaration of function ‘sp_HTTPHeader_set_content_type’; did you mean ‘sp_HTTPResponse_set_content_type’? [-Wimplicit-function-declaration]
+httpheader-form_data_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-get_fields_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-get_fields_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-get_fields_spec__003	PASS	MSPEC-DONE pass=2 fail=0
@@ -111,7 +111,7 @@ httpheader-range_spec__001	PASS	MSPEC-DONE pass=4 fail=0
 httpheader-range_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-range_spec__003	PASS	MSPEC-DONE pass=3 fail=0
 httpheader-range_spec__004	PASS	MSPEC-DONE pass=1 fail=0
-httpheader-range_spec__005	REJECT	error: implicit declaration of function ‘sp_HTTPHeader___range_spec’; did you mean ‘sp_HTTPResponse___range_spec’? [-Wimplicit-function-declaration]
+httpheader-range_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-set_content_type_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 httpheader-set_form_data_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 httpheader-set_form_data_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -136,8 +136,8 @@ httpheader-to_hash_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 httpheader-to_hash_spec__002	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-type_params_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpheader-type_params_spec__002	PASS	MSPEC-DONE pass=2 fail=0
-http-head_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-head_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
+http-head_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-head_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-http_default_port_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-https_default_port_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -147,13 +147,13 @@ http-initialize_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 http-initialize_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 http-initialize_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 http-initialize_spec__007	PASS	MSPEC-DONE pass=1 fail=0
-http-inspect_spec__001	ERROR	rc=1 MSPEC-FAIL: expected "#<Net::HTTP localhost:34599 open=true>", got "#<Net::HTTP:0x00007f049608c030 @proxy_from_env=true, @proxy_address=nil, @proxy_port=nil, @proxy_user=nil, @proxy_pass=nil, @proxy_u
-http-is_version_1_1_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
-http-is_version_1_2_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
-http-lock_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-mkcol_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-move_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-move_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
+http-inspect_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+http-is_version_1_1_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-is_version_1_2_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-lock_spec__001	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
+http-mkcol_spec__001	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
+http-move_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-move_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-newobj_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-newobj_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-newobj_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -175,22 +175,22 @@ http-new_spec__010	PASS	MSPEC-DONE pass=16 fail=0
 http-open_timeout_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 http-open_timeout_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-open_timeout_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-http-options_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-options_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
+http-options_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-options_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-port_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-post2_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-http-post_form_spec__001	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-post_spec__001	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-post_spec__002	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-post_spec__003	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-post_spec__004	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-post_spec__005	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-post_spec__006	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-post_spec__007	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-propfind_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-propfind_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-proppatch_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-proppatch_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
+http-post_form_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-post_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-post_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-post_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+http-post_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+http-post_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+http-post_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+http-post_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+http-propfind_spec__001	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
+http-propfind_spec__002	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
+http-proppatch_spec__001	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
+http-proppatch_spec__002	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
 http-proxy_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -220,38 +220,38 @@ http-proxy_user_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_user_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_user_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 http-put2_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-http-put_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-put_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
+http-put_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-put_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-read_timeout_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 http-read_timeout_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-read_timeout_spec__003	PASS	MSPEC-DONE pass=1 fail=0
-http-request_get_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_get_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_get_spec__003	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_get_spec__004	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_get_spec__005	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_head_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_head_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_head_spec__003	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_head_spec__004	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_head_spec__005	ERROR	rc=1 no block given (yield) (LocalJumpError)
+http-request_get_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-request_get_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-request_get_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+http-request_get_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+http-request_get_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+http-request_head_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-request_head_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-request_head_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+http-request_head_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+http-request_head_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 httprequest-initialize_spec__001	HARNESS-SKEW	crash
 httprequest-initialize_spec__002	HARNESS-SKEW	crash
 httprequest-initialize_spec__003	HARNESS-SKEW	crash
 httprequest-initialize_spec__004	HARNESS-SKEW	crash
 httprequest-initialize_spec__005	HARNESS-SKEW	crash
-http-request_post_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_post_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_post_spec__003	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_post_spec__004	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_post_spec__005	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_put_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_put_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_put_spec__003	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_put_spec__004	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_put_spec__005	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-request_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
+http-request_post_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-request_post_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-request_post_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+http-request_post_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+http-request_post_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+http-request_put_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-request_put_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-request_put_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+http-request_put_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+http-request_put_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+http-request_spec__001	PASS	MSPEC-DONE pass=13 fail=0
+http-request_spec__002	PASS	MSPEC-DONE pass=13 fail=0
 http-request_types_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -309,8 +309,8 @@ http-request_types_spec__054	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__055	PASS	MSPEC-DONE pass=1 fail=0
 http-request_types_spec__056	PASS	MSPEC-DONE pass=1 fail=0
 httpresponse-body_permitted_spec__001	PASS	MSPEC-DONE pass=6 fail=0
-httpresponse-body_spec__001	PASS	MSPEC-DONE pass=0 fail=0
-httpresponse-body_spec__002	PASS	MSPEC-DONE pass=0 fail=0
+httpresponse-body_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpresponse-body_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 httpresponse-code_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 httpresponse-code_type_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 httpresponse-entity_spec__001	REJECT	unsupported call `instance_method`
@@ -320,58 +320,58 @@ httpresponse-exception_type_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 httpresponse-header_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 httpresponse-http_version_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpresponse-initialize_spec__001	PASS	MSPEC-DONE pass=3 fail=0
-httpresponse-inspect_spec__001	FAIL	MSPEC-DONE pass=0 fail=2
+httpresponse-inspect_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 httpresponse-message_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 httpresponse-msg_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-httpresponse-read_body_spec__001	PASS	MSPEC-DONE pass=0 fail=0
-httpresponse-read_body_spec__002	PASS	MSPEC-DONE pass=0 fail=0
-httpresponse-read_body_spec__003	PASS	MSPEC-DONE pass=0 fail=0
-httpresponse-read_body_spec__004	PASS	MSPEC-DONE pass=0 fail=0
-httpresponse-read_body_spec__005	PASS	MSPEC-DONE pass=0 fail=0
-httpresponse-read_body_spec__006	PASS	MSPEC-DONE pass=0 fail=0
-httpresponse-read_body_spec__007	PASS	MSPEC-DONE pass=0 fail=0
-httpresponse-read_body_spec__008	PASS	MSPEC-DONE pass=0 fail=0
-httpresponse-read_body_spec__009	PASS	MSPEC-DONE pass=0 fail=0
+httpresponse-read_body_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+httpresponse-read_body_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+httpresponse-read_body_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+httpresponse-read_body_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+httpresponse-read_body_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+httpresponse-read_body_spec__006	PASS	MSPEC-DONE pass=2 fail=0
+httpresponse-read_body_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+httpresponse-read_body_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+httpresponse-read_body_spec__009	PASS	MSPEC-DONE pass=1 fail=0
 httpresponse-read_header_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-httpresponse-reading_body_spec__001	ERROR	rc=1 MSPEC-FAIL: expected "test body", got false
-httpresponse-reading_body_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
-httpresponse-reading_body_spec__003	ERROR	rc=1 MSPEC-FAIL: expected nil, got false
-httpresponse-reading_body_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
-httpresponse-reading_body_spec__005	ERROR	rc=1 MSPEC-FAIL: expected nil, got false
-httpresponse-reading_body_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
-httpresponse-read_new_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+httpresponse-reading_body_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+httpresponse-reading_body_spec__002	PASS	MSPEC-DONE pass=2 fail=0
+httpresponse-reading_body_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+httpresponse-reading_body_spec__004	PASS	MSPEC-DONE pass=1 fail=0
+httpresponse-reading_body_spec__005	PASS	MSPEC-DONE pass=2 fail=0
+httpresponse-reading_body_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+httpresponse-read_new_spec__001	PASS	MSPEC-DONE pass=4 fail=0
 httpresponse-response_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 httpresponse-value_spec__001	PASS	MSPEC-DONE pass=6 fail=0
 HTTPRetriableError_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 HTTPRetriableError_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-http-send_request_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-send_request_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-send_request_spec__003	ERROR	rc=1 no block given (yield) (LocalJumpError)
+http-send_request_spec__001	PASS	MSPEC-DONE pass=8 fail=0
+http-send_request_spec__002	PASS	MSPEC-DONE pass=10 fail=0
+http-send_request_spec__003	PASS	MSPEC-DONE pass=10 fail=0
 HTTPServerException_spec__001	HARNESS-SKEW	crash
 HTTPServerException_spec__002	HARNESS-SKEW	crash
-http-set_debug_output_spec__001	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
+http-set_debug_output_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 http-set_debug_output_spec__002	HARNESS-SKEW	crash
 http-socket_type_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-http-started_spec__001	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-started_spec__002	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-started_spec__003	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-start_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-start_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-start_spec__003	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-start_spec__004	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-start_spec__005	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-start_spec__006	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-start_spec__007	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-start_spec__008	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-start_spec__009	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-start_spec__010	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-start_spec__011	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-start_spec__012	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-start_spec__013	ERROR	rc=1 private method 'open' called for class TCPSocket (NoMethodError)
-http-trace_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-trace_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-unlock_spec__001	ERROR	rc=1 no block given (yield) (LocalJumpError)
-http-unlock_spec__002	ERROR	rc=1 no block given (yield) (LocalJumpError)
+http-started_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-started_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-started_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+http-start_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+http-start_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-start_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+http-start_spec__004	PASS	MSPEC-DONE pass=2 fail=0
+http-start_spec__005	PASS	MSPEC-DONE pass=1 fail=0
+http-start_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+http-start_spec__007	PASS	MSPEC-DONE pass=1 fail=0
+http-start_spec__008	PASS	MSPEC-DONE pass=1 fail=0
+http-start_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+http-start_spec__010	PASS	MSPEC-DONE pass=1 fail=0
+http-start_spec__011	PASS	MSPEC-DONE pass=2 fail=0
+http-start_spec__012	PASS	MSPEC-DONE pass=1 fail=0
+http-start_spec__013	PASS	MSPEC-DONE pass=1 fail=0
+http-trace_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-trace_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-unlock_spec__001	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
+http-unlock_spec__002	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
 http-use_ssl_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-version_1_1_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-version_1_2_spec__001	PASS	MSPEC-DONE pass=2 fail=0

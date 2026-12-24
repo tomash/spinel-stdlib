@@ -70,9 +70,9 @@ each_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 eof_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 eof_spec__002	PASS	MSPEC-DONE pass=3 fail=0
 eof_spec__003	REJECT	unsupported call `instance_method`
-external_encoding_spec__001	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:386:in 'StringIO#set_encoding': StringIO#set_encoding(EUC-JP)
+external_encoding_spec__001	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(EUC-JP)
 external_encoding_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
-external_encoding_spec__003	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:386:in 'StringIO#set_encoding': StringIO#set_encoding(EUC-JP)
+external_encoding_spec__003	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(EUC-JP)
 fcntl_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 fileno_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 flush_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -82,13 +82,13 @@ getbyte_spec__002	PASS	MSPEC-DONE pass=3 fail=0
 getbyte_spec__003	PASS	MSPEC-DONE pass=2 fail=0
 getbyte_spec__004	PASS	MSPEC-DONE pass=3 fail=0
 getbyte_spec__005	PASS	MSPEC-DONE pass=2 fail=0
-getch_spec__001	ERROR	rc=1 undefined method 'getch' for an instance of StringIO (NoMethodError)
-getch_spec__002	ERROR	rc=1 undefined method 'getch' for an instance of StringIO (NoMethodError)
-getch_spec__003	ERROR	rc=1 undefined method 'getch' for an instance of StringIO (NoMethodError)
-getch_spec__004	ERROR	rc=1 undefined method 'getch' for an instance of StringIO (NoMethodError)
-getch_spec__005	ERROR	rc=1 undefined method 'getch' for an instance of StringIO (NoMethodError)
-getch_spec__006	ERROR	rc=1 undefined method 'getch' for an instance of StringIO (NoMethodError)
-getch_spec__007	FAIL	MSPEC-DONE pass=0 fail=2
+getch_spec__001	PASS	MSPEC-DONE pass=3 fail=0
+getch_spec__002	PASS	MSPEC-DONE pass=3 fail=0
+getch_spec__003	PASS	MSPEC-DONE pass=2 fail=0
+getch_spec__004	PASS	MSPEC-DONE pass=3 fail=0
+getch_spec__005	PASS	MSPEC-DONE pass=4 fail=0
+getch_spec__006	PASS	MSPEC-DONE pass=3 fail=0
+getch_spec__007	PASS	MSPEC-DONE pass=2 fail=0
 getc_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 getc_spec__002	PASS	MSPEC-DONE pass=3 fail=0
 getc_spec__003	PASS	MSPEC-DONE pass=2 fail=0
@@ -145,7 +145,7 @@ initialize_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__018	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__019	FAIL	MSPEC-DONE pass=0 fail=3
 initialize_spec__020	FAIL	MSPEC-DONE pass=0 fail=4
-initialize_spec__021	FAIL	MSPEC-DONE pass=0 fail=4
+initialize_spec__021	FAIL	MSPEC-DONE pass=1 fail=3
 initialize_spec__022	FAIL	MSPEC-DONE pass=0 fail=2
 initialize_spec__023	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
 initialize_spec__024	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
@@ -447,8 +447,8 @@ readlines_spec__016	PASS	MSPEC-DONE pass=1 fail=0
 readlines_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 read_nonblock_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 read_nonblock_spec__002	PASS	MSPEC-DONE pass=2 fail=0
-read_nonblock_spec__003	ERROR	rc=1 uninitialized constant StringIO::VERSION (NameError)
-read_nonblock_spec__004	ERROR	rc=1 uninitialized constant StringIO::VERSION (NameError)
+read_nonblock_spec__003	PASS	MSPEC-DONE pass=0 fail=0
+read_nonblock_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
 read_nonblock_spec__005	HARNESS-SKEW	crash
 read_nonblock_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
 read_nonblock_spec__007	PASS	MSPEC-DONE pass=1 fail=0
@@ -482,8 +482,8 @@ readpartial_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 readpartial_spec__013	FAIL	MSPEC-DONE pass=0 fail=1
 read_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 read_spec__002	PASS	MSPEC-DONE pass=2 fail=0
-read_spec__003	ERROR	rc=1 uninitialized constant StringIO::VERSION (NameError)
-read_spec__004	ERROR	rc=1 uninitialized constant StringIO::VERSION (NameError)
+read_spec__003	PASS	MSPEC-DONE pass=0 fail=0
+read_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
 read_spec__005	HARNESS-SKEW	crash
 read_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 read_spec__007	PASS	MSPEC-DONE pass=1 fail=0
@@ -579,8 +579,8 @@ sync_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 sync_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 sysread_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 sysread_spec__002	PASS	MSPEC-DONE pass=2 fail=0
-sysread_spec__003	ERROR	rc=1 uninitialized constant StringIO::VERSION (NameError)
-sysread_spec__004	ERROR	rc=1 uninitialized constant StringIO::VERSION (NameError)
+sysread_spec__003	PASS	MSPEC-DONE pass=0 fail=0
+sysread_spec__004	FAIL	MSPEC-DONE pass=0 fail=1
 sysread_spec__005	HARNESS-SKEW	crash
 sysread_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
 sysread_spec__007	PASS	MSPEC-DONE pass=1 fail=0
@@ -611,8 +611,8 @@ syswrite_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__008	PASS	MSPEC-DONE pass=3 fail=0
-syswrite_spec__009	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:386:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
-syswrite_spec__010	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:386:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
+syswrite_spec__009	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
+syswrite_spec__010	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
 syswrite_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 syswrite_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 syswrite_spec__013	PASS	MSPEC-DONE pass=1 fail=0
@@ -651,8 +651,8 @@ write_nonblock_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__008	PASS	MSPEC-DONE pass=3 fail=0
-write_nonblock_spec__009	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:386:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
-write_nonblock_spec__010	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:386:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
+write_nonblock_spec__009	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
+write_nonblock_spec__010	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
 write_nonblock_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 write_nonblock_spec__013	PASS	MSPEC-DONE pass=2 fail=0
@@ -665,8 +665,8 @@ write_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 write_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 write_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 write_spec__008	PASS	MSPEC-DONE pass=3 fail=0
-write_spec__009	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:386:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
-write_spec__010	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:386:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
+write_spec__009	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
+write_spec__010	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
 write_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 write_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 write_spec__013	PASS	MSPEC-DONE pass=1 fail=0
