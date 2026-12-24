@@ -1,0 +1,12 @@
+[package]
+name = "herb"
+
+# The parser core (libherb + libprism) reads the clock and maps memory, which
+# the C extension recorder does not allow in an extension's own objects. It is
+# built apart, as build/libherbcore.a, and only the Ruby glue is recorded.
+[cext.herb]
+init = "Init_herb"
+require = "herb/herb"
+sources = ["ext/herb/*.c"]
+cflags = ["-D_GNU_SOURCE", "-Iext/herb", "-Isrc/include", "-Ivendor/prism/include", "-Ivendor/prism/src", "-DHERB_EXCLUDE_PRETTYPRINT", "-DPRISM_EXCLUDE_PRETTYPRINT", "-DPRISM_EXCLUDE_JSON", "-DPRISM_EXCLUDE_PACK"]
+libs = ["./build/libherbcore.a"]
