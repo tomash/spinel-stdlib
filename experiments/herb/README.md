@@ -17,6 +17,9 @@ time**: `Herb::Engine`, like Erubi and `ERB`, turns a template into Ruby
 
 ## Build-time templates
 
+This became a package, [`packages/herb_templates`](../../packages/herb_templates).
+What follows is the first version.
+
 ```sh
 ruby herb_aot.rb templates > templates.rb   # needs the herb gem, on CRuby
 spinel app.rb && ./app
