@@ -600,7 +600,15 @@ rb_ivar_set(point, rb_intern("@x"), x);
 generator with 10 classes: 2368 KB of C before, 1774 KB now, 853 KB with a
 hand-written forwarder. The rest is analysis time: a value from a C extension may
 be of any class, so every such receiver counts as a possible delegator. The
-issue asks for Herb's figures on today's master.
+issue asked for Herb's figures on today's master.
+
+Posted 2026-12-27 for a38672b2d5 (`-O 0 -c`, C not compiled): 51.7 MB and 184 s
+CPU without the delegator, 79.4 MB and 591 s with it (28.3 and 50.4 MB without
+`#line` lines). The longest lines now come from `Delegator#methods` and
+`#public_methods`, which write out every class's method list. With the
+unmodified json package the delegator version is refused (`json.rb:987`, a typed
+Hash passed to `__load`'s `defaults`); copying the defaults into a `Hash.new` in
+`JSON.load` and `JSON.unsafe_load` gets past it.
 
 With sqlite3 and ten small classes: 1.27 MB of C with a hand-written
 forwarder, 3.97 MB with `class W < SimpleDelegator; end`. In Herb's parser,

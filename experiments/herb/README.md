@@ -70,8 +70,10 @@ Reproduced without Herb on spinel master 6ca411d8f0; short repros are in
 #18903 are fixed on master `efeaf47fdb` (2026-12-26), so the parts of the patch
 that work around them may no longer be needed. Herb was not built again to check.
 
-* matz/spinel#18903 (open): the `SimpleDelegator` C blow-up above. A first part
-  is on master; matz asks for Herb's figures there
+* matz/spinel#18903 (open): the `SimpleDelegator` C blow-up above. Two parts
+  are on master; Herb's figures for a38672b2d5 are posted there (79.4 MB of C
+  with the delegator, 51.7 MB without). The delegator version now needs an edit
+  to spinel's `packages/json`: see `docs/upstream-issues.md`, 36
 * matz/spinel#18898: the nested `fetch` refusal. It needs a class with a
   `fetch` that takes no block, here `Herb::Visitor::Context`
 * matz/spinel#18899: the `extend` refusal. It comes from
