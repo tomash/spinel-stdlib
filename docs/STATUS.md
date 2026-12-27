@@ -16,7 +16,7 @@ examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
 own suite through `tools/unit_lite`. Every pull request from this repo to
 matz/spinel is merged, or was closed without merging, except #18896
 (`Socket::AncillaryData`), #19231 (`Addrinfo#marshal_dump`, `Socket.const_get`)
-and #19346 (`sysaccept`, `setsockopt`), which are open (2026-12-26). Merged after
+and #19346 (`sysaccept`, `setsockopt`), which are open (2026-12-27). Merged after
 these runs, so not in the scores: #18427, #18569, #19382, and #18567's
 `recvfrom_nonblock`.
 
