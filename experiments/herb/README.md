@@ -66,9 +66,12 @@ than the defaults, options that need the `prism` gem, Herb's own test suite.
 ## Filed upstream
 
 Reproduced without Herb on spinel master 6ca411d8f0; short repros are in
-[`docs/upstream-issues.md`](../../docs/upstream-issues.md), 31 to 36.
+[`docs/upstream-issues.md`](../../docs/upstream-issues.md), 31 to 36. All but
+#18903 are fixed on master `efeaf47fdb` (2026-12-26), so the parts of the patch
+that work around them may no longer be needed. Herb was not built again to check.
 
-* matz/spinel#18903: the `SimpleDelegator` C blow-up above
+* matz/spinel#18903 (open): the `SimpleDelegator` C blow-up above. A first part
+  is on master; matz asks for Herb's figures there
 * matz/spinel#18898: the nested `fetch` refusal. It needs a class with a
   `fetch` that takes no block, here `Herb::Visitor::Context`
 * matz/spinel#18899: the `extend` refusal. It comes from

@@ -533,9 +533,12 @@ ap [{}, 1][ARGV.size], :frozen?   # NoMethodError; CRuby: false
 ```
 
 31 to 36 were found with the Herb gem (`experiments/herb`) and checked on
-master 6ca411d8f0; all open when filed (2026-12-24).
+master 6ca411d8f0 (2026-12-24). 31 to 35 are fixed on master `efeaf47fdb`, 36 in
+part (2026-12-26); the repros were not run again here.
 
 ## 31. A block that reads an outer variable is refused when a class of the program has a `fetch` that takes no block — matz/spinel#18898
+
+**Fixed** upstream (issue closed 2026-12-26): d3ae28e423, test in da043e84bf.
 
 ```ruby
 class S
@@ -547,6 +550,8 @@ p pick([S.new, {a: 1}][ARGV.size])
 ```
 
 ## 32. The path of `require_relative "load_all"` counts as a call of a method `load_all` — matz/spinel#18899
+
+**Fixed** upstream (issue closed 2026-12-24): 0746a4c857.
 
 ```ruby
 # main.rb
@@ -562,6 +567,8 @@ Compiles once the file or the method is renamed.
 
 ## 33. `public_send` of a run-time name on a boxed `Kernel` or `Math` does not find its singleton methods — matz/spinel#18900
 
+**Fixed** upstream (issue closed 2026-12-26): d277d545ca, test in b201281468.
+
 ```ruby
 def call(o, m, *a) = o.public_send(m, *a)
 p call([Kernel, 1][ARGV.size], :sprintf, "v%s", 1)   # NoMethodError (private); CRuby: "v1"
@@ -569,6 +576,8 @@ p call([Math, 1][ARGV.size], :sqrt, 4.0)             # NoMethodError; CRuby: 2.0
 ```
 
 ## 34. cext: `rb_obj_alloc` of an ordinary class raises — matz/spinel#18901
+
+**Fixed** upstream by matz/spinel#19414 (merged 2026-12-24).
 
 ```c
 VALUE point = rb_obj_alloc(cPoint);   /* TypeError: no C extension allocation hook */
@@ -579,11 +588,19 @@ rb_ivar_set(point, rb_intern("@x"), x);
 
 ## 35. cext: names missing from `ruby.h` — matz/spinel#18902
 
+**Fixed** upstream by matz/spinel#19412 (merged 2026-12-24).
+
 `rb_utf8_str_new`, `rb_utf8_str_new_cstr` (only in `ruby/encoding.h`),
 `rb_sprintf`, `rb_mKernel`, `OBJ_FREEZE`, `rb_class_new_instance_kw`,
 `RB_PASS_KEYWORDS`.
 
 ## 36. A `SimpleDelegator` subclass triples the generated C — matz/spinel#18903
+
+**Open**, a first part is on master (55b8091cbb). matz's figures for the issue's
+generator with 10 classes: 2368 KB of C before, 1774 KB now, 853 KB with a
+hand-written forwarder. The rest is analysis time: a value from a C extension may
+be of any class, so every such receiver counts as a possible delegator. The
+issue asks for Herb's figures on today's master.
 
 With sqlite3 and ten small classes: 1.27 MB of C with a hand-written
 forwarder, 3.97 MB with `class W < SimpleDelegator; end`. In Herb's parser,
