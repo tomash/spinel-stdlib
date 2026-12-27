@@ -5,12 +5,16 @@ try next. STATUS.md is the scoreboard (numbers); PLAN.md the tiers;
 upstream-issues.md the compiler bugs found. This file ties them together
 and keeps the reasoning that the commits don't.
 
-## State (2026-12-24)
+## State (2026-12-26)
 
-- Spinel upstream master `98d39ab558` carries everything below: every PR
+- Spinel upstream master `efeaf47fdb` carries everything below: every PR
   listed here is merged, or was closed without merging (#14587, which
-  became #14657; #14959, #14971 and #15016), except #18427, #18567 and #18569,
-  which are open.
+  became #14657; #14959, #14971 and #15016; #18567, whose commits are on
+  master; #18897, a duplicate of #18568), except #18896, #19231 and #19346.
+  Those three are open and conflict with master: matz asked on 2026-12-25 for
+  master to be merged into each, and puts them at the front of the queue then.
+- The scores are still those of master `98d39ab558` (2026-12-24). Nothing was
+  measured after the merges of 2026-12-24 and 12-25 (last section).
 - 4510/5347 (84.3%) across the 44 scored suites (STATUS.md). It was 3562/3949
   (90.2%) before the extraction took in more examples (2026-12-23, below).
 - This repo's work is on `main` (fast-forwarded from `digest/measure`
@@ -412,3 +416,31 @@ window -- dropped, byte-exact flushed streams -- matz/spinel#15365, level 0 -- m
   which calls some runtime functions itself: `make fluxpinel`.
 - Next: `Socket::AncillaryData`, on top of #18569.
 - A summary of 23 and 24 December: [2026-12-24-update.md](2026-12-24-update.md).
+
+## Upstream since then, checked 2026-12-26
+
+Read from GitHub and from master `efeaf47fdb`; nothing was built or measured.
+
+| PR | what | state |
+|---|---|---|
+| matz/spinel#18427 | `TCPSocket.gethostbyname`, `Socket.gethostbyaddr` | merged 2026-12-24 |
+| #18569 | `recvmsg`, `sendmsg` and their `_nonblock` forms | merged 2026-12-24 |
+| #18567 | `recvfrom_nonblock` | closed 2026-12-25 as landed: the method is on master (5a2d64089c), and matz's 376ab432d2 covers the abstract UNIX name case of the test |
+| #19382 | `StringIO.allocate` and `initialize`, option conflicts, `print`'s `$_` and `$\` | merged 2026-12-25; stringio 565/599 on the branch, 4 of the 22 new ones from master |
+| #18897 | setjmp in a spliced method | closed 2026-12-24, duplicate of #18568 |
+| #18896 | `Socket::AncillaryData` | **open, conflicts**: `lib/sp_io.c`, `src/builtin_names.h`, `test/socket_recvfrom_nonblock.rb` |
+| #19231 | `Addrinfo#marshal_dump`, `Marshal` of an `Addrinfo`, `Socket.const_get` | **open, conflicts**: `docs/limitations.md`, `lib/sp_io.c`, `lib/sp_marshal.h` |
+| #19346 | `sysaccept`, any `setsockopt` value, an `Addrinfo` as an address | **open, conflicts**: `lib/sp_io.h`, `src/codegen_call_io.c`, `src/codegen_poly_plan.c` |
+
+- socket on the branches, each against 1096/1651 on the master of its day:
+  #18896 with #18567 and #18569 under it 1392, #19231 1126, #19346 1140. They
+  were measured apart, so the gains are not a total.
+- #18896 no longer waits for another PR: both under it are on master. #19346's
+  one gap (`instance_of?(Addrinfo)` on a boxed value) needed #18567, so it can
+  be checked again after the merge.
+- Issues: matz/spinel#17682, #17686, #17943 (by #18024) and #18340 (416f2cfea1)
+  are fixed. Of the six found with Herb (branch `herb-experiment`), #18898 to
+  #18902 are fixed and #18903 is open, with a first part on master; matz asks
+  there for Herb's figures on today's master.
+- Next: merge master into #18896, #19231 and #19346; measure socket, net-http and
+  stringio on a master that has them; the figures for #18903.

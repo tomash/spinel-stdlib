@@ -14,9 +14,11 @@ net-http, socket, stringio, logger and io-wait are from master `98d39ab558`
 #18426 and #18428. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
 own suite through `tools/unit_lite`. Every pull request from this repo to
-matz/spinel is merged, or was closed without merging, except #18427
-(`TCPSocket.gethostbyname`, `Socket.gethostbyaddr`), #18567
-(`recvfrom_nonblock`) and #18569 (`recvmsg` and `sendmsg`), which are open.
+matz/spinel is merged, or was closed without merging, except #18896
+(`Socket::AncillaryData`), #19231 (`Addrinfo#marshal_dump`, `Socket.const_get`)
+and #19346 (`sysaccept`, `setsockopt`), which are open (2026-12-26). Merged after
+these runs, so not in the scores: #18427, #18569, #19382, and #18567's
+`recvfrom_nonblock`.
 
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -356,12 +358,16 @@ others need mspec helpers the harness lacks).
 
 Where the next points are:
 
-* **socket** (1096/1651): `recvmsg` and `sendmsg` with their non-blocking forms
-  (124, matz/spinel#18569), `Socket::AncillaryData` (97), `recvfrom_nonblock`
-  (55, matz/spinel#18567), `TCPSocket.gethostbyname` and `Socket.gethostbyaddr`
-  (34, matz/spinel#18427), `Addrinfo.new` (16), `Addrinfo#marshal_dump` (13).
+* **socket** (1096/1651): on master since, not measured: `recvmsg` and `sendmsg`
+  with their non-blocking forms (124, matz/spinel#18569), `recvfrom_nonblock`
+  (55, #18567), `TCPSocket.gethostbyname` and `Socket.gethostbyaddr` (34,
+  #18427). In open pull requests: `Socket::AncillaryData` (97, #18896),
+  `Addrinfo#marshal_dump` and `Socket.const_get`, which most of `Addrinfo.new`'s
+  failures come from (30 together, #19231), `sysaccept` and `setsockopt` (44,
+  #19346).
 * **net-http** (351/364): 8 are a C compile error, a function that calls setjmp
-  marked for inlining; `each_name` and its kin (3), `instance_method` (2).
+  marked for inlining, fixed on master since (matz/spinel#18568); `each_name`
+  and its kin (3), `instance_method` (2).
 * **random** (0/6): `require 'random/formatter'` does not load.
 * **yaml** (30/36): `Psych.parse` (2).
 * **time** (4/6): `Time.method(:rfc822)` / `:iso8601` (2).
@@ -375,8 +381,9 @@ Where the next points are:
   `marshal_load`.
 * **cgi** (15/20): ISO-8859-1 / Shift_JIS (3, by design), `@@accept_charset`
   (1), and one failure not looked into.
-* **stringio** (543/599): `StringIO.allocate` (14 rejects), non-UTF-8
-  encodings, `$/` and `$\` assignment, `instance_method`.
+* **stringio** (543/599; 565 on the branch of matz/spinel#19382, merged since):
+  that one has `StringIO.allocate` (14 rejects) and `print`'s `$\`. Left:
+  non-UTF-8 encodings, `$/` assignment, `instance_method`.
 * **bigdecimal** (285/316): `eval` of a runtime string (18, by design),
   Integers past 64 bits (5), `exception: false`
   (by design), `instance_method`, US-ASCII `to_s`; matz/spinel#15680
