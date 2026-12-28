@@ -9,17 +9,14 @@ each matrix example. unit-json and singleton are from master `5f5c767218`
 (bigdecimal, cgi, delegate, erb, etc, find, matrix, random, rbconfig,
 stringscanner, syslog, tempfile, uri, yaml, zlib) are from master `0f1c7227bf` (2026-12-23), and count examples the rows
 before that date left out as skew, so the two do not compare. openssl,
-socket, logger and io-wait are from master `98d39ab558`
+logger and io-wait are from master `98d39ab558`
 (2026-12-24), after matz/spinel#18204, #18257, #18348, #18363, #18390, #18425,
-#18426 and #18428. stringio and net-http are from master `a38672b2d5`
+#18426 and #18428. socket is from master `80763cbdea` (2026-12-28), after
+#18427, #18569, #18567's `recvfrom_nonblock`, #18896, #19346 and #19231. stringio and net-http are from master `a38672b2d5`
 (2026-12-27), with CRuby 4.0.7 as the oracle. CRuby 4.0.9 is the oracle elsewhere; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
 own suite through `tools/unit_lite`. Every pull request from this repo to
-matz/spinel is merged, or was closed without merging, except #19231
-(`Addrinfo#marshal_dump`, `Socket.const_get`), which is open (2026-12-28). Merged
-after the socket run, so not in its score: #18427, #18569, #18567's
-`recvfrom_nonblock`, #18896 (`Socket::AncillaryData`) and #19346 (`sysaccept`,
-`setsockopt`). socket is to be measured again once #19231 is merged.
+matz/spinel is merged, or was closed without merging (2026-12-28).
 
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -64,7 +61,7 @@ fails the extracted program) is left out. Regenerate the table with
 | securerandom | 39 | 36 | 0 | 1 | 2 | 3 | 92% |
 | shellwords | 7 | 7 | 0 | 0 | 0 | 0 | 100% |
 | singleton | 14 | 12 | 0 | 2 | 0 | 0 | 86% |
-| socket | 1651 | 1096 | 106 | 58 | 391 | 56 | 66% |
+| socket | 1651 | 1524 | 29 | 35 | 63 | 56 | 92% |
 | stringio | 599 | 567 | 19 | 3 | 10 | 73 | 95% |
 | stringscanner | 235 | 219 | 3 | 12 | 1 | 5 | 93% |
 | syslog | 51 | 46 | 2 | 1 | 2 | 27 | 90% |
@@ -227,18 +224,18 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>socket</b>: top reasons</summary>
 
-- 106 × `FAIL: assertion failed`
-- 79 × `ERROR: uninitialized constant Socket::AncillaryData (NameError)`
-- 42 × `ERROR: undefined method 'recvmsg_nonblock' for an instance of Socket (NoMethodError)`
-- 40 × `ERROR: undefined method 'recvmsg' for an instance of Socket (NoMethodError)`
-- 27 × `ERROR: undefined method 'recvfrom_nonblock' for an instance of Socket (NoMethodError)`
-- 26 × `ERROR: uninitialized constant Addrinfo (NameError)`
-- 20 × `ERROR: undefined method 'recvfrom_nonblock' for an instance of UDPSocket (NoMethodError)`
-- 20 × `REJECT: a String operand given a value of another class, which no conversion keeps in its const ch`
-- 18 × `ERROR: undefined method 'gethostbyname' for class TCPSocket (NoMethodError)`
-- 14 × `ERROR: undefined method 'gethostbyaddr' for class Socket (NoMethodError)`
-- 10 × `ERROR: undefined method 'sendmsg_nonblock' for an instance of Socket (NoMethodError)`
+- 29 × `FAIL: assertion failed`
 - 8 × `ERROR: no implicit conversion of nil into String (TypeError)`
+- 6 × `ERROR: IO#set_encoding to ISO-N-N: spinel's Strings are UTF-N or ASCII-NBIT (NotImplementedError)`
+- 6 × `REJECT: Socket.tcp with a block, a local address or options; use TCPSocket.new(host, port)`
+- 5 × `ERROR: undefined method 'connect' for an instance of Addrinfo (NoMethodError)`
+- 4 × `ERROR: undefined method 'recv_nonblock' for an instance of Socket (NoMethodError)`
+- 4 × `ERROR: undefined method 'send_io' for an instance of UNIXSocket (NoMethodError)`
+- 4 × `REJECT: a String operand given a value of another class, which no conversion keeps in its const ch`
+- 4 × `REJECT: unsupported call 'connect_from'`
+- 4 × `REJECT: unsupported call 'connect_to'`
+- 3 × `ERROR: MSPEC-DONE pass=N fail=N`
+- 3 × `ERROR: no implicit conversion from nil to integer (TypeError)`
 
 </details>
 
@@ -332,9 +329,14 @@ fails the extracted program) is left out. Regenerate the table with
 
 ## Reading it
 
-Across the 44 scored suites: **4542/5347 (84.9%)** on 2026-12-28, was 4510 on
-2026-12-24: stringio 543 -> 567, net-http 351 -> 359. No example that passed fails
-now in either.
+Across the 44 scored suites: **4970/5347 (92.9%)** on 2026-12-28, was 4510 on
+2026-12-24: socket 1096 -> 1524, stringio 543 -> 567, net-http 351 -> 359.
+
+Two socket examples that passed fail now (`ipsocket-recvfrom` 009 and 012), and
+the old passes were wrong. `UDPSocket#recvfrom` answers the address where
+`do_not_reverse_lookup = false` asks for the host name, and it did before too.
+`Socket.getaddrinfo` had the same fault, so the two sides agreed until
+matz/spinel#18427 fixed `getaddrinfo`. Not reported yet.
 
 Before the extraction took in more examples (2026-12-23), across 42 suites: **3562/3949 (90.2%)**, was 3362/3880 (86.6%) on 2026-12-18.
 
@@ -360,13 +362,12 @@ others need mspec helpers the harness lacks).
 
 Where the next points are:
 
-* **socket** (1096/1651): on master since, not measured: `recvmsg` and `sendmsg`
-  with their non-blocking forms (124, matz/spinel#18569), `recvfrom_nonblock`
-  (55, #18567), `TCPSocket.gethostbyname` and `Socket.gethostbyaddr` (34,
-  #18427), `Socket::AncillaryData` (97, #18896), `sysaccept` and `setsockopt`
-  (44, #19346). In an open pull request: `Addrinfo#marshal_dump` and
-  `Socket.const_get`, which most of `Addrinfo.new`'s failures come from (30
-  together, #19231).
+* **socket** (1524/1651): the server helpers `accept_loop`, `tcp_server_*`,
+  `udp_server_*` and `unix_server_*` (21), the block forms of `Addrinfo`'s
+  `bind`, `connect`, `connect_from`, `connect_to` and `listen` (13),
+  `Socket.tcp` and `Socket.unix` with a block or options (8), `set_encoding` to
+  ISO-8859-1 (6, by design), `recv_nonblock` (5), `send_io` (4), and the host
+  name in `recvfrom`'s sender (2).
 * **net-http** (359/364): `each_name` and its kin (3), `instance_method` (2). The
   8 C compile errors are gone (matz/spinel#18568).
 * **random** (0/6): `require 'random/formatter'` does not load.
