@@ -1,8 +1,9 @@
 #!/bin/bash
 # herb 0.11.3, C extension included, inside a spinel binary.
 #   SPINEL_DIR=<built spinel tree> native/build.sh native/parse.rb [spinel flags]
-# writes build/<name>. One cc at a time: the C is 20 MB and more, and a
-# parallel -O2 build of it ran a 32 GB machine out of memory.
+# writes build/<name>. One cc at a time: the C is 70 MB and more, and a
+# parallel -O2 build of it ran a 32 GB machine out of memory (on an older
+# spinel master; not tried again).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 : "${SPINEL_DIR:?set SPINEL_DIR to a built spinel tree}"

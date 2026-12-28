@@ -616,6 +616,10 @@ Posted 2026-12-28 for 650b2a0969, after 2f25f306f0 (the refusal) and a011da2146
 left there are the names of methods that depend on a run-time flag, still pushed
 one by one. No small program reproduces the refusal so far.
 
+Posted 2026-12-28 for c0a794dfc4: the refusal is gone (0c00bb8b68). Herb compiles
+with the delegator and `json.rb` unmodified, 71.7 MB of C, and the parse is 10/10.
+`Herb.lex`, which does use the delegator, was 0/10; matz/spinel#20237 fixes it.
+
 With sqlite3 and ten small classes: 1.27 MB of C with a hand-written
 forwarder, 3.97 MB with `class W < SimpleDelegator; end`. In Herb's parser,
 20.8 MB against 102.8 MB. The issue has the generator script.

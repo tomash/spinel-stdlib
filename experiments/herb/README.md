@@ -2,7 +2,8 @@
 
 Can [Herb](https://herb-tools.dev) (0.11.3), an HTML-aware ERB
 implementation, give compiled programs the ERB that stdlib `erb` can't?
-Measured on spinel master 541bbffc99, against CRuby 4.0.5.
+First measured on spinel master 541bbffc99 against CRuby 4.0.5; Herb itself,
+compiled, again on c0a794dfc4 (2026-12-28) against CRuby 4.0.9.
 
 **Yes for templates known at build time. No for templates that arrive at run
 time**: `Herb::Engine`, like Erubi and `ERB`, turns a template into Ruby
@@ -13,6 +14,7 @@ time**: `Herb::Engine`, like Erubi and `ERB`, turns a template into Ruby
 | Template -> Ruby by Herb at build time, then spinel | works, output byte-identical to CRuby |
 | `Herb.parse` (C extension) inside a spinel binary | works after a patch, 10/10 templates identical |
 | `Herb::Engine` inside a spinel binary | works after a patch, 10/10 identical, 0 refusals |
+| `Herb.lex` inside a spinel binary | 0/10 on master, 10/10 with matz/spinel#20237 |
 | Rendering a template string supplied at run time | needs `eval`, out of reach |
 
 ## Build-time templates
@@ -42,39 +44,40 @@ default.
 
 ## Herb itself, compiled
 
-`native/build.sh native/parse.rb` or `native/herbc.rb` (an ERB-to-Ruby
-compiler, so the step above needs no CRuby). `native/herb-0.11.3-spinel.patch`:
+`native/build.sh native/parse.rb`, `native/herbc.rb` (an ERB-to-Ruby compiler,
+so the step above needs no CRuby) or `native/lex.rb`.
+`native/herb-0.11.3-spinel.patch` (74 lines) changes only the C extension:
 
-* `TokenList < SimpleDelegator` -> a plain Enumerable. With the delegator
-  the parser program was 113 MB of C; without it, 23 MB.
-* `compare_by_identity` called as a statement (3 places)
-* `included` + `base.extend(ClassMethods)` -> `extend` in `Herb::Visitor`
-* `opts.fetch(:a) { opts.fetch(:b, false) }` -> `key?` (2 places)
-* C glue: `rb_obj_alloc` + `rb_ivar_set` -> `rb_class_new_instance`; exported
-  constants reached through functions; `OBJ_FREEZE`, `rb_sprintf`,
-  `rb_class_new_instance_kw`, `rb_mKernel` and a computed `rb_intern` avoided
-* the parser core linked as a separate archive (see `native/spin.toml`)
+* exported C data reached through functions (`spinel_data.h`, `spinel_data.c`)
+* one computed `rb_intern` replaced
 
-Cost, one job at `-O0`: the parser takes 1m34s (10 MB binary), the engine
-7m41s (50 MB). **Do not build it at the default `-O2` with parallel jobs**: that
-ran a 32 GB machine out of memory (before the `SimpleDelegator` change; not
-retried since). Most of the time is type inference (53 s and 160 s).
+Herb's Ruby files are as shipped, `TokenList < SimpleDelegator` included, and
+spinel's `packages/json` is unmodified. The parser core is linked as a separate
+archive (see `native/spin.toml`).
 
-Not tried: the lexer API (`TokenList` changed), `Herb.diff`, visitors other
-than the defaults, options that need the `prism` gem, Herb's own test suite.
+The parser at `-O0`, one job, on c0a794dfc4: 156 s CPU, 1.5 GB peak, 71.7 MB
+of C, 33 MB binary. **Do not build it at the default `-O2` with parallel jobs**:
+that ran a 32 GB machine out of memory on an older master; not retried.
+
+`Herb.parse` never makes a `TokenList`; `Herb.lex` does. On master (c0a794dfc4
+and 1e482910a) `native/lex.rb` fails for every template with `undefined method
+'map' for an instance of Array`. With matz/spinel#20237 it is 10/10, at a cost:
+C generation for the parser takes 115 s CPU instead of 91 s. `any?` with a
+block on a `TokenList` still raises `ArgumentError`.
+
+Not tried: `Herb.diff`, visitors other than the defaults, options that need the
+`prism` gem, Herb's own test suite.
 
 ## Filed upstream
 
 Reproduced without Herb on spinel master 6ca411d8f0; short repros are in
 [`docs/upstream-issues.md`](../../docs/upstream-issues.md), 31 to 36. All but
-#18903 are fixed on master `efeaf47fdb` (2026-12-26), so the parts of the patch
-that work around them may no longer be needed. Herb was not built again to check.
+#18903 are fixed on master, and the parts of the patch that worked around them
+are gone.
 
-* matz/spinel#18903 (open): the `SimpleDelegator` C blow-up above. Two parts
-  and the method lists are on master; Herb's figures for 650b2a0969 are posted
-  there (73.6 MB of C with the delegator, 51.6 MB without). The delegator version
-  still needs an edit
-  to spinel's `packages/json`: see `docs/upstream-issues.md`, 36
+* matz/spinel#18903 (open): the `SimpleDelegator` C blow-up. Herb now compiles
+  with the delegator and an unmodified `packages/json`
+* matz/spinel#20237 (pull request): calls on a delegator, found with `Herb.lex`
 * matz/spinel#18898: the nested `fetch` refusal. It needs a class with a
   `fetch` that takes no block, here `Herb::Visitor::Context`
 * matz/spinel#18899: the `extend` refusal. It comes from
