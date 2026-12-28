@@ -9,16 +9,17 @@ each matrix example. unit-json and singleton are from master `5f5c767218`
 (bigdecimal, cgi, delegate, erb, etc, find, matrix, random, rbconfig,
 stringscanner, syslog, tempfile, uri, yaml, zlib) are from master `0f1c7227bf` (2026-12-23), and count examples the rows
 before that date left out as skew, so the two do not compare. openssl,
-net-http, socket, stringio, logger and io-wait are from master `98d39ab558`
+socket, logger and io-wait are from master `98d39ab558`
 (2026-12-24), after matz/spinel#18204, #18257, #18348, #18363, #18390, #18425,
-#18426 and #18428. CRuby 4.0.9 is the oracle; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
+#18426 and #18428. stringio and net-http are from master `a38672b2d5`
+(2026-12-27), with CRuby 4.0.7 as the oracle. CRuby 4.0.9 is the oracle elsewhere; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
 own suite through `tools/unit_lite`. Every pull request from this repo to
-matz/spinel is merged, or was closed without merging, except #18896
-(`Socket::AncillaryData`), #19231 (`Addrinfo#marshal_dump`, `Socket.const_get`)
-and #19346 (`sysaccept`, `setsockopt`), which are open (2026-12-27). Merged after
-these runs, so not in the scores: #18427, #18569, #19382, and #18567's
-`recvfrom_nonblock`.
+matz/spinel is merged, or was closed without merging, except #19231
+(`Addrinfo#marshal_dump`, `Socket.const_get`), which is open (2026-12-28). Merged
+after the socket run, so not in its score: #18427, #18569, #18567's
+`recvfrom_nonblock`, #18896 (`Socket::AncillaryData`) and #19346 (`sysaccept`,
+`setsockopt`). socket is to be measured again once #19231 is merged.
 
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
@@ -48,7 +49,7 @@ fails the extracted program) is left out. Regenerate the table with
 | logger | 50 | 50 | 0 | 0 | 0 | 5 | 100% |
 | matrix | 342 | 339 | 3 | 0 | 0 | 7 | 99% |
 | monitor | 12 | 11 | 0 | 1 | 0 | 0 | 92% |
-| net-http | 364 | 351 | 3 | 10 | 0 | 15 | 96% |
+| net-http | 364 | 359 | 3 | 2 | 0 | 15 | 99% |
 | observer | 8 | 8 | 0 | 0 | 0 | 0 | 100% |
 | open3 | 0 | 0 | 0 | 0 | 0 | 4 | - |
 | openssl | 134 | 134 | 0 | 0 | 0 | 39 | 100% |
@@ -64,7 +65,7 @@ fails the extracted program) is left out. Regenerate the table with
 | shellwords | 7 | 7 | 0 | 0 | 0 | 0 | 100% |
 | singleton | 14 | 12 | 0 | 2 | 0 | 0 | 86% |
 | socket | 1651 | 1096 | 106 | 58 | 391 | 56 | 66% |
-| stringio | 599 | 543 | 25 | 21 | 10 | 73 | 91% |
+| stringio | 599 | 567 | 19 | 3 | 10 | 73 | 95% |
 | stringscanner | 235 | 219 | 3 | 12 | 1 | 5 | 93% |
 | syslog | 51 | 46 | 2 | 1 | 2 | 27 | 90% |
 | tempfile | 45 | 41 | 4 | 0 | 0 | 0 | 91% |
@@ -168,7 +169,6 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>net-http</b>: top reasons</summary>
 
-- 8 × `REJECT: error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses se`
 - 3 × `FAIL: assertion failed`
 - 2 × `REJECT: unsupported call 'instance_method'`
 
@@ -244,10 +244,8 @@ fails the extracted program) is left out. Regenerate the table with
 
 <details><summary><b>stringio</b>: top reasons</summary>
 
-- 25 × `FAIL: assertion failed`
-- 14 × `REJECT: Class#allocate on a class whose instances are a native struct (StringIO, a package's nativ`
-- 8 × `ERROR: /tmp/claude-N/-home-tomek-Vaults-personal-projects/cNeNc-N-NedN-Nea-NeNcaNcNeNde/scratchpa`
-- 4 × `REJECT: unsupported call 'instance_method'`
+- 19 × `FAIL: assertion failed`
+- 8 × `ERROR: /home/tomek/projects-builds/spinel-stdlib/build/wt-master/packages/stringio/stringio.rb:N:`
 - 3 × `REJECT: cannot trace to one `
 - 2 × `ERROR: not modifiable string (IOError)`
 
@@ -334,7 +332,11 @@ fails the extracted program) is left out. Regenerate the table with
 
 ## Reading it
 
-Across the 42 scored suites: **3562/3949 (90.2%)**, was 3362/3880 (86.6%) on 2026-12-18.
+Across the 44 scored suites: **4542/5347 (84.9%)** on 2026-12-28, was 4510 on
+2026-12-24: stringio 543 -> 567, net-http 351 -> 359. No example that passed fails
+now in either.
+
+Before the extraction took in more examples (2026-12-23), across 42 suites: **3562/3949 (90.2%)**, was 3362/3880 (86.6%) on 2026-12-18.
 
 Up since then: unit-json 94 -> 110 of 154 (`Object#extend` on a Hash,
 matz/spinel#17674), net-http 193 -> 267 of 287, rbconfig 0/19 -> 25/26, date
@@ -361,13 +363,12 @@ Where the next points are:
 * **socket** (1096/1651): on master since, not measured: `recvmsg` and `sendmsg`
   with their non-blocking forms (124, matz/spinel#18569), `recvfrom_nonblock`
   (55, #18567), `TCPSocket.gethostbyname` and `Socket.gethostbyaddr` (34,
-  #18427). In open pull requests: `Socket::AncillaryData` (97, #18896),
-  `Addrinfo#marshal_dump` and `Socket.const_get`, which most of `Addrinfo.new`'s
-  failures come from (30 together, #19231), `sysaccept` and `setsockopt` (44,
-  #19346).
-* **net-http** (351/364): 8 are a C compile error, a function that calls setjmp
-  marked for inlining, fixed on master since (matz/spinel#18568); `each_name`
-  and its kin (3), `instance_method` (2).
+  #18427), `Socket::AncillaryData` (97, #18896), `sysaccept` and `setsockopt`
+  (44, #19346). In an open pull request: `Addrinfo#marshal_dump` and
+  `Socket.const_get`, which most of `Addrinfo.new`'s failures come from (30
+  together, #19231).
+* **net-http** (359/364): `each_name` and its kin (3), `instance_method` (2). The
+  8 C compile errors are gone (matz/spinel#18568).
 * **random** (0/6): `require 'random/formatter'` does not load.
 * **yaml** (30/36): `Psych.parse` (2).
 * **time** (4/6): `Time.method(:rfc822)` / `:iso8601` (2).
@@ -381,9 +382,9 @@ Where the next points are:
   `marshal_load`.
 * **cgi** (15/20): ISO-8859-1 / Shift_JIS (3, by design), `@@accept_charset`
   (1), and one failure not looked into.
-* **stringio** (543/599; 565 on the branch of matz/spinel#19382, merged since):
-  that one has `StringIO.allocate` (14 rejects) and `print`'s `$\`. Left:
-  non-UTF-8 encodings, `$/` assignment, `instance_method`.
+* **stringio** (567/599, with matz/spinel#19382): `set_encoding` errors (8), a
+  string that is not modifiable in `ungetbyte` (2), `printf` rejects (3), and 19
+  failures.
 * **bigdecimal** (285/316): `eval` of a runtime string (18, by design),
   Integers past 64 bits (5), `exception: false`
   (by design), `instance_method`, US-ASCII `to_s`; matz/spinel#15680

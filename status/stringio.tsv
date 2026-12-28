@@ -69,10 +69,10 @@ each_line_spec__025	HARNESS-SKEW	crash
 each_spec__001	FAIL	MSPEC-DONE pass=0 fail=1
 eof_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 eof_spec__002	PASS	MSPEC-DONE pass=3 fail=0
-eof_spec__003	REJECT	unsupported call `instance_method`
-external_encoding_spec__001	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(EUC-JP)
+eof_spec__003	PASS	MSPEC-DONE pass=1 fail=0
+external_encoding_spec__001	ERROR	rc=1 /home/tomek/projects-builds/spinel-stdlib/build/wt-master/packages/stringio/stringio.rb:479:in 'StringIO#set_encoding': StringIO#set_encoding(EUC-JP): spinel's Strings are UTF-8 or ASCII-8BIT (NotImpl
 external_encoding_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
-external_encoding_spec__003	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(EUC-JP)
+external_encoding_spec__003	ERROR	rc=1 /home/tomek/projects-builds/spinel-stdlib/build/wt-master/packages/stringio/stringio.rb:479:in 'StringIO#set_encoding': StringIO#set_encoding(EUC-JP): spinel's Strings are UTF-8 or ASCII-8BIT (NotImpl
 fcntl_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 fileno_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 flush_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -125,31 +125,31 @@ gets_spec__027	PASS	MSPEC-DONE pass=3 fail=0
 gets_spec__028	PASS	MSPEC-DONE pass=2 fail=0
 gets_spec__029	PASS	MSPEC-DONE pass=1 fail=0
 gets_spec__030	PASS	MSPEC-DONE pass=2 fail=0
-initialize_spec__001	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__002	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__003	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__004	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
+initialize_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+initialize_spec__002	PASS	MSPEC-DONE pass=24 fail=0
+initialize_spec__003	PASS	MSPEC-DONE pass=14 fail=0
+initialize_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__005	HARNESS-SKEW	crash
-initialize_spec__006	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__007	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__008	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__009	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__010	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__011	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
+initialize_spec__006	PASS	MSPEC-DONE pass=3 fail=0
+initialize_spec__007	FAIL	MSPEC-DONE pass=1 fail=1
+initialize_spec__008	FAIL	MSPEC-DONE pass=1 fail=1
+initialize_spec__009	PASS	MSPEC-DONE pass=1 fail=0
+initialize_spec__010	PASS	MSPEC-DONE pass=2 fail=0
+initialize_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 initialize_spec__012	HARNESS-SKEW	crash
-initialize_spec__013	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
+initialize_spec__013	PASS	MSPEC-DONE pass=2 fail=0
 initialize_spec__014	PASS	MSPEC-DONE pass=2 fail=0
 initialize_spec__015	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__016	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__017	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__018	PASS	MSPEC-DONE pass=1 fail=0
-initialize_spec__019	FAIL	MSPEC-DONE pass=0 fail=3
-initialize_spec__020	FAIL	MSPEC-DONE pass=0 fail=4
-initialize_spec__021	FAIL	MSPEC-DONE pass=1 fail=3
-initialize_spec__022	FAIL	MSPEC-DONE pass=0 fail=2
-initialize_spec__023	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__024	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
-initialize_spec__025	REJECT	Class#allocate on a class whose instances are a native struct (StringIO, a package's native_struct class)
+initialize_spec__019	PASS	MSPEC-DONE pass=3 fail=0
+initialize_spec__020	PASS	MSPEC-DONE pass=4 fail=0
+initialize_spec__021	PASS	MSPEC-DONE pass=4 fail=0
+initialize_spec__022	PASS	MSPEC-DONE pass=2 fail=0
+initialize_spec__023	FAIL	MSPEC-DONE pass=0 fail=1
+initialize_spec__024	PASS	MSPEC-DONE pass=2 fail=0
+initialize_spec__025	PASS	MSPEC-DONE pass=1 fail=0
 initialize_spec__026	FAIL	MSPEC-DONE pass=0 fail=2
 initialize_spec__027	FAIL	MSPEC-DONE pass=0 fail=1
 initialize_spec__028	FAIL	MSPEC-DONE pass=0 fail=1
@@ -157,7 +157,7 @@ inspect_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 inspect_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 inspect_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 internal_encoding_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-isatty_spec__001	REJECT	unsupported call `instance_method`
+isatty_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 length_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 lineno_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 lineno_spec__002	PASS	MSPEC-DONE pass=4 fail=0
@@ -167,8 +167,8 @@ open_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 open_spec__003	PASS	MSPEC-DONE pass=1 fail=0
 open_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 open_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-open_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
-open_spec__007	FAIL	MSPEC-DONE pass=0 fail=1
+open_spec__006	PASS	MSPEC-DONE pass=1 fail=0
+open_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 open_spec__008	PASS	MSPEC-DONE pass=24 fail=0
 open_spec__009	PASS	MSPEC-DONE pass=14 fail=0
 open_spec__010	PASS	MSPEC-DONE pass=1 fail=0
@@ -348,14 +348,14 @@ printf_spec__157	PASS	MSPEC-DONE pass=1 fail=0
 printf_spec__158	PASS	MSPEC-DONE pass=2 fail=0
 printf_spec__159	PASS	MSPEC-DONE pass=1 fail=0
 printf_spec__160	PASS	MSPEC-DONE pass=2 fail=0
-print_spec__001	FAIL	MSPEC-DONE pass=1 fail=1
+print_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 print_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 print_spec__003	HARNESS-SKEW	crash
 print_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 print_spec__005	PASS	MSPEC-DONE pass=1 fail=0
-print_spec__006	FAIL	MSPEC-DONE pass=0 fail=1
+print_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 print_spec__007	PASS	MSPEC-DONE pass=2 fail=0
-print_spec__008	FAIL	MSPEC-DONE pass=0 fail=1
+print_spec__008	PASS	MSPEC-DONE pass=1 fail=0
 print_spec__009	PASS	MSPEC-DONE pass=2 fail=0
 print_spec__010	PASS	MSPEC-DONE pass=1 fail=0
 print_spec__011	PASS	MSPEC-DONE pass=2 fail=0
@@ -566,7 +566,7 @@ set_encoding_by_bom_spec__018	PASS	MSPEC-DONE pass=1 fail=0
 set_encoding_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 set_encoding_spec__002	FAIL	MSPEC-DONE pass=0 fail=1
 set_encoding_spec__003	PASS	MSPEC-DONE pass=2 fail=0
-size_spec__001	REJECT	unsupported call `instance_method`
+size_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 stringio_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 string_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 string_spec__002	PASS	MSPEC-DONE pass=1 fail=0
@@ -611,12 +611,12 @@ syswrite_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 syswrite_spec__008	PASS	MSPEC-DONE pass=3 fail=0
-syswrite_spec__009	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
-syswrite_spec__010	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
+syswrite_spec__009	ERROR	rc=1 /home/tomek/projects-builds/spinel-stdlib/build/wt-master/packages/stringio/stringio.rb:479:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotIm
+syswrite_spec__010	ERROR	rc=1 /home/tomek/projects-builds/spinel-stdlib/build/wt-master/packages/stringio/stringio.rb:479:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotIm
 syswrite_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 syswrite_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 syswrite_spec__013	PASS	MSPEC-DONE pass=1 fail=0
-tell_spec__001	REJECT	unsupported call `instance_method`
+tell_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 truncate_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 truncate_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 truncate_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -651,8 +651,8 @@ write_nonblock_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__008	PASS	MSPEC-DONE pass=3 fail=0
-write_nonblock_spec__009	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
-write_nonblock_spec__010	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
+write_nonblock_spec__009	ERROR	rc=1 /home/tomek/projects-builds/spinel-stdlib/build/wt-master/packages/stringio/stringio.rb:479:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotIm
+write_nonblock_spec__010	ERROR	rc=1 /home/tomek/projects-builds/spinel-stdlib/build/wt-master/packages/stringio/stringio.rb:479:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotIm
 write_nonblock_spec__011	PASS	MSPEC-DONE pass=1 fail=0
 write_nonblock_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 write_nonblock_spec__013	PASS	MSPEC-DONE pass=2 fail=0
@@ -665,8 +665,8 @@ write_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 write_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 write_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 write_spec__008	PASS	MSPEC-DONE pass=3 fail=0
-write_spec__009	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
-write_spec__010	ERROR	rc=1 /tmp/claude-1000/-home-tomek-Vaults-personal-projects/c808e43c-3768-5ed1-83ea-5e3ca4c9e0de/scratchpad/latest/packages/stringio/stringio.rb:443:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16B
+write_spec__009	ERROR	rc=1 /home/tomek/projects-builds/spinel-stdlib/build/wt-master/packages/stringio/stringio.rb:479:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotIm
+write_spec__010	ERROR	rc=1 /home/tomek/projects-builds/spinel-stdlib/build/wt-master/packages/stringio/stringio.rb:479:in 'StringIO#set_encoding': StringIO#set_encoding(UTF-16BE): spinel's Strings are UTF-8 or ASCII-8BIT (NotIm
 write_spec__011	PASS	MSPEC-DONE pass=2 fail=0
 write_spec__012	PASS	MSPEC-DONE pass=2 fail=0
 write_spec__013	PASS	MSPEC-DONE pass=1 fail=0

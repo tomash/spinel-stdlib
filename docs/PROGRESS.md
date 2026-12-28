@@ -5,17 +5,17 @@ try next. STATUS.md is the scoreboard (numbers); PLAN.md the tiers;
 upstream-issues.md the compiler bugs found. This file ties them together
 and keeps the reasoning that the commits don't.
 
-## State (2026-12-27)
+## State (2026-12-28)
 
 - Spinel upstream master `efeaf47fdb` carries everything below: every PR
   listed here is merged, or was closed without merging (#14587, which
   became #14657; #14959, #14971 and #15016; #18567, whose commits are on
-  master; #18897, a duplicate of #18568), except #18896, #19231 and #19346.
-  Those three are open and waiting for matz: master 38a981616d was merged into
-  each on 2026-12-27, as matz asked on 12-25, and the review points fixed.
-- The scores are still those of master `98d39ab558` (2026-12-24). Nothing was
-  measured after the merges of 2026-12-24 and 12-25 (last section).
-- 4510/5347 (84.3%) across the 44 scored suites (STATUS.md). It was 3562/3949
+  master; #18897, a duplicate of #18568), except #19231.
+  That one waits for matz: master 650b2a0969, which has #18896, was merged into
+  it on 2026-12-28, and the review points are fixed or answered.
+- stringio (567/599) and net-http (359/364) were measured on master `a38672b2d5`
+  (2026-12-27, CRuby 4.0.7); STATUS.md says which master each other suite is from.
+- 4542/5347 (84.9%) across the 44 scored suites (STATUS.md). It was 3562/3949
   (90.2%) before the extraction took in more examples (2026-12-23, below).
 - This repo's work is on `main` (fast-forwarded from `digest/measure`
   on 2026-12-11; commit further work to `main`).
@@ -428,25 +428,24 @@ Read from GitHub and from master `efeaf47fdb`; nothing was built or measured.
 | #18567 | `recvfrom_nonblock` | closed 2026-12-25 as landed: the method is on master (5a2d64089c), and matz's 376ab432d2 covers the abstract UNIX name case of the test |
 | #19382 | `StringIO.allocate` and `initialize`, option conflicts, `print`'s `$_` and `$\` | merged 2026-12-25; stringio 565/599 on the branch, 4 of the 22 new ones from master |
 | #18897 | setjmp in a spliced method | closed 2026-12-24, duplicate of #18568 |
-| #18896 | `Socket::AncillaryData` | open, no conflicts since 2026-12-27 (ce841e76ff) |
-| #19231 | `Addrinfo#marshal_dump`, `Marshal` of an `Addrinfo`, `Socket.const_get` | open, no conflicts since 2026-12-27 (0db02c1c33) |
-| #19346 | `sysaccept`, any `setsockopt` value, an `Addrinfo` as an address | open, no conflicts since 2026-12-27 (d955a7c2fb) |
+| #18896 | `Socket::AncillaryData` | merged 2026-12-28 (786c96ce06) |
+| #19231 | `Addrinfo#marshal_dump`, `Marshal` of an `Addrinfo`, `Socket.const_get` | open, master with #18896 merged in 2026-12-28 (c9032b01de) |
+| #19346 | `sysaccept`, any `setsockopt` value, an `Addrinfo` as an address | merged 2026-12-27 (b45a4e5f06) |
 
 - socket on the branches, each against 1096/1651 on the master of its day:
   #18896 with #18567 and #18569 under it 1392, #19231 1126, #19346 1140. They
   were measured apart, so the gains are not a total.
-- #18896 no longer waits for another PR: both under it are on master. #19346's
-  one gap (`instance_of?(Addrinfo)` on a boxed value) is gone with master merged.
-- #18896 and #19231 touch adjacent lines of `docs/limitations.md`: the one that
-  merges second conflicts there.
-- After the merges the tests that use sockets pass on each (231, 376 with Marshal
-  and `const_get`, 226), but `make gate` and the ruby/spec scores were not rerun.
-- Found on the way, not reported: `K.const_get(:X)` of any class misses an Object
-  constant written as `Object::X = 1`, `X, Y = 1, 2` or `X ||= 1`. #19231 works
-  around it for Socket only.
+- `Addrinfo` is still no class value (`k = Addrinfo` raises NameError), so a
+  program's own `is_a?` is not asked about it.
+- #19231 at c9032b01de: 286 tests that use sockets, Marshal or `const_get` pass;
+  `make gate`, `make wasm-test` and the ruby/spec scores were not rerun.
+- Found on the way, reported as matz/spinel#19905: `K.const_get(:X)` of any class misses an Object
+  constant written as `Object::X = 1`, `X, Y = 1, 2` or `X ||= 1`. Fixed on master
+  (2b20b18785). Not reported: `Socket.const_defined?` is false for a constant of
+  Object, and the NameError of a run-time `const_get` has no `receiver`.
 - Issues: matz/spinel#17682, #17686, #17943 (by #18024) and #18340 (416f2cfea1)
   are fixed. Of the six found with Herb (branch `herb-experiment`), #18898 to
-  #18902 are fixed and #18903 is open, with a first part on master; matz asks
-  there for Herb's figures on today's master.
-- Next: see #18896, #19231 and #19346 merged; measure socket, net-http and
-  stringio on a master that has them; the figures for #18903.
+  #18902 are fixed and #18903 is open. Herb's figures for 650b2a0969 are posted
+  there (2026-12-28): 73.6 MB of C with the delegator (79.4 MB on a38672b2d5),
+  and its version is still refused in `json.rb` without an edit.
+- Next: see #19231 merged, then measure socket on a master that has it.

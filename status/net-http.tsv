@@ -150,8 +150,8 @@ http-initialize_spec__007	PASS	MSPEC-DONE pass=1 fail=0
 http-inspect_spec__001	PASS	MSPEC-DONE pass=3 fail=0
 http-is_version_1_1_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-is_version_1_2_spec__001	PASS	MSPEC-DONE pass=1 fail=0
-http-lock_spec__001	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
-http-mkcol_spec__001	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
+http-lock_spec__001	PASS	MSPEC-DONE pass=2 fail=0
+http-mkcol_spec__001	PASS	MSPEC-DONE pass=2 fail=0
 http-move_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-move_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-newobj_spec__001	PASS	MSPEC-DONE pass=1 fail=0
@@ -187,10 +187,10 @@ http-post_spec__004	PASS	MSPEC-DONE pass=1 fail=0
 http-post_spec__005	PASS	MSPEC-DONE pass=1 fail=0
 http-post_spec__006	PASS	MSPEC-DONE pass=1 fail=0
 http-post_spec__007	PASS	MSPEC-DONE pass=1 fail=0
-http-propfind_spec__001	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
-http-propfind_spec__002	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
-http-proppatch_spec__001	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
-http-proppatch_spec__002	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
+http-propfind_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-propfind_spec__002	PASS	MSPEC-DONE pass=1 fail=0
+http-proppatch_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-proppatch_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_address_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_address_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-proxy_address_spec__003	PASS	MSPEC-DONE pass=1 fail=0
@@ -370,8 +370,8 @@ http-start_spec__012	PASS	MSPEC-DONE pass=1 fail=0
 http-start_spec__013	PASS	MSPEC-DONE pass=1 fail=0
 http-trace_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-trace_spec__002	PASS	MSPEC-DONE pass=1 fail=0
-http-unlock_spec__001	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
-http-unlock_spec__002	REJECT	error: function ‘sp_Net__HTTP___request_with_body’ can never be inlined because it uses setjmp
+http-unlock_spec__001	PASS	MSPEC-DONE pass=1 fail=0
+http-unlock_spec__002	PASS	MSPEC-DONE pass=1 fail=0
 http-use_ssl_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-version_1_1_spec__001	PASS	MSPEC-DONE pass=1 fail=0
 http-version_1_2_spec__001	PASS	MSPEC-DONE pass=2 fail=0
