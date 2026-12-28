@@ -441,8 +441,9 @@ Read from GitHub and from master `efeaf47fdb`; nothing was built or measured.
   `make gate`, `make wasm-test` and the ruby/spec scores were not rerun.
 - Found on the way, reported as matz/spinel#19905: `K.const_get(:X)` of any class misses an Object
   constant written as `Object::X = 1`, `X, Y = 1, 2` or `X ||= 1`. Fixed on master
-  (2b20b18785). Not reported: `Socket.const_defined?` is false for a constant of
-  Object, and the NameError of a run-time `const_get` has no `receiver`.
+  (2b20b18785). Reported 2026-12-28: `Socket.const_defined?` is false for a constant of
+  Object (matz/spinel#20101), and the NameError of a run-time `const_get` has no
+  `receiver` (#20102).
 - Issues: matz/spinel#17682, #17686, #17943 (by #18024) and #18340 (416f2cfea1)
   are fixed. Of the six found with Herb (branch `herb-experiment`), #18898 to
   #18902 are fixed and #18903 is open. Herb's figures for 650b2a0969 are posted
