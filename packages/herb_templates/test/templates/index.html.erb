@@ -1,0 +1,20 @@
+<%# locals: (posts:, user: nil) %>
+<h1>Posts (<%= posts.size %>)</h1>
+<%# a comment %>
+<%% literal %>
+<% case user %>
+<% when nil %>
+<p>signed out</p>
+<% when "admin" %>
+<p>admin</p>
+<% else %>
+<p>Hi, <%= user %> it's you</p>
+<% end %>
+<% posts.each do |post| %>
+<%== shared_card(post: post, featured: post.score > 5) %>
+<% end %>
+<% total = posts.sum { |x| x.score } %>
+<p>total <%= total %>, avg <%= format("%.2f", total.fdiv([posts.size, 1].max)) %></p>
+<script>var u = "<%= user %>";</script>
+<style>.a { color: <%= "red;}" %> }</style>
+<% begin %><%= Integer("nope") %><% rescue ArgumentError => e %><i><%= e.message %></i><% end %>

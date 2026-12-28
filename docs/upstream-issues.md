@@ -531,3 +531,95 @@ require "ostruct"
 def ap(v, m) = p(v.public_send(m))
 ap [{}, 1][ARGV.size], :frozen?   # NoMethodError; CRuby: false
 ```
+
+31 to 36 were found with the Herb gem (`experiments/herb`) and checked on
+master 6ca411d8f0 (2026-12-24). 31 to 35 are fixed on master `efeaf47fdb`, 36 in
+part (2026-12-26); the repros were not run again here.
+
+## 31. A block that reads an outer variable is refused when a class of the program has a `fetch` that takes no block — matz/spinel#18898
+
+**Fixed** upstream (issue closed 2026-12-26): d3ae28e423, test in da043e84bf.
+
+```ruby
+class S
+  def fetch(k) = k
+end
+def pick(o) = o.fetch(:a) { o.fetch(:b) }   # refused: uncaptured outer variable `o`
+p pick([{a: 1}, S.new][ARGV.size])
+p pick([S.new, {a: 1}][ARGV.size])
+```
+
+## 32. The path of `require_relative "load_all"` counts as a call of a method `load_all` — matz/spinel#18899
+
+**Fixed** upstream (issue closed 2026-12-24): 0746a4c857.
+
+```ruby
+# main.rb
+require_relative "load_all"   # def load_all(name) = require(name), never called
+require_relative "opts"       # module Opts, whose included hook does base.extend(ClassMethods)
+class A
+  include Opts
+end
+p A.opts                      # refused: undefined method 'opts' for a Class
+```
+
+Compiles once the file or the method is renamed.
+
+## 33. `public_send` of a run-time name on a boxed `Kernel` or `Math` does not find its singleton methods — matz/spinel#18900
+
+**Fixed** upstream (issue closed 2026-12-26): d277d545ca, test in b201281468.
+
+```ruby
+def call(o, m, *a) = o.public_send(m, *a)
+p call([Kernel, 1][ARGV.size], :sprintf, "v%s", 1)   # NoMethodError (private); CRuby: "v1"
+p call([Math, 1][ARGV.size], :sqrt, 4.0)             # NoMethodError; CRuby: 2.0
+```
+
+## 34. cext: `rb_obj_alloc` of an ordinary class raises — matz/spinel#18901
+
+**Fixed** upstream by matz/spinel#19414 (merged 2026-12-24).
+
+```c
+VALUE point = rb_obj_alloc(cPoint);   /* TypeError: no C extension allocation hook */
+rb_ivar_set(point, rb_intern("@x"), x);
+```
+
+`rb_class_new_instance` works.
+
+## 35. cext: names missing from `ruby.h` — matz/spinel#18902
+
+**Fixed** upstream by matz/spinel#19412 (merged 2026-12-24).
+
+`rb_utf8_str_new`, `rb_utf8_str_new_cstr` (only in `ruby/encoding.h`),
+`rb_sprintf`, `rb_mKernel`, `OBJ_FREEZE`, `rb_class_new_instance_kw`,
+`RB_PASS_KEYWORDS`.
+
+## 36. A `SimpleDelegator` subclass triples the generated C — matz/spinel#18903
+
+**Open**, a first part is on master (55b8091cbb). matz's figures for the issue's
+generator with 10 classes: 2368 KB of C before, 1774 KB now, 853 KB with a
+hand-written forwarder. The rest is analysis time: a value from a C extension may
+be of any class, so every such receiver counts as a possible delegator. The
+issue asked for Herb's figures on today's master.
+
+Posted 2026-12-27 for a38672b2d5 (`-O 0 -c`, C not compiled): 51.7 MB and 184 s
+CPU without the delegator, 79.4 MB and 591 s with it (28.3 and 50.4 MB without
+`#line` lines). The longest lines now come from `Delegator#methods` and
+`#public_methods`, which write out every class's method list. With the
+unmodified json package the delegator version is refused (`json.rb:987`, a typed
+Hash passed to `__load`'s `defaults`); copying the defaults into a `Hash.new` in
+`JSON.load` and `JSON.unsafe_load` gets past it.
+
+Posted 2026-12-28 for 650b2a0969, after 2f25f306f0 (the refusal) and a011da2146
+(the method lists): Herb is still refused at `json.rb:987`; with the same edit
+73.6 MB and 543 s CPU (44.8 MB without `#line` lines), longest line 551 KB. What is
+left there are the names of methods that depend on a run-time flag, still pushed
+one by one. No small program reproduces the refusal so far.
+
+Posted 2026-12-28 for c0a794dfc4: the refusal is gone (0c00bb8b68). Herb compiles
+with the delegator and `json.rb` unmodified, 71.7 MB of C, and the parse is 10/10.
+`Herb.lex`, which does use the delegator, was 0/10; matz/spinel#20237 fixes it.
+
+With sqlite3 and ten small classes: 1.27 MB of C with a hand-written
+forwarder, 3.97 MB with `class W < SimpleDelegator; end`. In Herb's parser,
+20.8 MB against 102.8 MB. The issue has the generator script.

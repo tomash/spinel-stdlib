@@ -1,0 +1,7 @@
+herb-templates: errors/mail.txt.erb: skipped, not .html.erb
+herb-templates: errors/404.html.erb: `404` is not a method name; rename the template
+herb-templates: errors/a_b.html.erb: makes the same method, `a_b`, as errors/a/b.html.erb
+herb-templates: errors/bad_html.html.erb:1:6: Opening tag `<span>` at (1:6) doesn't have a matching closing tag `</span>` in the same scope.
+herb-templates: errors/bad_locals.html.erb:1: unexpected `,` in parameters
+herb-templates: errors/bad_ruby.html.erb:2:1: expect_expression_after_operator: unexpected end-of-input; expected an expression after the operator
+herb-templates: errors/open_if.html.erb:3:5: unexpected_token_close_context: unexpected end-of-input, assuming it is closing the parent top level context (and 2 more errors)

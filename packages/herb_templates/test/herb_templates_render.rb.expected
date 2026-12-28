@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+  <head><title>T &lt;1&gt;</title></head>
+  <body>
+    <h1>Posts (3)</h1>
+<% literal %>
+<p>signed out</p>
+<article class="card featured" data-title="Tom &amp; &quot;Jerry&quot;">
+  <h2>Tom &amp; &quot;Jerry&quot;</h2>
+  <ul>
+    <li id="t0">CAT</li>
+    <li id="t1">&lt;MOUSE&gt;</li>
+  </ul>
+</article>
+
+<article class="card " data-title="O&#39;Brien&#10;2">
+  <h2>O&#39;Brien
+2</h2>
+  <p>no tags</p>
+</article>
+
+<article class="card featured" data-title="zażółć">
+  <h2>zażółć</h2>
+  <ul>
+    <li id="t0">PL</li>
+  </ul>
+</article>
+
+<p>total 19, avg 6.33</p>
+<script>var u = "";</script>
+<style>.a { color: red\00003b\00007d }</style>
+<i>invalid value for Integer(): &quot;nope&quot;</i>
+
+  </body>
+</html>
+<!DOCTYPE html>
+<html>
+  <head><title>admin</title></head>
+  <body>
+    <h1>Posts (3)</h1>
+<% literal %>
+<p>admin</p>
+<article class="card featured" data-title="Tom &amp; &quot;Jerry&quot;">
+  <h2>Tom &amp; &quot;Jerry&quot;</h2>
+  <ul>
+    <li id="t0">CAT</li>
+    <li id="t1">&lt;MOUSE&gt;</li>
+  </ul>
+</article>
+
+<article class="card " data-title="O&#39;Brien&#10;2">
+  <h2>O&#39;Brien
+2</h2>
+  <p>no tags</p>
+</article>
+
+<article class="card featured" data-title="zażółć">
+  <h2>zażółć</h2>
+  <ul>
+    <li id="t0">PL</li>
+  </ul>
+</article>
+
+<p>total 19, avg 6.33</p>
+<script>var u = "admin";</script>
+<style>.a { color: red\00003b\00007d }</style>
+<i>invalid value for Integer(): &quot;nope&quot;</i>
+
+  </body>
+</html>
+<!DOCTYPE html>
+<html>
+  <head><title></title></head>
+  <body>
+    <h1>Posts (0)</h1>
+<% literal %>
+<p>Hi, &lt;bob&gt;
+&quot;&#39;\ it's you</p>
+<p>total 0, avg 0.00</p>
+<script>var u = "\x3cbob\x3e\n\x22\x27\x5c";</script>
+<style>.a { color: red\00003b\00007d }</style>
+<i>invalid value for Integer(): &quot;nope&quot;</i>
+
+  </body>
+</html>
+<p title='#{not} ruby #@x #$y "q" \ \n it&#39;s'>	tab \\ 'x' ż</p>
+<pre>here
+  doc
+</pre>
+aa
+bb
+a2 <b>raw</b> two
+lines
+  0  1true
+<p title='#{not} ruby #@x #$y "q" \ \n it&#39;s'>	tab \\ 'x' ż</p>
+<pre>here
+  doc
+</pre>
+
+
+&lt;l&gt; <b>raw</b> two
+lines
+true

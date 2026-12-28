@@ -1,0 +1,173 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Compiles a directory of *.html.erb into one .rb, a module with a method per
+# template, for spinel to compile. Runs on CRuby, at build time. See README.md.
+
+require "optparse"
+gem "herb", "~> 0.11.3" # the shape of its output is relied on below
+require "herb"
+require "herb/engine"
+require "prism"
+
+class TemplateCompiler
+  class Error < StandardError; end
+
+  ENGINE_OPTIONS = {
+    escape: true,
+    escapefunc: "::HerbTemplates.h",
+    attrfunc: "::HerbTemplates.attr",
+    jsfunc: "::HerbTemplates.js",
+    cssfunc: "::HerbTemplates.css"
+  }.freeze
+  LOCALS = /<%#\s*locals:\s*\((.*?)\)\s*-?%>/m
+
+  attr_reader :name, :path
+
+  def initialize(dir, path)
+    @path = path
+    @name = path.delete_prefix("#{dir}/").delete_suffix(".html.erb").tr("/", "_")
+    return if @name.match?(/\A[A-Za-z_]\w*\z/)
+
+    raise Error, "#{path}: `#{@name}` is not a method name; rename the template"
+  end
+
+  def to_ruby
+    text = File.read(path, encoding: "UTF-8")
+    raise Error, "#{path}: not valid UTF-8" unless text.valid_encoding?
+
+    source = Herb::Engine.new(text, filename: path, **ENGINE_OPTIONS).src
+    ruby = +"def self.#{name}(#{text[LOCALS, 1]&.gsub(/\s+/, " ")})\n#{mark_lines(source)}end\n"
+    if (error = Prism.parse(ruby).errors.first)
+      line = ruby.lines.first(error.location.start_line).reverse.filter_map { |l| l[/\A#<SPINEL_SOURCE>.*:(\d+)$/, 1] }.first
+      raise Error, "#{path}:#{line || 1}: #{error.message}"
+    end
+    ruby
+  rescue Herb::Engine::CompilationError => e
+    raise Error, e.message.lines.first.chomp
+  end
+
+  private
+
+  # Line N of Herb's output is line N of the template, but most of its
+  # newlines are inside the literals of the static text, where a marker
+  # cannot go. Those literals become one-line ones, and a
+  # `#<SPINEL_SOURCE>file:line` marker goes wherever a line starts in code.
+  def mark_lines(source)
+    literals = strings(source)
+    out = +marker(1)
+    position = 0
+    line = 1
+    pending = false
+    literals.each do |from, to, static|
+      out << mark_code(source.byteslice(position...from), line)
+      line += source.byteslice(position...from).count("\n")
+      literal = source.byteslice(from...to)
+      position = to
+      unless static
+        out << literal
+        line += literal.count("\n")
+        next
+      end
+      out << one_line(literal)
+      next unless literal.include?("\n")
+
+      line += literal.count("\n")
+      tail = source.byteslice(position..)[/\A\.freeze;/] or raise Error, "#{path}: unexpected output from herb"
+      out << tail << "\n" << marker(line)
+      position += tail.bytesize
+    end
+    out << mark_code(source.byteslice(position..), line)
+  end
+
+  def marker(line) = "#<SPINEL_SOURCE>#{path}:#{line}\n"
+
+  def mark_code(code, line)
+    previous = nil
+    code.lines.map do |text|
+      marked = previous&.end_with?("\n") && !previous.end_with?("\\\n") ? marker(line += 1) + text : text
+      line += 1 if previous&.end_with?("\\\n")
+      previous = text
+      marked
+    end.join
+  end
+
+  # Every literal of the source as [from, to, static text?], in bytes.
+  def strings(source)
+    found = []
+    queue = [Prism.parse(source).value]
+    while (node = queue.shift)
+      case node
+      when Prism::StringNode, Prism::InterpolatedStringNode, Prism::XStringNode, Prism::InterpolatedXStringNode,
+           Prism::RegularExpressionNode, Prism::InterpolatedRegularExpressionNode,
+           Prism::SymbolNode, Prism::InterpolatedSymbolNode, Prism::ArrayNode
+        location = node.location
+        from = location.start_offset
+        to = [location.end_offset, (node.closing_loc&.end_offset if node.respond_to?(:closing_loc))].compact.max
+        static = node.is_a?(Prism::StringNode) && source.byteslice(0...from).end_with?("_buf << ") &&
+                 node.opening == "'" && source.byteslice(to..).start_with?(".freeze;")
+        found << [from, to, static]
+      else
+        queue.concat(node.compact_child_nodes)
+      end
+    end
+    found.sort_by!(&:first)
+    found.each_with_object([]) { |s, kept| kept << s if kept.empty? || s[0] >= kept.last[1] }
+  end
+
+  ESCAPES = { "\n" => "\\n", "\r" => "\\r", "\t" => "\\t", "\"" => "\\\"", "\\" => "\\\\", "#" => "\\#" }.freeze
+
+  def one_line(literal)
+    text = literal[1..-2].gsub(/\\(['\\])/) { $1 }
+    "\"#{text.gsub(/[\n\r\t"\\]|#(?=[{$@])/, ESCAPES)}\""
+  end
+end
+
+module_name = "Templates"
+output = nil
+parser = OptionParser.new do |o|
+  o.banner = "usage: herb-templates [-m MODULE] [-o FILE] DIR"
+  o.on("-m", "--module NAME", "the module to define (default: Templates)") { |v| module_name = v }
+  o.on("-o", "--output FILE", "write FILE, not standard output") { |v| output = v }
+end
+begin
+  parser.parse!
+rescue OptionParser::ParseError => e
+  abort "herb-templates: #{e.message}\n#{parser.banner}"
+end
+abort parser.banner unless ARGV.size == 1
+abort "herb-templates: #{module_name}: not a module name" unless module_name.match?(/\A[A-Z]\w*(::[A-Z]\w*)*\z/)
+dir = ARGV[0].chomp("/")
+abort "herb-templates: #{dir}: no such directory" unless File.directory?(dir)
+
+files = Dir[File.join(dir, "**/*.erb")].sort
+others = files.reject { |f| f.end_with?(".html.erb") }
+others.each { |f| warn "herb-templates: #{f}: skipped, not .html.erb" }
+files -= others
+abort "herb-templates: #{dir}: no *.html.erb" if files.empty?
+
+errors = []
+seen = {}
+methods = files.filter_map do |file|
+  template = TemplateCompiler.new(dir, file)
+  if seen[template.name]
+    raise TemplateCompiler::Error, "#{file}: makes the same method, `#{template.name}`, as #{seen[template.name]}"
+  end
+  seen[template.name] = file
+  template.to_ruby
+rescue TemplateCompiler::Error => e
+  errors << e.message
+  nil
+end
+# Nothing is written unless every template compiled.
+abort errors.map { |e| "herb-templates: #{e}" }.join("\n") unless errors.empty?
+
+modules = module_name.split("::")
+ruby = [
+  "# Generated by herb-templates from #{dir}/. Do not edit.\n",
+  "require \"herb_templates\"\n\n",
+  *modules.map { |m| "module #{m}\n" },
+  methods.join("\n"),
+  *modules.map { "end\n" }
+].join
+output ? File.write(output, ruby) : print(ruby)
