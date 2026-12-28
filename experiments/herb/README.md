@@ -71,8 +71,9 @@ Reproduced without Herb on spinel master 6ca411d8f0; short repros are in
 that work around them may no longer be needed. Herb was not built again to check.
 
 * matz/spinel#18903 (open): the `SimpleDelegator` C blow-up above. Two parts
-  are on master; Herb's figures for a38672b2d5 are posted there (79.4 MB of C
-  with the delegator, 51.7 MB without). The delegator version now needs an edit
+  and the method lists are on master; Herb's figures for 650b2a0969 are posted
+  there (73.6 MB of C with the delegator, 51.6 MB without). The delegator version
+  still needs an edit
   to spinel's `packages/json`: see `docs/upstream-issues.md`, 36
 * matz/spinel#18898: the nested `fetch` refusal. It needs a class with a
   `fetch` that takes no block, here `Herb::Visitor::Context`

@@ -610,6 +610,12 @@ unmodified json package the delegator version is refused (`json.rb:987`, a typed
 Hash passed to `__load`'s `defaults`); copying the defaults into a `Hash.new` in
 `JSON.load` and `JSON.unsafe_load` gets past it.
 
+Posted 2026-12-28 for 650b2a0969, after 2f25f306f0 (the refusal) and a011da2146
+(the method lists): Herb is still refused at `json.rb:987`; with the same edit
+73.6 MB and 543 s CPU (44.8 MB without `#line` lines), longest line 551 KB. What is
+left there are the names of methods that depend on a run-time flag, still pushed
+one by one. No small program reproduces the refusal so far.
+
 With sqlite3 and ten small classes: 1.27 MB of C with a hand-written
 forwarder, 3.97 MB with `class W < SimpleDelegator; end`. In Herb's parser,
 20.8 MB against 102.8 MB. The issue has the generator script.
