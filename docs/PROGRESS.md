@@ -431,6 +431,7 @@ on `80763cbdea`.
 | #18896 | `Socket::AncillaryData` | merged 2026-12-28 (786c96ce06) |
 | #19231 | `Addrinfo#marshal_dump`, `Marshal` of an `Addrinfo`, `Socket.const_get` | merged 2026-12-28 (eb3838143e) |
 | #19346 | `sysaccept`, any `setsockopt` value, an `Addrinfo` as an address | merged 2026-12-27 (b45a4e5f06) |
+| #20295 | sockets' `#inspect`, `ENOTCONN` from a socket with no peer, `recvfrom`'s host name | merged 2026-12-29 (1c0ecef82e); socket not re-measured since |
 
 - socket on the branches, each against 1096/1651 on the master of its day:
   #18896 with #18567 and #18569 under it 1392, #19231 1126, #19346 1140. They
@@ -441,9 +442,9 @@ on `80763cbdea`.
 - #19231 at its last head, a654d6aeba: 343 tests that use sockets, Marshal or
   `const_get` pass, and CI is green. `make gate` and `make wasm-test` were not
   rerun.
-- `UDPSocket#recvfrom` and `recvfrom_nonblock` ignore
-  `do_not_reverse_lookup = false`: the sender's host is the address, where CRuby
-  gives the name (`sp_sock_from_row` in `lib/sp_io.c`). Two examples; not reported.
+- `UDPSocket#recvfrom` and `recvfrom_nonblock` ignored
+  `do_not_reverse_lookup = false`: the sender's host was the address, where CRuby
+  gives the name. Two examples; fixed by #20295.
 - Found on the way, reported as matz/spinel#19905: `K.const_get(:X)` of any class misses an Object
   constant written as `Object::X = 1`, `X, Y = 1, 2` or `X ||= 1`. Fixed on master
   (2b20b18785). Reported and fixed 2026-12-28: `Socket.const_defined?` is false for a constant of

@@ -12,11 +12,12 @@ before that date left out as skew, so the two do not compare. openssl,
 logger and io-wait are from master `98d39ab558`
 (2026-12-24), after matz/spinel#18204, #18257, #18348, #18363, #18390, #18425,
 #18426 and #18428. socket is from master `80763cbdea` (2026-12-28), after
-#18427, #18569, #18567's `recvfrom_nonblock`, #18896, #19346 and #19231. stringio and net-http are from master `a38672b2d5`
+#18427, #18569, #18567's `recvfrom_nonblock`, #18896, #19346 and #19231, and before
+#20295 (merged 2026-12-29). stringio and net-http are from master `a38672b2d5`
 (2026-12-27), with CRuby 4.0.7 as the oracle. CRuby 4.0.9 is the oracle elsewhere; ruby/spec at spinel's `RUBYSPEC_REV` (79e2dee), shared
 examples inlined (`tools/expand_shared.rb`). unit-json is ruby/json 2.18.0's
 own suite through `tools/unit_lite`. Every pull request from this repo to
-matz/spinel is merged, or was closed without merging (2026-12-28).
+matz/spinel is merged, or was closed without merging, but for #20334 (2026-12-29).
 
 Score = pass / (pass + fail + reject + error). Harness skew (CRuby itself
 fails the extracted program) is left out. Regenerate the table with
