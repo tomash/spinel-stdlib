@@ -457,3 +457,25 @@ on `80763cbdea`.
   and its version is still refused in `json.rb` without an edit.
 - Next: the host name in `recvfrom`'s sender, then the block forms of `Addrinfo`'s
   `connect`, `listen` and `bind` (13 examples).
+
+## random/formatter, pstore, io/console, special globals, 2026-12-30
+
+Four local branches of spinel, each on master 970c08b157 and each gated
+(`make -k gate`), pushed to tomash/spinel and opened as matz/spinel#21304
+(random-formatter), #21305 (pstore), #21331 (io-console-gaps) and #21310
+(globals-lineno-errpos). The one gate failure,
+`rbs-test` (`test/rbs/non_ascii_names.rbs`), fails on clean master here too.
+
+| branch | what | measured |
+|---|---|---|
+| `random-formatter` | package `random`: CRuby 4.0.9's `random/formatter.rb`, included in Random, with forwarders on the class. Compiler: a module written under a path (`module Random::Formatter`) finds its builtin host, and a class of the program's own that includes it too no longer counts as a second host (rbself_module_host_indexed) | 23445 tests pass; ruby/spec `library/random` stays 0/6 (every example `extend`s an Object) |
+| `pstore` | package `pstore` (ruby/pstore 0.2.1) and `yaml/store` in the yaml package; package-only, no compiler change | store files go both ways between CRuby and spinel, program objects included |
+| `io-console-gaps` | `packages/io/io/console.rb`: echo?, echo=, getpass, iflush/oflush/ioflush (three termios calls in lib/sp_io.c), beep, goto, cursor and its moves, erase_line/screen, clear_screen, scroll_* | tested on a pty against CRuby |
+| `globals-lineno-errpos` | `$.` (the runtime's sp_last_lineno, and ARGF's count for Kernel#gets), `$@` (`$!&.backtrace`), `$<` (ARGF), `$>` (`$stdout`, so `$> = $stderr` now redirects) | English 15 -> 21/25 (left: `$;`, `$,`) |
+
+- New in upstream-issues.md: #32 (`File.new` / `File.open` with `**h` takes
+  none of its keywords; pstore writes them out at the call) and #33
+  (`ARGF.equal?` refused). #31 still reproduces on 970c08b157.
+- A package's helper named like an IO method (`def self.mode`, a native
+  `flush`) changed what a boxed IO's `respond_to?` answered
+  (boxed-arms-check); the io/console helpers take other names.

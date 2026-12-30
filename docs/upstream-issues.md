@@ -531,3 +531,57 @@ require "ostruct"
 def ap(v, m) = p(v.public_send(m))
 ap [{}, 1][ARGV.size], :frozen?   # NoMethodError; CRuby: false
 ```
+
+## 31. A class-level ivar of a class made at run time is one slot per `Class.new` site (found 2026-12-18, master b76a07a32d; still so on master 970c08b157, 2026-12-30)
+
+Every class one `Class.new(Base)` call makes shares the class-level instance
+variables its class methods write: they sit in one static slot per call
+site (`civ_SpinelAnonClass1_x`), not per class. `instance_variable_get` /
+`instance_variable_set` with a literal name go to the same slot. Only an
+unknown name falls back to the per-object table (`sp_bivar_*`), which is
+right.
+
+```ruby
+class Base
+  def self.setx(v); @x = v; self; end
+  def self.x = @x
+  def self.mk = Class.new(Base)
+end
+a = Base.mk.setx(1)
+b = Base.mk.setx(2)
+p a.x, b.x   # CRuby: 1, 2 -- spinel: 2, 2
+```
+
+Holds back CRuby's own `Net::HTTP.Proxy`, which is `Class.new(self) { @proxy_address = ... }`.
+The spinel net/http works around it with a table keyed by class
+(`Net::HTTP::PROXY_CLASSES`). The existing per-builtin slot tables
+(`civ_..._tab[SP_CIV_SLOT(_sp_cls)]`, for a `class Class` reopening) look
+like the shape a fix would take, with a slot per run-time class record
+instead.
+
+## 32. `File.new` / `File.open` with `**h` takes none of h's keywords (found 2026-12-30, master 970c08b157)
+
+The builtin reads `mode:`, `perm:`, `encoding:` and the rest only from the
+pairs written at the call (`struct_kwarg_value`, `emit_file_open_new_arm`
+in codegen_call_module.c). A `**h` gives it none, whether `h` is a local, a
+parameter's `**kw` or a constant Hash, so the file opens read-only and is
+not created.
+
+```ruby
+h = {mode: "w"}
+File.open(ARGV[0], **h) { |f| f.write("x") }   # CRuby: writes; spinel: Errno::ENOENT
+p File.read(ARGV[0])
+```
+
+Holds back CRuby's own pstore.rb (`File.new(filename, **RDWR_ACCESS)`); the
+spinel pstore package writes the keywords out at the three calls. A
+compile-time inlining of a constant literal Hash covered `File.new` but
+not `File.open`, which `desugar_builtin_kwsplat`'s neighbours hold in a
+temp before any fixpoint pass sees it, so it was dropped for the package
+rewrite.
+
+## 33. `ARGF.equal?(x)` is refused (found 2026-12-30, master 970c08b157)
+
+```ruby
+p ARGF.equal?(ARGF)   # unsupported call: (CallNode `equal?`) recv=ConstantReadNode/ty46
+```
