@@ -479,3 +479,17 @@ Four local branches of spinel, each on master 970c08b157 and each gated
 - A package's helper named like an IO method (`def self.mode`, a native
   `flush`) changed what a boxed IO's `respond_to?` answered
   (boxed-arms-check); the io/console helpers take other names.
+
+### 2026-12-31: two of the four merged
+
+- matz/spinel#21305 (pstore, yaml/store) merged 87fc053c45, and #21310
+  (`$.`, `$@`, `$<`, `$>`) merged 12b1245dbf, each with its CodeRabbit
+  review fixes (#21310: `$. = n` sets ARGF's count and has a value,
+  ARGF.read keeps `$.`, `$<` is not shadowed by a program's ARGF, chained
+  aliases of a special). Their branches are deleted.
+- #21304 (random/formatter) and #21331 (io/console) are open, every review
+  thread answered; #21304 gained fixes for rooted (`::Random::X`) and
+  nested (`Outer::Random::X`) paths, #21331 for echo=, cursor=, cursor,
+  getpass and beep, each checked against CRuby 4.0.9.
+- When #21237 (an open File where a path goes) merges, pstore.rb's
+  `File.unlink(temp_filename)` hunk can go.
