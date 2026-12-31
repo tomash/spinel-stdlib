@@ -3,7 +3,8 @@
 Can [Herb](https://herb-tools.dev) (0.11.3), an HTML-aware ERB
 implementation, give compiled programs the ERB that stdlib `erb` can't?
 First measured on spinel master 541bbffc99 against CRuby 4.0.5; Herb itself,
-compiled, again on c0a794dfc4 (2026-12-28) against CRuby 4.0.9.
+compiled, last on 2026-12-31 against CRuby 4.0.9, with five open spinel pull
+requests merged (see "Herb itself, compiled").
 
 **Yes for templates known at build time. No for templates that arrive at run
 time**: `Herb::Engine`, like Erubi and `ERB`, turns a template into Ruby
@@ -12,9 +13,9 @@ time**: `Herb::Engine`, like Erubi and `ERB`, turns a template into Ruby
 | | result |
 |---|---|
 | Template -> Ruby by Herb at build time, then spinel | works, output byte-identical to CRuby |
-| `Herb.parse` (C extension) inside a spinel binary | works after a patch, 10/10 templates identical |
-| `Herb::Engine` inside a spinel binary | works after a patch, 10/10 identical, 0 refusals |
-| `Herb.lex` inside a spinel binary | 0/10 on master, 10/10 with matz/spinel#20237 |
+| `Herb.parse` (C extension) inside a spinel binary | 10/10 templates identical, gem unpatched, with the open pull requests |
+| `Herb::Engine` inside a spinel binary | 10/10 identical, gem unpatched, with the open pull requests |
+| `Herb.lex` inside a spinel binary | 10/10 identical, gem unpatched, with the open pull requests |
 | Rendering a template string supplied at run time | needs `eval`, out of reach |
 
 ## Build-time templates
@@ -46,7 +47,13 @@ default.
 
 `native/build.sh native/parse.rb`, `native/herbc.rb` (an ERB-to-Ruby compiler,
 so the step above needs no CRuby) or `native/lex.rb`.
-`native/herb-0.11.3-spinel.patch` (74 lines) changes only the C extension:
+**The gem needs no patch once these are merged:** matz/spinel#21600 (computed
+`rb_intern`), #21601 (imported C data), #21512, #21561 and #21589. With them on
+one tree, `parse`, `lex` and `herbc` (plain and `--escape`) print what CRuby
+prints for all 10 templates, three of them invalid on purpose.
+
+Until then `native/build.sh` applies `native/herb-0.11.3-spinel.patch`
+(74 lines), which changes only the C extension:
 
 * exported C data reached through functions (`spinel_data.h`, `spinel_data.c`)
 * one computed `rb_intern` replaced
@@ -59,11 +66,9 @@ The parser at `-O0`, one job, on c0a794dfc4: 156 s CPU, 1.5 GB peak, 71.7 MB
 of C, 33 MB binary. **Do not build it at the default `-O2` with parallel jobs**:
 that ran a 32 GB machine out of memory on an older master; not retried.
 
-`Herb.parse` never makes a `TokenList`; `Herb.lex` does. On master (c0a794dfc4
-and 1e482910a) `native/lex.rb` fails for every template with `undefined method
-'map' for an instance of Array`. With matz/spinel#20237 it is 10/10, at a cost:
-C generation for the parser takes 115 s CPU instead of 91 s. `any?` with a
-block on a `TokenList` still raises `ArgumentError`.
+`Herb.parse` never makes a `TokenList`, a `SimpleDelegator` subclass; `Herb.lex`
+does, and needs #21589. `herbc` compiled in 72 minutes at `-O0` with one job at
+low priority on a busy machine; that is no measure of the compiler's speed.
 
 Not tried: `Herb.diff`, visitors other than the defaults, options that need the
 `prism` gem, Herb's own test suite.
@@ -77,7 +82,8 @@ are gone.
 
 * matz/spinel#18903 (open): the `SimpleDelegator` C blow-up. Herb now compiles
   with the delegator and an unmodified `packages/json`
-* matz/spinel#20237 (pull request): calls on a delegator, found with `Herb.lex`
+* matz/spinel#20237: calls on a delegator, found with `Herb.lex`
+* matz/spinel#21600, #21601 (pull requests): the two limits the patch works around
 * matz/spinel#18898: the nested `fetch` refusal. It needs a class with a
   `fetch` that takes no block, here `Herb::Visitor::Context`
 * matz/spinel#18899: the `extend` refusal. It comes from
@@ -89,5 +95,4 @@ are gone.
   `rb_funcall(rb_mKernel, "sprintf")`
 
 Not filed, refused by spinel's documented design: the result of
-`compare_by_identity` used under another name, computed `rb_intern` names,
-imported C data.
+`compare_by_identity` used under another name.
