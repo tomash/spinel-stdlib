@@ -3,8 +3,7 @@
 Can [Herb](https://herb-tools.dev) (0.11.3), an HTML-aware ERB
 implementation, give compiled programs the ERB that stdlib `erb` can't?
 First measured on spinel master 541bbffc99 against CRuby 4.0.5; Herb itself,
-compiled, last on 2026-12-31 against CRuby 4.0.9, with five open spinel pull
-requests merged (see "Herb itself, compiled").
+compiled, last on 2027-01-01 on spinel master e24c358e68 against CRuby 4.0.9.
 
 **Yes for templates known at build time. No for templates that arrive at run
 time**: `Herb::Engine`, like Erubi and `ERB`, turns a template into Ruby
@@ -13,9 +12,9 @@ time**: `Herb::Engine`, like Erubi and `ERB`, turns a template into Ruby
 | | result |
 |---|---|
 | Template -> Ruby by Herb at build time, then spinel | works, output byte-identical to CRuby |
-| `Herb.parse` (C extension) inside a spinel binary | 10/10 templates identical, gem unpatched, with the open pull requests |
-| `Herb::Engine` inside a spinel binary | 10/10 identical, gem unpatched, with the open pull requests |
-| `Herb.lex` inside a spinel binary | 10/10 identical, gem unpatched, with the open pull requests |
+| `Herb.parse` (C extension) inside a spinel binary | 10/10 templates identical, gem unpatched |
+| `Herb::Engine` inside a spinel binary | 10/10 identical, gem unpatched |
+| `Herb.lex` inside a spinel binary | 10/10 identical, gem unpatched |
 | Rendering a template string supplied at run time | needs `eval`, out of reach |
 
 ## Build-time templates
@@ -47,16 +46,11 @@ default.
 
 `native/build.sh native/parse.rb`, `native/herbc.rb` (an ERB-to-Ruby compiler,
 so the step above needs no CRuby) or `native/lex.rb`.
-**The gem needs no patch once these are merged:** matz/spinel#21600 (computed
-`rb_intern`), #21601 (imported C data), #21512, #21561 and #21589. With them on
-one tree, `parse`, `lex` and `herbc` (plain and `--escape`) print what CRuby
-prints for all 10 templates, three of them invalid on purpose.
-
-Until then `native/build.sh` applies `native/herb-0.11.3-spinel.patch`
-(74 lines), which changes only the C extension:
-
-* exported C data reached through functions (`spinel_data.h`, `spinel_data.c`)
-* one computed `rb_intern` replaced
+**The gem needs no patch** on spinel master e24c358e68 (2027-01-01) or later:
+`parse`, `lex` and `herbc` (plain and `--escape`) print what CRuby prints for
+all 10 templates, three of them invalid on purpose. The C extension needed a
+small patch until matz/spinel#21600 (computed `rb_intern`) and #21601 (imported
+C data) were merged; `lex` and `herbc` needed #21512, #21561 and #21589.
 
 Herb's Ruby files are as shipped, `TokenList < SimpleDelegator` included, and
 spinel's `packages/json` is unmodified. The parser core is linked as a separate
@@ -77,13 +71,14 @@ Not tried: `Herb.diff`, visitors other than the defaults, options that need the
 
 Reproduced without Herb on spinel master 6ca411d8f0; short repros are in
 [`docs/upstream-issues.md`](../../docs/upstream-issues.md), 31 to 36. All but
-#18903 are fixed on master, and the parts of the patch that worked around them
-are gone.
+#18903 are fixed on master, and the patch that worked around them is
+gone.
 
 * matz/spinel#18903 (open): the `SimpleDelegator` C blow-up. Herb now compiles
   with the delegator and an unmodified `packages/json`
 * matz/spinel#20237: calls on a delegator, found with `Herb.lex`
-* matz/spinel#21600, #21601 (pull requests): the two limits the patch works around
+* matz/spinel#21600, #21601 (pull requests, merged): the last two limits the patch
+  worked around
 * matz/spinel#18898: the nested `fetch` refusal. It needs a class with a
   `fetch` that takes no block, here `Herb::Visitor::Context`
 * matz/spinel#18899: the `extend` refusal. It comes from

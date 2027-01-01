@@ -14,7 +14,6 @@ if [ ! -f "$out/ready" ]; then
   rm -rf "$src" "$out/gem"; mkdir -p "$src" "$out/gem"
   (cd "$out/gem" && gem fetch herb -v 0.11.3 --platform ruby && tar xf herb-0.11.3.gem)
   tar xzf "$out/gem/data.tar.gz" -C "$src"
-  patch -d "$src" -p1 < "$here/herb-0.11.3-spinel.patch"
   command cp -f "$here/spin.toml" "$src/"
   mkdir -p "$src/build/obj"
   (cd "$src" && find src vendor/prism/src -name '*.c' ! -path src/main.c |
